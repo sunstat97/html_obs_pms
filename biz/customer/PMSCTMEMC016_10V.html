@@ -1,0 +1,376 @@
+<!--
+********************************************************************************
+* 업 무 명 : 담당자 관리 * 서브 업무명 : PMS > 고객센터 > 담당자관리 등록/변경 *
+설 명 : 담당자관리 조회 & 등록& 수정합니다. * 작 성 자 : 최정수 (834645) * 작 성
+일 : 2025. 02. 20 * 관련 서비스 : PMSCTMEMC016_101S (담당자관리 기본페이지)
+PMSCTMEMC016_102S (담당자관리 조회) PMSCTMEMC016_103S (담당자관리 등록,수정) *
+Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2025.02.20/최정수)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSCTMEMC01610V">
+  <div class="adm-table-write">
+    <table>
+      <caption>
+        담당자 관리
+      </caption>
+      <colgroup>
+        <col style="width: 15%" />
+        <col style="width: 35%" />
+        <col style="width: 15%" />
+        <col style="width: 35%" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th scope="row">카테고리 선택</th>
+          <td colspan="3">
+            <select
+              id="pgpList"
+              data-name="pgpList"
+              name="pgpList"
+              title="<ma3:message code='PMSPMT012002'>상품선택</ma3:message>"
+            ></select>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div id="pgpData">
+    <div class="adm-table-write">
+      <table style="width: 684px" class="sch">
+        <colgroup>
+          <col width="112" />
+          <col width="*" />
+        </colgroup>
+        <input
+          type="hidden"
+          data-name="EVNT_CTGRY_CD"
+          id="EVNT_CTGRY_CD"
+          name="EVNT_CTGRY_CD"
+          value=""
+        />
+        <input
+          type="hidden"
+          data-name="CMMN_CD"
+          id="CMMN_CD"
+          name="CMMN_CD"
+          value=""
+        />
+        <input
+          type="hidden"
+          data-name="SUB_CD"
+          id="SUB_CD"
+          name="SUB_CD"
+          value=""
+        />
+        <tr>
+          <th colspan="2" class="title"><b>관리자1</b></th>
+        </tr>
+        <tr>
+          <th>이름</th>
+          <td>
+            <input
+              type="text"
+              data-name="MNGER1_NM"
+              style="width: 100px"
+              value=""
+            />
+          </td>
+        </tr>
+        <tr>
+          <th>부서</th>
+          <td>
+            <input
+              type="text"
+              data-name="MNGER1_DEPT"
+              style="width: 100px"
+              value=""
+            />
+          </td>
+        </tr>
+        <tr>
+          <th>이메일주소</th>
+          <td>
+            <input
+              type="text"
+              data-name="MNGER1_EMAIL_FRNT"
+              style="width: 100px"
+              value=""
+            />
+            @
+            <input
+              type="text"
+              data-name="MNGER1_EMAIL_BCK"
+              style="width: 200px"
+              value=""
+            />
+          </td>
+        </tr>
+      </table>
+      <br />
+      <table style="width: 684px" class="sch">
+        <colgroup>
+          <col width="112" />
+          <col width="*" />
+        </colgroup>
+        <tr>
+          <th colspan="2" class="title"><b>관리자2</b></th>
+        </tr>
+        <tr>
+          <th>이름</th>
+          <td>
+            <input
+              type="text"
+              data-name="MNGER2_NM"
+              style="width: 100px"
+              value=""
+            />
+          </td>
+        </tr>
+        <tr>
+          <th>부서</th>
+          <td>
+            <input
+              type="text"
+              data-name="MNGER2_DEPT"
+              style="width: 100px"
+              value=""
+            />
+          </td>
+        </tr>
+        <tr>
+          <th>이메일주소</th>
+          <td>
+            <input
+              type="text"
+              data-name="MNGER2_EMAIL_FRNT"
+              style="width: 100px"
+              value=""
+            />
+            @
+            <input
+              type="text"
+              data-name="MNGER2_EMAIL_BCK"
+              style="width: 200px"
+              value=""
+            />
+          </td>
+        </tr>
+      </table>
+      <br />
+      <table style="width: 684px" class="sch">
+        <colgroup>
+          <col width="112" />
+          <col width="*" />
+        </colgroup>
+        <tr>
+          <th colspan="2" class="title"><b>관리자3</b></th>
+        </tr>
+        <tr>
+          <th>이름</th>
+          <td>
+            <input
+              type="text"
+              data-name="MNGER3_NM"
+              style="width: 100px"
+              value=""
+            />
+          </td>
+        </tr>
+        <tr>
+          <th>부서</th>
+          <td>
+            <input
+              type="text"
+              data-name="MNGER3_DEPT"
+              style="width: 100px"
+              value=""
+            />
+          </td>
+        </tr>
+        <tr>
+          <th>이메일주소</th>
+          <td>
+            <input
+              type="text"
+              data-name="MNGER3_EMAIL_FRNT"
+              style="width: 100px"
+              value=""
+            />
+            @
+            <input
+              type="text"
+              data-name="MNGER3_EMAIL_BCK"
+              style="width: 200px"
+              value=""
+            />
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="adm-list-paging" data-name="APPR_REQ1">
+      <div class="f-left">
+        <!--
+        <a href="javascript:void(0)" class="adm-btn-list"
+          ><ma3:message code="PMSPMT000061">목록</ma3:message></a
+        >
+        -->
+      </div>
+      <div class="btn">
+        <button
+          type="button"
+          id="saveBt"
+          class="adm-btn-write"
+          data-name="BTN_TMP_SAVE"
+        >
+          <ma3:message code="PMSPMT000062">저장</ma3:message>
+        </button>
+      </div>
+    </div>
+    <div class="adm-list-paging" data-name="APPR_SIGN">
+      <div class="f-left">
+        <!--
+        <a href="javascript:void(0)" class="adm-btn-list"
+          ><ma3:message code="PMSPMT000061">목록</ma3:message></a
+        >
+        -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSCTMEMC01610V", function (dom) {
+    var userId = "${ L_SESSION.LOGIN_DATA.USER_ID    }";
+    var userLvl = "${ L_SESSION.LOGIN_DATA.USER_LVL  }";
+
+    /* 화면구성 */
+    function setPage() {
+      //$(dom).find("#pgpData").hide();
+      ctgLoad();
+    }
+
+    /* 담당자관리 카테고리 조회 */
+    function ctgLoad() {
+      delSelectAllOptions("pgpList");
+      addSelectOptions("pgpList", "카테고리 선택", "");
+      loadAction({}, dom, "/customer/PMSCTMEMC016_102S.act", function (data) {
+        var pgpList = data.pgpList || {};
+        for (var i = 0; i < pgpList.length; i++) {
+          addSelectOptions("pgpList", pgpList[i].CD_NM, pgpList[i].SUB_CD);
+        }
+      });
+    }
+
+    /* 카테고리 선택 */
+    $(dom)
+      .find("#pgpList")
+      .bind("change", function () {
+        var ctgValue = $(this).val();
+        clearPage();
+        /*상세조회*/
+        var seqParam = {};
+        seqParam.ctgValue = ctgValue;
+        loadAction(
+          seqParam,
+          dom,
+          "/customer/PMSCTMEMC016_102S.act",
+          success_mngInfo
+        );
+      });
+
+    function success_mngInfo(resultData) {
+      var resultJson = resultData.pgpList || [];
+      $(dom)
+        .find("[data-name='EVNT_CTGRY_CD']")
+        .val(resultJson[0].EVNT_CTGRY_CD);
+      $(dom).find("[data-name='CMMN_CD']").val(resultJson[0].CMMN_CD.trim());
+      $(dom).find("[data-name='SUB_CD']").val(resultJson[0].SUB_CD.trim());
+
+      for (var i = 0; i < resultJson.length; i++) {
+        if (resultJson[i].hasOwnProperty("MNGER1_EMAIL")) {
+          var MNGER1_EMAIL = resultJson[i].MNGER1_EMAIL.split("@");
+          $(dom).find("[data-name='MNGER1_NM']").val(resultJson[i].MNGER1_NM);
+          $(dom)
+            .find("[data-name='MNGER1_DEPT']")
+            .val(resultJson[i].MNGER1_DEPT);
+          $(dom).find("[data-name='MNGER1_EMAIL_FRNT']").val(MNGER1_EMAIL[0]);
+          $(dom).find("[data-name='MNGER1_EMAIL_BCK']").val(MNGER1_EMAIL[1]);
+        }
+
+        if (resultJson[i].hasOwnProperty("MNGER2_EMAIL")) {
+          var MNGER2_EMAIL = resultJson[i].MNGER2_EMAIL.split("@");
+          $(dom).find("[data-name='MNGER2_NM']").val(resultJson[i].MNGER2_NM);
+          $(dom)
+            .find("[data-name='MNGER2_DEPT']")
+            .val(resultJson[i].MNGER2_DEPT);
+          $(dom).find("[data-name='MNGER2_EMAIL_FRNT']").val(MNGER2_EMAIL[0]);
+          $(dom).find("[data-name='MNGER2_EMAIL_BCK']").val(MNGER2_EMAIL[1]);
+        }
+
+        if (resultJson[i].hasOwnProperty("MNGER3_EMAIL")) {
+          var MNGER3_EMAIL = resultJson[i].MNGER3_EMAIL.split("@");
+          $(dom).find("[data-name='MNGER3_NM']").val(resultJson[i].MNGER3_NM);
+          $(dom)
+            .find("[data-name='MNGER3_DEPT']")
+            .val(resultJson[i].MNGER3_DEPT);
+          $(dom).find("[data-name='MNGER3_EMAIL_FRNT']").val(MNGER3_EMAIL[0]);
+          $(dom).find("[data-name='MNGER3_EMAIL_BCK']").val(MNGER3_EMAIL[1]);
+        }
+      }
+    }
+
+    /* 화면 초기화 */
+    function clearPage() {
+      $(dom).find("[data-name=MNGER1_NM]").val("");
+      $(dom).find("[data-name=MNGER1_DEPT]").val("");
+      $(dom).find("[data-name=MNGER1_EMAIL_FRNT]").val("");
+      $(dom).find("[data-name=MNGER1_EMAIL_BCK]").val("");
+
+      $(dom).find("[data-name=MNGER2_NM]").val("");
+      $(dom).find("[data-name=MNGER2_DEPT]").val("");
+      $(dom).find("[data-name=MNGER2_EMAIL_FRNT]").val("");
+      $(dom).find("[data-name=MNGER2_EMAIL_BCK]").val("");
+
+      $(dom).find("[data-name=MNGER3_NM]").val("");
+      $(dom).find("[data-name=MNGER3_DEPT]").val("");
+      $(dom).find("[data-name=MNGER3_EMAIL_FRNT]").val("");
+      $(dom).find("[data-name=MNGER3_EMAIL_BCK]").val("");
+    }
+
+    $(dom)
+      .find("[data-name=BTN_TMP_SAVE]")
+      .bind("click", function () {
+        saveProcess("INSERT");
+      });
+
+    function saveProcess(isModify) {
+      var inputJson = {};
+      /* 이자지급방식 */
+      $(dom).find("[data-name]").inputToJson(inputJson);
+
+      loadAction(
+        inputJson,
+        dom,
+        "/customer/PMSCTMEMC016_103S.act",
+        success_save
+      );
+    }
+
+    /* 전문거래 정상작동 */
+    function success_save(data) {
+      alert("저장되었습니다");
+      loadView("/customer/PMSCTMEMC016_10V.view", "", "");
+    }
+    setPage();
+  });
+  //]]>
+</script>

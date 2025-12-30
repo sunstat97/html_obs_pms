@@ -1,0 +1,580 @@
+<!--
+********************************************************************************
+* 업 무 명 : HOME > 배너관리 > 카드몰 관리 > 카드 리스트대표카드 * 설 명 : 카드
+리스트대표카드 * 작 성 자 : 허자영 (950403) * 작 성 일 : 2023. 04. 24 * 관련
+서비스 : * * Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2023. 02. 21/허자영)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSBNRCRD003_10V">
+  <div class="adm-list-top f-right">
+    <input type="hidden" id="BANNR_ID" value="" />
+    <!-- 배너 ID -->
+    <input type="hidden" id="TMP_EXPS_ORDR_MK_CD" value="" />
+    <!-- 배너 구분CODE
+    -->
+    &nbsp;&nbsp;언어&nbsp;&nbsp;
+    <span class="form-radio">
+      <input
+        type="radio"
+        name="KR_ENG_GB_FG"
+        id="KR_ENG_GB_FG_K"
+        value="K"
+        onclick="doIdChng('52');"
+      />
+      <label for="KR_ENG_GB_FG_K">국문</label>
+    </span>
+    <span class="form-radio">
+      <input
+        type="radio"
+        name="KR_ENG_GB_FG"
+        id="KR_ENG_GB_FG_E"
+        value="E"
+        onclick="doIdChng('53');"
+      />
+      <label for="KR_ENG_GB_FG_E">영문</label>
+    </span>
+  </div>
+
+  <div id="resultDiv">
+    <div class="adm-table-list">
+      <form name="contentFrm" id="contentFrm" method="post">
+        <table>
+          <colgroup>
+            <col style="width: 10%" />
+            <col style="width: *" />
+            <col style="width: 20%" />
+          </colgroup>
+          <tbody id="tbd"></tbody>
+        </table>
+      </form>
+    </div>
+    <br />
+    <ul class="adm-text-dot">
+      <li>리얼적용을 하셔야 서버에 적용이 됩니다.</li>
+    </ul>
+
+    <div class="adm-list-paging">
+      <div class="btn">
+        <button type="button" class="adm-btn-search" onclick="doSave();">
+          저장
+        </button>
+        <button
+          type="button"
+          class="adm-btn-search"
+          onclick="createBannerXml();"
+        >
+          리얼적용
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pop-content" id="modal_1" title="관련상품 URL 검색">
+    <input type="hidden" id="checkName" value="" />
+    <div class="adm-top-search">
+      <select id="SEARCH_PRDCT_MK_CD" name="SEARCH_PRDCT_MK_CD">
+        <option value="0000">전체</option>
+        <option value="BP1001">예금</option>
+        <option value="BP1002">신탁</option>
+        <option value="BP1003">대출</option>
+        <option value="BP1004">보험</option>
+        <option value="BP1005">카드</option>
+        <option value="BP1006">펀드</option>
+        <option value="BP1007">퇴직연금</option>
+        <option value="BP1009">외환</option>
+        <option value="BP1010">현대카드</option>
+      </select>
+      <input
+        type="text"
+        id="KEYWORD"
+        name="KEYWORD"
+        title="검색어입력"
+        onkeyup="enterkey();"
+        style="width: 180px"
+      />
+      <button type="button" class="adm-btn-search" onclick="getList();">
+        찾아보기
+      </button>
+    </div>
+
+    <div class="adm-table-list">
+      <table>
+        <colgroup>
+          <col style="width: 10%" />
+          <col style="width: *" />
+          <col style="width: 10%" />
+          <col style="width: 11%" />
+          <col style="width: 11%" />
+          <col style="width: 11%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">구분</th>
+            <th scope="col">상품명</th>
+            <th scope="col">상품ID</th>
+            <th scope="col">계정과목코드</th>
+            <th scope="col">종별코드</th>
+            <th scope="col">세부코드</th>
+          </tr>
+        </thead>
+        <tbody id="result1"></tbody>
+      </table>
+    </div>
+    <div class="adm-list-paging">
+      <!-- 페이징 -->
+      <div id="pagingDiv1"></div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  //ASIS - SCWWW\SCWWW_HTML\hp\js\pms\Common.js
+  PMScontextPathWeb = "/hp";
+  PMSproductViewUrl =
+    "http://www.scfirstbank.com" +
+    PMScontextPathWeb +
+    "/kr/fp/HP_FP_Product.jsp"; //상품조회 프론트 페이지 URL
+  //
+  //<![CDATA[
+  documentReady("#PMSBNRCRD003_10V", function (dom) {
+    var bannrId = "52"; // 배너 ID
+    var expsNum = 3; // 배너목록갯수
+    var TMP_LNK_URL = ""; // set할 상품ID명
+    var TMP_PRDCT_NM = ""; // set할 상품명
+
+    fnInit();
+
+    // 팝업 - 상품조회
+    $("#modal_1").dialog({
+      autoOpen: false,
+      modal: true,
+      resizable: false,
+      height: 650,
+      width: 850,
+      open: function () {
+        $("html").css({ "overflow-y": "hidden" });
+      },
+      close: function () {
+        $("html").css({ "overflow-y": "auto" });
+      },
+    });
+
+    // 국문/영문 변경 함수
+    doIdChng = function (id) {
+      bannrId = id;
+      fnInit();
+    };
+
+    // 초기화 함수
+    function fnInit() {
+      loadAction(
+        { BANNR_ID: bannrId },
+        dom,
+        "/banner/PMSBNRINT001_101S.act",
+        function (data) {
+          $("#BANNR_ID").val(data.BANNR_ID);
+          $("#TMP_EXPS_ORDR_MK_CD").val(data.EXPS_ORDR_MK_CD);
+          $('[name="KR_ENG_GB_FG"][value="' + data.KR_ENG_GB_FG + '"]').attr(
+            "checked",
+            true
+          );
+          doList();
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    }
+
+    // 메인 추천카드(국문) 배너 목록 조회
+    function doList() {
+      loadAction(
+        { BANNR_ID: bannrId, VNUM: expsNum },
+        dom,
+        "/banner/PMSBNRINT001_102S.act",
+        function (data) {
+          var resultHtml = "";
+          if (data.result.length > 0) {
+            $.each(data.result, function (idx, obj) {
+              resultHtml += "<tr>";
+              resultHtml += '	<td style="text-align:center">';
+              resultHtml += "		<span>" + obj.EXPS_ODR + "</span>";
+              resultHtml +=
+                '			<input type="hidden" name="BANNR_DTL_ID" data-name="BANNR_DTL_ID" 	value="' +
+                obj.BANNR_DTL_ID +
+                '">';
+              resultHtml +=
+                '			<input type="hidden" name="BANNR_ID"	 data-name="BANNR_ID" 		value="' +
+                obj.BANNR_ID +
+                '">';
+              resultHtml +=
+                '			<input type="hidden" name="EXPS_ODR"	 data-name="EXPS_ODR" 		value="' +
+                obj.EXPS_ODR +
+                '">';
+              resultHtml +=
+                '			<input type="hidden" name="IMG_NM"		 data-name="IMG_NM" 		value="">';
+              resultHtml +=
+                '			<input type="hidden" name="TMP_LNK_URL"	 data-name="TMP_LNK_URL" 	value="' +
+                obj.LNK_URL +
+                '">';
+              resultHtml += "		</span>";
+              resultHtml += "	</td>";
+              resultHtml += '	<td style="text-align:left">';
+              resultHtml +=
+                '		상품ID : <input type="text" data-name="LNK_URL" name="LNK_URL" id="LNK_URL_' +
+                obj.EXPS_ODR +
+                '" value="' +
+                obj.LNK_URL +
+                '" style="width:200px;">';
+              resultHtml +=
+                '		상품명 : <input type="text" data-name="PRDCT_NM" name="PRDCT_NM" id="PRDCT_NM_' +
+                obj.EXPS_ODR +
+                '" value="' +
+                JUtilFormat.nullToVoid(obj, "PRDCT_NM") +
+                '" style="width:200px;">';
+              resultHtml += "	</td>";
+              resultHtml += "	<td>";
+              resultHtml +=
+                '		<button type="button" class="adm-btn-req" onclick="openLinkProduct(\'LNK_URL_' +
+                obj.EXPS_ODR +
+                "','PRDCT_NM_" +
+                obj.EXPS_ODR +
+                '\');" style="width:70px;">조회</button>';
+              resultHtml +=
+                '		<button type="button" class="adm-btn-del" onclick="doDelProc(\'' +
+                obj.BANNR_DTL_ID +
+                "', '" +
+                obj.LNK_URL +
+                "'," +
+                data.result.length +
+                ');" style="width:70px;">삭제</button>';
+              resultHtml += "	</td>";
+              resultHtml += "</tr>";
+            });
+          }
+          $(dom).find("#tbd").html(resultHtml);
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    }
+
+    // 상품 조회 함수
+    openLinkProduct = function (LNK_URL, PRDCT_NM) {
+      TMP_LNK_URL = LNK_URL;
+      TMP_PRDCT_NM = PRDCT_NM;
+      $("#modal_1").find("#checkName").val("T");
+      $("#modal_1").dialog("open");
+      getList();
+    };
+
+    getList = function (num) {
+      var param = {};
+      param.SEARCH_PRDCT_MK_CD = $("#modal_1")
+        .find("#SEARCH_PRDCT_MK_CD")
+        .val();
+      param.SEARCH_TYPE = "0000";
+      param.KEYWORD = $("#modal_1").find("#KEYWORD").val();
+      param.PAGING = num || 1;
+
+      loadAction(
+        param,
+        dom,
+        "/product/PMSPMTANC001_112S.act",
+        function (data) {
+          var resultHtml =
+            '<tr><td colspan="6">검색 결과가 없습니다.</td></tr>';
+          if (data.result.length > 0) {
+            resultHtml = "";
+            $.each(data.result, function (idx, obj) {
+              var prdctCdNm = "";
+              if (obj.PRDCT_MK_CD == "BP1001") {
+                prdctCdNm = "예금";
+              } else if (obj.PRDCT_MK_CD == "BP1002") {
+                prdctCdNm = "신탁";
+              } else if (obj.PRDCT_MK_CD == "BP1003") {
+                prdctCdNm = "대출";
+              } else if (obj.PRDCT_MK_CD == "BP1004") {
+                prdctCdNm = "보험";
+              } else if (obj.PRDCT_MK_CD == "BP1005") {
+                prdctCdNm = "카드";
+              } else if (obj.PRDCT_MK_CD == "BP1006") {
+                prdctCdNm = "펀드";
+              } else if (obj.PRDCT_MK_CD == "BP1007") {
+                prdctCdNm = "퇴직연금";
+              } else if (obj.PRDCT_MK_CD == "BP1008") {
+                prdctCdNm = "외환";
+              } else if (obj.PRDCT_MK_CD == "BP1010") {
+                prdctCdNm = "현대카드";
+              }
+
+              resultHtml += "<tr>";
+              resultHtml +=
+                '	<td style="text-align:center">' + prdctCdNm + "</td>";
+              resultHtml +=
+                '	<td style="text-align:center"><a href="#;" onclick="copyURL(\'' +
+                obj.PRDCT_ID +
+                "','" +
+                obj.PRDCT_NM +
+                "');\">" +
+                obj.PRDCT_NM +
+                "</a></td>";
+              resultHtml +=
+                '	<td style="text-align:center">' + obj.PRDCT_ID + "</td>";
+              resultHtml +=
+                '	<td style="text-align:center">' + obj.ACCT_SBJCT_CD + "</td>";
+              resultHtml +=
+                '	<td style="text-align:center">' + obj.SBJCT_CD + "</td>";
+              resultHtml +=
+                '	<td style="text-align:center">' + obj.DTL_CD + "</td>";
+              resultHtml += "</tr>";
+            });
+          }
+          $("#modal_1 #result1").html(resultHtml);
+
+          ext.paging.create(
+            "#pagingDiv1",
+            data.totCnt,
+            10,
+            function (num) {
+              getList(num);
+            },
+            false
+          );
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    };
+
+    // 상품조회 a클릭 이벤트 함수
+    copyURL = function (id, name) {
+      var url = PMSproductViewUrl + "?id=" + id;
+      if ("T" == $("#modal_1").find("#checkName").val()) {
+        setLinkURL(url, name);
+      }
+    };
+
+    // 상품조회 모달 리스트 클릭 RETURN 함수
+    function setLinkURL(url, name) {
+      $("#modal_1").dialog("close");
+      var len = url.indexOf("id=") + 3;
+      var lenTot = url.length;
+      var id = url.substr(len, lenTot - len);
+
+      if (typeof name != "undefined") {
+        loadAction(
+          { PRDCT_ID: id },
+          dom,
+          "/product/PMSPMTANC001_114S.act",
+          function (data) {
+            if (data.result != null && data.result != undefined) {
+              var prdctId = data.result.PRDCT_ID;
+              var prdctNm = data.result.PRDCT_NM;
+              var prdctMkCd = data.result.PRDCT_MK_CD;
+
+              var prdctMkNm = "";
+              if (prdctMkCd == "BP1001") {
+                //예금
+                prdctMkNm = "예금";
+              } else if (prdctMkCd == "BP1002") {
+                // 신탁
+                prdctMkNm = "신탁";
+              } else if (prdctMkCd == "BP1003") {
+                // 대출
+                prdctMkNm = "대출";
+              } else if (prdctMkCd == "BP1004") {
+                // 보험
+                prdctMkNm = "보험";
+              } else if (prdctMkCd == "BP1005") {
+                // 카드
+                prdctMkNm = "카드";
+              } else if (prdctMkCd == "BP1006") {
+                // 펀드
+                prdctMkNm = "펀드";
+              } else if (prdctMkCd == "BP1007") {
+                // 퇴직연금
+                prdctMkNm = "퇴직연금";
+              } else if (prdctMkCd == "BP1010") {
+                // 현대카드
+                prdctMkNm = "현대카드";
+              } else {
+                prdctMkNm = "";
+              }
+
+              $("#" + TMP_LNK_URL).val(prdctId);
+              $("#" + TMP_PRDCT_NM).val(prdctNm);
+            }
+          },
+          function (data) {
+            var errorCode = data["error.code"];
+            var errorMsg = data["error.message"];
+            alert(errorCode + "\n" + errorMsg);
+          }
+        );
+      }
+    }
+
+    // 저장 함수
+    doSave = function () {
+      if (!doValidation()) return;
+
+      var param = {};
+      $("#contentFrm").find("[data-name]").inputToJson(param);
+      param.expsNum = $('[name="LNK_URL"]').not('[value=""]').length;
+
+      loadAction(
+        param,
+        dom,
+        "/banner/PMSBNRCRD002_101S.act",
+        function (data) {
+          doUpdateBaseInfo(data, "저장");
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    };
+
+    // 유효성 체크
+    function doValidation() {
+      var insCount = 0;
+      for (var i = 0; i < expsNum; i++) {
+        if ($('[name="LNK_URL"]').eq(i).val().trim() != "") {
+          insCount++;
+        }
+      }
+
+      if (insCount < 1) {
+        alert("상품ID를 한개 이상 등록하여야 저장이 가능합니다.");
+        $('[name="LNK_URL"]').eq(i).val("");
+        $('[name="LNK_URL"]').eq(i).focus();
+        return false;
+      }
+      return true;
+    }
+
+    // 배너 기본정보수정
+    function doUpdateBaseInfo(data, msg) {
+      loadAction(
+        {
+          BANNR_ID: data.BANNR_ID,
+          EXPS_ORDR_MK_CD: $("#TMP_EXPS_ORDR_MK_CD").val(),
+        },
+        dom,
+        "/banner/PMSBNRINT001_104S.act",
+        function (data) {
+          alert(msg + "되었습니다.");
+          doList();
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    }
+
+    // 삭제 함수
+    doDelProc = function (bannrId, imgNm) {
+      if (imgNm == "" || imgNm == null) {
+        alert("삭제 할 배너가 없습니다.");
+        return;
+      } else if (imgNm != "") {
+        loadAction(
+          { BANNR_ID: bannrId },
+          dom,
+          "/banner/PMSBNRCRD002_102S.act",
+          function (data) {
+            alert("삭제 되었습니다");
+            doList();
+          },
+          function (data) {
+            var errorCode = data["error.code"];
+            var errorMsg = data["error.message"];
+            alert(errorCode + "\n" + errorMsg);
+          }
+        );
+      }
+    };
+
+    // 리얼적용하기 함수
+    createBannerXml = function () {
+      var link = $("[name=LNK_URL]");
+      var insCount = 0;
+      for (var i = 0; i < expsNum; i++) {
+        if (link.eq(i).val() == "") {
+          insCount++;
+        }
+      }
+
+      if (insCount > 0) {
+        if (
+          confirm("입력되지 않은 상품ID가 있습니다. 계속 진행하시겠습니까?")
+        ) {
+          doBnnrXml();
+        }
+      } else {
+        doBnnrXml();
+      }
+    };
+
+    function doBnnrXml() {
+      loadAction(
+        { BANNR_ID: bannrId },
+        dom,
+        "/banner/PMSBNRINT001_105S.act",
+        function (data) {
+          sendBnnrXmlInfo(data);
+          alert("적용되었습니다.");
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    }
+
+    function sendBnnrXmlInfo(data) {
+      var bId = $("#BANNR_ID").val();
+      var fNm = "BN0" + JUtilFormat.addZero(bId, 3) + ".xml";
+      createIfrm(
+        "http://211.219.96.212/btadmin/NoticeSync.jsp?SYNCFILE=/EXTERNAL_DATA/" +
+          fNm +
+          "&broadcast=true"
+      );
+    }
+
+    function createIfrm(srcStr) {
+      var tmpId = "ifrm_" + new Date().getTime().toString();
+      var newIfrm = document.createElement("iframe");
+      newIfrm.id = tmpId;
+      newIfrm.name = tmpId;
+      newIfrm.src = srcStr;
+      newIfrm.width = "0";
+      newIfrm.height = "0";
+      newIfrm.frameborder = "0";
+      document.body.appendChild(newIfrm);
+    }
+  });
+
+  //]]>
+</script>

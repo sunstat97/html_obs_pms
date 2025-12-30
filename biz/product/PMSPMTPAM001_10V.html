@@ -1,0 +1,1266 @@
+<!-- ************************************************************ * 업 무 명 :
+공지사항 * 서브 업무명 : PMS > 게시판 > 공지사항 등록/변경 * 설 명 : 게시판 >
+공지사항 내용 등록/변경 * 작 성 자 : 박 명 훈 * 작 성 일 : 2019. 02. 09 *
+Copyright ⓒ SC제일은행. All Right Reserved
+************************************************************ * 변경이력 (버전 /
+변경일시 / 작성자) *
+<pre>
+* 최초작성 (1.0 / 2019. 02. 09 / 박명훈)
+* </pre
+>
+************************************************************ -->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSPMTPAM00110V">
+  <h2 class="adm-tit">
+    <ma3:message code="PMSPMT010001">속성검색</ma3:message>
+  </h2>
+
+  <div class="adm-table-write">
+    <table>
+      <caption>
+        <ma3:message code="PMSPMT010001">속성검색</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 15%" />
+        <col style="width: 35%" />
+        <col style="width: 15%" />
+        <col style="width: 35%" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSPMT010001">속성검색</ma3:message>
+          </th>
+          <td>
+            <input
+              type="text"
+              data-name="ATTRB_NM"
+              title="<ma3:message code='PMSPMT010001'>속성검색</ma3:message>"
+            />
+          </td>
+          <th scope="row">
+            <ma3:message code="PMSPMT010002">코드검색</ma3:message>
+          </th>
+          <td>
+            <input
+              type="hidden"
+              data-name="PRDCT_ATTRB_ID_IN"
+              title="<ma3:message code='PMSPMT010002'>코드검색</ma3:message>"
+            />
+            <input
+              type="text"
+              data-name="PRDCT_ATTRB_ID"
+              title="<ma3:message code='PMSPMT010002'>코드검색</ma3:message>"
+            />
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSPMT010003">상품판매설정</ma3:message>
+          </th>
+          <td colspan="3">
+            <span class="form-checkbox">
+              <input
+                type="checkbox"
+                name="ATTRB_SCH"
+                id="checkbox1_1"
+                data-name="ATTRB_ID_ALL"
+                value="Y"
+              />
+              <label for="checkbox1_1"
+                ><ma3:message code="PMSPMT010004">전체</ma3:message></label
+              >
+            </span>
+            <span class="form-checkbox">
+              <input
+                type="checkbox"
+                name="ATTRB_SCH"
+                id="checkbox1_2"
+                data-name="DPST_USE_FLG"
+                value="Y"
+              />
+              <label for="checkbox1_2"
+                ><ma3:message code="PMSPMT010005">예금</ma3:message></label
+              >
+            </span>
+            <span class="form-checkbox">
+              <input
+                type="checkbox"
+                name="ATTRB_SCH"
+                id="checkbox1_3"
+                data-name="TRUST_USE_FLG"
+                value="Y"
+              />
+              <label for="checkbox1_3"
+                ><ma3:message code="PMSPMT010006">신탁</ma3:message></label
+              >
+            </span>
+            <span class="form-checkbox">
+              <input
+                type="checkbox"
+                name="ATTRB_SCH"
+                id="checkbox1_4"
+                data-name="LOAN_USE_FLG"
+                value="Y"
+              />
+              <label for="checkbox1_4"
+                ><ma3:message code="PMSPMT010007">대출</ma3:message></label
+              >
+            </span>
+            <span class="form-checkbox">
+              <input
+                type="checkbox"
+                name="ATTRB_SCH"
+                id="checkbox1_5"
+                data-name="INSRNC_USE_FLG"
+                value="Y"
+              />
+              <label for="checkbox1_5"
+                ><ma3:message code="PMSPMT010008">보험</ma3:message></label
+              >
+            </span>
+            <span class="form-checkbox">
+              <input
+                type="checkbox"
+                name="ATTRB_SCH"
+                id="checkbox1_6"
+                data-name="CARD_USE_FLG"
+                value="Y"
+              />
+              <label for="checkbox1_6"
+                ><ma3:message code="PMSPMT010009">카드</ma3:message></label
+              >
+            </span>
+            <span class="form-checkbox">
+              <input
+                type="checkbox"
+                name="ATTRB_SCH"
+                id="checkbox1_7"
+                data-name="SAMSUNG_USE_FLG"
+                value="Y"
+              />
+              <label for="checkbox1_7"
+                ><ma3:message code="PMSPMT010010">삼성카드</ma3:message></label
+              >
+            </span>
+            <span class="form-checkbox">
+              <input
+                type="checkbox"
+                name="ATTRB_SCH"
+                id="checkbox1_8"
+                data-name="FUND_USE_FLG"
+                value="Y"
+              />
+              <label for="checkbox1_8"
+                ><ma3:message code="PMSPMT010011">펀드</ma3:message></label
+              >
+            </span>
+            <span class="form-checkbox">
+              <input
+                type="checkbox"
+                name="ATTRB_SCH"
+                id="checkbox1_9"
+                data-name="RTRANT_USE_FLG"
+                value="Y"
+              />
+              <label for="checkbox1_9"
+                ><ma3:message code="PMSPMT010012">퇴직연금</ma3:message></label
+              >
+            </span>
+            <span class="form-checkbox">
+              <input
+                type="checkbox"
+                name="ATTRB_SCH"
+                id="checkbox1_10"
+                data-name="SECURITY_USE_FLG"
+                value="Y"
+              />
+              <label for="checkbox1_10">증권</label>
+            </span>
+            <span class="form-checkbox">
+              <input
+                type="checkbox"
+                name="ATTRB_SCH"
+                id="checkbox1_11"
+                data-name="HYUNDAI_USE_FLG"
+                value="Y"
+              />
+              <label for="checkbox1_11">현대카드</label>
+            </span>
+            <span class="form-checkbox">
+              <input
+                type="checkbox"
+                name="ATTRB_SCH"
+                id="checkbox1_12"
+                data-name="ICON_USE_FLG"
+                value="Y"
+              />
+              <label for="checkbox1_12">아이콘</label>
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="adm-list-paging">
+    <div class="btn">
+      <a href="javascript:void(0);" id="searchBt" class="adm-btn-write"
+        ><ma3:message code="PMSPMT010013">검색</ma3:message></a
+      >
+    </div>
+  </div>
+
+  <div class="adm-list-paging">
+    <h2 class="adm-tit">
+      <ma3:message code="PMSPMT010014">속성등록</ma3:message>
+    </h2>
+    <div class="btn">
+      <button type="button" class="adm-btn-change">
+        <ma3:message code="PMSPMT010015">속성수정</ma3:message>
+      </button>
+      <button type="button" class="adm-btn-add">
+        <ma3:message code="PMSPMT010016">속성등록</ma3:message>
+      </button>
+    </div>
+  </div>
+
+  <div class="adm-table-border top">
+    <table>
+      <caption>
+        속성등록
+      </caption>
+      <colgroup>
+        <col style="width: auto" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col" rowspan="2">
+            <ma3:message code="PMSPMT010017">속성</ma3:message>
+          </th>
+          <th scope="col" rowspan="2">
+            <ma3:message code="PMSPMT010005">예금</ma3:message>
+          </th>
+          <th scope="col" rowspan="2">
+            <ma3:message code="PMSPMT010006">신탁</ma3:message>
+          </th>
+          <th scope="col" rowspan="2">
+            <ma3:message code="PMSPMT010007">대출</ma3:message>
+          </th>
+          <th scope="col" rowspan="2">
+            <ma3:message code="PMSPMT010008">보험</ma3:message>
+          </th>
+          <th scope="col" rowspan="2">
+            <ma3:message code="PMSPMT010009">카드</ma3:message>
+          </th>
+          <th scope="col" rowspan="2">
+            <ma3:message code="PMSPMT010010">삼성카드</ma3:message>
+          </th>
+          <th scope="col" rowspan="2">
+            <ma3:message code="PMSPMT010011">펀드</ma3:message>
+          </th>
+          <th scope="col" rowspan="2">
+            <ma3:message code="PMSPMT010012">퇴직연금</ma3:message>
+          </th>
+          <th scope="col" rowspan="2">증권</th>
+          <th scope="col" rowspan="2">현대카드</th>
+          <th scope="col" rowspan="2">아이콘</th>
+          <th scope="col" rowspan="2">
+            <ma3:message code="PMSPMT010018">속성수</ma3:message>
+          </th>
+          <th scope="col" colspan="2">
+            <ma3:message code="PMSPMT010019">구현여부</ma3:message>
+          </th>
+        </tr>
+        <tr>
+          <td>radio</td>
+          <td>check</td>
+        </tr>
+      </thead>
+      <tbody data-name="ATTRB_LIST_TB"></tbody>
+    </table>
+  </div>
+  <div
+    class="pop-content"
+    id="modal_1"
+    title="<ma3:message code='PMSPMT010020'>속성등록/수정</ma3:message>"
+  >
+    <div class="adm-table-write">
+      <table>
+        <caption>
+          <ma3:message code="PMSPMT010020">속성등록/수정</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 85%" />
+        </colgroup>
+        <tbody data-name="pop_LIST">
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSPMT010021">속성구분</ma3:message>
+            </th>
+            <td data-name="ATTRB_LIST_IN">
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  id="check3_1"
+                  name="ATTRB_IN"
+                  data-name="ALL_IN"
+                  value="Y"
+                />
+                <label for="check3_1"
+                  ><ma3:message code="PMSPMT010004">전체</ma3:message></label
+                >
+              </span>
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  id="check3_2"
+                  name="ATTRB_IN"
+                  data-name="DPST_USE_FLG_IN"
+                  value="Y"
+                />
+                <label for="check3_2"
+                  ><ma3:message code="PMSPMT010005">예금</ma3:message></label
+                >
+              </span>
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  id="check3_3"
+                  name="ATTRB_IN"
+                  data-name="TRUST_USE_FLG_IN"
+                  value="Y"
+                />
+                <label for="check3_3"
+                  ><ma3:message code="PMSPMT010006">신탁</ma3:message></label
+                >
+              </span>
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  id="check3_4"
+                  name="ATTRB_IN"
+                  data-name="LOAN_USE_FLG_IN"
+                  value="Y"
+                />
+                <label for="check3_4"
+                  ><ma3:message code="PMSPMT010007">대출</ma3:message></label
+                >
+              </span>
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  id="check3_5"
+                  name="ATTRB_IN"
+                  data-name="INSRNC_USE_FLG_IN"
+                  value="Y"
+                />
+                <label for="check3_5"
+                  ><ma3:message code="PMSPMT010008">보험</ma3:message></label
+                >
+              </span>
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  id="check3_6"
+                  name="ATTRB_IN"
+                  data-name="CARD_USE_FLG_IN"
+                  value="Y"
+                />
+                <label for="check3_6"
+                  ><ma3:message code="PMSPMT010009">카드</ma3:message></label
+                >
+              </span>
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  id="check3_7"
+                  name="ATTRB_IN"
+                  data-name="SAMSUNG_USE_FLG_IN"
+                  value="Y"
+                />
+                <label for="check3_7"
+                  ><ma3:message code="PMSPMT010010"
+                    >삼성카드</ma3:message
+                  ></label
+                >
+              </span>
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  id="check3_8"
+                  name="ATTRB_IN"
+                  data-name="FUND_USE_FLG_IN"
+                  value="Y"
+                />
+                <label for="check3_8"
+                  ><ma3:message code="PMSPMT010011">펀드</ma3:message></label
+                >
+              </span>
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  id="check3_9"
+                  name="ATTRB_IN"
+                  data-name="RTRANT_USE_FLG_IN"
+                  value="Y"
+                />
+                <label for="check3_9"
+                  ><ma3:message code="PMSPMT010012"
+                    >퇴직연금</ma3:message
+                  ></label
+                >
+              </span>
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  id="check3_10"
+                  name="ATTRB_IN"
+                  data-name="SECURITY_USE_FLG_IN"
+                  value="Y"
+                />
+                <label for="check3_10">증권</label>
+              </span>
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  id="check3_11"
+                  name="ATTRB_IN"
+                  data-name="HYUNDAI_USE_FLG_IN"
+                  value="Y"
+                />
+                <label for="check3_11">현대카드</label>
+              </span>
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  id="check3_12"
+                  name="ATTRB_IN"
+                  data-name="ICON_USE_FLG_IN"
+                  value="Y"
+                />
+                <label for="check3_12">아이콘</label>
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSPMT010022">속성명</ma3:message>
+            </th>
+            <td>
+              <input
+                type="text"
+                title="<ma3:message code='PMSPMT010022'>속성명</ma3:message>"
+                data-name="ATTRB_NM_IN"
+                class="tit"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSPMT010023">속성타입</ma3:message>
+            </th>
+            <td>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio4"
+                  id="radio4_1"
+                  data-name="SLCT_TYPE_CD"
+                  value="002"
+                />
+                <label for="radio4_1">Radio</label>
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio4"
+                  id="radio4_2"
+                  data-name="SLCT_TYPE_CD"
+                  value="001"
+                />
+                <label for="radio4_2">Check</label>
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSPMT010024">사용유무</ma3:message>
+            </th>
+            <td colspan="3">
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio5"
+                  id="radio5_1"
+                  data-name="USE_IND"
+                  value="Y"
+                  checked
+                />
+                <label for="radio5_1"
+                  ><ma3:message code="PMSPMT010025">사용</ma3:message></label
+                >
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio5"
+                  id="radio5_2"
+                  data-name="USE_IND"
+                  value="N"
+                />
+                <label for="radio5_2"
+                  ><ma3:message code="PMSPMT010026"
+                    >사용안함</ma3:message
+                  ></label
+                >
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSPMTPAM00110V", function (dom) {
+    function setPage() {
+      select_ATTRBID();
+    }
+
+    /* 상품속성 상위카테고리 검색 */
+    function select_ATTRBID(data) {
+      var inputJson = data || {};
+      /* 상품 대분류 카테고리 */
+      loadAction(
+        inputJson,
+        dom,
+        "/product/PMSPMTPAM001_102S.act",
+        success_ATTRBIDLIST
+      );
+    }
+
+    /* 상품속성 상위카테고리 검색 결과 화면출력 */
+    function success_ATTRBIDLIST(data) {
+      var ATTRB_LIST = data.ATTRBID_LIST || {};
+      $(dom).find("[data-name=ATTRB_LIST_TB]").empty();
+      if (ATTRB_LIST.length > 0) {
+        var strHtml = "";
+        for (var i = 0; i < ATTRB_LIST.length; i++) {
+          var COUNT = 0;
+          strHtml += "<tr>";
+          strHtml += "<td>";
+          strHtml += '<span class="form-radio">';
+          strHtml +=
+            '<input type="radio" name="radio2" id="radio2_1_' +
+            i +
+            '" data-name="ATTRB_RADIO" value="' +
+            ATTRB_LIST[i].PRDCT_ATTRB_ID +
+            '">';
+          strHtml +=
+            '<label for="radio2_1_' +
+            i +
+            '"><a href="javascript:void(0);" id="' +
+            ATTRB_LIST[i].PRDCT_ATTRB_ID +
+            '">' +
+            ATTRB_LIST[i].ATTRB_NM +
+            "(" +
+            ATTRB_LIST[i].PRDCT_ATTRB_ID +
+            "</a>)</label>";
+          strHtml += "</span>";
+          strHtml += "</td>";
+          strHtml += "<td>";
+          strHtml += '<span class="form-checkbox alone">';
+          var DPSTCHECK = "";
+          /* 예금 */
+          if (ATTRB_LIST[i].DPST_USE_FLG == "Y") {
+            DPSTCHECK = "checked";
+            COUNT++;
+          }
+          strHtml += '<input type="checkbox" disabled ' + DPSTCHECK + ">";
+          strHtml += "</span>";
+          strHtml += "</td>";
+          /* 신탁 */
+          var TRUSTCHECK = "";
+          if (ATTRB_LIST[i].TRUST_USE_FLG == "Y") {
+            TRUSTCHECK = "checked";
+            COUNT++;
+          }
+          strHtml += "<td>";
+          strHtml += '<span class="form-checkbox alone">';
+          strHtml += '<input type="checkbox" disabled ' + TRUSTCHECK + ">";
+          strHtml += "</span>";
+          strHtml += "</td>";
+          var LOANCHECK = "";
+          /* 대출 */
+          if (ATTRB_LIST[i].LOAN_USE_FLG == "Y") {
+            LOANCHECK = "checked";
+            COUNT++;
+          }
+          strHtml += "<td>";
+          strHtml += '<span class="form-checkbox alone">';
+          strHtml += '<input type="checkbox" disabled ' + LOANCHECK + ">";
+          strHtml += "</span>";
+          strHtml += "</td>";
+          var INSRNCCHECK = "";
+          /* 보험 */
+          if (ATTRB_LIST[i].INSRNC_USE_FLG == "Y") {
+            INSRNCCHECK = "checked";
+            COUNT++;
+          }
+          strHtml += "<td>";
+          strHtml += '<span class="form-checkbox alone">';
+          strHtml += '<input type="checkbox" disabled ' + INSRNCCHECK + ">";
+          strHtml += "</span>";
+          strHtml += "</td>";
+          var CARDCHECK = "";
+          /* 카드 */
+          if (ATTRB_LIST[i].CARD_USE_FLG == "Y") {
+            CARDCHECK = "checked";
+            COUNT++;
+          }
+          strHtml += "<td>";
+          strHtml += '<span class="form-checkbox alone">';
+          strHtml += '<input type="checkbox" disabled ' + CARDCHECK + ">";
+          strHtml += "</span>";
+          strHtml += "</td>";
+          var SAMSUNGCHECK = "";
+          /* 삼성카드 */
+          if (ATTRB_LIST[i].SAMSUNG_USE_FLG == "Y") {
+            SAMSUNGCHECK = "checked";
+            COUNT++;
+          }
+          strHtml += "<td>";
+          strHtml += '<span class="form-checkbox alone">';
+          strHtml += '<input type="checkbox" disabled ' + SAMSUNGCHECK + ">";
+          strHtml += "</span>";
+          strHtml += "</td>";
+          var FUNDCHECK = "";
+          /* 펀드 */
+          if (ATTRB_LIST[i].FUND_USE_FLG == "Y") {
+            FUNDCHECK = "checked";
+            COUNT++;
+          }
+          strHtml += "<td>";
+          strHtml += '<span class="form-checkbox alone">';
+          strHtml += '<input type="checkbox" disabled ' + FUNDCHECK + ">";
+          strHtml += "</span>";
+          strHtml += "</td>";
+          var RTRANTCHECK = "";
+          /* 퇴직연금 */
+          if (ATTRB_LIST[i].RTRANT_USE_FLG == "Y") {
+            RTRANTCHECK = "checked";
+            COUNT++;
+          }
+          strHtml += "<td>";
+          strHtml += '<span class="form-checkbox alone">';
+          strHtml += '<input type="checkbox" disabled ' + RTRANTCHECK + ">";
+          strHtml += "</span>";
+          strHtml += "</td>";
+          var SECURITYCHECK = "";
+          /* 증권 */
+          if (ATTRB_LIST[i].SECURITY_USE_FLG == "Y") {
+            SECURITYCHECK = "checked";
+            COUNT++;
+          }
+          strHtml += "<td>";
+          strHtml += '<span class="form-checkbox alone">';
+          strHtml += '<input type="checkbox" disabled ' + SECURITYCHECK + ">";
+          strHtml += "</span>";
+          strHtml += "</td>";
+
+          var HYUNDAICHECK = "";
+          /* 현대카드 */
+          if (ATTRB_LIST[i].HYUNDAI_USE_FLG == "Y") {
+            HYUNDAICHECK = "checked";
+            COUNT++;
+          }
+          strHtml += "<td>";
+          strHtml += '<span class="form-checkbox alone">';
+          strHtml += '<input type="checkbox" disabled ' + HYUNDAICHECK + ">";
+          strHtml += "</span>";
+          strHtml += "</td>";
+
+          var ICONCHECK = "";
+          /* 아이콘 */
+          if (ATTRB_LIST[i].ICON_USE_FLG == "Y") {
+            ICONCHECK = "checked";
+            COUNT++;
+          }
+          strHtml += "<td>";
+          strHtml += '<span class="form-checkbox alone">';
+          strHtml += '<input type="checkbox" disabled ' + ICONCHECK + ">";
+          strHtml += "</span>";
+          strHtml += "</td>";
+
+          strHtml += "<td>" + COUNT + "</td>";
+
+          /* 002 RADIO, 001 CHECKBOX  */
+          var checkRadio = "";
+          if (ATTRB_LIST[i].SLCT_TYPE_CD.trim() == "002")
+            checkRadio = "checked";
+          strHtml += "<td>";
+          strHtml += '<span class="form-radio alone">';
+          strHtml +=
+            '<input type="radio" name="radioCheck' +
+            i +
+            '" disabled ' +
+            checkRadio +
+            ">";
+          strHtml += "</span>";
+          strHtml += "</td>";
+          var checkBox = "";
+          if (ATTRB_LIST[i].SLCT_TYPE_CD.trim() == "001") checkBox = "checked";
+          strHtml += "<td>";
+          strHtml += '<span class="form-radio alone">';
+          strHtml +=
+            '<input type="radio" name="radioCheck' +
+            i +
+            '" disabled ' +
+            checkBox +
+            ">";
+          strHtml += "</span>";
+          strHtml += "</td>";
+          strHtml += "</tr>";
+        }
+        $(dom).find("[data-name=ATTRB_LIST_TB]").append(strHtml);
+      }
+    }
+
+    /* 버튼 & 팝업 */
+    /* 상품속성 하위카테고리 이동 */
+    $(dom)
+      .find("[data-name=ATTRB_LIST_TB]")
+      .on("click", "tr > td > span > label > a", function () {
+        var ATTRB_ID = this.id;
+        var inputJson = {
+          PRDCT_ATTRB_ID: ATTRB_ID,
+        };
+        loadView("/product/PMSPMTPAM001_20V.view", dom, inputJson);
+      });
+
+    var isModify = "";
+    var pop_LIST = $(dom).find("[data-name=pop_LIST]");
+
+    /* 팝업 전체선택 */
+    $(pop_LIST)
+      .find("[data-name=ALL_IN]")
+      .on("click", function () {
+        var isAll = this.checked;
+        var ATTRB_IN = $(pop_LIST).find("[name=ATTRB_IN]");
+        if (isAll) {
+          for (var i = 1; i < ATTRB_IN.length; i++) {
+            ATTRB_IN[i].checked = true;
+          }
+        } else {
+          for (var i = 1; i < ATTRB_IN.length; i++) {
+            ATTRB_IN[i].checked = false;
+          }
+        }
+      });
+
+    /* 팝업 전체 해제 */
+    $(pop_LIST)
+      .find("[name=ATTRB_IN]")
+      .on("click", function () {
+        var isChecked = true;
+        var checkBox = $(pop_LIST).find("[name=ATTRB_IN]");
+        for (var i = 1; i < checkBox.length; i++) {
+          var checked = checkBox[i].checked;
+          if (!checked) {
+            isChecked = false;
+          }
+        }
+        if (!isChecked) {
+          checkBox[0].checked = false;
+        } else {
+          checkBox[0].checked = true;
+        }
+      });
+
+    /* 등록버튼 */
+    $(dom)
+      .find(".adm-btn-add")
+      .bind("click", function () {
+        isModify = false;
+        var SLCT_TYPE_CD = $(pop_LIST).find("[data-name=SLCT_TYPE_CD]");
+        for (var i = 0; i < SLCT_TYPE_CD.length; i++) {
+          SLCT_TYPE_CD[i].checked = false;
+        }
+        $(pop_LIST).find("[data-name=ATTRB_NM_IN]").val("");
+        var USE_IND = $(pop_LIST).find("[data-name=USE_IND]");
+        for (var i = 0; i < USE_IND.length; i++) {
+          USE_IND[i].checked = false;
+        }
+        var DPST_USE_FLG_IN = $(pop_LIST).find("[data-name=DPST_USE_FLG_IN]");
+        DPST_USE_FLG_IN[0].checked = false;
+
+        var TRUST_USE_FLG_IN = $(pop_LIST).find("[data-name=TRUST_USE_FLG_IN]");
+        TRUST_USE_FLG_IN[0].checked = false;
+
+        var LOAN_USE_FLG_IN = $(pop_LIST).find("[data-name=LOAN_USE_FLG_IN]");
+        LOAN_USE_FLG_IN[0].checked = false;
+
+        var INSRNC_USE_FLG_IN = $(pop_LIST).find(
+          "[data-name=INSRNC_USE_FLG_IN]"
+        );
+        INSRNC_USE_FLG_IN[0].checked = false;
+
+        var CARD_USE_FLG_IN = $(pop_LIST).find("[data-name=CARD_USE_FLG_IN]");
+        CARD_USE_FLG_IN[0].checked = false;
+
+        var SAMSUNG_USE_FLG_IN = $(pop_LIST).find(
+          "[data-name=SAMSUNG_USE_FLG_IN]"
+        );
+        SAMSUNG_USE_FLG_IN[0].checked = false;
+
+        var FUND_USE_FLG_IN = $(pop_LIST).find("[data-name=FUND_USE_FLG_IN]");
+        FUND_USE_FLG_IN[0].checked = false;
+
+        var RTRANT_USE_FLG_IN = $(pop_LIST).find(
+          "[data-name=RTRANT_USE_FLG_IN]"
+        );
+        RTRANT_USE_FLG_IN[0].checked = false;
+
+        var SECURITY_USE_FLG_IN = $(pop_LIST).find(
+          "[data-name=SECURITY_USE_FLG_IN]"
+        );
+        SECURITY_USE_FLG_IN[0].checked = false;
+
+        var HYUNDAI_USE_FLG_IN = $(pop_LIST).find(
+          "[data-name=HYUNDAI_USE_FLG_IN]"
+        );
+        HYUNDAI_USE_FLG_IN[0].checked = false;
+
+        var ICON_USE_FLG_IN = $(pop_LIST).find("[data-name=ICON_USE_FLG_IN]");
+        ICON_USE_FLG_IN[0].checked = false;
+
+        var ALL_IN = $(pop_LIST).find("[data-name=ALL_IN]");
+        ALL_IN[0].checked = false;
+        $("#modal_1").dialog("open");
+      });
+
+    /* 수정버튼 */
+    $(dom)
+      .find(".adm-btn-change")
+      .bind("click", function () {
+        isModify = true;
+        var SLCT_TYPE_CD = $(pop_LIST).find("[data-name=SLCT_TYPE_CD]");
+        for (var i = 0; i < SLCT_TYPE_CD.length; i++) {
+          SLCT_TYPE_CD[i].checked = false;
+        }
+        $(pop_LIST).find("[data-name=ATTRB_NM_IN]").val("");
+        var USE_IND = $(pop_LIST).find("[data-name=USE_IND]");
+        for (var i = 0; i < USE_IND.length; i++) {
+          USE_IND[i].checked = false;
+        }
+        var DPST_USE_FLG_IN = $(pop_LIST).find("[data-name=DPST_USE_FLG_IN]");
+        DPST_USE_FLG_IN[0].checked = false;
+
+        var TRUST_USE_FLG_IN = $(pop_LIST).find("[data-name=TRUST_USE_FLG_IN]");
+        TRUST_USE_FLG_IN[0].checked = false;
+
+        var LOAN_USE_FLG_IN = $(pop_LIST).find("[data-name=LOAN_USE_FLG_IN]");
+        LOAN_USE_FLG_IN[0].checked = false;
+
+        var INSRNC_USE_FLG_IN = $(pop_LIST).find(
+          "[data-name=INSRNC_USE_FLG_IN]"
+        );
+        INSRNC_USE_FLG_IN[0].checked = false;
+
+        var CARD_USE_FLG_IN = $(pop_LIST).find("[data-name=CARD_USE_FLG_IN]");
+        CARD_USE_FLG_IN[0].checked = false;
+
+        var SAMSUNG_USE_FLG_IN = $(pop_LIST).find(
+          "[data-name=SAMSUNG_USE_FLG_IN]"
+        );
+        SAMSUNG_USE_FLG_IN[0].checked = false;
+
+        var FUND_USE_FLG_IN = $(pop_LIST).find("[data-name=FUND_USE_FLG_IN]");
+        FUND_USE_FLG_IN[0].checked = false;
+
+        var RTRANT_USE_FLG_IN = $(pop_LIST).find(
+          "[data-name=RTRANT_USE_FLG_IN]"
+        );
+        RTRANT_USE_FLG_IN[0].checked = false;
+
+        var SECURITY_USE_FLG_IN = $(pop_LIST).find(
+          "[data-name=SECURITY_USE_FLG_IN]"
+        );
+        SECURITY_USE_FLG_IN[0].checked = false;
+
+        var HYUNDAI_USE_FLG_IN = $(pop_LIST).find(
+          "[data-name=HYUNDAI_USE_FLG_IN]"
+        );
+        HYUNDAI_USE_FLG_IN[0].checked = false;
+
+        var ICON_USE_FLG_IN = $(pop_LIST).find("[data-name=ICON_USE_FLG_IN]");
+        ICON_USE_FLG_IN[0].checked = false;
+
+        var ALL_IN = $(pop_LIST).find("[data-name=ALL_IN]");
+        ALL_IN[0].checked = false;
+
+        var ATTRB_LIST_TB = $(dom).find("[data-name=ATTRB_LIST_TB]");
+        var ATTRB_ID_LIST = $(ATTRB_LIST_TB).find("[data-name=ATTRB_RADIO]");
+        var ATTRB_ID = "";
+        for (var i = 0; i < ATTRB_ID_LIST.length; i++) {
+          if (ATTRB_ID_LIST[i].checked == true) {
+            ATTRB_ID = ATTRB_ID_LIST[i].value;
+          }
+        }
+        if (!ATTRB_ID) {
+          alert(
+            "<ma3:message code='PMSPMT000042'>속성을 선택해 주세요.</ma3:message>"
+          );
+          return;
+        }
+        var inputJson = {
+          PRDCT_ATTRB_ID: ATTRB_ID,
+        };
+        loadAction(
+          inputJson,
+          dom,
+          "/product/PMSPMTPAM001_104S.act",
+          function (data) {
+            var ATTRB_VALUE = data.ATTRB_VALUE || {};
+            if (ATTRB_VALUE.PRDCT_ATTRB_ID) {
+              $(dom)
+                .find("[data-name=PRDCT_ATTRB_ID_IN]")
+                .val(ATTRB_VALUE.PRDCT_ATTRB_ID);
+              USE_IND = $(pop_LIST).find("[data-name=USE_IND]");
+              for (var i = 0; i < USE_IND.length; i++) {
+                if (USE_IND[i].value == ATTRB_VALUE.USE_IND.trim()) {
+                  USE_IND[i].checked = true;
+                }
+              }
+              SLCT_TYPE_CD = $(pop_LIST).find("[data-name=SLCT_TYPE_CD]");
+              for (var i = 0; i < SLCT_TYPE_CD.length; i++) {
+                if (SLCT_TYPE_CD[i].value == ATTRB_VALUE.SLCT_TYPE_CD.trim()) {
+                  SLCT_TYPE_CD[i].checked = true;
+                }
+              }
+              $(pop_LIST)
+                .find("[data-name=ATTRB_NM_IN]")
+                .val(ATTRB_VALUE.ATTRB_NM);
+              var COUNT = 0;
+              /* 예금 */
+              if (ATTRB_VALUE.DPST_USE_FLG == "Y") {
+                DPST_USE_FLG_IN[0].checked = true;
+                COUNT++;
+              }
+              /* 신탁 */
+              if (ATTRB_VALUE.TRUST_USE_FLG == "Y") {
+                TRUST_USE_FLG_IN[0].checked = true;
+                COUNT++;
+              }
+              /* 대출 */
+              if (ATTRB_VALUE.LOAN_USE_FLG == "Y") {
+                LOAN_USE_FLG_IN[0].checked = true;
+                COUNT++;
+              }
+              /* 보험 */
+              if (ATTRB_VALUE.INSRNC_USE_FLG == "Y") {
+                INSRNC_USE_FLG_IN[0].checked = true;
+                COUNT++;
+              }
+              /* 카드 */
+              if (ATTRB_VALUE.CARD_USE_FLG == "Y") {
+                CARD_USE_FLG_IN[0].checked = true;
+                COUNT++;
+              }
+              /* 삼성카드 */
+              if (ATTRB_VALUE.SAMSUNG_USE_FLG == "Y") {
+                SAMSUNG_USE_FLG_IN[0].checked = true;
+                COUNT++;
+              }
+              /* 펀드 */
+              if (ATTRB_VALUE.FUND_USE_FLG == "Y") {
+                FUND_USE_FLG_IN[0].checked = true;
+                COUNT++;
+              }
+              /* 퇴직연금 */
+              if (ATTRB_VALUE.RTRANT_USE_FLG == "Y") {
+                RTRANT_USE_FLG_IN[0].checked = true;
+                COUNT++;
+              }
+              /* 증권 */
+              if (ATTRB_VALUE.SECURITY_USE_FLG == "Y") {
+                SECURITY_USE_FLG_IN[0].checked = true;
+                COUNT++;
+              }
+
+              /* 현대카드 */
+              if (ATTRB_VALUE.HYUNDAI_USE_FLG == "Y") {
+                HYUNDAI_USE_FLG_IN[0].checked = true;
+                COUNT++;
+              }
+
+              /* 아이콘 */
+              if (ATTRB_VALUE.ICON_USE_FLG == "Y") {
+                ICON_USE_FLG_IN[0].checked = true;
+                COUNT++;
+              }
+
+              /* 전체 checkbox확인 */
+              if (COUNT == 8) {
+                ALL_IN[0].checked = true;
+              }
+            } else {
+              alert(
+                "<ma3:message code='PMSPMT000043'>존재하지 않는 속성입니다. 다시 확인해 주세요.</ma3:message>"
+              );
+              return;
+            }
+            $("#modal_1").dialog("open");
+          }
+        );
+      });
+
+    /* 검색버튼 */
+    $(dom)
+      .find("#searchBt")
+      .bind("click", function () {
+        var inputJson = {};
+        $(dom).find("[data-name]").inputToJson(inputJson);
+        select_ATTRBID(inputJson);
+      });
+
+    /* 전체선택 checkbox 선택시 */
+    $(dom)
+      .find("[data-name=ATTRB_ID_ALL]")
+      .bind("click", function () {
+        var isAll = this.checked;
+        var chekcBox = $(dom).find("[name=ATTRB_SCH]");
+        if (isAll) {
+          for (var i = 0; i < chekcBox.length; i++) {
+            chekcBox[i].checked = true;
+          }
+        } else {
+          for (var i = 0; i < chekcBox.length; i++) {
+            chekcBox[i].checked = false;
+          }
+        }
+      });
+
+    /* 검색 */
+    $(dom)
+      .find("[name=ATTRB_SCH]")
+      .bind("click", function () {
+        var isChecked = true;
+        var checkBox = $(dom).find("[name=ATTRB_SCH]");
+        for (var i = 1; i < checkBox.length; i++) {
+          var checked = checkBox[i].checked;
+          if (!checked) {
+            isChecked = false;
+          }
+        }
+        if (!isChecked) {
+          checkBox[0].checked = false;
+        } else {
+          checkBox[0].checked = true;
+        }
+      });
+
+    /* 등록/수정 */
+    function ATTRB_ID_INS() {
+      var inputJson = {};
+      $(dom).find("[data-name]").inputToJson(inputJson);
+
+      /* 속성구분 선택 */
+      var ATTRB_IN = $(pop_LIST).find("[name=ATTRB_IN]");
+      var ATTRB_IN_CHECKED = true;
+      for (var i = 1; i < ATTRB_IN.length; i++) {
+        if (ATTRB_IN[i].checked == true) {
+          ATTRB_IN_CHECKED = false;
+        }
+      }
+
+      if (ATTRB_IN_CHECKED && !isModify) {
+        alert(
+          "<ma3:message code='PMSPMT000044'>속성구분을 선택해 주세요.</ma3:message>"
+        );
+        return;
+      }
+
+      /* 속성구분 선택시 각 값들 inputJson에 세팅 */
+      /* 예금 */
+      if ($(pop_LIST).find("[data-name=DPST_USE_FLG_IN]").prop("checked")) {
+        inputJson.DPST_USE_FLG_IN = $(pop_LIST)
+          .find("[data-name=DPST_USE_FLG_IN]")
+          .val();
+      }
+      /* 신탁 */
+      if ($(pop_LIST).find("[data-name=TRUST_USE_FLG_IN]").prop("checked")) {
+        inputJson.TRUST_USE_FLG_IN = $(pop_LIST)
+          .find("[data-name=TRUST_USE_FLG_IN]")
+          .val();
+      }
+      /* 대출 */
+      if ($(pop_LIST).find("[data-name=LOAN_USE_FLG_IN]").prop("checked")) {
+        inputJson.LOAN_USE_FLG_IN = $(pop_LIST)
+          .find("[data-name=LOAN_USE_FLG_IN]")
+          .val();
+      }
+      /* 보험 */
+      if ($(pop_LIST).find("[data-name=INSRNC_USE_FLG_IN]").prop("checked")) {
+        inputJson.INSRNC_USE_FLG_IN = $(pop_LIST)
+          .find("[data-name=INSRNC_USE_FLG_IN]")
+          .val();
+      }
+      /* 카드 */
+      if ($(pop_LIST).find("[data-name=CARD_USE_FLG_IN]").prop("checked")) {
+        inputJson.CARD_USE_FLG_IN = $(pop_LIST)
+          .find("[data-name=CARD_USE_FLG_IN]")
+          .val();
+      }
+      /* 삼성카드 */
+      if ($(pop_LIST).find("[data-name=SAMSUNG_USE_FLG_IN]").prop("checked")) {
+        inputJson.SAMSUNG_USE_FLG_IN = $(pop_LIST)
+          .find("[data-name=SAMSUNG_USE_FLG_IN]")
+          .val();
+      }
+      /* 펀드 */
+      if ($(pop_LIST).find("[data-name=FUND_USE_FLG_IN]").prop("checked")) {
+        inputJson.FUND_USE_FLG_IN = $(pop_LIST)
+          .find("[data-name=FUND_USE_FLG_IN]")
+          .val();
+      }
+      /* 퇴직연금 */
+      if ($(pop_LIST).find("[data-name=RTRANT_USE_FLG_IN]").prop("checked")) {
+        inputJson.RTRANT_USE_FLG_IN = $(pop_LIST)
+          .find("[data-name=RTRANT_USE_FLG_IN]")
+          .val();
+      }
+      /* 증권 */
+      if ($(pop_LIST).find("[data-name=SECURITY_USE_FLG_IN]").prop("checked")) {
+        inputJson.SECURITY_USE_FLG_IN = $(pop_LIST)
+          .find("[data-name=SECURITY_USE_FLG_IN]")
+          .val();
+      }
+
+      /* 현대카드 */
+      if ($(pop_LIST).find("[data-name=HYUNDAI_USE_FLG_IN]").prop("checked")) {
+        inputJson.HYUNDAI_USE_FLG_IN = $(pop_LIST)
+          .find("[data-name=HYUNDAI_USE_FLG_IN]")
+          .val();
+      }
+
+      /* 아이콘 */
+      if ($(pop_LIST).find("[data-name=ICON_USE_FLG_IN]").prop("checked")) {
+        inputJson.ICON_USE_FLG_IN = $(pop_LIST)
+          .find("[data-name=ICON_USE_FLG_IN]")
+          .val();
+      }
+
+      /* 사용유무 선택 */
+      var USE_IND = $(pop_LIST).find("[data-name=USE_IND]");
+      for (var i = 0; i < USE_IND.length; i++) {
+        if (USE_IND[i].checked == true) {
+          inputJson.USE_IND = USE_IND[i].value;
+        }
+      }
+      if (!inputJson.USE_IND) {
+        alert(
+          "<ma3:message code='PMSPMT000045'>사용유무를 선택해 주세요.</ma3:message>"
+        );
+        return;
+      }
+
+      /* 속성타입(check, radio) 선택 */
+      var SLCT_TYPE_CD = $(pop_LIST).find("[data-name=SLCT_TYPE_CD]");
+      for (var i = 0; i < SLCT_TYPE_CD.length; i++) {
+        if (SLCT_TYPE_CD[i].checked == true) {
+          inputJson.SLCT_TYPE_CD = SLCT_TYPE_CD[i].value;
+        }
+      }
+      if (!inputJson.SLCT_TYPE_CD) {
+        alert(
+          "<ma3:message code='PMSPMT000046'>속성타입을 선택해 주세요.</ma3:message>"
+        );
+        return;
+      }
+
+      /* 속성명 입력 */
+      inputJson.ATTRB_NM = $(pop_LIST).find("[data-name=ATTRB_NM_IN]").val();
+      if (!inputJson.ATTRB_NM) {
+        alert(
+          "<ma3:message code='PMSPMT000047'>속성명을 입력해 주세요.</ma3:message>"
+        );
+        return;
+      }
+
+      inputJson.REGIST_ID = "${ L_SESSION.LOGIN_DATA.USER_ID }";
+
+      /* 등록 & 수정 구분 */
+      if (isModify) {
+        //true 수정 false 등록
+        loadAction(
+          inputJson,
+          dom,
+          "/product/PMSPMTPAM001_105S.act",
+          function (data) {
+            $("#modal_1").dialog("close");
+            alert(
+              "<ma3:message code='PMSPMT000048'>수정이 완료되었습니다.</ma3:message>"
+            );
+            select_ATTRBID();
+            return;
+          }
+        );
+      } else {
+        loadAction(
+          inputJson,
+          dom,
+          "/product/PMSPMTPAM001_103S.act",
+          function (data) {
+            $("#modal_1").dialog("close");
+            alert(
+              "<ma3:message code='PMSPMT000049'>등록이 완료되었습니다.</ma3:message>"
+            );
+            select_ATTRBID();
+            return;
+          }
+        );
+      }
+    }
+
+    $("#modal_1").dialog({
+      autoOpen: false,
+      modal: true,
+      resizable: false,
+      height: 550,
+      width: 800,
+      buttons: {
+        등록: function () {
+          ATTRB_ID_INS();
+        },
+        취소: function () {
+          $(this).dialog("close");
+        },
+      },
+      open: function () {
+        $("html").css({ "overflow-y": "hidden" });
+      },
+      close: function () {
+        $("html").css({ "overflow-y": "auto" });
+      },
+    });
+    setPage();
+  });
+  //]]>
+</script>

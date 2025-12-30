@@ -1,0 +1,806 @@
+<!--
+********************************************************************************
+* 업   무   명 : PMS > 메인관리 > 진열관리
+* 설        명 : PMS 메인진열, 컴포넌트 진열 조회 & 수정
+* 작   성   자 : 최정수 (834645)
+* 작   성   일 : 2021. 11. 25
+* 관련 서비스  : 
+*				PMSMMTDSP001_101S ( 컴포넌트 및 아이템 등록/관리 리스트 조회 )
+*				PMSMMTDSP001_102S ( 컴포넌트 하위 아이템 진열순서 수정 )
+*				PMSMMTDSP001_103S ( 컴포넌트 등록, 수정 )
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+********************************************************************************
+********************************************************************************
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2019. 02. 27/서홍민)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+
+<div id="PMSMMTDSP001_10V">
+	<!-- #content -->
+	<div class="adm-tab" id="mainTab" data-tab-name="tab-style-01">
+		<a href="#none"  class="active" id="mainDsp">메인진열</a>
+		<a href="#none"  id="compDsp">컴포넌트 진열</a>
+	</div>
+	
+	<input type="hidden" id="isType" data-name="isType"  />
+	<input type="hidden" id="overlap" data-name="overlap" value="N" />
+	<input type="hidden" id="cmmCode" data-name="cmmCode" />
+	<input type="hidden" id="page" data-name="page" />
+	
+	<div id="tab1_content" style="display:block;">
+		<div class="adm-table-list">
+	        <table>
+	            <caption><ma3:message code="PMSMMT011009">상품리스트</ma3:message></caption>
+	            <colgroup>
+	                <col style="width:20%;">
+	                <col style="width:20%;">
+	                <col style="width:20%;">
+	                <col style="width:20%;">
+	                <col style="width:20%">
+	            </colgroup>
+	            <thead>
+	                <tr>
+	                    <th scope="col"><ma3:message code="PMSMMT011010">컴포넌트</ma3:message></th>
+	                    <th scope="col"><ma3:message code="PMSMMT011015">진열여부</ma3:message></th>
+	                    <th scope="col"><ma3:message code="PMSMMT011005">진열방식</ma3:message></th>
+	                    <th scope="col"><ma3:message code="PMSMMT011030">진열 아이템 개수</ma3:message></th>	                    
+	                    <th scope="col"><ma3:message code="PMSMMT011016">진열순서</ma3:message></th>
+	                </tr>
+	            </thead>
+	            <tbody id="listTr1">
+	            </tbody>
+	        </table>
+	    </div>
+	    <div class="adm-list-paging">
+	        <div class="btn">
+	        <c:if test="${ L_SESSION.LOGIN_DATA.USER_LVL eq 'PUL003'}">
+	            <button type="button" id="admBtnWrite3" class="adm-btn-write"><ma3:message code="PMSMMT011029">진열저장</ma3:message></button>
+	         </c:if>
+	        </div>
+	    </div>
+	
+	   <!-- paging -->
+	    <div id="pagingDiv1" class="adm-list-paging">
+	    </div>
+	    <!-- //paging -->
+	</div>
+	
+	<div id="tab2_content" style="display:none;">
+	    <div class="adm-table-border">
+	        <table>
+	            <caption><ma3:message code="PMSMMT011001">컴포넌트 설정</ma3:message></caption>
+	            <colgroup>
+	                <col style="width:15%;">
+	                <col style="width:15%;">
+	                <col style="width:auto;">
+	            </colgroup>
+	            <tbody>
+	                <tr>
+	                    <th scope="row" rowspan="3"><ma3:message code="PMSMMT011001">컴포넌트 설정</ma3:message></th>
+	                    <th scope="row"><ma3:message code="PMSMMT011002">컴포넌트</ma3:message></th>
+	                    <td class="f-left">
+	                    	<select id="compCd" name="compCd" data-name="compCd" title="<ma3:message code='PMSMMT011002'>컴포넌트</ma3:message>" >
+							<!-- <input type="text" id="compCd" data-name="compCd" data-filter=":len[2, 3]" title="<ma3:message code="PMSMMT011002">코드</ma3:message>">  -->
+	                        <!-- <a href="#" id="admBtnSearch" class="adm-btn"><ma3:message code="PMSMMT011003">중복조회</ma3:message></a> -->
+	                    </td>
+	                </tr>
+	                <tr>
+	                    <th scope="row"><ma3:message code="PMSMMT011004">진열여부</ma3:message></th>
+	                    <td class="f-left">
+	                        <!-- <input type="text" id="disYn" data-name="disYn" title="<ma3:message code="PMSMMT011004">코드명</ma3:message>"> -->
+	                        <span class="form-radio">
+	                        	<input type="radio" id="disYnY" name="disYn" data-name="disYn" value="Y" />
+	                            <label for="disYnY"><ma3:message code='PMSMMT011027'>ON</ma3:message></label>
+	                      </span>
+	                      <span class="form-radio">
+	                            <input type="radio" id="disYnN" name="disYn" data-name="disYn" value="N" />
+	                            <label for="disYnN"><ma3:message code='PMSMMT011028'>OFF</ma3:message></label>
+	                        </span>
+	                    </td>
+	                </tr>
+	                <tr id="disGbP"  name="disGbP">
+	                	<th scope="row"><ma3:message code="PMSMMT011005">진열방식</ma3:message></th>
+	                    <td class="f-left">
+							<span class="form-radio">
+	                        	<input type="radio" id="disGbY" name="disGb" data-name="disGb" value="1" />
+	                            <label for="disGbY"><ma3:message code='PMSMMT011006'>일반</ma3:message></label>
+							</span>
+							<span class="form-radio">
+	                            <input type="radio" id="disGbN" name="disGb" data-name="disGb" value="2" />
+	                            <label for="disGbN"><ma3:message code='PMSMMT011007'>랜덤</ma3:message></label>
+	                        </span>
+							<span class="form-radio">
+	                            <input type="radio" id="disGbG" name="disGb" data-name="disGb" value="3" />
+	                            <label for="disGbG">일반+자동롤링</label>
+	                        </span>
+							<span class="form-radio">
+	                            <input type="radio" id="disGbR" name="disGb" data-name="disGb" value="4" />
+	                            <label for="disGbR">랜덤+자동롤링</label>
+	                        </span>
+	                        <span id="disCntt" data-name="disCntt" style="display:none;">진열 아이템 개수<input type="text" id="disCnt" data-name="disCnt"></span>
+	                    </td>
+	                </tr>
+	                <!-- 
+	                <tr>
+		                <td>
+			                <div id='toggleBG' name='toggleBG' class='toggleBG'>
+			                	<button id='toggleFG' name='toggleFG' class='toggleFG'></button>
+			                </div>
+		                </td>
+	                </tr>
+	                 -->
+	            </tbody>
+	        </table>
+	    </div>
+	
+	    <div class="adm-list-paging">
+	        <div class="btn">
+	        <c:if test="${ L_SESSION.LOGIN_DATA.USER_LVL eq 'PUL003'}">
+	            <button type="button" id="admBtnWrite" class="adm-btn-write"><ma3:message code="PMSMMT011008">등록/수정</ma3:message></button>
+				<button type="button" id="admBtnDelete" class="adm-btn-write">삭제</button>
+	         </c:if>
+	        </div>
+	    </div>
+	
+	
+	    <div id="itemList" name="itemList" class="adm-table-list" style="display:none">
+	        <table>
+	            <caption><ma3:message code="PMSMMT011009">상품리스트</ma3:message></caption>
+	            <colgroup>
+	                <col style="width:10%;">
+	                <col style="width:10%;">
+	                <col style="width:7%;">
+	                <col style="width:auto;">
+	                <col style="width:8%;">
+	                <col style="width:15%">
+	                <col style="width:7%;">
+	                <col style="width:15%;">
+	            </colgroup>
+	            <thead>
+	                <tr>
+	                    <th scope="col"><ma3:message code="PMSMMT011010">컴포넌트</ma3:message></th>
+	                    <th id="mainGb" scope="col" style="display:none;"><ma3:message code="PMSMMT005111">게시위치</ma3:message></th>
+	                    <th scope="col"><ma3:message code="PMSMMT011011">아이템ID</ma3:message></th>
+	                    <th scope="col"><ma3:message code="PMSMMT011012">제목</ma3:message></th>
+	                    <th scope="col"><ma3:message code="PMSMMT011013">진행기간</ma3:message></th>
+	                    <th scope="col"><ma3:message code="PMSMMT011014">게시일</ma3:message></th>
+	                    <th scope="col"><ma3:message code="PMSMMT011015">진열여부</ma3:message></th>
+	                    <th scope="col"><ma3:message code="PMSMMT011016">진열순서</ma3:message></th>
+	                </tr>
+	            </thead>
+	            <tbody id="listTr">
+	            </tbody>
+	        </table>
+	    </div>
+	    <div id="itemListBtn" name="itemListBtn" class="adm-list-paging" style="display:none">
+	        <div class="btn">
+	        <c:if test="${ L_SESSION.LOGIN_DATA.USER_LVL eq 'PUL003'}">
+	            <button type="button" id="admBtnWrite2" class="adm-btn-write"><ma3:message code="PMSMMT011029">진열저장</ma3:message></button>
+	         </c:if>
+	        </div>
+	    </div>
+	
+	   <!-- paging -->
+	    <div id="pagingDiv" class="adm-list-paging">
+	    </div>
+	    <!-- //paging -->
+    </div>
+	
+	<!-- // #content -->
+</div>
+
+<style type="text/css">
+	.toggleBG { background : #CCCCCC; width : 70px; height : 30px; border : 1px solid #CCCCCC; border-radius : 15px;}
+	.toggleFG { background : #FFFFFF; width : 30px; height : 30px; border : none; border-radius : 15px; position : relative; left : -20px; }
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSMMTDSP001_10V", function(dom){
+	
+	var json = {};
+	var isSortOrd = false;
+	
+	var CMMN_CD = {
+			'smKind_CD' : "MYD"
+		};
+		loadAction(CMMN_CD,dom,'/board/PMSBMTNTC001_206S.act',	function(data) {
+			var tmpList =  data.smKind_DATA || {};
+			var compCd = 'compCd'; 					
+			var size = parseInt(tmpList.length);
+		 	
+			delSelectAllOptions(compCd);
+			addSelectOptions(compCd , "<ma3:message code='PMSMMT001071'>선택</ma3:message>", "");
+								
+			if ( size > 0 ) {
+				for(var i = 0; i < size; i ++) {
+					var doc = tmpList[i];
+					var strOptionValue = doc.CTGRY_CD;					
+					
+						addSelectOptions(compCd , doc.CD_NM, strOptionValue);	
+					
+				}
+			}					
+			doList2(1);					
+		});		
+
+		//setToggleBtnStateOnOff("ON");
+		
+	// 상단 Tab 클릭 
+	$(dom).find("#mainTab a").bind("click", function(){
+		if ( $(this).index() == 0 ){
+			$(dom).find("#tab1_content").show();
+			$(dom).find("#tab2_content").hide();
+			doList2(1);
+		}
+		else {
+			$(dom).find("#compCd option:selected").prop("selected", false);
+			$(dom).find("#tab1_content").hide();
+			$(dom).find("#tab2_content").show();
+			$(dom).find("[name=disYn]").prop("checked", false);
+			$(dom).find("[name=disGb]").prop("checked", false);	
+			$(dom).find("[name=disCnt]").val("");
+			$(dom).find("#listTr").empty();
+			$(dom).find("[data-name=disCntt]").css("display", "none");
+			//setToggleBtnStateOnOff("OFF");
+		}
+	});
+	
+	$(document).on('click', '.toggleBG', function(){
+		var toggleBG = $(this);
+		var toggleFG = $(this).find('.toggleFG');
+		var left = toggleFG.css('left');
+		if(left == '20px'){
+			toggleBG.css('background', '#CCCCCC');
+			toggleActionStart(toggleFG, 'TO_LEFT');			
+		}else if(left == '-20px'){
+			toggleBG.css('background', '#009900');
+			toggleActionStart(toggleFG, 'TO_RIGHT');
+		}
+	});
+	
+	function toggleActionStart(toggleBtn, LR){
+		var intervalID = setInterval(function(){
+			var left = parseInt(toggleBtn.css('left'));
+			left += (LR == 'TO_RIGHT') ? 20 : -20;			
+			if(left >= -20 && left <= 20){
+				left += 'px';
+				toggleBtn.css('left', left);
+			}
+		}, 10);
+		setTimeout(function(){
+			clearInterval(intervalID);
+		}, 301);
+	}
+	
+	function getToggleBtnState(toggleBtnId){
+		const left_px = parseInt($('#' + toggleBtnId).css('left'));
+		return (left_px > -20)? "ON" : "OFF";
+	}
+	
+	
+	function setToggleBtnStateOnOff(LR){
+		var toggleBG = $('.toggleBG');
+		var toggleFG = $('.toggleBG').find('.toggleFG');
+		var left = toggleFG.css('left');
+		if(LR == 'ON'){
+			//left = '20px';
+			toggleBG.css('background', '#009900');
+			toggleActionStart(toggleFG, 'TO_RIGHT');
+		}else if(LR == 'OFF'){
+			//left = '-20px';
+			toggleBG.css('background', '#CCCCCC');
+			toggleActionStart(toggleFG, 'TO_LEFT');				
+		}
+	}	
+/*	
+	$(dom).find('[name=toggleFG]').bind("click", function(){
+		alert(getToggleBtnState('toggleFG'));		
+	});
+	
+	$(dom).find('[name=toggleBG]').bind("click", function(){ 
+		alert(getToggleBtnState('toggleFG'));		 
+	});
+*/	
+	
+	$(dom).find('[data-name=disYn]').bind("click", function(){
+		var chkVal = $(dom).find("[data-name=disYn]:checked").val();
+		if(chkVal == 'N'){
+			$(dom).find("#listTr").css("display", "none");
+			$(dom).find("#disGbP").css("display", "none");
+			$(dom).find("[name=itemList]").css("display", "none");
+			$(dom).find("[name=itemListBtn]").css("display", "none");
+			$(dom).find("#pagingDiv").css("display", "none");
+		}else if(chkVal == 'Y'){			
+			$(dom).find("#disGbP").css("display", "");
+			$(dom).find("#listTr").css("display", "");
+			$(dom).find("#pagingDiv").css("display", "");
+			$(dom).find("[name=itemList]").css("display", "block");
+			$(dom).find("[name=itemListBtn]").css("display", "block");			
+		}	
+	});	
+	
+	$(dom).find('[data-name=disGb]').bind("click", function(){
+		if($(dom).find("[data-name=disGb]:checked").val() == '2' || $(dom).find("[data-name=disGb]:checked").val() == '3' || $(dom).find("[data-name=disGb]:checked").val() == '4'){
+			$(dom).find("[data-name=disCntt]").css("display", "inline-block");			
+		}else{
+			$(dom).find("[data-name=disCntt]").css("display", "none");
+		}		
+	});
+	
+	$(dom).find('[data-name=compCd]').bind("change", function(){
+		$(dom).find("[name=disYn]").prop("checked", false);
+		$(dom).find("[name=disGb]").prop("checked", false);	
+		$(dom).find("[name=disCnt]").val("");
+		$(dom).find("[name=itemList]").css("display", "block");
+		$(dom).find("[name=itemListBtn]").css("display", "block");
+		$(dom).find("#listTr").empty();
+		$(dom).find("[data-name=disCntt]").css("display", "none");
+		if($(dom).find('[data-name=compCd]').val() == "MYDPOP"){
+			$(dom).find("#mainGb").css("display", "block");	
+		}else{
+			$(dom).find("#mainGb").css("display", "none");
+		}
+		
+		
+		//setToggleBtnStateOnOff("OFF");
+		doList(1);		
+		});	
+	
+	
+	/* 컴포넌트 진열 등록/수정 버튼 클릭 */ 
+	$(dom).find('#admBtnWrite').bind("click", function(){		
+				
+		if ( $(dom).find("[data-name=isType]").val() != "doModify") {
+			var compCd = $(dom).find("#compCd option:selected");				
+			
+			if ( $.trim(compCd.val()) == "" || $.trim(compCd.val()) == undefined) {
+				alert("<ma3:message code='PMSMMT011019'>컴포넌트를 선택해 주세요.</ma3:message>");
+				compCd.focus();
+				return false;
+			}	
+		}
+		
+		if ( $(dom).find("[data-name=disYn]:checked").val() == undefined){
+			alert("<ma3:message code='PMSMMT011020'>진열여부를 선택해 주세요.</ma3:message>");
+			$(dom).find("[data-name=disYn]").eq(0).focus();
+			return false;
+		}
+		
+		if ( $(dom).find("[data-name=disGb]:checked").val() == undefined){
+			alert("<ma3:message code='PMSMMT011021'>진열방식을 선택해 주세요.</ma3:message>");
+			$(dom).find("[data-name=disGb]").eq(0).focus();
+			return false;
+		}
+	
+		var alertMsg01 = "<ma3:message code='PMSMMT011023'>등록 하시겠습니까?</ma3:message>";
+		var alertMsg02 = "<ma3:message code='PMSMMT011022'>정상적으로 등록 되었습니다.</ma3:message>";
+		if ( $(dom).find("[data-name=isType]").val() == "doModify") {
+			alertMsg01 = "<ma3:message code='PMSMMT011024'>수정 하시겠습니까?</ma3:message>";
+			alertMsg02 = "<ma3:message code='PMSMMT011025'>정상적으로 수정 되었습니다.</ma3:message>";
+		}
+		
+		if ( confirm(alertMsg01)) {			
+			json = {};
+			$(dom).find('[data-name]').inputToJson(json);
+						
+			var compNm = $(dom).find("#compCd option:selected").text();
+			/*
+			var toggleVal = getToggleBtnState('toggleFG');
+			alert(toggleVal);
+			if(toggleVal == "ON"){
+				json.disYn = 'Y'
+			}else if(toggleVal == "OFF"){
+				json.disYn = 'N'
+			}
+			*/
+			
+			json.compNm = compNm;
+			
+			loadAction(json, dom, "/mydata/PMSMMTDSP001_103S.act", function(data) {
+				alert(alertMsg02);
+				json = {};
+				loadView("/mydata/PMSMMTDSP001_10V.view", $(dom), json);
+			});
+		}		
+	});	
+
+	/* 컴포넌트 진열 등록/수정 버튼 클릭 */ 
+	$(dom).find('#admBtnDelete').bind("click", function(){		
+				
+		if ( $(dom).find("[data-name=isType]").val() != "doModify") {
+			var compCd = $(dom).find("#compCd option:selected");				
+			
+			if ( $.trim(compCd.val()) == "" || $.trim(compCd.val()) == undefined) {
+				alert("컴포넌트를 선택해 주세요.");
+				compCd.focus();
+				return false;
+			}	
+		}
+		
+		var alertMsg01 = "삭제 하시겠습니까?";
+		var alertMsg02 = "정상적으로 삭제 되었습니다.";
+		
+		
+		if ( confirm(alertMsg01)) {			
+			json = {};						
+			var compCd = $(dom).find("#compCd option:selected").val();
+			json.compCd = compCd;
+			
+			loadAction(json, dom, "/mydata/PMSMMTDSP001_104S.act", function(data) {
+				alert(alertMsg02);
+				json = {};
+				loadView("/mydata/PMSMMTDSP001_10V.view", $(dom), json);
+			});
+		}		
+	});
+	
+	
+	/* 컴포넌트 진열 > 아이템 진열저장 버튼 클릭 */
+	function saveDsp() {		
+		json = {};		
+		json.COMP_CD = $("select[data-name=compCd]").val();
+		json.paging = $('#page').val();
+		loadAction(json, dom, "/mydata/PMSMMTDSP001_101S.act", function(data) {
+
+			/* 조회 결과 처리 */ 
+			var html = "";
+			var dataList = data.result;
+			var dataCnt = data.totalCount;
+			var totalSeq = "";
+			var totalValue = "";
+			if ( dataList && dataList.length > 0 ) {
+				$.each(dataList, function(inx, value) {				
+						isSortOrd = true;
+						var sordJson = {};
+						if(inx < 1){
+							totalSeq = value.SEQNO;
+							totalValue = $(dom).find("[data-name=SORT_ORD"  + value.SEQNO + "]").val();
+						}else{
+							totalSeq = totalSeq + "," + value.SEQNO;
+							totalValue = totalValue + "," + $(dom).find("[data-name=SORT_ORD"  + value.SEQNO + "]").val();	
+						}						 
+						sordJson.sortOrd = totalValue;
+						sordJson.seqno = totalSeq;
+						
+						var sort = totalValue.split(',');
+						if(sort.length == dataList.length){
+							loadAction(sordJson, dom,'/mydata/PMSMMTDSP001_102S.act',function ( data) {
+								/* 적용성공 */
+								alert("<ma3:message code='PMSMMT005110'>진열순서가 변경되었습니다.</ma3:message>");
+								loadView("/mydata/PMSMMTDSP001_10V.view", $(dom), json);								
+							});							
+						}						
+						return;						
+				});
+			}			
+		});
+	}
+	
+	/* 코드 정보 DB조회 */
+	function saveDsp2() {		
+		json = {};		
+		json.COMP_CD = $("select[data-name=compCd]").val();
+		loadAction(json, dom, "/mydata/PMSMMTDSP001_201S.act", function(data) {
+
+			/* 조회 결과 처리 */ 
+			var html = "";
+			var dataList = data.result;
+			var dataCnt = data.totalCount;
+			var totalSeq = "";
+			var totalValue = "";
+			if ( dataList && dataList.length > 0 ) {
+				$.each(dataList, function(inx, value) {				
+						isSortOrd = true;
+						var sordJson = {};
+						if(inx < 1){
+							totalSeq = value.SEQNO;
+							totalValue = $(dom).find("[data-name=MDIS_ORD"  + value.SEQNO + "]").val();
+						}else{
+							totalSeq = totalSeq + "," + value.SEQNO;
+							totalValue = totalValue + "," + $(dom).find("[data-name=MDIS_ORD"  + value.SEQNO + "]").val();	
+						}			
+						sordJson.mdisOrd = totalValue;
+						sordJson.seqno = totalSeq;
+						
+						var mdis = totalValue.split(',');
+						if(mdis.length == dataList.length){
+							loadAction(sordJson, dom,'/mydata/PMSMMTDSP001_202S.act',function ( data) {
+								/* 적용성공 */
+								alert("<ma3:message code='PMSMMT005110'>진열순서가 변경되었습니다.</ma3:message>");
+								loadView("/mydata/PMSMMTDSP001_10V.view", $(dom), json);
+							});	
+						}						
+						return;						
+				});			
+			}
+		});		
+	}
+
+
+	
+	/* 컴포넌트 진열 > 아이템 진열저장 버튼 클릭 */
+	$(dom).find('#admBtnWrite2').bind("click", function(){	
+		saveDsp();
+	});
+	
+	/* 메인진열 진열저장 클릭 */
+	$(dom).find('#admBtnWrite3').bind("click", function(){	
+		saveDsp2();
+	});
+	
+	/* 컴포넌트 진열 리스트 조회 */
+	function doList(cPage) {		
+		json = {};
+		json.paging = cPage || 1;
+		json.COMP_CD = $("select[data-name=compCd]").val();
+		loadAction(json, dom, "/mydata/PMSMMTDSP001_101S.act", function(data) {
+
+			/* 조회 결과 처리 */ 
+			var html = "";
+			var dataList = data.result;
+			var dataList2 = data.result2;
+			if ( dataList && dataList.length > 0 ) {
+				$.each(dataList, function(inx, value) {
+					
+					var mainGb = "";
+					if(value.MAIN_GB == "chk1"){
+						mainGb = "메인 로그인"
+					}else if(value.MAIN_GB == "chk2"){
+						mainGb = "메인 비로그인"
+					}else{
+						mainGb = "메인 로그인, 메인비로그인"
+					}
+
+					if(value.COMP_NM == "팝업"){
+						html +=
+							"<tr>"+
+							"	<td>"+ value.COMP_NM +"</td>"+
+							"	<td>"+ mainGb +"</td>"+
+							"	<td>"+ value.SEQNO +"</td>"+
+							"	<td><a href='javascript:doMove(\"" + value.SEQNO + "\")' style='text-align:center;'>"+ value.TITLE +"</a></td>"+
+							"	<td>"+ value.ITEM_DATE +"</td>"+
+							"	<td>"+ value.S_DATE +"</td>"+
+							"	<td>"+ value.ITEM_FLAG +"</td>"+
+							"	<td><input class='short' data-name='SORT_ORD" + value.SEQNO + "' title='노출순서'  placeholder='10' value='" + value.SORT_ORD + "'></td>" +
+							"</tr>";	
+					}else{
+						html +=
+							"<tr>"+
+							"	<td>"+ value.COMP_NM +"</td>"+
+							"	<td>"+ value.SEQNO +"</td>"+
+							"	<td><a href='javascript:doMove(\"" + value.SEQNO + "\")' style='text-align:center;'>"+ value.TITLE +"</a></td>"+
+							"	<td>"+ value.ITEM_DATE +"</td>"+
+							"	<td>"+ value.S_DATE +"</td>"+
+							"	<td>"+ value.ITEM_FLAG +"</td>"+
+							"	<td><input class='short' data-name='SORT_ORD" + value.SEQNO + "' title='노출순서'  placeholder='10' value='" + value.SORT_ORD + "'></td>" +
+							"</tr>";
+					}
+					
+
+				});
+				$(dom).find("#listTr").empty();
+				$(dom).find("#listTr").append(html);							
+			}
+			
+			if ( dataList2 && dataList2.length > 0 ) {
+				$.each(dataList2, function(inx, value) {					
+					var dis_yn = (value.DIS_YN).trim();
+					var dis_gb = value.DIS_GB;
+
+					if(dis_gb == 2 || dis_gb == 3 || dis_gb == 4){
+						$(dom).find("[data-name=disCntt]").css("display", "inline-block");
+					}
+					if(dis_yn != '' || dis_yn != null){
+						$("input:radio[name=disYn]:input[value=" + dis_yn + "]").prop("checked", true);	
+					}else{
+						$(dom).find("[name=disYn]").prop("checked", false);
+					}
+					
+					if(dis_gb != '' || dis_gb != null){
+						$("input:radio[name=disGb]:input[value=" + dis_gb + "]").prop("checked", true);	
+					}else{
+						$(dom).find("[name=disGb]").prop("checked", false);
+					}
+					
+					/*
+					if(dis_yn == "Y"){
+						setToggleBtnStateOnOff("ON");
+					}else if (dis_yn == "N"){
+						setToggleBtnStateOnOff("OFF");
+					}
+					*/
+					$(dom).find("[data-name=disCnt]").val(value.DIS_CNT);
+					
+					if(dis_yn == 'N'){
+						$(dom).find("#listTr").css("display", "none");
+						$(dom).find("#disGbP").css("display", "none");
+						$(dom).find("[name=itemList]").css("display", "none");
+						$(dom).find("[name=itemListBtn]").css("display", "none");
+						$(dom).find("#pagingDiv").css("display", "none");
+					}else if(dis_yn == 'Y'){			
+						$(dom).find("#disGbP").css("display", "");
+						$(dom).find("#listTr").css("display", "");
+						$(dom).find("#pagingDiv").css("display", "");
+						$(dom).find("[name=itemList]").css("display", "block");
+						$(dom).find("[name=itemListBtn]").css("display", "block");
+					}
+				});
+			}		
+			/* 페이지 등록 */
+			ext.paging.create ("#pagingDiv", data.totalCount, 10, function(num){
+				//alert("cnt : " + data.totalCount);
+				doList(num);
+			}, false);			
+		});
+	}
+	
+	/* 메인진열 > 컴포넌트 진열 이동 시 리스트 조회 */
+	function doList1(cPage, compCd) {
+		
+		json = {};
+		json.paging = cPage || 1;
+		json.COMP_CD = compCd;
+		loadAction(json, dom, "/mydata/PMSMMTDSP001_101S.act", function(data) {
+
+			/* 조회 결과 처리 */ 
+			var html = "";
+			var dataList = data.result;
+			var dataList2 = data.result2;
+			if ( dataList && dataList.length > 0 ) {
+				$.each(dataList, function(inx, value) {					
+
+					var mainGb = "";
+					if(value.MAIN_GB == "chk1"){
+						mainGb = "메인 로그인"
+					}else if(value.MAIN_GB == "chk2"){
+						mainGb = "메인 비로그인"
+					}else{
+						mainGb = "메인 로그인, 메인비로그인"
+					}
+
+					if(value.COMP_NM == "팝업"){
+						html +=
+							"<tr>"+
+							"	<td>"+ value.COMP_NM +"</td>"+
+							"	<td>"+ mainGb +"</td>"+
+							"	<td>"+ value.SEQNO +"</td>"+
+							"	<td><a href='javascript:doMove(\"" + value.SEQNO + "\")' style='text-align:center;'>"+ value.TITLE +"</a></td>"+
+							"	<td>"+ value.ITEM_DATE +"</td>"+
+							"	<td>"+ value.S_DATE +"</td>"+
+							"	<td>"+ value.ITEM_FLAG +"</td>"+
+							"	<td><input class='short' data-name='SORT_ORD" + value.SEQNO + "' title='노출순서'  placeholder='10' value='" + value.SORT_ORD + "'></td>" +
+							"</tr>";	
+					}else{
+						html +=
+							"<tr>"+
+							"	<td>"+ value.COMP_NM +"</td>"+
+							"	<td>"+ value.SEQNO +"</td>"+
+							"	<td><a href='javascript:doMove(\"" + value.SEQNO + "\")' style='text-align:center;'>"+ value.TITLE +"</a></td>"+
+							"	<td>"+ value.ITEM_DATE +"</td>"+
+							"	<td>"+ value.S_DATE +"</td>"+
+							"	<td>"+ value.ITEM_FLAG +"</td>"+
+							"	<td><input class='short' data-name='SORT_ORD" + value.SEQNO + "' title='노출순서'  placeholder='10' value='" + value.SORT_ORD + "'></td>" +
+							"</tr>";
+					}
+				});
+				$(dom).find("#listTr").empty();
+				$(dom).find("#listTr").append(html);							
+			}		
+			
+			if ( dataList2 && dataList2.length > 0 ) {
+				$.each(dataList2, function(inx, value) {					
+					var dis_yn = value.DIS_YN;
+					var dis_gb = value.DIS_GB;
+
+					if(dis_gb == 2 || dis_gb == 3 || dis_gb == 4){
+						$(dom).find("[data-name=disCntt]").css("display", "inline-block");
+					}				
+					$("input:radio[name=disYn]:input[value=" + dis_yn + "]").prop("checked", true);
+					$("input:radio[name=disGb]:input[value=" + dis_gb + "]").prop("checked", true);
+					$(dom).find("[name=compCd][value=" + compCd + "]").attr("selected", "selected");
+					
+					$(dom).find("[data-name=disCnt]").val(value.DIS_CNT);
+				});					
+			}		
+			/* 페이지 등록 */
+			ext.paging.create ("#pagingDiv", data.totalCount, 10, function(num){
+				$('#page').val(num);
+				doList1(num, compCd);
+			}, false);			
+		});
+	}
+	
+	
+	/* 메인진열 리스트 조회 */ 
+	function doList2(cPage) {
+		json = {};
+		json.paging = cPage || 1;
+		json.COMP_CD = $("select[data-name=compCd]").val();
+		loadAction(json, dom, "/mydata/PMSMMTDSP001_201S.act", function(data) {
+			/* 조회 결과 처리 */ 
+			var html = "";
+			var dataList = data.result;
+			if ( dataList && dataList.length > 0 ) {				
+				$.each(dataList, function(inx, value) {	
+					
+				var dis_yn = "";
+				if((value.DIS_YN).trim() =='Y'){
+					dis_yn = '<em class="tag3">ON</em>'
+				}else if((value.DIS_YN).trim() =='N'){
+					dis_yn = '<em class="tag4">OFF</em>'
+				}
+				
+				var dis_gb = "";
+				if((value.DIS_GB).trim() =='1'){
+					dis_gb = '<em class="tag3">일반</em>'
+				}else if((value.DIS_GB).trim() =='2'){
+					dis_gb = '<em class="tag4">랜덤</em>'
+				}
+				
+					html +=
+						"<tr>"+					
+						"	<td><a href='javascript:doMove2(\"" + value.COMP_CD + "\")' style='text-align:center;'>"+ value.COMP_NM +"</a></td>"+
+						"	<td>"+ dis_yn +"</td>"+
+						"	<td>"+ dis_gb +"</td>"+						
+						"	<td>"+ value.DIS_CNT +"</td>"+
+						"	<td><input class='short' data-name='MDIS_ORD" + value.SEQNO + "' title='노출순서'  placeholder='10' value='" + value.MDIS_ORD + "'></td>" +
+						"</tr>";
+				});
+				$(dom).find("#listTr1").empty();
+				$(dom).find("#listTr1").append(html);
+			}
+			
+			/* 페이지 등록 */
+			ext.paging.create ("#pagingDiv1", data.totalCount2, 10, function(num){
+				doList2(num);
+			}, false);
+		});
+	}	
+
+	
+	/* 컴포넌트 진열 > 아이템 등록/관리 이동 */
+	doMove = function ( compCd) {
+		json = {};
+		json.SEQNO = compCd;
+		loadView("/mydata/PMSMMTITM001_20V.view", dom, json);
+	}
+	
+	/* 메인진열 > 컴포넌트 진열 이동 */
+	doMove2 = function ( compCd) {		
+		$(dom).find("#tab1_content").hide();
+		$(dom).find("#tab2_content").show();
+		$(dom).find("[name=disYn]").prop("checked", false);
+		$(dom).find("[name=disGb]").prop("checked", false);	
+		$(dom).find("[name=disCnt]").val("");
+		$(dom).find("#listTr").empty();
+		$(dom).find("[data-name=disCntt]").css("display", "none");
+		$(dom).find("#compCd option:selected").val(compCd);
+		$(dom).find("[name=itemList]").css("display", "block");
+		$(dom).find("[name=itemListBtn]").css("display", "block");
+		$("#compCd > option:selected").removeAttr("selected");
+		$("#compCd > option[value=" + compCd + "]").attr("selected", true);
+		
+		$("#mainDsp").removeClass("active");
+		$("#compDsp").addClass("active");		
+		
+		if($(dom).find('[data-name=compCd]').val() == "MYDPOP"){
+			$(dom).find("#mainGb").css("display", "block");	
+		}else{
+			$(dom).find("#mainGb").css("display", "none");
+		}
+		
+		doList1(1, compCd)
+	}
+	
+});
+//]]>
+</script>

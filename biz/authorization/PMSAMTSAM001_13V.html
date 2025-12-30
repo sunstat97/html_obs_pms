@@ -1,0 +1,567 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 결재관리 > 서비스 승인/미승인 관리 > (Tab)미승인 내역 * 설 명
+: (Tab)미승인 내역 을 조회한다 * 작 성 자 : 서홍민 (926876) * 작 성 일 : 2019.
+02. 27 * 관련 서비스 : * PMSAMTSAM001_101S ( 미승인 내역조회 ) * * Copyright ⓒ
+SC제일은행. All Right Reserved
+********************************************************************************
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2019. 02. 27/서홍민)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<style>
+  input[readonly="readonly"] {
+    border-color: #bdbec1;
+    background: #eceff3;
+  }
+  .adm-table-list .tag5 {
+    background: #8a0808;
+  }
+</style>
+
+<div id="PMSAMTSAM001_13V">
+  <!-- #content -->
+
+  <!--
+	    <div class="adm-tab">
+	        <a href="javascript:void(0);" id="doAppHistr"><ma3:message code='PMSAMT001001'>미승인 내역</ma3:message></a>
+	        <a href="javascript:void(0);" id="doDsgHistr" class="active">디자인 미승인 내역</a>
+	        <a href="javascript:void(0);" id="doUppHistr"><ma3:message code='PMSAMT001002'>승인 내역</ma3:message></a>
+	    </div>
+		-->
+
+  <form id="htmlFrm" name="htmlFrm" method="POST">
+    <input
+      type="hidden"
+      data-name="CONTENTS"
+      name="CONTENTS"
+      id="CONTENTS"
+      value=""
+    />
+    <input
+      type="hidden"
+      data-name="PREVIEW"
+      name="PREVIEW"
+      id="PREVIEW"
+      value=""
+    />
+    <input
+      type="hidden"
+      data-name="isModify"
+      name="isModify"
+      id="isModify"
+      value=""
+    />
+    <input
+      type="hidden"
+      data-name="apprCd"
+      name="apprCd"
+      id="apprCd"
+      value=""
+    />
+    <input
+      type="hidden"
+      data-name="registId"
+      name="registId"
+      id="registId"
+      value=""
+    />
+    <input
+      type="hidden"
+      data-name="menuId"
+      name="menuId"
+      id="menuId"
+      value=""
+    />
+    <input
+      type="hidden"
+      data-name="fullMenuId"
+      name="fullMenuId"
+      id="fullMenuId"
+      value=""
+    />
+    <iframe id="htmlIframe" name="htmlIframe" width="0" height="0"></iframe>
+  </form>
+
+  <div class="adm-list-top">
+    <p class="total">
+      <ma3:message code="PMSAMT001003">검색결과</ma3:message> :
+      <ma3:message code="PMSAMT001004">총 </ma3:message
+      ><span id="totalCnt"></span>
+      <ma3:message code="PMSAMT001005">건</ma3:message>
+    </p>
+    <span class="txt"
+      ><ma3:message code="PMSAMT001006"
+        >* 제목을 클릭하시면 승인 상세 정보를 확인하실 수 있습니다.</ma3:message
+      ></span
+    >
+  </div>
+
+  <div class="adm-table-list">
+    <table>
+      <caption>
+        <ma3:message code="PMSAMT001007">서비스 미승인 내역</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 5%" />
+        <col style="width: 9%" />
+        <col style="width: auto" />
+        <col style="width: 22%" />
+        <col style="width: 8%" />
+        <col style="width: 8%" />
+        <col style="width: 8%" />
+        <col style="width: 12%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">
+            <ma3:message code="PMSAMT001008">번호</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSAMT001009">승인구분</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSAMT001012">제목</ma3:message>
+          </th>
+          <th scope="col">승인요청내용</th>
+          <th scope="col">
+            <ma3:message code="PMSAMT001015">기안자 ID</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSAMT001013">기안자</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSAMT001014">기안일</ma3:message>
+          </th>
+          <th scope="col">처리</th>
+        </tr>
+      </thead>
+      <tbody id="bodyTr"></tbody>
+    </table>
+  </div>
+
+  <!-- paging -->
+  <div class="adm-list-paging">
+    <div id="pagingDiv"></div>
+  </div>
+  <!-- //paging -->
+
+  <!--  반려사유 팝업 S -->
+  <div class="pop-content" id="modalApprove" title="반려사유 입력">
+    <div class="adm-top-search">
+      <span class="tit">디자인 반려사유</span>
+      <input
+        type="text"
+        title="디자인 반려사유"
+        value=""
+        name="EVT_TGT_STEXT"
+        name="EVT_TGT_STEXT"
+        data-name="EVT_TGT_STEXT"
+      />
+      <button
+        type="button"
+        class="adm-btn-search"
+        id="MODEL_BTN"
+        name="MODEL_BTN"
+        data-name="MODEL_BTN"
+        onClick="SEND_RETURN_SUBMIT();"
+      >
+        반려
+      </button>
+    </div>
+  </div>
+  <!--  반려사유 팝업 E -->
+
+  <div
+    class="pop-content"
+    id="modalImage"
+    title="<ma3:message code='PMSPMT004088'>이미지 미리보기</ma3:message>"
+  >
+    <div class="adm-image-preview"><img src="" id="imgViewer" /></div>
+  </div>
+
+  <!-- // #content -->
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  var bodyList = null;
+  documentReady("#PMSAMTSAM001_13V", function (dom) {
+    var json = {};
+
+    /* List 생성 */
+    bodyList = $(dom).find("#bodyTr");
+
+    /* 승인 내역 */
+    $(dom)
+      .find("#doAppHistr")
+      .click(function () {
+        json = {};
+        json.isType = "doAppHistr";
+        loadView("/authorization/PMSAMTSAM001_11V.view", dom, json);
+      });
+
+    /* 승인 내역 */
+    $(dom)
+      .find("#doUppHistr")
+      .click(function () {
+        json = {};
+        json.isType = "doUppHistr";
+        loadView("/authorization/PMSAMTSAM001_12V.view", dom, json);
+      });
+
+    /* 게시판 정보 DB조회 */
+    function doList(cPage, isType) {
+      json = {};
+      json.isType = isType;
+      json.paging = cPage || 1;
+      loadAction(
+        json,
+        dom,
+        "/authorization/PMSAMTSAM001_101S.act",
+        function (data) {
+          bodyList.empty();
+
+          var html = "";
+          var dataList = data.result;
+          var dataType = data.resuntType;
+          var CONTENTS = "";
+          var TGT_MTEXT = "";
+          var menuId = "";
+          var MAG_CHN = "";
+          var fullMenuId = "";
+
+          if (dataList && dataList.length > 0) {
+            $.each(dataList, function (i, v) {
+              menuId = v.APPR_MENU_ID.substr(0, 9);
+              fullMenuId = v.APPR_MENU_ID;
+              TGT_MTEXT = v.APPR_REQ_TXT;
+              if (menuId == "PMSBMTMSP") {
+                CONTENTS = v.PREVIEW;
+                // TGT_MTEXT = v.MSP_TGT_MTEXT
+              } else if (menuId == "PMSBMTETS" || menuId == "PMSBMTSTS") {
+                CONTENTS = v.CONTENTS;
+                // TGT_MTEXT = v.EVT_TGT_MTEXT
+              } else if (menuId == "PMSPSNMAG") {
+                CONTENTS = v.PREVIEW2;
+                // TGT_MTEXT = v.MAG_TGT_MTEXT
+                MAG_CHN = v.MAG_CHN;
+              } else if ((menuId = "PMSBMTETA")) {
+                CONTENTS = v.PREVIEW3;
+                // TGT_MTEXT = v.APPR_REQ_TXT
+              }
+
+              html +=
+                "<tr>" +
+                "	<td>" +
+                v.RCNT +
+                "</td>" +
+                "	<td>" +
+                v.APPR_STATUS_NM +
+                "</td>" +
+                /*
+						"	<td>"+v.SVC_NM+"</td>"+
+						"	<td>"+v.MENU_NM+"</td>"+
+						*/
+                "	<td>" +
+                v.APPR_TITLE +
+                "</td>" +
+                "	<td>" +
+                TGT_MTEXT +
+                "</td>" +
+                "	<td>" +
+                v.APPR_REQ_ID +
+                "</td>" +
+                "	<td>" +
+                v.APPR_REQ_NM +
+                "</td>" +
+                "	<td>" +
+                v.APPR_REQ_DT +
+                "</td>" +
+                "	<td>" +
+                "	<em class='tag4 delItem' onClick=dsgPreview('" +
+                v.APPR_CD +
+                "','" +
+                menuId +
+                "','" +
+                MAG_CHN +
+                "'); style='cursor:pointer;'>미리보기</em> " +
+                "	<em class='tag3 delItem' onClick=SEND_PROCESS('PF4014','" +
+                v.APPR_CD +
+                "','" +
+                v.APPR_REQ_ID +
+                "','" +
+                menuId +
+                "','" +
+                fullMenuId +
+                "'); style='cursor:pointer;'>승인</em> " +
+                "	<em class='tag1 delItem' onClick=SEND_RETURN_OPEN('PF4004','" +
+                v.APPR_CD +
+                "','" +
+                v.APPR_REQ_ID +
+                "','" +
+                menuId +
+                "','" +
+                fullMenuId +
+                "'); style='cursor:pointer;'>반려</em> " +
+                "	</td>" +
+                "	<td style='display:none;'>" +
+                v.APPR_REQ_DT +
+                "<textarea name='CONTENTS" +
+                v.APPR_CD +
+                "' id='CONTENTS" +
+                v.APPR_CD +
+                "'>" +
+                CONTENTS.replace(/</g, "&lt;") +
+                "</textarea></td>" +
+                "</tr>";
+            });
+
+            bodyList.empty().append(html);
+          } else {
+            bodyList
+              .empty()
+              .append(
+                "<tr><td colspan='8'><ma3:message code='PMSAMT001016'>데이터가 없습니다.</ma3:message></td></tr>"
+              );
+          }
+
+          ext.paging.create(
+            "#pagingDiv",
+            data.totalCount,
+            10,
+            function (num) {
+              doList(num, isType);
+            },
+            false
+          );
+
+          $(dom).find("#totalCnt").text(data.totalCount);
+        }
+      );
+    }
+
+    /* 기안자 정보 조회 */
+    doModify = function (apprCd, apprDate, apprReqId, apprMenuId) {
+      json = {};
+      json.apprCd = apprCd;
+      json.apprDate = apprDate;
+      json.apprReqId = apprReqId;
+      json.apprMenuId = apprMenuId;
+
+      loadView("/authorization/PMSAMTSAM001_20V.view", dom, json);
+    };
+
+    SEND_PROCESS = function (isModify, apprCd, registId, menuId, fullMenuId) {
+      var inputParam = {};
+
+      //화면ID
+      if (menuId == "PMSBMTMSP") {
+        inputParam.apprMenuId = "PMSBMTMSP001_20V";
+        inputParam.EVT_TGT_STEXT = $(document)
+          .find("[data-name=MSP_TGT_STEXT]")
+          .val();
+        inputParam.pkgId = apprCd;
+      } else if (menuId == "PMSBMTETS") {
+        inputParam.apprMenuId = fullMenuId;
+        inputParam.EVT_TGT_STEXT = $(document)
+          .find("[data-name=EVT_TGT_STEXT]")
+          .val();
+        inputParam.seqno = apprCd;
+      } else if (menuId == "PMSBMTSTS") {
+        inputParam.apprMenuId = "PMSBMTSTS001_20V";
+        inputParam.EVT_TGT_STEXT = $(document)
+          .find("[data-name=EVT_TGT_STEXT]")
+          .val();
+        inputParam.seqno = apprCd;
+      } else if (menuId == "PMSPSNMAG") {
+        inputParam.apprMenuId = "PMSPSNMAG001_20V";
+        inputParam.MAG_TGT_STEXT = $(document)
+          .find("[data-name=MAG_TGT_STEXT]")
+          .val();
+        inputParam.SEQNO = apprCd;
+      } else if (menuId == "PMSBMTETA") {
+        inputParam.apprMenuId = "PMSBMTETA001_20V";
+        inputParam.EVT_TGT_STEXT = $(document)
+          .find("[data-name=EVT_TGT_STEXT]")
+          .val();
+        inputParam.seqno = apprCd;
+      }
+      inputParam.isModify = isModify;
+      inputParam.apprStatus = isModify;
+      inputParam.registId = registId;
+
+      msgStat = isModify;
+      msgText = "반려";
+
+      if (isModify == "PF4014") msgText = "승인";
+
+      if (confirm(msgText + " 처리 하시겠습니까?")) {
+        if (menuId == "PMSBMTMSP") {
+          loadAction(
+            inputParam,
+            dom,
+            "/board/PMSBMTMSP001_206S.act",
+            success_etsData
+          );
+        } else if (menuId == "PMSBMTETS" || menuId == "PMSBMTSTS") {
+          loadAction(
+            inputParam,
+            dom,
+            "/board/PMSBMTETS001_206S.act",
+            success_etsData
+          );
+        } else if (menuId == "PMSPSNMAG") {
+          loadAction(
+            inputParam,
+            dom,
+            "/personal/PMSPSNMAG001_206S.act",
+            success_etsData
+          );
+        } else if (menuId == "PMSBMTETA") {
+          loadAction(
+            inputParam,
+            dom,
+            "/board/PMSBMTETA001_211S.act",
+            success_etsData
+          );
+        }
+      }
+    };
+
+    SEND_RETURN_OPEN = function (
+      isModify,
+      apprCd,
+      registId,
+      menuId,
+      fullMenuId
+    ) {
+      $(document).find("[data-name=isModify]").val(isModify);
+      $(document).find("[data-name=apprCd]").val(apprCd);
+      $(document).find("[data-name=registId]").val(registId);
+      $(document).find("[data-name=menuId]").val(menuId);
+      $(document).find("[data-name=fullMenuId]").val(fullMenuId);
+
+      $("#modalApprove").dialog("open");
+    };
+
+    SEND_RETURN_SUBMIT = function () {
+      if ($(document).find("[data-name=EVT_TGT_STEXT]").val() == "") {
+        alert("디자인 반려사유를 입력해주세요.");
+        $(document).find("[data-name=EVT_TGT_STEXT]").focus();
+        return;
+      } else {
+        SEND_PROCESS(
+          $(document).find("[data-name=isModify]").val(),
+          $(document).find("[data-name=apprCd]").val(),
+          $(document).find("[data-name=registId]").val(),
+          $(document).find("[data-name=menuId]").val(),
+          $(document).find("[data-name=fullMenuId]").val()
+        );
+        return;
+      }
+    };
+
+    /* 등록/변경 성공시 */
+    function success_etsData(data) {
+      var jsonData = {};
+      if (msgStat == "PF4014") {
+        alert(
+          "<ma3:message code='PMSBMT000015'>승인완료되었습니다.</ma3:message>"
+        );
+      } else if (msgStat == "PF4004") {
+        $("#modalApprove").dialog("close");
+        alert("<ma3:message code='PMSBMT000016'>반려되었습니다.</ma3:message>");
+      }
+
+      doList(1, "doDsgHistr");
+    }
+
+    /* 최초 조회 */
+    doList(1, "doDsgHistr");
+
+    $("#modalApprove").dialog({
+      autoOpen: false,
+      modal: true,
+      resizable: false,
+      height: 220,
+      width: 600,
+      buttons: {
+        /* '삭제': function(){
+				$(this).dialog('close');
+			}, */
+        close: function () {
+          $(this).dialog("close");
+        },
+      },
+      open: function () {
+        $("html").css({ "overflow-y": "hidden" });
+      },
+      close: function () {
+        $("html").css({ "overflow-y": "auto" });
+
+        $(document).find("[data-name=isModify]").val("");
+        $(document).find("[data-name=apprCd]").val("");
+        $(document).find("[data-name=registId]").val("");
+      },
+    });
+
+    /* 이미지 미리보기 모달4 */
+    $("#modalImage").dialog({
+      autoOpen: false,
+      modal: true,
+      resizable: false,
+      height: 550,
+      width: 800,
+      buttons: {
+        /* '삭제': function(){
+                    $(this).dialog('close');
+                }, */
+        닫기: function () {
+          $(this).dialog("close");
+        },
+      },
+      open: function () {
+        $("html").css({ "overflow-y": "hidden" });
+      },
+      close: function () {
+        $("html").css({ "overflow-y": "auto" });
+      },
+    });
+  });
+
+  function dsgPreview(apprCd, menuId, MAG_CHN) {
+    if (menuId == "PMSBMTMSP") {
+      $("#PREVIEW").val($("#CONTENTS" + apprCd).val());
+      window.open("/preview2.html", "_blank", "width=500, height=900");
+    } else if (menuId == "PMSBMTETS" || menuId == "PMSBMTSTS") {
+      //이벤트
+      $("#CONTENTS").val($("#CONTENTS" + apprCd).val());
+      window.open("/preview.html", "_blank", "width=500, height=900");
+    } else if (menuId == "PMSPSNMAG") {
+      $("#PREVIEW").val($("#CONTENTS" + apprCd).val());
+      if (MAG_CHN == "SFC001") {
+        window.open("/popup_SFC001.html", "_blank", "width=500, height=900");
+      } else if (MAG_CHN == "SFC002") {
+        window.open("/popup_SFC002.html", "_blank", "width=500, height=900");
+      } else if (MAG_CHN == "SFC003") {
+        window.open("/popup_SFC003.html", "_blank", "width=500, height=900");
+      }
+    }
+    //커스텀 완료
+    else if (menuId == "PMSBMTETA") {
+      var url = $("#CONTENTS" + apprCd).val();
+      $("#modalImage")
+        .find("#imgViewer")
+        .attr("src", SERVER_URL + url);
+      $("#modalImage").dialog("open");
+    }
+  }
+  //]]>
+</script>

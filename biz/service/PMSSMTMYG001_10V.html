@@ -1,0 +1,339 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 서비스관리 > 마이데이터 기관 관리 * 설 명 : 마이데이터 기관
+관리 리스트 화면 * 작 성 자 : 김승우 * 작 성 일 : 2021.12.10 * 관련 서비스 :
+PMSSMTMYG001_101S (리스트 화면 진입) PMSSMTMYG001_101S (데이터 조회) * Copyright
+ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* [변경내용요약] (1.0/20xx.xx.xx/홍길동)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSMTMYG001_10V">
+  <c:set var="L_SESSION" value="${ L_SESSION.LOGIN_DATA}" />
+  <!-- #content start-->
+  <div class="adm-top-search">
+    <span class="tit">기관 검색</span>
+    <select
+      style="width: 150px"
+      name="ORG_MK_CD"
+      id="ORG_MK_CD"
+      data-name="ORG_MK_CD"
+      title="업권"
+    >
+      <option value="">업권</option>
+      <option value="bank">은행</option>
+      <option value="card">카드</option>
+      <option value="invest">증권</option>
+      <option value="insu">보험</option>
+      <option value="efin">전금</option>
+      <option value="capital">할부금융</option>
+      <option value="telecom">통신</option>
+    </select>
+    <input
+      style="width: 350px"
+      type="text"
+      name="schKword"
+      data-name="schKword"
+      placeholder="기관명을 입력해 주세요."
+    />
+    <select
+      style="width: 150px"
+      name="ORG_FLAG"
+      id="ORG_FLAG"
+      data-name="ORG_FLAG"
+      title="게시여부"
+    >
+      <option value="">게시여부</option>
+      <option value="Y">게시</option>
+      <option value="N">비게시</option>
+    </select>
+    <select
+      style="width: 150px"
+      name="OPEN_BNK_FLAG"
+      id="OPEN_BNK_FLAG"
+      data-name="OPEN_BNK_FLAG"
+      title="오픈뱅킹"
+    >
+      <option value="">오픈뱅킹</option>
+      <option value="Y">사용</option>
+      <option value="N">미사용</option>
+    </select>
+    <button type="button" id="btnSearch" class="adm-btn-search">검색</button>
+  </div>
+  <div class="adm-list-top">
+    <p class="total right-total">
+      검색결과 : 총 <span id="totalCnt">${ACTION_DATA.TOTAL_COUNT}</span>건
+    </p>
+  </div>
+  <div class="adm-table-list">
+    <table>
+      <colgroup>
+        <col style="width: 5%" />
+        <col style="width: 5%" />
+        <col style="width: 8%" />
+        <col style="width: 10%" />
+        <col style="width: auto" />
+        <col style="width: 8%" />
+        <col style="width: 10%" />
+        <col style="width: 5%" />
+        <col style="width: 5%" />
+        <col style="width: 5%" />
+        <col style="width: 6%" />
+        <col style="width: 6%" />
+        <col style="width: 8%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">선택</th>
+          <th scope="col">구분코드</th>
+          <th scope="col">기관코드</th>
+          <th scope="col">기관명</th>
+          <th scope="col">CI경로</th>
+          <th scope="col">오픈뱅킹 가능여부</th>
+          <th scope="col">오픈뱅킹 기관코드</th>
+          <th scope="col">게시 여부</th>
+          <th scope="col">인증방식</th>
+          <th scope="col">게시 순서</th>
+          <th scope="col">등록일</th>
+          <th scope="col">변경일</th>
+          <th scope="col">수정</th>
+        </tr>
+      </thead>
+      <tbody id="boardList">
+        <tr>
+          <td data-name="chkbox">
+            <span class="form-checkbox alone">
+              <input type="checkbox" id="checkBox"
+            /></span>
+          </td>
+          <td data-name="ORG_MK_CD"></td>
+          <td data-name="ORG_CD"></td>
+          <td data-name="ORG_NAME"></td>
+          <td data-name="ORG_IMG"></td>
+          <td data-name="OPEN_BNK_FLAG"></td>
+          <td data-name="OPEN_BNK_CD"></td>
+          <td data-name="ORG_FLAG"></td>
+          <td data-name="ORG_CERT_FLAG"></td>
+          <td data-name="ORG_ORDER"></td>
+          <td data-name="REGIST_TM"></td>
+          <td data-name="UPD_TM"></td>
+          <td>
+            <button type="button" class="adm-btn-write" data-name="MODIFY">
+              <ma3:message code="PMSSMT071029">수정</ma3:message>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="adm-list-paging">
+    <div id="pagingDiv"></div>
+    <div class="btn" data-name="BTN_ADD_OPEN">
+      <a href="javascript:void(0);" id="admBtnCancel" class="adm-btn-cancel"
+        >삭제</a
+      >
+      <a href="javascript:void(0);" id="admBtnWrite" class="adm-btn-write"
+        >등록</a
+      >
+    </div>
+  </div>
+  <!-- // #content end-->
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  var codeListTr = null;
+  documentReady("#PMSSMTMYG001_10V", function (dom) {
+    var json = {};
+    /* 검색유무 */
+    var isSearch = true;
+    var paging = "1";
+    var pageSize = "10"; /* 페이지 사이즈 */
+    var orgMkCd = "";
+    var orgFlag = "";
+    var openBnkFlag = "";
+    var schKword = "";
+    /* Table List 생성 */
+    codeListTr = $(dom).find("#boardList").lister();
+    codeListTr.ready().effect("fold", 10);
+
+    setPage();
+
+    /* 페이지 생성 */
+    function setPage() {
+      paging = "${ACTION_DATA.paging}";
+      pageSize = "${ACTION_DATA.pageSize}";
+      orgMkCd = "${ACTION_DATA.ORG_MK_CD}";
+      orgFlag = "${ACTION_DATA.ORG_FLAG}";
+      openBnkFlag = "${ACTION_DATA.OPEN_BNK_FLAG}";
+      schKword = "${ACTION_DATA.schKword}";
+
+      /* 리스트 화면으로 이동 */
+      $(dom).find("[data-name='ORG_MK_CD']").val(orgMkCd);
+      $(dom).find("[data-name='ORG_FLAG']").val(orgFlag);
+      $(dom).find("[data-name='OPEN_BNK_FLAG']").val(openBnkFlag);
+      $(dom).find("[data-name='schKword']").val(schKword);
+
+      qryBoardList(paging);
+    }
+
+    /* 게시판 정보 DB조회 */
+    function qryBoardList(cPage) {
+      if (isSearch == true) {
+        orgMkCd = $(dom).find("[data-name='ORG_MK_CD']").val();
+        orgFlag = $(dom).find("[data-name='ORG_FLAG']").val();
+        orgCertFlag = $(dom).find("[data-name='ORG_CERT_FLAG']").val();
+        openBnkFlag = $(dom).find("[data-name='OPEN_BNK_FLAG']").val();
+        schKword = $(dom).find("[data-name='schKword']").val();
+        json = {};
+        json.orgMkCd = orgMkCd;
+        json.orgFlag = orgFlag;
+        json.openBnkFlag = openBnkFlag;
+        json.schKword = schKword;
+
+        isSearch = false;
+      }
+      json.paging = cPage || 1;
+      var infoURL = "";
+
+      loadAction(json, dom, "/service/PMSSMTMYG001_101S.act", function (data) {
+        codeListTr.empty();
+        var dataList = data.CODE_LIST;
+        var orgCertFlag = "";
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (inx, value) {
+            // lister에 추가
+            codeListTr.add(value, function (row, item) {
+              $(row).jsonToInput(item, "");
+              $(row).find("input[type=checkbox]").val(item.ORG_CD);
+              $(row).find("input[type=checkbox]").attr("id", item.ORG_CD);
+              $(row)
+                .find("input[type=checkbox]")
+                .on("click", function () {
+                  isCheck = true;
+                  return;
+                });
+
+              $(row)
+                .find("[data-name=ORG_IMG]")
+                .text(item.ORG_IMG + item.ORG_IMG_NAME);
+
+              if (item.ORG_CERT_FLAG == "Y") {
+                orgCertFlag = "통합+개별";
+              } else if (item.ORG_CERT_FLAG == "N") {
+                orgCertFlag = "통합";
+              } else {
+                orgCertFlag = "";
+              }
+
+              $(row).find("[data-name=ORG_CERT_FLAG]").text(orgCertFlag);
+
+              $(row)
+                .find("[data-name=MODIFY]")
+                .bind("click", function () {
+                  var param = {
+                    nowOrgCd: item.ORG_CD,
+                    paging: paging,
+                    orgMkCd: orgMkCd,
+                    openBnkFlag: openBnkFlag,
+                    orgFlag: orgFlag,
+                    schKword: schKword,
+                  };
+                  json.seq = item.SEQ;
+                  infoURL = "/service/PMSSMTMYG001_30V.view";
+                  loadView(infoURL, dom, param);
+                });
+            });
+          });
+        } else {
+          // "<tr>"
+          // "<td colspan="4">검색 조건에 맞는 결과가 없습니다.</td>"
+          // "</tr>"
+        }
+        /* 목록, 취소 페이징 처리 */
+        ext.paging.nowPageNo = paging || 1;
+        /* 페이지 등록 */
+        ext.paging.create(
+          "#pagingDiv",
+          data.TOTAL_COUNT,
+          pageSize,
+          function (num) {
+            qryBoardList(num);
+            paging = num;
+          },
+          false
+        );
+        $(dom).find("#totalCnt").text(data.TOTAL_COUNT);
+      });
+    }
+
+    /* 검색 */
+    $(dom)
+      .find("#btnSearch")
+      .bind("click", function () {
+        isSearch = true;
+        ext.paging.nowPageNo = 1;
+        qryBoardList(1);
+        return;
+      });
+
+    /* 삭제 */
+    $(dom)
+      .find("#admBtnCancel")
+      .click(function () {
+        json = {};
+        var checkbox = $(dom).find("input[type=checkBox]");
+        var dataBd = "";
+        $.each(checkbox, function () {
+          if (this.checked) {
+            if (dataBd != "") dataBd += ",";
+            dataBd += $(this).val().split(":")[0];
+          }
+        });
+        if (dataBd == "") {
+          alert("삭제할 기관을 선택해 주세요.");
+          checkbox.eq(0).focus();
+          return false;
+        }
+        if (
+          confirm(
+            "<ma3:message code='PMSSMT071025'>삭제하시겠습니까?</ma3:message>"
+          )
+        ) {
+          json.dataBd = dataBd;
+          loadAction(
+            json,
+            dom,
+            "/service/PMSSMTMYG001_102S.act",
+            function (data) {
+              alert(
+                "<ma3:message code='PMSSMT071026'>삭제 되었습니다.</ma3:message>"
+              );
+              json = {};
+              loadView("/service/PMSSMTMYG001_10V.view", dom, json);
+            }
+          );
+        }
+      });
+
+    // 등록 페이지
+    $(dom)
+      .find(".adm-btn-write")
+      .on("click", function () {
+        var param = {
+          paging: paging,
+          orgMkCd: orgMkCd,
+          openBnkFlag: openBnkFlag,
+          orgFlag: orgFlag,
+          schKword: schKword,
+        };
+        loadView("/service/PMSSMTMYG001_20V.view", dom, param);
+      });
+  });
+  //]]>
+</script>

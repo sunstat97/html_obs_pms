@@ -1,0 +1,215 @@
+<link
+  rel="stylesheet"
+  href="../../resource/css/admin.css"
+/><!-- 퍼블리셔 확인용(기존 include 파일 사용하시면 css 적용됩니다.) -->
+
+<div id="PMSREDITG011_10V">
+  <form onSubmit="return false;">
+    <div class="adm-table-write">
+      <table>
+        <caption>
+          <ma3:message code="PMSBMT003001">아이템 그룹</ma3:message>
+          <ma3:message code="PMSBMT003030">등록</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 85%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">아이템 그룹 ID</th>
+            <td><strong>01010110</strong></td>
+          </tr>
+          <tr>
+            <th scope="row">아이템 그룹 속성</th>
+            <td>
+              <select data-name="" id="" name="" title="아이템 그룹 속성">
+                <option value="">전체</option>
+                <option value="">Banner</option>
+                <option value="">Product</option>
+                <option value="">Etc.</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">설명</th>
+            <td>
+              <input
+                type="text"
+                class="tit"
+                data-name=""
+                title="설명"
+                value="배너 아이템 그룹"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">사용 여부</th>
+            <td>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio1"
+                  id="radio1_1"
+                  data-name=""
+                  checked="true"
+                  value=""
+                />
+                <label for="radio1_1"
+                  ><ma3:message code="">사용</ma3:message></label
+                >
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio1"
+                  id="radio1_2"
+                  data-name=""
+                  value=""
+                />
+                <label for="radio1_2"
+                  ><ma3:message code="">사용안함</ma3:message></label
+                >
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">등록일시</th>
+            <td>2025.10.25 13:25</td>
+          </tr>
+          <tr>
+            <th scope="row">추천 쿼리<br />(조회만 가능)</th>
+            <td>
+              <textarea
+                style="width: 70%; height: 350px"
+                title="추천 쿼리"
+                data-name=""
+              >
+SAMPLE 1 ) 아이템 공통테이블에 등록된 상품의 KEY 를 내려주는 아이템 그룹
+SELECT PRDCT_CD AS ID,
+           PRDCT_NM AS TITLE,
+           PRDCT_CD AS ITEM
+FROM MA30_FNANCL_PRDCT_CMMN
+;
+ 
+Sample 2 ) 이벤트 테이블에 등록된 이벤트 컨텐츠와 이미지 정보를 내려주는 아이템 그룹
+SELECT EVNT_ID AS ID,
+           TTL AS TITLE,
+           CNTNT AS ITEM1,
+           BNNR_IMG_NM AS ITEM2,
+           LIST_BANN_IMG_NM AS ITEM_NAME
+;
+ 
+SAMPLE 3 ) 이벤트 배너에 등록된 배너를 내려주는 아이텝 그룹
+SELECT SEQNO AS ID,
+           TITLE AS TITLE,
+           CONTENTS AS ITEM
+FROM MA30_BBS_MYDATA_ITEM
+WHERE 1=1
+AND SYSDATE BETEEN S_DATE AND E_DATE
+</textarea
+              >
+              <p class="info" style="height: auto">
+                * Select절의 컴럼 alias를 다음과 같이 지정해 주세요(대문자로만
+                지정)<br />&nbsp;&nbsp;아이템id : ID / 아이템명 : TITLE / 콘텐츠
+                : ITEM1, 콘텐츠2 : ITEM2, 콘텐츠3 : ITEM3…
+              </p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="adm-list-paging" data-name="">
+      <div class="f-left">
+        <a
+          href="#none;"
+          class="adm-btn-del"
+          id="btnDel"
+          onclick="deleteBulltn()"
+          >삭제</a
+        >
+      </div>
+      <div class="btn">
+        <a href="#none;" class="adm-btn-save" data-name="">저장</a>
+        <a href="#none;" class="adm-btn-list" data-name="">목록</a>
+      </div>
+    </div>
+
+    <h2 class="adm-tit">등록 내역</h2>
+    <div class="adm-table-list">
+      <table>
+        <caption>
+          등록 내역
+        </caption>
+        <colgroup>
+          <col style="width: 13%" />
+          <col style="width: 29%" />
+          <col style="width: 29%" />
+          <col style="width: 29%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">No</th>
+            <th scope="col">이전 등록일시</th>
+            <th scope="col">등록자</th>
+            <th scope="col">쿼리</th>
+          </tr>
+        </thead>
+        <tbody id="boardList">
+          <tr>
+            <td data-name="">4</td>
+            <td data-name="">2025.11.25 10:25</td>
+            <td data-name=""><strong>814545</strong></td>
+            <td data-name="">
+              <a href="#" class="tag2">보기</a>
+            </td>
+          </tr>
+          <tr>
+            <td data-name="">3</td>
+            <td data-name="">2025.10.25 10:25</td>
+            <td data-name=""><strong>814544</strong></td>
+            <td data-name="">
+              <a href="#" class="tag2">보기</a>
+            </td>
+          </tr>
+          <tr>
+            <td data-name="">2</td>
+            <td data-name="">2025.09.25 10:25</td>
+            <td data-name=""><strong>814543</strong></td>
+            <td data-name="">
+              <a href="#" class="tag2">보기</a>
+            </td>
+          </tr>
+          <tr>
+            <td data-name="">1</td>
+            <td data-name="">2025.08.25 10:25</td>
+            <td data-name=""><strong>814542</strong></td>
+            <td data-name="">
+              <a href="#" class="tag2">보기</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="adm-list-paging">
+      <!-- <div id="pagingDiv"></div> -->
+      <!-- <div id="pagingDiv"></div> 만 넣으려니 아무것도 없는 것처럼 보여서 페이지네이션 css만으로 상상해서 넣은 것입니다. 
+       기존소스 활용하시면 됩니다. 수정하지 마세요~// -->
+      <button type="button" aria-label="이전 페이지">이전</button>
+      <strong>1</strong>
+      <a href="#">2</a>
+      <a href="#">3</a>
+      <a href="#">4</a>
+      <a href="#">5</a>
+      <a href="#">6</a>
+      <a href="#">7</a>
+      <a href="#">8</a>
+      <a href="#">9</a>
+      <a href="#">10</a>
+      <button type="button" class="next" aria-label="다음 페이지">다음</button>
+      <!-- //<div id="pagingDiv"></div> 만 넣으려니 아무것도 없는 것처럼 보여서 페이지네이션 css만으로 상상해서 넣은 것입니다. 
+       기존소스 활용하시면 됩니다. 수정하지 마세요~ -->
+    </div>
+  </form>
+</div>

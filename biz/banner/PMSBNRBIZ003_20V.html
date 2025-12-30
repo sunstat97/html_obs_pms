@@ -1,0 +1,464 @@
+<!--
+********************************************************************************
+* 업   무   명 : HOME > 배너관리 > 퍼스널뱅킹 관리 > 메인 얼랏바 관리(국문)
+* 설		명 : 상세 및 등록
+* 작   성   자 : 허자영 (950403)
+* 작   성   일 : 2023. 03. 13
+* 관련 서비스  : 
+*
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2023. 02. 21/허자영)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<!-- <%@include file="/product/smartEditor/SmartEditor2.jsp"%> -->
+<div id='PMSBNRBIZ003_20V'>
+	<div class="adm-table-write">
+		<form id="bulltnForm" method="post">
+			<input type="hidden" id="NEW_START_DT"	value=""/>	<!-- NEN아이콘 시작일시 -->
+			<input type="hidden" id="NEW_END_DT"	value=""/>	<!-- NEN아이콘 종료일시 -->
+			<input type="hidden" id="CTGRY_ID"		value="0"/>	<!-- 카테고리ID -->
+			<input type="hidden" id="BULLTN_DTL"	value=""/>	<!-- 게시물 내용 -->
+			
+			<table>
+				<colgroup>
+					<col style="width:20%;"/>
+					<col style="width:*;"/>
+				</colgroup>
+				<tbody>
+					<tr style="height:50px">
+						<th scope="row" style="text-align:left">제목</th>
+						<td style="text-align:left">
+							<input type="text" id="BULLTN_SBJCT" style="width:500px" value="${ACTION_DATA.BULLTN_SBJCT}" maxlength="100"/>
+						</td>
+					</tr>
+					<tr style="height:50px">
+						<th style="text-align:left">작성일</th>
+						<td id="tdRegiDate" style="text-align:left">
+							<c:if test="${ACTION_DATA.BULLTN_ID ne ''}">
+								<input type="text" id="REGIST_DT" size="10" maxlength="10" value="${ACTION_DATA.REGIST_DT}"/>
+							</c:if>
+						</td>
+					</tr>
+					<c:if test="${fn:length(ACTION_DATA.CATE_LIST) > 0}">
+						<tr id="trCTGRY" style="height:50px;">
+							<th style="text-align:left">분류</th>
+							<td style="text-align:left">
+								<select id="ctgry" name="ctgry" onchange="getSubCateList();">
+									<option value="">선택</option>
+									<c:forEach items="${ACTION_DATA.CATE_LIST}" var="cateList">
+										<option value="${cateList.CTGRY_ID}">${cateList.CTGRY_NM}</option>
+									</c:forEach>
+								</select>
+								<select id="subctgry" name="subctgry">
+									<option value="">선택</option>
+								</select>
+							</td>
+						</tr>
+					</c:if>
+					<tr id="trBULLTN_PRD_IND" style="height:50px">
+						<th style="text-align:left">게시여부</th>
+						<td style="text-align:left">
+							<span class="form-radio">
+								<input type="radio" name="ADDTNL_CLMN_03" id="ADDTNL_CLMN_03_Y" value="Y" <c:if test="${ACTION_DATA.OPEN_IND eq 'Y'}">checked</c:if>/>
+								<label for="ADDTNL_CLMN_03_Y">게시</label>
+							</span>
+							<span class="form-radio">
+								<input type="radio" name="ADDTNL_CLMN_03" id="ADDTNL_CLMN_03_N" value="N" <c:if test="${ACTION_DATA.OPEN_IND eq 'N'}">checked</c:if>/>
+								<label for="ADDTNL_CLMN_03_N">비게시</label>
+							</span>
+						</td>
+					</tr>
+					<tr id="trBULLTN_PRD_DAY" style="height:50px">
+						<th scope="row" style="text-align:left">게시기간</th>
+						<td style="text-align:left">
+							<input type="date" id="BULLTN_DAY_START" name="BULLTN_DAY_START" size="10" maxlength="10" value="${ACTION_DATA.BULLTN_DAY_START}"/> ~ <input type="date" id="BULLTN_DAY_END" name="BULLTN_DAY_END" value="${ACTION_DATA.BULLTN_DAY_END}" size="10" maxlength="10"/>
+						</td>
+					</tr>
+					<tr id="trOFFCL_ANNUNCMNT_IND" style="height:50px">
+						<th style="text-align:left">고정게시여부</th>
+						<td style="text-align:left">
+							<span class="form-radio">
+								<input type="radio" name="OFFCL_ANNUNCMNT_IND" id="OFFCL_ANNUNCMNT_IND_Y" value="Y" <c:if test="${ACTION_DATA.OFFCL_ANNUNCMNT_IND eq 'Y'}">checked</c:if>/>
+								<label for="OFFCL_ANNUNCMNT_IND_Y">고정게시</label>
+							</span>
+							<span class="form-radio">
+								<input type="radio" name="OFFCL_ANNUNCMNT_IND" id="OFFCL_ANNUNCMNT_IND_N" value="N" <c:if test="${ACTION_DATA.OFFCL_ANNUNCMNT_IND eq 'N'}">checked</c:if>/>
+								<label for="OFFCL_ANNUNCMNT_IND_N">일반게시</label>
+							</span>
+						</td>
+					</tr>
+					<tr id="trNEW_DNMNTD_IND" style="height:50px">
+						<th style="text-align:left">New아이콘표시</th>
+						<td style="text-align:left">
+							<span class="form-radio">
+								<input type="radio" name="NEW_DNMNTD_IND" id="NEW_DNMNTD_IND_Y" value="Y" <c:if test="${ACTION_DATA.NEW_DNMNTD_IND eq 'Y'}">checked</c:if>/>
+								<label for="NEW_DNMNTD_IND_Y">표시</label>
+							</span>
+							<span class="form-radio">
+								<input type="radio" name="NEW_DNMNTD_IND" id="NEW_DNMNTD_IND_N" value="N" <c:if test="${ACTION_DATA.NEW_DNMNTD_IND eq 'N'}">checked</c:if>/>
+								<label for="NEW_DNMNTD_IND_N">표시안함</label>
+							</span>
+							표시기간
+							<select id="newTerm" name="newTerm">
+								<option value="">선택</option>
+								<option value="7">7</option>
+								<option value="6">6</option>
+								<option value="5">5</option>
+								<option value="4">4</option>
+								<option value="3">3</option>
+								<option value="2">2</option>
+								<option value="1" selected>1</option>
+							</select>
+							일간
+						</td>
+					</tr>
+					<tr style="height:50px;">
+						<td colspan="2">
+							<textarea id="txtContent" rows="10" cols="100" style="width:766px; height:412px; display:none;"></textarea>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</form>
+	</div>
+	
+	<div class="adm-list-paging">
+		<div class="f-left">
+			<a href="#none;" class="adm-btn-del" id="btnDel" onclick="deleteBulltn()">삭제</a>
+		</div>
+		<div class="btn">
+			<a href="#none;" class="adm-btn-write" id="btnAdd" onclick="saveBulltn()">등록</a>
+			<a href="#none;" class="adm-btn-cancle" onclick="getList()">취소</a>
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSBNRBIZ003_20V", function(dom){
+	var loginID		= "${L_SESSION.LOGIN_DATA.USER_ID}";			// loginID
+	var remoteIP	= "${ACTION_DATA.remoteIP}";					// client IP
+	var GUBN		= "${ACTION_DATA.GUBN}";						// 서비스 구분값 (I:등록, U:수정)
+	var boardId		= "${ACTION_DATA.boardId}";						// 게시판ID
+	var boardType	= "${ACTION_DATA.boardData.BULLTNBRD_TYPE_CD}";	// 게시판Type
+	var BULLTN_ID	= "${ACTION_DATA.BULLTN_ID}";					// 게시글ID
+	var cateId		= '';
+	var serviceParam = {};
+	
+	// 화면 init
+	init();
+	
+	// 화면초기화 함수
+	function init(){
+		// 등록일 때
+		if(GUBN == 'I'){
+			cateId = '';
+			$('#tdRegiDate').html(JUtilFormat.toDate(JUtilDate.getToday(),'-'));
+			$('#btnDel').hide();
+			makeEditor('txtContent');
+		
+		// 수정일 때
+		}else if(GUBN == 'U'){
+			// 카테고리 1차 분류 세팅
+			cateId = "${ACTION_DATA.CTGRY_ID}";
+			if(cateId != null && cateId != "0" && boardId != 'B10086'){
+				$("#trCTGRY").show();
+				var prntCtgryId = "${ACTION_DATA.PRNT_CTGRY_ID}";
+				if(prntCtgryId != "0"){
+					$('#ctgry').val(prntCtgryId);
+					getSubCateList();
+				}else{
+					$('#ctgry').val(cateId);
+				}
+			}
+			
+			// NEW 아이콘 표시 기간 세팅
+			var newStartDT	= "${ACTION_DATA.NEW_START_DT}";
+			var newEndDT	= "${ACTION_DATA.NEW_END_DT}";
+			if(newStartDT != null && newStartDT != ""){
+				var diff = JUtilDate.getDaysBetween(newStartDT.replace(/-/g, ''), newEndDT.replace(/-/g, ''));
+				$('#newTerm').find('option').each(function(){
+					if($(this).val() == diff){
+						$(this).attr('selected', true);
+					}
+				});
+			}
+			
+			// 게시물 내용 세팅
+			var BULLTN_DTL = '${ACTION_DATA.BULLTN_DTL}';
+			makeEditor('txtContent', BULLTN_DTL);
+			
+			$('#btnDel').show();
+			$("#btnAdd").html('수정');
+			$("#btnAdd").attr('onclick', 'updateBulltn();');
+		}
+		
+		setBulltnItem();
+	}
+	
+	// 게시글 등록폼 노출항목 설정
+	function setBulltnItem(){
+		// 게시기간 유무
+		var bulltnPrdInd = "${ACTION_DATA.boardData.BULLTN_PRD_IND}";
+		if(bulltnPrdInd == "N"){
+			$("#trBULLTN_PRD_DAY").hide();
+		}
+		// NEW표시 유무
+		var newDnmntdInd = "${ACTION_DATA.boardData.NEW_DNMNTD_IND}";
+		if(newDnmntdInd == "N"){
+			$("#trNEW_DNMNTD_IND").hide();
+		}
+		// 고정게시 유무
+		var fxdBulltnInd = "${ACTION_DATA.boardData.FXD_BULLTN_IND}";
+		if(fxdBulltnInd == "N"){
+			$("#trOFFCL_ANNUNCMNT_IND").hide();
+		}
+	}
+	
+	// 유효성체크 및 값세팅 함수
+	chkValid = function(){
+		if($('#BULLTN_SBJCT').val().search(/\S/) < 0){
+			alert("제목을 입력하세요");
+			$('#BULLTN_SBJCT').focus();
+			return false;
+		}
+		
+		if($('#REGIST_DT').length > 0){
+			var reg = new RegExp(/[0-9]{4}-[0-9]{2}-[0-9]{2}/);
+			if($('#REGIST_DT').val().search(/\S/) < 0){
+				alert("작성일을 입력해 주세요");
+				$('#REGIST_DT').focus();
+				return false;
+			}
+			if(!reg.test($('#REGIST_DT').val())){
+				alert("날짜형식이 올바르지 않습니다.");
+				$('#REGIST_DT').focus();
+				return false;
+			}
+		}
+		
+		if($('#ctgry').length > 0 && $('#ctgry').find('option').length > 1){
+			if($('#ctgry').val() == ''){
+				alert("카테고리를 선택해 주세요");
+				return false;
+			}
+			
+			$('#CTGRY_ID').val($('#ctgry').val());
+			if($('#subctgry').val() != ""){
+				$('#CTGRY_ID').val($('#subctgry').val());
+			}
+		}
+		
+		if($('#subctgry').length > 0 && $('#subctgry').find('option').length > 1){
+			if($('#subctgry').val() == ""){
+				alert("2차 카테고리를 선택해 주세요");
+				return false;
+			}
+			
+			$('#CTGRY_ID').val($('#ctgry').val());
+			if($('#subctgry').val() != ""){
+				$('#CTGRY_ID').val($('#subctgry').val());
+			}
+		}
+		
+		if(!$('[name="ADDTNL_CLMN_03"]').is(':checked')){
+			alert("게시여부를 선택하세요");
+			return false;
+		}
+		
+		var fxdBulltnInd = "${ACTION_DATA.boardData.FXD_BULLTN_IND}";
+		if(fxdBulltnInd == "Y"){
+			if(!$('[name="OFFCL_ANNUNCMNT_IND"]').is(':checked')){
+				alert("고정게시여부를 선택하세요");
+				return false;
+			}
+		}
+		
+		var newDnmntdInd = "${ACTION_DATA.boardData.NEW_DNMNTD_IND}";
+		if(newDnmntdInd == "Y"){
+			if(!$('[name="NEW_DNMNTD_IND"]').is(':checked')){
+				alert("New아이콘표시여부를 선택하세요");
+				return false;
+			}
+		}
+		
+		var BULLTN_DTL = getTextArea("txtContent");
+		BULLTN_DTL = BULLTN_DTL.replace(/</g, "&lt;");
+		BULLTN_DTL = BULLTN_DTL.replace(/\n/g,'&#x0A;');
+		$('#BULLTN_DTL').val(BULLTN_DTL);
+		
+		$('#NEW_START_DT').val(JUtilDate.getToday());
+		$('#NEW_END_DT').val(JUtilDate.getAddDays($('#newTerm').val(), $('#NEW_START_DT').val()));
+		
+		return true;
+	}
+	
+	// 등록 함수
+	saveBulltn = function(){
+		if(!chkValid()){
+			return false;
+		}
+		
+		_savedUploadFile();
+	}
+	
+	// 첨부파일 업로드 후 등록콜백 함수
+	_savedUploadFile = function(result){
+		_setServiceParam(result);
+		serviceParam.RGSTRNT_ID = loginID;	// 등록자 ID
+		serviceParam.RGSTRNT_IP = remoteIP;	// 등록자 IP
+		
+		loadAction(serviceParam, dom, '/board/PMSBMTBKD001_202S.act', function(data){
+			alert("게시물이 등록되었습니다.");
+			getList();
+			
+		}, function(data){
+			var errorCode = data["error.code"];
+			var errorMsg = data["error.message"];
+			alert(errorCode + "\n" + errorMsg);
+		});
+	}
+	
+	// 수정 함수
+	updateBulltn = function(){
+		if(!chkValid()){
+			return false;
+		}
+		
+		_updateFileUpload();
+	}
+	
+	// 첨부파일 업로드 후  수정 콜백함수
+	_updateFileUpload = function(result){
+		_setServiceParam(result);
+		serviceParam.BULLTN_ID	= BULLTN_ID;// 게시글ID
+		serviceParam.CHNG_MAN_ID= loginID;	// 수정자ID
+		serviceParam.CHNG_MAN_IP= remoteIP;	// 수정자IP
+		
+		loadAction(serviceParam, dom, '/board/PMSBMTBKD001_203S.act', function(data){
+			alert("게시물이 수정되었습니다.");
+			getList();
+			
+		}, function(data){
+			var errorCode = data["error.code"];
+			var errorMsg = data["error.message"];
+			alert(errorCode + "\n" + errorMsg);
+		});
+	}
+	
+	// 서비스 파람세팅 함수
+	_setServiceParam = function(result){
+		serviceParam.FRM_ID				= boardId;											// 게시판ID
+		serviceParam.CTGRY_ID			= $('#CTGRY_ID').val();								// 카테고리ID
+		serviceParam.BULLTN_SBJCT		= $('#BULLTN_SBJCT').val();							// 게시물제목
+		serviceParam.BULLTN_DTL			= $('#BULLTN_DTL').val();							// 게시물내용
+		serviceParam.ADDTNL_CLMN_03		= $('[name="ADDTNL_CLMN_03"]:checked').val();		// 게시여부
+		serviceParam.OFFCL_ANNUNCMNT_IND= $('[name="OFFCL_ANNUNCMNT_IND"]:checked').val();	// 고정게시여부
+		serviceParam.BULLTN_DAY_START	= $('#BULLTN_DAY_START').val();						// 게시기간 시작일자
+		serviceParam.BULLTN_DAY_END		= $('#BULLTN_DAY_END').val();						// 게시기간 종료일자
+		serviceParam.NEW_DNMNTD_IND		= $('[name="NEW_DNMNTD_IND"]:checked').val();		// NEW아이콘 게시여부
+		serviceParam.NEW_START_DT		= $('#NEW_START_DT').val();							// NEW아이콘 시작일자
+		serviceParam.NEW_END_DT			= $('#NEW_END_DT').val();							// NEW아이콘 종료일자
+		
+		serviceParam.ADDTNL_CLMN_05	= '';
+		serviceParam.attachFile1	= '';
+		serviceParam.attachFile2	= '';
+		serviceParam.attachFile3	= '';
+	}
+	
+	// 목록이동 함수
+	getList = function(){
+		loadView('${ACTION_DATA.URI}', dom, {});
+	}
+	
+	// 게시글 삭제 함수
+	deleteBulltn = function(){
+		if(!confirm("정말로 삭제하시겠습니까?")){
+			return;
+		}
+		
+		var param = {};
+		param.DEL_GUBN		= 'BULTN';
+		param.BULLTN_ID		= BULLTN_ID;
+		param.CHNG_MAN_ID	= loginID;
+		param.CHNG_MAN_IP	= remoteIP;
+		
+		loadAction(param, dom, '/board/PMSBMTBKD001_204S.act', function(data){
+			getList();
+			
+		}, function(data){
+			var errorCode = data["error.code"];
+			var errorMsg = data["error.message"];
+			alert(errorCode + "\n" + errorMsg);
+		});
+	}
+	
+	// 2차 카테고리 조회 함수
+	getSubCateList = function(){
+		loadAction({PRNT_CTGRY_ID : $('#ctgry :selected').val()}, dom, '/board/PMSBMTBKD001_205S.act', function(data){
+			var html = '<option value="">선택</option>';
+			$.each(data.result, function(idx, obj){
+				html += '<option value="'+obj.CTGRY_ID+'">'+obj.CTGRY_NM+'</option>';
+			});
+			$('#subctgry').html(html);
+			
+			$('#subctgry').find('option').each(function(){
+				if($(this).val() == cateId){
+					$(this).attr('selected', true);
+				}
+			})
+			
+		}, function(data){
+			var errorCode = data["error.code"];
+			var errorMsg = data["error.message"];
+			alert(errorCode + "\n" + errorMsg);
+		});
+	}
+	
+	// 업로드 파일 확장자 유효성 체크
+	function upFileValidation($obj, str){
+		str = (str != null && typeof(str) != 'undefined' && str != '') ? str.toLowerCase() : '';
+		var re = /[\\]/g;
+		var fileFullNm = ($obj.val().replace(re, "/")).trim();
+		var fileNm = fileFullNm.slice(fileFullNm.lastIndexOf("/")+1);
+		var fileExt = fileFullNm.slice(fileFullNm.lastIndexOf(".")+1).toLowerCase();
+		
+		if(fileNm != ""){
+			var extChk = -1;
+			var machedStr = fileNm.match(/[abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890 -_.]+/);
+			var AbleFileExt = ['jpg','jpeg','bmp','gif','png','wmv','swf','flv','txt','doc','docx','xls','xlsx','ppt','pptx','hwp','gul','zip','rar','tar','pdf'];
+			if(AbleFileExt != null && AbleFileExt.length > 0){
+				for(var i=0; i<AbleFileExt.length; i++){
+					if(AbleFileExt[i] == fileExt){
+						extChk = 1;
+						break;
+					}
+				}
+				
+				if(str != '' && str == fileExt){
+					extChk = 1;
+				}
+			}
+			
+			if(machedStr != fileNm){
+				alert("파일명이 영문과 숫자로 조합된 파일만 업로드 가능합니다.");
+				return false;
+			}
+			
+			if(extChk < 1){
+				alert("업로드 불가능한 파일형식입니다.");
+				return false;
+			}
+		}
+		return true;
+	}
+});
+
+//]]>
+</script>

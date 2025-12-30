@@ -1,0 +1,392 @@
+<!--
+********************************************************************************
+* 업   무   명 : PMS > F/W시스템관리 > APP 버전관리
+* 설        명 : PMS APP 버전관리
+* 작   성   자 : 조성준(927074)
+* 작   성   일 : 2019. 04. 09
+* 관련 서비스  : 
+       			PMSSYMAVM001_102S APP 버전 관리 리스트 조회
+				PMSSYMAVM001_103S APP 버전 관리 > 등록/수정/삭제
+				PMSSYMAVM001_104S APP 버전 관리 > 등록시 건수체크
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2019. 04. 09/조성준)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+	<div id="PMSSYMAVM001_10V">
+		<!-- <section id="contents"> -->
+		
+		    <div class="adm-table-list">
+		        <table>
+		            <caption><ma3:message code="PMSSMT091001">APP 버전관리</ma3:message></caption>
+		            <thead>
+		               <tr>
+		                    <th scope="col"><ma3:message code="PMSSMT091002">No</ma3:message></th>
+		                    <th scope="col"><ma3:message code="PMSSMT091003">모바일뱅킹종류</ma3:message></th>
+		                    <th scope="col"><ma3:message code="PMSSMT091004">모바일뱅킹버전</ma3:message></th>
+		                    <th scope="col">적용일</th>
+		                    <th scope="col"><ma3:message code="PMSSMT091006">관리</ma3:message></th>
+		               </tr>
+		            </thead>
+		            <tbody id="boardList" >
+		                 <tr>
+		                    <td data-name="RN1"></td>
+		                    <td data-name="MBL_BNKING_TYPE"></td>
+		                    <td data-name="MBL_BNKING_VSN"></td>
+		                    <td data-name="MBL_BNKING_REGIST_DT"> </td>   
+		                    <td>
+		                        <button type="button" data-name="UPDATE_BTN"  class="adm-btn-change"><ma3:message code="PMSSMT091007">수정</ma3:message></button>
+		                        <button type="button" data-name="DELETE_BTN"  class="adm-btn-clear"><ma3:message code="PMSSMT091008">삭제</ma3:message></button>
+		                         <input type="hidden" data-name="MBL_BNKING_REGIST" >
+		                    </td>
+		                   
+		                </tr>
+		                
+		            </tbody>
+		        </table>
+		    </div>
+			
+			<div class="adm-list-paging" >
+		        <div id="pagingDiv"></div>     		
+			    <div class="btn">	    	
+			    	<a href="#" class="adm-btn-write" data-name="BTN_OPEN" ><ma3:message code="PMSSMT091009">등록</ma3:message></a>	    	
+			    </div>
+		    </div>	
+		    		
+			<!--  <div class="adm-list-paging" id="pagingDiv"> 
+			 	<div class="btn">	    	
+		    	<a href="#" class="adm-btn-write" data-name="BTN_OPEN" >등록 </a>
+		     	</div>
+			 </div> -->
+		     
+			<!--
+		    <ul class="adm-text-dot">
+		        <li>M2 = IOS(Mobile 2.0)</li>
+		        <li>M3 = Android(Mobile 2.0)</li>
+		        <li>M4 = IOS(Mobile 3.0)</li>
+		        <li>M5 = Android(Mobile 3.0)</li>
+		    </ul>
+			-->
+		<!-- </section>  -->
+		    
+		<!-- </section> -->
+	    <!-- // #content -->
+	
+			<!-- pop start======================================================== -->
+			<!--  dialog1 APP 등록/수정 -->	
+			   <div class="pop-content" id="modal_1" title="<ma3:message code="PMSSMT091010">APP 등록/수정</ma3:message>">		   
+				   <div class="adm-top">
+				        <h1><ma3:message code="PMSSMT091001">APP 버전관리</ma3:message></h1>
+				        <p class="adm-location">
+				            <a href="#"><ma3:message code="PMSSMT091012">홈</ma3:message></a> >
+				            <a href="#"><ma3:message code="PMSSMT091011">F/W시스템관리</ma3:message></a> >
+				            <a href="#"><ma3:message code="PMSSMT091001">APP 버전관리</ma3:message></a>
+				        </p>
+				   </div>
+				   <div class="adm-table-write">
+				   		<form name="appFrm" method="post">
+		        		<table>
+				            <caption><ma3:message code="PMSSMT091010">APP 등록/수정</ma3:message></caption>
+				            <colgroup>
+				                <col style="width:15%;">
+				                <col style="width:85%;">
+				            </colgroup>
+				            <tbody>
+				                <tr>
+				                    <th scope="row">OS 구분</th>
+				                    <td>
+			                            <span class="form-radio">
+			                                <input type="radio" name="MBL_BNKING_TYPE_POP" id="MBL_BNKING_TYPE_POP1" data-name="MBL_BNKING_TYPE_POP" checked="true" value="M4">
+			                                <label for="MBL_BNKING_TYPE_POP1">IOS</label>
+			                            </span>
+			                            <span class="form-radio">
+			                                <input type="radio" name="MBL_BNKING_TYPE_POP" id="MBL_BNKING_TYPE_POP2" data-name="MBL_BNKING_TYPE_POP" value="M5">
+			                                <label for="MBL_BNKING_TYPE_POP2">Android</label>
+			                            </span>
+				                    </td>
+				                </tr>
+				                <tr>
+				                    <th scope="row" >적용일</th>
+				                    <td>
+				                    	<input type="date"  title="적용일"  name="W_DATE"  data-name="W_DATE" value="" > 
+				                    </td>
+				                </tr>
+				                <tr>
+				                    <th scope="row">버전</th>
+				                    <td>
+				                        <input type="text" title="버전" class="tit" data-name="MBL_BNKING_VSN_POP" >
+				                    </td>
+				                </tr>
+				            </tbody>
+				        </table>
+						</form>
+		    	</div>
+		
+			    <div class="adm-list-paging">
+			        
+			        <div class="f-left">
+			            <a href="#" class="adm-btn-list" data-name="BTN_LIST" ><ma3:message code="PMSSMT091015">목록</ma3:message></a> 	             
+			        </div>
+			        <div class="btn">	        	
+			            <button type="button" class="adm-btn-write"  data-name="BTN_SAVE"  ><ma3:message code="PMSSMT091016">저장</ma3:message></button> 
+			            <button type="button" class="adm-btn-cancel" data-name="BTN_CANCEL"><ma3:message code="PMSSMT091017">취소</ma3:message></button>
+			        </div>
+			        
+			    </div>			   
+			</div>
+			<!-- pop end======================================================== -->
+	
+	
+	
+	
+	</div>
+	
+	
+
+<script type="text/javascript">
+//<![CDATA[
+var listTr = null;
+documentReady("#PMSSYMAVM001_10V", function(dom) {
+	var json = {};
+	var isSearch = true;
+	var SORT_ORD = false;
+	var	isModify = "";
+	var paging = "";
+	
+	/* List 생성 */
+	listTr = $(dom).find('#boardList').lister();
+	listTr.ready().effect('fold', 10);
+	
+	
+	var MBL_BNKING_TYPE_POP   =  $(dom).find("[data-name=MBL_BNKING_TYPE_POP]:checked"); 
+	var W_DATE =  $(dom).find("[data-name=W_DATE]");
+	var MBL_BNKING_VSN_POP    =  $(dom).find("[data-name=MBL_BNKING_VSN_POP]"); 
+	var MBL_BNKING_REGIST_POP =  $(dom).find("[data-name=MBL_BNKING_REGIST_POP]");
+	var MBL_BNKING_TYPE_POP1 =  $(dom).find("[id=MBL_BNKING_TYPE_POP1]");
+	var MBL_BNKING_TYPE_POP2 =  $(dom).find("[id=MBL_BNKING_TYPE_POP2]");
+	
+	
+	function setPage () {
+		var paging = "${ACTION_DATA.paging}";
+		var D_FLAG = "${ACTION_DATA.D_FLAG}";
+		var keyword = "${ACTION_DATA.keyword}";
+		var LOCTN_CD = "${ACTION_DATA.LOCTN_CD}";
+		var schFlag = "${ACTION_DATA.schFlag}";
+		var pageSize = "${ACTION_DATA.pageSize}";
+
+		$(dom).find("[data-name=D_FLAG]").val(D_FLAG);
+		$(dom).find("[data-name=keyword]").val(keyword);			
+		$(dom).find("[data-name=LOCTN_CD]").val(LOCTN_CD);			
+		$(dom).find("[data-name=schFlag]").val(schFlag);		
+		doList(paging);
+	}
+	
+
+	/* 페이지 등록 */		
+	$(dom).find('[data-name="BTN_OPEN"]').bind("click", function() {
+		//팝업오픈
+		document.appFrm.reset();
+		$('#modal_1').dialog('open');	
+	});
+	
+	/*팝업 목록 버튼*/
+ 	$(dom).find('[data-name="BTN_LIST"]').bind("click", function() {	
+ 		$("#modal_1").dialog('close');
+	});  
+	/*팝업 저장버튼*/
+	$(dom).find('[data-name="BTN_SAVE"]').bind("click", function() {	
+
+		var seqParam = {};
+		seqParam.MBL_BNKING_TYPE_POP = MBL_BNKING_TYPE_POP.val();
+		seqParam.MBL_BNKING_TYPE = MBL_BNKING_TYPE_POP.val();
+		seqParam.MBL_BNKING_VSN  = MBL_BNKING_VSN_POP.val(); 
+		seqParam.W_DATE  = W_DATE.val(); 
+
+		if ($(MBL_BNKING_TYPE_POP1).prop("checked")) {
+			seqParam.MBL_BNKING_TYPE_POP = "M4";
+			seqParam.MBL_BNKING_TYPE = "M4";
+		} else {
+			seqParam.MBL_BNKING_TYPE_POP = "M5";
+			seqParam.MBL_BNKING_TYPE = "M5";
+		}
+
+		if(W_DATE.val() == null || W_DATE.val()== ""){			
+			alert('버전 적용일을 입력하세요.');		
+			return;		//저장버튼 클릭 
+		}		//입력값 검증 먼져 
+
+		if(MBL_BNKING_VSN_POP.val() == null || MBL_BNKING_VSN_POP.val()== ""){			
+			alert('<ma3:message code="PMSSMT091019">모바일뱅킹버전을 입력하세요.</ma3:message>');
+			return;
+		}
+
+		loadAction(seqParam, dom, '/system/PMSSYMAVM001_104S.act',function(data) {
+		
+			if(data.totalCount > 0 ){
+				alert('<ma3:message code="PMSSMT091020">등록된 버전을 확인하세요.</ma3:message>' );
+				return;
+			}else{
+				var sordJson = {};
+				sordJson.MBL_BNKING_TYPE = MBL_BNKING_TYPE_POP.val();
+				sordJson.W_DATE = W_DATE.val();
+				sordJson.MBL_BNKING_VSN  = MBL_BNKING_VSN_POP.val();
+
+				if ($(MBL_BNKING_TYPE_POP1).prop("checked")) {
+					sordJson.MBL_BNKING_TYPE = "M4";
+				} else {
+					sordJson.MBL_BNKING_TYPE = "M5";
+				}
+
+				sordJson.isModify        = 'insert';
+				
+				//등록서비스 호출
+				loadAction(sordJson, dom,'/system/PMSSYMAVM001_103S.act',function (resultData) {
+					/* 적용성공 */
+					alert('<ma3:message code="PMSSMT091021">등록되었습니다.</ma3:message>'  );	
+					$("#modal_1").dialog('close');
+					doList(1);
+				});	
+			}
+			
+			
+		});
+		
+	});
+
+	
+	/*팝업 취소버튼*/
+	$(dom).find('[data-name="BTN_CANCEL"]').bind("click", function() {	
+ 		$("#modal_1").dialog('close');
+	});
+	
+	/* DB조회 */	
+	function doList(cPage) {
+		
+		if ( isSearch == true ){
+			json = {};
+			$(dom).find('[data-name]').inputToJson(json);
+			isSearch = false;
+		}
+		
+		// lister 영역 초기화
+		listTr.empty();
+		
+		json = {};
+		json.paging = cPage || 1;
+		//서비스호출
+		loadAction(json, dom, "/system/PMSSYMAVM001_102S.act", function(data) {
+			 
+			listTr.empty();
+			
+			var dataList = data.result;
+			if ( dataList && dataList.length > 0 ) {
+				$.each(dataList, function(inx, value) {
+					// lister에 추가
+					listTr.add(value, function(row, item){
+						
+						//게시여부
+						if(item.D_FLAG =='Z00001'){
+							item.D_FLAG = '<ma3:message code="PMSSMT091024">게시</ma3:message>' ;
+						}else if(item.D_FLAG =='Z00002'){
+							item.D_FLAG = '<ma3:message code="PMSSMT091025">비게시</ma3:message>';
+						}
+
+						if(item.MBL_BNKING_TYPE =='M5') {
+							item.MBL_BNKING_TYPE = 'Android' ;
+						} else if(item.MBL_BNKING_TYPE =='M4') {
+							item.MBL_BNKING_TYPE = 'IOS';
+						} else {
+							item.MBL_BNKING_TYPE = 'ETC';
+						}
+						
+						$(row).jsonToInput(item);
+						
+						
+						$(row).find('[data-name=UPDATE_BTN]').on('click', function() {
+							//팝업오픈 
+							SORT_ORD = true;
+
+							if (item.MBL_BNKING_TYPE == "Android") {
+								$(MBL_BNKING_TYPE_POP2).prop("checked" , true);
+							} else {
+								$(MBL_BNKING_TYPE_POP1).prop("checked" , true);
+							}
+
+							$(MBL_BNKING_VSN_POP).val(item.MBL_BNKING_VSN);	
+							$(W_DATE).val( item.MBL_BNKING_REGIST.substr(0, 10));
+							$('#modal_1').dialog('open');	
+							return;
+						});
+						// ROW별 삭제버튼 클릭시 
+						$(row).find('[data-name=DELETE_BTN]').on('click', function() {
+							SORT_ORD = true;
+							var sordJson = {};
+
+							if(item.MBL_BNKING_TYPE =='Android') {
+								item.MBL_BNKING_TYPE = 'M5' ;
+							} else if(item.MBL_BNKING_TYPE =='IOS') {
+								item.MBL_BNKING_TYPE = 'M4';
+							}
+							sordJson.MBL_BNKING_TYPE = item.MBL_BNKING_TYPE ;
+							sordJson.MBL_BNKING_VSN  = item.MBL_BNKING_VSN  ;
+							sordJson.isModify        = 'delete';
+							
+							if(confirm('<ma3:message code="PMSSMT091022">삭제하시겠습니까?</ma3:message>') ==true){
+								loadAction(sordJson, dom,'/system/PMSSYMAVM001_103S.act',function (resultData) {
+									/* 적용성공 */
+									alert('<ma3:message code="PMSSMT091023">삭제되었습니다.</ma3:message>');		
+									$("#modal_1").dialog('close');		
+									setPage();
+								});	
+							}
+							
+							return;
+						});
+						
+					});
+				});
+			}
+			
+			ext.paging.create ("#pagingDiv", data.totalCnt, 20, function(num){
+				doList(num);
+			}, false);
+			
+			$(dom).find("#totalCnt").text(data.totalCnt);
+		});
+	}
+	 
+	// 최초 조회
+	doList(1);
+	
+	
+ 	 
+	/*제휴사코드 팝업 */
+	 $('#modal_1').dialog({
+       autoOpen: false,
+       modal: true,
+       resizable: false,
+       height: 400,
+       width: 800,
+       
+       /*  buttons: {
+           '닫기': function(){
+           	//PRVN_LIST_add.empty().append("");
+               $(this).dialog('close');
+           },
+       },  */
+       open: function() {
+           $('html').css({'overflow-y':'hidden'});
+       },
+       close: function() {
+           $('html').css({'overflow-y':'auto'});
+       }
+   });	
+	
+});
+//]]>
+</script>

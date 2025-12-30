@@ -1,0 +1,548 @@
+<!--
+********************************************************************************
+* 업   무   명 : HOME > 게시판관리 > 은행공시 > 상세
+* 설		명 : 게시판 타입(BT1001) - BT10151Frm.xsl
+* 작   성   자 : 허자영 (950403)
+* 작   성   일 : 2023. 03. 13
+* 관련 서비스  : 
+*
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2023. 02. 21/허자영)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<!-- <%@include file="/product/smartEditor/SmartEditor2.jsp"%> -->
+<div id="PMSBMTBKD001_30V">
+  <div class="adm-table-write">
+    <form id="bulltnForm" method="post">
+      <input type="hidden" id="CTGRY_ID" value="0" />
+      <!-- 카테고리ID -->
+      <input type="hidden" id="BULLTN_DTL" value="" />
+      <!-- 게시물 내용 -->
+
+      <table>
+        <colgroup>
+          <col style="width: 20%" />
+          <col style="width: *" />
+        </colgroup>
+        <tbody>
+          <tr style="height: 50px">
+            <th scope="row" style="text-align: left">제목</th>
+            <td style="text-align: left">
+              <input
+                type="text"
+                id="BULLTN_SBJCT"
+                style="width: 500px"
+                value="${ACTION_DATA.BULLTN_SBJCT}"
+                maxlength="100"
+              />
+            </td>
+          </tr>
+          <tr style="height: 50px">
+            <th style="text-align: left">작성일</th>
+            <td style="text-align: left">
+              <input
+                type="date"
+                id="ADDTNL_CLMN_04"
+                maxlength="10"
+                value="${ACTION_DATA.ADDTNL_CLMN_04}"
+              />
+            </td>
+          </tr>
+          <tr id="trBULLTN_PRD_IND" style="height: 50px">
+            <th style="text-align: left">게시여부</th>
+            <td style="text-align: left">
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="ADDTNL_CLMN_03"
+                  id="ADDTNL_CLMN_03_Y"
+                  value="Y"
+                  checked
+                />
+                <label for="ADDTNL_CLMN_03_Y">게시</label>
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="ADDTNL_CLMN_03"
+                  id="ADDTNL_CLMN_03_N"
+                  value="N"
+                />
+                <label for="ADDTNL_CLMN_03_N">비게시</label>
+              </span>
+            </td>
+          </tr>
+          <tr style="height: 50px">
+            <td colspan="2">
+              <textarea
+                id="txtContent"
+                rows="10"
+                cols="100"
+                style="width: 766px; height: 412px; display: none"
+              ></textarea>
+            </td>
+          </tr>
+          <tr style="height: 50px">
+            <th style="text-align: left">URL</th>
+            <td style="text-align: left">
+              <input
+                type="text"
+                id="ADDTNL_CLMN_01"
+                style="width: 400px"
+                value="${ACTION_DATA.ADDTNL_CLMN_01}"
+                maxlength="100"
+              />
+            </td>
+          </tr>
+          <tr id="trAttachFile" style="height: 50px; display: none">
+            <th>첨부파일</th>
+            <td>
+              <c:if test="${ACTION_DATA.attachFile1_NM ne ''}">
+                <div>
+                  <span id="af_1" fileId="${ACTION_DATA.attachFile1_ID}"
+                    >${ACTION_DATA.attachFile1_NM}</span
+                  >&#160;<button
+                    type="button"
+                    class="adm-btn-delete"
+                    onclick="deleteAttachFile('${ACTION_DATA.attachFile1_ID}', '1')"
+                  >
+                    삭제
+                  </button>
+                </div>
+              </c:if>
+            </td>
+          </tr>
+          <tr style="height: 50px">
+            <th>첨부</th>
+            <td>
+              <input
+                type="text"
+                class="tit"
+                id="attachFile1Txt"
+                title="파일경로"
+                disabled
+              />
+              <button
+                type="button"
+                class="adm-btn-search"
+                id="search_attachFile1"
+              >
+                찾아보기
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </form>
+
+    <!-- 첨부파일FORM -->
+    <form name="uploadForm" method="post" enctype="multipart/form-data">
+      <input type="hidden" id="dirKey" name="dirKey" value="BULLTN" />
+      <!-- 디렉토리 프로퍼티즈 KEY -->
+      <input type="hidden" id="fieldNm" name="fieldNm" />
+      <!-- 넘길 파일태그 필드명 -->
+      <input
+        type="file"
+        id="attachFile1"
+        name="attachFile1"
+        style="display: none"
+      />
+    </form>
+  </div>
+
+  <div class="adm-list-paging">
+    <div class="f-left">
+      <a href="#none;" class="adm-btn-del" id="btnDel" onclick="deleteBulltn()"
+        >삭제</a
+      >
+    </div>
+    <div class="btn">
+      <a href="#none;" class="adm-btn-write" id="btnAdd" onclick="saveBulltn()"
+        >등록</a
+      >
+      <a href="#none;" class="adm-btn-cancle" onclick="getList()">취소</a>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSBMTBKD001_30V", function (dom) {
+    var loginID = "${L_SESSION.LOGIN_DATA.USER_ID}"; // loginID
+    var remoteIP = "${ACTION_DATA.remoteIP}"; // client IP
+    var GUBN = "${ACTION_DATA.GUBN}"; // 서비스 구분값 (I:등록, U:수정)
+    var boardId = "${ACTION_DATA.boardId}"; // 게시판ID
+    var boardType = "${ACTION_DATA.boardData.BULLTNBRD_TYPE_CD}"; // 게시판Type
+    var BULLTN_ID = "${ACTION_DATA.BULLTN_ID}"; // 게시글ID
+    var cateId = "";
+    var serviceParam = {};
+
+    // 첨부파일 찾아보기 클릭 이벤트
+    $('[id^="search_attachFile"]').bind("click", function () {
+      var idx = $(this).attr("id").indexOf("_");
+      var id = $(this)
+        .attr("id")
+        .substring(idx + 1);
+      $("#" + id).click();
+    });
+
+    // file태그 클릭 이벤트
+    $("#attachFile1").bind("change", function (e) {
+      handleFile(e, $(this).attr("id"));
+    });
+
+    // 화면 init
+    init();
+
+    // 화면초기화 함수
+    function init() {
+      // 등록일 때
+      if (GUBN == "I") {
+        cateId = "";
+        $("#btnDel").hide();
+        makeEditor("txtContent");
+
+        // 수정일 때
+      } else if (GUBN == "U") {
+        cateId = "${ACTION_DATA.CTGRY_ID}";
+
+        // 게시물 내용 세팅
+        var BULLTN_DTL = "${ACTION_DATA.BULLTN_DTL}".replace(/&#39;/g, "'");
+        makeEditor("txtContent", BULLTN_DTL);
+
+        $("#trAttachFile").show();
+        $("#btnDel").show();
+        $("#btnAdd").html("수정");
+        $("#btnAdd").attr("onclick", "updateBulltn();");
+      }
+
+      setBulltnItem();
+    }
+
+    // 게시글 등록폼 노출항목 설정
+    function setBulltnItem() {
+      // 게시기간 유무
+      var bulltnPrdInd = "${ACTION_DATA.boardData.BULLTN_PRD_IND}";
+      if (bulltnPrdInd == "N") {
+        $("#trBULLTN_PRD_DAY").hide();
+      }
+    }
+
+    // 파일 핸들링 함수
+    function handleFile(e, id) {
+      var fileNm = $("#" + id).val();
+      var files = e.target.files;
+      var filesArr = Array.prototype.slice.call(files);
+
+      filesArr.forEach(function (f) {
+        var reader = new FileReader();
+        reader.onload = function (e) {
+          $("#" + id + "Txt").val(fileNm);
+        };
+        reader.readAsDataURL(f);
+      });
+    }
+
+    // 유효성체크 및 값세팅 함수
+    chkValid = function () {
+      if ($("#BULLTN_SBJCT").val().search(/\S/) < 0) {
+        alert("제목을 입력하세요");
+        $("#BULLTN_SBJCT").focus();
+        return false;
+      }
+
+      if (!$('[name="ADDTNL_CLMN_03"]').is(":checked")) {
+        alert("게시여부를 선택하세요");
+        return false;
+      }
+
+      if (GUBN == "I") {
+        if ($("#ADDTNL_CLMN_01").val() == "" && $("#attachFile1").val() == "") {
+          $("#ADDTNL_CLMN_01").focus();
+          alert("URL이나 첨부파일 중 하나를 입력하셔야 합니다.");
+          return false;
+        }
+      }
+
+      // 		var cnt1 = 0;
+      // 		for(var i=1; i<=3; i++){
+      // 			if($("#af_"+i)){
+      // 				if($("#af_"+i).attr('fileId') != undefined && $("#af_"+i).attr('fileId') != ''){
+      // 					cnt1++;
+      // 				}
+      // 			}
+      // 		}
+      // 		var cnt2 = 0;
+      // 		for(var i=1; i<=3; i++){
+      // 			if($('#attachFile'+i).val() != ""){
+      // 				cnt2++;
+      // 			}
+      // 		}
+      // 		if((cnt1 + cnt2) > 3){
+      // 			alert("첨부파일은 최대 3개만 업로드 가능합니다.");
+      // 			return false;
+      // 		}
+
+      $("#BULLTN_DTL").val(getTextArea("txtContent"));
+
+      return true;
+    };
+
+    // 등록 함수
+    saveBulltn = function () {
+      if (!chkValid()) {
+        return false;
+      }
+
+      // 첨부파일 업로드
+      if (upFileValidation($("#attachFile1"))) {
+        $("#fieldNm").val("attachFile1"); // 필드명
+        doFileUpload(
+          $("[name=uploadForm]"),
+          "/product/PMSPMTANC011_205S.act",
+          _savedUploadFile
+        );
+      }
+    };
+
+    // 첨부파일 업로드 후 등록콜백 함수
+    _savedUploadFile = function (result) {
+      _setServiceParam(result);
+      serviceParam.RGSTRNT_ID = loginID; // 등록자 ID
+      serviceParam.RGSTRNT_IP = remoteIP; // 등록자 IP
+
+      loadAction(
+        serviceParam,
+        dom,
+        "/board/PMSBMTBKD001_202S.act",
+        function (data) {
+          alert("게시물이 등록되었습니다.");
+          getList();
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    };
+
+    // 수정 함수
+    updateBulltn = function () {
+      if (!chkValid()) {
+        return false;
+      }
+
+      // 첨부파일 업로드
+      if (upFileValidation($("#attachFile1"))) {
+        $("#fieldNm").val("attachFile1"); // 필드명
+        doFileUpload(
+          $("[name=uploadForm]"),
+          "/product/PMSPMTANC011_205S.act",
+          _updateFileUpload
+        );
+      }
+    };
+
+    // 첨부파일 업로드 후  수정 콜백함수
+    _updateFileUpload = function (result) {
+      _setServiceParam(result);
+      serviceParam.BULLTN_ID = BULLTN_ID; // 게시글ID
+      serviceParam.CHNG_MAN_ID = loginID; // 수정자ID
+      serviceParam.CHNG_MAN_IP = remoteIP; // 수정자IP
+
+      loadAction(
+        serviceParam,
+        dom,
+        "/board/PMSBMTBKD001_203S.act",
+        function (data) {
+          alert("게시물이 수정되었습니다.");
+          getList();
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    };
+
+    // 서비스 파람세팅 함수
+    _setServiceParam = function (result) {
+      serviceParam.FRM_ID = boardId; // 게시판ID
+      serviceParam.CTGRY_ID = $("#CTGRY_ID").val(); // 카테고리ID
+      serviceParam.BULLTN_SBJCT = $("#BULLTN_SBJCT").val(); // 게시물제목
+      serviceParam.ADDTNL_CLMN_04 = $("#ADDTNL_CLMN_04").val(); // 작성일
+      serviceParam.BULLTN_DTL = $("#BULLTN_DTL").val(); // 게시물내용
+      serviceParam.ADDTNL_CLMN_03 = $('[name="ADDTNL_CLMN_03"]:checked').val(); // 게시여부
+      serviceParam.ADDTNL_CLMN_01 = $("#ADDTNL_CLMN_01").val(); // URL
+
+      var ADDTNL_CLMN_05 = "";
+      var elename = "";
+      for (var i = 0; i < 3; i++) {
+        if (
+          $("#af_" + (i + 1)) != null &&
+          $("#af_" + (i + 1)) != undefined &&
+          $("#af_" + (i + 1)).text() != ""
+        ) {
+          ADDTNL_CLMN_05 = $("#af_" + (i + 1)).text();
+          break;
+        }
+      }
+      if (ADDTNL_CLMN_05 == "") {
+        for (var i = 0; i < 3; i++) {
+          elename = "attachFile" + (i + 1);
+          if (
+            result.elename != null &&
+            result.elename != undefined &&
+            result.elename != ""
+          ) {
+            ADDTNL_CLMN_05 = result.elename;
+            break;
+          }
+        }
+      }
+      if (GUBN == "I") {
+        ADDTNL_CLMN_05 = result.attachFile1;
+      }
+
+      serviceParam.ADDTNL_CLMN_05 = ADDTNL_CLMN_05;
+      serviceParam.attachFile1 = result.attachFile1;
+      serviceParam.attachFile1_SZ = result.attachFile1_SIZE;
+    };
+
+    // 목록이동 함수
+    getList = function () {
+      loadView("${ACTION_DATA.URI}", dom, {});
+    };
+
+    // 첨부파일 삭제 함수
+    deleteAttachFile = function (id, index) {
+      var param = {};
+      param.DEL_GUBN = "FILE";
+      param.ATTCHD_FILE_ID = id;
+      param.ATTCHD_FILE_IDX = index;
+
+      loadAction(
+        param,
+        dom,
+        "/board/PMSBMTBKD001_204S.act",
+        function (data) {
+          var attachIndex = data.attachFileIndex;
+          $("#af_" + attachIndex).html("");
+          $("#af_" + attachIndex).attr("fileId", "");
+          $("#af_" + attachIndex)
+            .siblings()
+            .hide();
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    };
+
+    // 게시글 삭제 함수
+    deleteBulltn = function () {
+      if (!confirm("정말로 삭제하시겠습니까?")) {
+        return;
+      }
+
+      var param = {};
+      param.DEL_GUBN = "BULTN";
+      param.BULLTN_ID = BULLTN_ID;
+      param.CHNG_MAN_ID = loginID;
+      param.CHNG_MAN_IP = remoteIP;
+
+      loadAction(
+        param,
+        dom,
+        "/board/PMSBMTBKD001_204S.act",
+        function (data) {
+          getList();
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    };
+
+    // 업로드 파일 확장자 유효성 체크
+    function upFileValidation($obj, str) {
+      str =
+        str != null && typeof str != "undefined" && str != ""
+          ? str.toLowerCase()
+          : "";
+      var re = /[\\]/g;
+      var fileFullNm = $obj.val().replace(re, "/").trim();
+      var fileNm = fileFullNm.slice(fileFullNm.lastIndexOf("/") + 1);
+      var fileExt = fileFullNm
+        .slice(fileFullNm.lastIndexOf(".") + 1)
+        .toLowerCase();
+
+      if (fileNm != "") {
+        var extChk = -1;
+        var machedStr = fileNm.match(
+          /[abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890 -_.]+/
+        );
+        var AbleFileExt = [
+          "jpg",
+          "jpeg",
+          "bmp",
+          "gif",
+          "png",
+          "wmv",
+          "swf",
+          "flv",
+          "txt",
+          "doc",
+          "docx",
+          "xls",
+          "xlsx",
+          "ppt",
+          "pptx",
+          "hwp",
+          "gul",
+          "zip",
+          "rar",
+          "tar",
+          "pdf",
+        ];
+        if (AbleFileExt != null && AbleFileExt.length > 0) {
+          for (var i = 0; i < AbleFileExt.length; i++) {
+            if (AbleFileExt[i] == fileExt) {
+              extChk = 1;
+              break;
+            }
+          }
+
+          if (str != "" && str == fileExt) {
+            extChk = 1;
+          }
+        }
+
+        if (machedStr != fileNm) {
+          alert("파일명이 영문과 숫자로 조합된 파일만 업로드 가능합니다.");
+          return false;
+        }
+
+        if (extChk < 1) {
+          alert("업로드 불가능한 파일형식입니다.");
+          return false;
+        }
+      }
+      return true;
+    }
+  });
+
+  //]]>
+</script>

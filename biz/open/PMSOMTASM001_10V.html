@@ -1,0 +1,507 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > HOME > 오픈뱅킹 * 설 명 : 오픈뱅킹 이체 거래 * 작 성 자 :
+김유민 * 작 성 일 : 2020.01.21 * 관련 서비스 : PMSOMTASM001_101S (거래 조회) *
+Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* [변경내용요약] (1.0/20xx.xx.xx/홍길동)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSOMTASM001_10V">
+  <!-- #content start-->
+  <form id="frm" name="frm" method="POST">
+    <iframe id="excelIframe" name="excelIframe" width="0" height="0"></iframe>
+    <div class="adm-top-search">
+      <div class="inner">
+        <span class="tit">검색일</span>
+        <input
+          type="date"
+          name="C_DATE"
+          data-name="C_DATE"
+          value=""
+          title="검색일"
+        />
+      </div>
+      <div class="inner">
+        <span class="tit">검색조건</span>
+        <span class="form-radio">
+          <input
+            type="radio"
+            name="radio4"
+            id="radio4_1"
+            data-name="status"
+            value="A"
+            checked="true"
+          />
+          <label for="radio4_1">전체</label>
+        </span>
+        <span class="form-radio">
+          <input
+            type="radio"
+            name="radio4"
+            id="radio4_2"
+            data-name="status"
+            value="N"
+          />
+          <label for="radio4_2">미처리</label>
+        </span>
+      </div>
+
+      <div class="inner">
+        <span class="tit">검색항목</span>
+        <select
+          id="keyWord_Opt"
+          name="keyWord_Opt"
+          data-name="keyWord_Opt"
+          class="custom-select"
+        >
+          <option value="UserSeqNo" selected>사용자일련번호</option>
+          <option value="UserID">이용자번호</option>
+          <option value="BNK_TRAN_NO">거래고유번호</option>
+        </select>
+        <input
+          type="text"
+          id="keyWord_Txt"
+          name="keyWord_Txt"
+          data-name="keyWord_Txt"
+          value=""
+          title="검색내용 입력"
+          maxlength="30"
+        />
+        <span class="tit">거래번호 (선택)</span>
+        <input
+          type="text"
+          id="keyWord_TranNum"
+          name="keyWord_TranNum"
+          data-name="keyWord_TranNum"
+          value=""
+          title="거래번호(선택) 입력"
+        />
+      </div>
+    </div>
+
+    <div class="adm-list-paging">
+      <div class="btn">
+        <button type="button" id="admBtnSearch" class="adm-btn-search">
+          <ma3:message code="PMSSDT001008">검색</ma3:message>
+        </button>
+      </div>
+    </div>
+    <dl class="adm-text-dot">
+      <dt>검색기간 :</dt>
+      <dd><p id="schDate" class="schDate"></p></dd>
+      <dt>조회구분 :</dt>
+      <dd><p id="schBizType" class="schBizType"></p></dd>
+    </dl>
+
+    <div class="adm-list-top">
+      <div class="f-right">
+        <button type="button" id="admBtnDownload" class="adm-btn-search">
+          <ma3:message code="PMSSDT001011">엑셀저장</ma3:message>
+        </button>
+      </div>
+    </div>
+
+    <div class="adm-table-list">
+      <table>
+        <caption>
+          오픈뱅킹 이체거래
+        </caption>
+        <colgroup>
+          <col style="width: 5%" />
+          <col style="width: 7%" />
+          <col style="width: 6%" />
+          <col style="width: 9%" />
+          <col style="width: 6%" />
+          <col style="width: 5%" />
+          <col style="width: 5%" />
+          <col style="width: 5%" />
+          <col style="width: 9%" />
+          <col style="width: 9%" />
+          <col style="width: 9%" />
+          <col style="width: 7%" />
+          <col style="width: 9%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">거래일시</th>
+            <th scope="col">이용자번호</th>
+            <th scope="col">사용자일련번호</th>
+            <th scope="col">고객번호</th>
+            <th scope="col">거래번호</th>
+            <th scope="col">출금상태</th>
+            <th scope="col">입금상태</th>
+            <th scope="col">재입금상태</th>
+            <th scope="col">출금계좌</th>
+            <th scope="col">입금계좌</th>
+            <th scope="col">금액</th>
+            <th scope="col">입금계좌명</th>
+            <th scope="col">입금적요</th>
+          </tr>
+        </thead>
+        <tbody id="bodyTr">
+          <tr>
+            <td data-name="UPDATETIME"></td>
+            <!--거래일시--><!--시간으로 변경바람-->
+            <td><a style="text-align: center" data-name="USER_ID"></a></td>
+            <!--이용자 ID-->
+            <td data-name="USER_SEQ_NO"></td>
+            <!--사용자일련번호-->
+            <td data-name="USER_CIF_NO"></td>
+            <!--고객번호-->
+            <td>
+              <a
+                style="text-align: center"
+                href="javascript:void(0);"
+                data-name="TRAD_SEQ"
+              ></a>
+            </td>
+            <!--거래번호-->
+            <td data-name="WITHDRAW_STS"></td>
+            <!--출금상태-->
+            <td data-name="DEPOSIT_STS"></td>
+            <!--입금상태-->
+            <td data-name="REFUND_STS"></td>
+            <!--재입금상태-->
+            <td data-name="WITHDRAW_ACCT_NUM"></td>
+            <!--출금계좌-->
+            <td data-name="DEPOSIT_ACCT_NUM"></td>
+            <!--입금계좌-->
+            <td data-name="TRAN_AMT"></td>
+            <!--금액-->
+            <td data-name="DEPOSIT_ACCT_NAME"></td>
+            <!--입금계좌명-->
+            <td data-name="DEPOSIT_PRINT_CONTENT"></td>
+            <!--입금적요-->
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="adm-list-paging">
+      <!-- 페이징 -->
+      <div id="pagingDiv"></div>
+    </div>
+  </form>
+  <div class="pop-content" id="modal_1" title="거래번호 API조회">
+    <ul class="adm-text-dot" data-name="tbList">
+      <li></li>
+      <li></li>
+    </ul>
+    <div class="adm-table-list">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">거래일시</th>
+            <th scope="col">거래고유번호</th>
+            <th scope="col">API거래고유번호</th>
+            <th scope="col">응답코드</th>
+            <th scope="col">응답메시지</th>
+          </tr>
+        </thead>
+        <tbody data-name="tranTb"></tbody>
+      </table>
+    </div>
+  </div>
+  <!-- // #content end-->
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSOMTASM001_10V", function (dom) {
+    var pageSize = "20";
+    $(dom).find("[data-name=C_DATE]").val(nowDate());
+
+    /* 현재날짜 구하기 */
+    function nowDate() {
+      var StringDate =
+        JUtilDate.getYear() +
+        "-" +
+        JUtilDate.getMonth() +
+        "-" +
+        JUtilDate.getDay();
+      return StringDate;
+    }
+
+    /* default : 전체 */
+    var tranType = ""; // 검색구분 (default : 전체)
+    //tr 생성
+    var bodyList = $(dom).find("#bodyTr").lister();
+    bodyList.ready().effect("nomal", 10);
+
+    doSearch = true;
+    //doList();				// DB 조회
+
+    var keyWord_Type = "";
+    /* 검색버튼 클릭 */
+    $(dom)
+      .find("#admBtnSearch")
+      .click(function () {
+        var keyWord_Opt = $(dom).find("[data-name=keyWord_Opt]").val(); // 검색구분
+        var keyWord_Txt = $(dom).find("[data-name=keyWord_Txt]").val(); // 이용자번호 or 사용자일련번호
+        var keyWord_TranNum = $(dom).find("[data-name=keyWord_TranNum]").val(); // 거래번호(필수 아님)
+        var searchDate = $(dom).find("[data-name=C_DATE]").val(); // 검색일
+        searchDate = searchDate.replace(/-/gi, "");
+        var status = $(dom).find("[data-name=status]").val();
+
+        if (searchDate == "" || searchDate == null) {
+          alert("검색일을 입력해 주세요");
+          return false;
+        }
+
+        if (keyWord_Opt == "UserID") {
+          keyWord_Type = "이용자번호";
+        } else if (keyWord_Opt == "UserSeqNo") {
+          keyWord_Type = "사용자일련번호";
+        } else {
+          keyWord_Type = "거래고유번호";
+        }
+
+        /* 이용자번호가 2자 미만일 때 */
+        if (keyWord_Txt.length < 1) {
+          alert(keyWord_Type + "는 최소 2자 이상입니다");
+          return false;
+        }
+
+        if (keyWord_TranNum != "") {
+          /* 거래번호가 7자 미만일 때 */
+          if (keyWord_TranNum.length < 6) {
+            alert("거래번호는 최소 7자 이상입니다");
+            return false;
+          }
+        }
+        /* 검색어 필드 미입력 시 */
+        if (keyWord_Txt == "" || keyWord_Txt == null) {
+          alert(
+            keyWord_Type +
+              "는 필수값입니다. " +
+              keyWord_Type +
+              "를 입력해 주세요"
+          );
+          return false;
+        }
+
+        doSearch = true;
+        doList("1");
+      });
+    //팝업 관련 데이터
+    var tranTb = $(dom).find("[data-name=tranTb]");
+    var tbList = $(dom).find("[data-name=tbList]");
+
+    /* DB 조회 */
+    function doList(cPage) {
+      var keyWord_Opt = $(dom).find("[data-name=keyWord_Opt]").val(); // 검색구분
+      var keyWord_TranNum = $(dom).find("[data-name=keyWord_TranNum]").val(); // 거래번호
+      var status = $(dom).find("[data-name=status]:checked").val(); // A: 전체, N:미처리
+      var selectType = keyWord_Type; // 조회구분
+      var json = {};
+
+      //영역 초기화
+      bodyList.empty();
+
+      if (keyWord_TranNum != "") {
+        selectType = selectType + " + 거래번호";
+      }
+
+      if (doSearch) {
+        json.C_DATE = $(dom)
+          .find("[data-name=C_DATE]")
+          .val()
+          .replace(/-/gi, ""); // 검색일
+        json.paging = cPage || 1;
+
+        if (keyWord_Opt == "UserID") {
+          json.USER_ID = $(dom)
+            .find("[data-name=keyWord_Txt]")
+            .val()
+            .toUpperCase(); // 이용자번호
+        } else if (keyWord_Opt == "UserSeqNo") {
+          json.USER_SEQ_NO = $(dom)
+            .find("[data-name=keyWord_Txt]")
+            .val()
+            .toUpperCase(); // 사용자일련번호
+        } else {
+          json.BNK_TRAN_NO = $(dom)
+            .find("[data-name=keyWord_Txt]")
+            .val()
+            .toUpperCase(); // 사용자일련번호
+        }
+
+        json.status = status;
+
+        /* 거래번호가 있으면 */
+        if (keyWord_TranNum != "") {
+          json.TRAD_SEQ = keyWord_TranNum;
+        }
+
+        $(dom).find("#schDate").text($(dom).find("[data-name=C_DATE]").val());
+        $(dom).find("#schBizType").text(selectType);
+
+        doSearch = false;
+      }
+
+      loadAction(json, dom, "/open/PMSOMTASM001_101S.act", function (data) {
+        var html = "";
+        // 조회 결과 처리
+        var dataList = data.result;
+
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (inx, value) {
+            // lister에 추가
+            bodyList.add(value, function (row, item) {
+              var WITHDRAW_STS = value.WITHDRAW_STS; // 출금상태
+              var DEPOSIT_STS = value.DEPOSIT_STS; // 입금상태
+              var REFUND_STS = value.REFUND_STS; // 재입금상태
+              var with_BankName = value.withDraw_bkName; // 출금은행명
+              var depo_BankName = value.deposit_bkName; // 입금은행명
+              var WITHDRAW_ACCT_NUM = value.WITHDRAW_ACCT_NUM; // 출금계좌
+              var DEPOSIT_ACCT_NUM = value.DEPOSIT_ACCT_NUM; // 입금계좌
+
+              var WITHDRAW_RES_CODE = value.WITHDRAW_RES_CODE; // 출금계좌응답코드
+              var DEPOSIT_RES_CODE = value.DEPOSIT_RES_CODE; // 입금계좌응답코드
+              var REFUND_RES_CODE = value.REFUND_RES_CODE; // 재입금응답코드
+              var TRAN_AMT = value.TRAN_AMT; // 금액
+
+              if (
+                WITHDRAW_RES_CODE.trim() != "" &&
+                WITHDRAW_RES_CODE != "A0000"
+              ) {
+                item.WITHDRAW_STS =
+                  "(" + WITHDRAW_RES_CODE + ")" + WITHDRAW_STS;
+              }
+
+              if (
+                DEPOSIT_RES_CODE.trim() != "" &&
+                DEPOSIT_RES_CODE != "A0000"
+              ) {
+                item.DEPOSIT_STS = "(" + DEPOSIT_RES_CODE + ")" + DEPOSIT_STS;
+              }
+
+              if (REFUND_RES_CODE.trim() != "" && REFUND_RES_CODE != "A0000") {
+                item.REFUND_STS = "(" + REFUND_RES_CODE + ")" + REFUND_STS;
+              }
+
+              item.WITHDRAW_ACCT_NUM =
+                "(" + with_BankName + ")" + WITHDRAW_ACCT_NUM; // 출금계좌정보
+              item.DEPOSIT_ACCT_NUM =
+                "(" + depo_BankName + ")" + DEPOSIT_ACCT_NUM; // 입금계좌정보
+              item.TRAN_AMT = JUtilFormat.toMoney(TRAN_AMT); // 금액
+
+              $(row).jsonToInput(item);
+
+              /* 정상이 아니면 빨간색 */
+              if (WITHDRAW_STS != "정상") {
+                $(row).find("[data-name=WITHDRAW_STS]").css("color", "red");
+              }
+              if (DEPOSIT_STS != "정상") {
+                $(row).find("[data-name=DEPOSIT_STS]").css("color", "red");
+              }
+              if (REFUND_STS != "정상") {
+                $(row).find("[data-name=REFUND_STS]").css("color", "red");
+              }
+
+              $(row)
+                .find("a")
+                .bind("click", function () {
+                  var listJson = {};
+                  listJson.USER_ID = value.USER_ID;
+                  listJson.TRAD_SEQ = value.TRAD_SEQ;
+                  listJson.C_DATE = value.TRAD_DATE;
+                  $(tranTb).empty();
+                  loadAction(
+                    listJson,
+                    dom,
+                    "/open/PMSOMTAPI001_101S.act",
+                    function (resultInfo) {
+                      var resultData = resultInfo.OBS_DATA_LIST || {};
+                      $(tbList)
+                        .find("li")
+                        .eq(0)
+                        .text("거래일 : " + value.TRAD_DATE);
+                      $(tbList)
+                        .find("li")
+                        .eq(1)
+                        .text("거래번호 : " + value.TRAD_SEQ);
+                      var listHtml = "";
+                      for (var i = 0; i < resultData.length; i++) {
+                        listHtml += "<tr>";
+                        //거래일시
+                        listHtml += "	<td>" + resultData[i].REGISTTIME + "</td>";
+                        //거래고유번호
+                        listHtml +=
+                          "	<td>" + resultData[i].BANK_TRAD_ID + "</td>";
+                        //API 거래고유번호
+                        listHtml +=
+                          "	<td>" + resultData[i].API_TRAD_ID + "</td>";
+                        //응답코드
+                        listHtml += "	<td>" + resultData[i].RSP_CODE + "</td>";
+                        //응답메시지
+                        listHtml += "	<td>" + resultData[i].RSP_MSG + "</td>";
+                        listHtml += "</tr>";
+                      }
+                      $(tranTb).empty().append(listHtml);
+                      $("#modal_1").dialog("open");
+                    }
+                  );
+                });
+            });
+          });
+        } else {
+          $(dom)
+            .find("#bodyTr")
+            .html(
+              "<tr><td colspan='13'>" +
+                "<ma3:message code='PMSSDT001017'>데이터가 없습니다.</ma3:message>" +
+                "</td></tr>"
+            );
+        }
+        /* 페이지 등록 */
+        ext.paging.create(
+          "#pagingDiv",
+          data.TOTAL_COUNT,
+          pageSize,
+          function (num) {
+            doSearch = true;
+            doList(num);
+            paging = num;
+          },
+          false
+        );
+      });
+    }
+
+    /* 엑셀 다운로드 */
+    $(dom)
+      .find("#admBtnDownload")
+      .bind("click", function () {
+        $("#frm")
+          .attr({
+            target: "excelIframe",
+            action: "/open/PMSOMTASM001_102S.act",
+          })
+          .submit();
+      });
+
+    $("#modal_1").dialog({
+      autoOpen: false,
+      modal: true,
+      resizable: false,
+      height: 550,
+      width: 800,
+      buttons: {
+        확인: function () {
+          $(this).dialog("close");
+        },
+      },
+      open: function () {
+        $("html").css({ "overflow-y": "hidden" });
+      },
+      close: function () {
+        $("html").css({ "overflow-y": "auto" });
+      },
+    });
+  }); //]]>
+</script>

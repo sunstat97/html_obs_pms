@@ -1,0 +1,258 @@
+<!--
+********************************************************************************
+* 업   무   명 : HOME > 권한 및 사용자관리> 사용자관리
+* 설        명 : 승인/반려 일경우 CHEKER 관리자가 볼수 있는 화면
+* 작   성   자 : 서홍민 (926876)
+* 작   성   일 : 2019. 02. 27
+* 관련 서비스  : 
+*				PMSUMTUSI001_301S ( 서비스 목록 조회 )
+*				PMSUMTUSI001_401S ( MAKER/CHEKER 승인 )
+*				PMSUMTUSI001_402S ( MAKER/CHEKER 반려 )
+*
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2019. 02. 27/서홍민)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+
+<div id="PMSUMTUSI001_40V" >
+
+	<!-- #content -->
+	<c:set var="userResult" value="${ACTION_DATA.userResult}" />
+	<c:set var="aVoterResult" value="${ACTION_DATA.aVoterResult}" />
+	<c:set var="L_SESSION" value="${ L_SESSION.LOGIN_DATA}" />
+	
+   <!-- 사용자 정보 -->
+    <h2 class="adm-tit"><ma3:message code='PMSUMT003001'>사용자 정보</ma3:message></h2>
+    <div class="adm-table-write">
+        <table>
+            <caption><ma3:message code='PMSUMT003001'>사용자 정보</ma3:message></caption>
+            <colgroup>
+                <col style="width:15%;">
+                <col style="width:auto;">
+                <col style="width:15%;">
+                <col style="width:auto;">
+            </colgroup>
+            <tbody>
+                <tr>
+                    <th scope="row"><ma3:message code='PMSUMT003002'>사용자 등급</ma3:message></th>
+                    <td>
+	                    ${ userResult.USER_LVL_NM}
+                    </td>
+                    <th scope="row"><ma3:message code='PMSUMT003006'>사용자 구분</ma3:message></th>
+                    <td>
+                   		${ userResult.USER_FLG_NM}
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code='PMSUMT003009'>사용자 ID</ma3:message></th>
+                    <td>
+                        ${ userResult.USER_ID}
+                    </td>
+                    <th scope="row"><ma3:message code='PMSUMT003010'>사용자명</ma3:message></th>
+                    <td>
+                        ${ userResult.USER_NM}
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code='PMSUMT003011'>소속</ma3:message></th>
+                    <td>
+                        ${ userResult.USER_DEPT}
+                    </td>
+                    <th scope="row">직책</th>
+                    <td>
+                        ${ userResult.USER_PST}
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code='PMSUMT003013'>내선번호</ma3:message></th>
+                   	<td>
+                   		${ userResult.USER_TEL}
+                   	</td>
+                   	
+                    <th scope="row"><ma3:message code='PMSUMT003014'>계정상태</ma3:message></th>
+                    <td >
+	                    ${ userResult.USER_ID_STATUS_NM}
+                    </td>
+                    
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code='PMSUMT003019'>사용만료일</ma3:message></th>
+                    <td colspan="3">
+                        ${ userResult.USER_ID_EXPRDT}
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code='PMSUMT003021'>최초 로그인 날짜</ma3:message>
+                    <td>${userResult.USER_FST_LGINDT }</td>
+                    <th scope="row"><ma3:message code='PMSUMT003022'>최종 로그인 날짜</ma3:message></th>
+                    <td>${userResult.USER_LST_LGINDT }</td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code='PMSUMT003023'>등록일</ma3:message></th>
+                    <td>${userResult.REGIST_DT }</td>
+                    <th scope="row"><ma3:message code='PMSUMT003024'>최종수정일</ma3:message></th>
+                    <td>${userResult.UPD_DT }</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <!-- // 사용자 정보 -->
+    
+    
+    <!-- 결재자 정보 -->
+    <h2 data-name="admTit" class="adm-tit">
+    	<ma3:message code='PMSUMT003025'>결재자 정보</ma3:message>
+    </h2>
+
+    <div data-name="admTit" class="adm-table-write">
+        <table>
+            <caption><ma3:message code='PMSUMT003025'>결재자 정보</ma3:message></caption>
+            <colgroup>
+                <col style="width:15%;">
+                <col style="width:auto;">
+                <col style="width:15%;">
+                <col style="width:auto;">
+            </colgroup>
+            <tbody>
+                <tr>
+                    <th scope="row"><ma3:message code='PMSUMT003026'>결재자ID</ma3:message></th>
+                    <td>
+						${ aVoterResult.USER_ID}
+                    </td>
+                    <th scope="row"><ma3:message code='PMSUMT003028'>결재자명</ma3:message></th>
+                    <td>
+                        ${ aVoterResult.USER_NM}
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">직책</th>
+                    <td>
+                    	${ aVoterResult.USER_PST}
+                    </td>
+                    <th scope="row"><ma3:message code='PMSUMT003030'>부서</ma3:message></th>
+                    <td>
+                    	${ aVoterResult.USER_DEPT}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <!-- // 결재자 정보 -->
+    
+   <!-- 사용자 접근 메뉴 관리 -->
+    <h2 class="adm-tit"><ma3:message code='PMSUMT003032'>사용자 접근 메뉴 관리</ma3:message></h2>
+
+    <div class="adm-table-write">
+        <table>
+            <caption><ma3:message code='PMSUMT003035'>사용자 접근 메뉴 관리</ma3:message></caption>
+            <colgroup>
+                <col style="width:5%;">
+                <col style="width:auto;">
+                <col style="width:15%;">
+                <col style="width:auto;">
+                <col style="width:auto;">
+            </colgroup>
+            <thead>
+                <tr>
+                    <th scope="col"><ma3:message code='PMSUMT003036'>선택</ma3:message></th>
+                    <th scope="col"><ma3:message code='PMSUMT003037'>메뉴ID</ma3:message></th>
+                    <th scope="col"><ma3:message code='PMSUMT003038'>분류</ma3:message></th>
+                    <th scope="col"><ma3:message code='PMSUMT003039'>하위분류</ma3:message></th>
+                    <th scope="col"><ma3:message code='PMSUMT003040'>메뉴명</ma3:message></th>
+                </tr>
+            </thead>
+            <tbody id="menuListTr">
+			<c:forEach var="mnResult" items="${ ACTION_DATA.mnResult}" varStatus="status"  >
+				<tr>
+                    <td>
+                        <span class="form-checkbox alone">
+                            <input type="checkbox" id="checkbox4_${ status.count}" name="checkbox4_1" value="${ mnResult.MENU_ID}" <c:if test="${ mnResult.ACCESS_YN eq 'Y'}"> checked </c:if>  disabled="disabled" />
+                            <label for="checkbox4_${ status.count}"></label>
+                        </span>
+                    </td>
+                    <td>${ mnResult.MENU_ID}</td>
+                    <td>${ mnResult.SVC_NM}</td>
+                    <td>${ mnResult.TWO_DETP_NM}</td>
+                    <td>${ mnResult.MENU_NM}</td>
+                </tr>
+			</c:forEach>
+            </tbody>
+        </table>
+    </div>
+    
+      <!-- paging -->
+    <div class="adm-list-paging">
+    	<div class="btn">
+	    	<a href="javascript:void(0);" id="fncAdmission" class="adm-btn-write"><ma3:message code='PMSUMT003082'>승인</ma3:message></a>
+	    	<a href="javascript:void(0);" id="fncCompanion" class="adm-btn-write"><ma3:message code='PMSUMT003083'>반려</ma3:message></a>
+	    	<a href="javascript:void(0);" id="admBtnCancel" class="adm-btn-write"><ma3:message code='PMSUMT003084'>목록</ma3:message></a>
+	    </div>
+    </div>
+    <!-- //paging -->
+    
+    <!-- // 사용자 접근 메뉴 관리 -->
+    
+	<!-- // #content -->
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSUMTUSI001_40V", function(dom){
+	var userLvl = "${ userResult.USER_LVL}"; //사용자 등급
+	var userFlg = "${ userResult.USER_FLG}"; //사용자 구분
+	var userId = "${ userResult.USER_ID}"; //사용자ID
+	var sessnUserId = "${ L_SESSION.USER_ID}"; //로그인 사용자 ID
+	
+	var json = {};
+	
+	/* 결재자 정보 숨김 처리 */
+	$(dom).find("[data-name=admTit]").hide();
+	
+	if ( userLvl == "PUL003" && userFlg == "1") {
+		$(dom).find("[data-name=admTit]").show();
+	}
+	
+	/* 목록 */
+	$(dom).find("#admBtnCancel").click(function (){
+		json = {};
+		loadView("/user/PMSUMTUSI001_10V.view", dom, json);
+	});
+	
+	/* 승인 */
+	$(dom).find("#fncAdmission").click(function (){
+		if ( confirm("<ma3:message code='PMSUMT003085'>사용자를 승인 하시겠습니까?</ma3:message>")) {
+			json = {};
+			json.userId = userId; //사용자 ID
+			json.chekerUserId = sessnUserId; //로그인 사용자(승인자)
+			loadAction(json, dom, "/user/PMSUMTUSI001_401S.act", function(data) {
+				alert("<ma3:message code='PMSUMT003086'>정상적으로 승인되었습니다.</ma3:message>");
+				json = {};
+				loadView("/user/PMSUMTUSI001_10V.view", null, json);
+			});
+		}
+	});
+	
+	/* 반려 */
+	$(dom).find("#fncCompanion").click(function (){
+		if ( confirm("<ma3:message code='PMSUMT003087'>사용자를 반려 하시겠습니까?</ma3:message>")) {
+			json = {};
+			json.userId = userId; //사용자 ID
+			json.chekerUserId = sessnUserId; //로그인 사용자(승인자)
+			loadAction(json, dom, "/user/PMSUMTUSI001_402S.act", function(data) {
+				alert("<ma3:message code='PMSUMT003088'>정상적으로 반려되었습니다.</ma3:message>");
+				json = {};
+				loadView("/user/PMSUMTUSI001_10V.view", null, json);
+			});
+		}
+	});
+		
+}); //ready end
+//]]>
+</script>

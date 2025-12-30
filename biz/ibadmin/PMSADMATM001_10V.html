@@ -1,0 +1,257 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > IB ADMIN > 셀프ATM 단말기 관리 * 설 명 : * 작 성 자 : 신정선
+(920120) * 작 성 일 : 2023. 03. 06 * 관련 서비스 : * Copyright ⓒ SC제일은행. All
+Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2023. 03. 06/신정선)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSADMATM001_10V">
+  <div class="adm-top-search">
+    <div class="inner">
+      <span class="tit">조회기간</span>
+      <input type="date" name="startDate" data-name="startDate" value="" />
+      ~
+      <input type="date" name="endDate" data-name="endDate" value="" />
+      <span class="form-checkbox">
+        <input type="checkbox" id="chkBox" name="chkBox" />
+        <label for="chkBox">기간선택 안함</label>
+      </span>
+    </div>
+
+    <div class="inner">
+      <span class="tit">단말기번호</span>
+      <input type="text" name="readerNo" data-name="readerNo" value="" />
+    </div>
+
+    <div class="inner">
+      <span class="tit">사용여부</span>
+      <span class="form-radio">
+        <input
+          type="radio"
+          name="useFlag"
+          data-name="useFlag"
+          id="useFlag1"
+          value="ALL"
+          checked="true"
+        />
+        <label for="useFlag1">전체</label>
+      </span>
+      <span class="form-radio">
+        <input
+          type="radio"
+          name="useFlag"
+          data-name="useFlag"
+          id="useFlag2"
+          value="Y"
+        />
+        <label for="useFlag2">사용</label>
+      </span>
+      <span class="form-radio">
+        <input
+          type="radio"
+          name="useFlag"
+          data-name="useFlag"
+          id="useFlag3"
+          value="N"
+        />
+        <label for="useFlag3">미사용</label>
+      </span>
+    </div>
+  </div>
+  <div class="adm-list-paging">
+    <div class="btn">
+      <button type="button" id="search" class="adm-btn-search">조회</button>
+      <button type="button" id="goInsert" class="adm-btn-search">등록</button>
+    </div>
+  </div>
+
+  <div id="result" style="display: none">
+    <h2 class="adm-tit">검색결과</h2>
+
+    <div class="adm-list-paging">
+      <div class="btn">
+        <input
+          type="button"
+          class="adm-btn-search update"
+          data-trantype="D"
+          value="선택삭제"
+        />
+        <input
+          type="button"
+          class="adm-btn-search update"
+          data-trantype="U"
+          value="미사용등록"
+        />
+        <input
+          type="button"
+          class="adm-btn-search update"
+          data-trantype="R"
+          value="재사용등록"
+        />
+      </div>
+    </div>
+
+    <div class="adm-table-border top">
+      <table>
+        <thead>
+          <tr>
+            <th>선택</th>
+            <th>단말기번호</th>
+            <th>등록일</th>
+            <th>미사용일</th>
+            <th>사용여부</th>
+          </tr>
+        </thead>
+        <tbody id="resultBody"></tbody>
+      </table>
+    </div>
+
+    <div class="adm-list-paging">
+      <!-- 페이징 -->
+      <div id="pagingDiv"></div>
+    </div>
+  </div>
+  <br />
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSADMATM001_10V", function (dom) {
+    function init() {
+      var today = JUtilDate.getToday();
+      today = JUtilFormat.format("date", today);
+
+      $(dom).find("[data-name='startDate']").val(today);
+      $(dom).find("[data-name='endDate']").val(today);
+    }
+
+    init();
+
+    $(dom)
+      .find("#search")
+      .bind("click", function () {
+        inquiryDevice(1);
+      });
+
+    function inquiryDevice(paging) {
+      var param = {};
+
+      param["paging"] = paging || 1;
+
+      $(dom).find("[data-name]").inputToJson(param);
+
+      if (param["useFlag"] == "ALL") {
+        param["useFlag"] = "";
+      }
+
+      if ($(dom).find("#chkBox").prop("checked") == true) {
+        param["startDate"] = "";
+        param["endDate"] = "";
+      } else {
+        param["startDate"] = param["startDate"] + " 00:00:00";
+        param["endDate"] = param["endDate"] + " 23:59:59";
+      }
+
+      loadAction(param, dom, "/ibadmin/PMSADMATM001_101S.act", function (data) {
+        $(dom).find("#resultBody").html("");
+        var bodyHtml = "";
+        var totCount = data.totalCount;
+
+        $.each(data.result, function (k, v) {
+          bodyHtml += "<tr>";
+          bodyHtml +=
+            '<td><span class="form-checkbox alone"><input type="checkbox" class="readerCheck" value="' +
+            v.READER_NO +
+            '"></span></td>';
+          bodyHtml += "<td>" + v.READER_NO + "</td>";
+
+          var timeStr = JUtilDate.toTimeString(new Date(v.REGIST_DT));
+          timeStr = timeStr.substring(0, 8);
+          bodyHtml += "<td>" + JUtilFormat.toDate(timeStr, "-") + "</td>";
+          if (typeof NOUSE_DT == "undefined") {
+            bodyHtml += "<td>-</td>";
+          } else {
+            var timeStr2 = JUtilDate.toTimeString(new Date(v.NOUSE_DT));
+            timeStr2 = timeStr.substring(0, 8);
+            bodyHtml += "<td>" + v.NOUSE_DT + "</td>";
+          }
+
+          bodyHtml += "<td>" + v.USE_FLG + "</td>";
+          bodyHtml += "</tr>";
+        });
+
+        ext.paging.create(
+          "#pagingDiv",
+          totCount,
+          20,
+          function (num) {
+            inquirySelfAtm(num);
+          },
+          false
+        );
+
+        $(dom).find("#resultBody").html(bodyHtml);
+        $(dom).find("#result").show();
+      });
+    }
+
+    $(dom)
+      .find("#goInsert")
+      .bind("click", function () {
+        loadView("/ibadmin/PMSADMATM001_20V.view", dom, {});
+      });
+
+    $(dom)
+      .find(".update")
+      .bind("click", function () {
+        var tranType = $(dom).find(this).data("trantype");
+        var readerNo = "";
+        var confirmR = null;
+        var cnt = 0;
+
+        $(dom)
+          .find(".readerCheck")
+          .each(function () {
+            if ($(this).prop("checked") == true) {
+              readerNo += $(this).val() + "!";
+              cnt++;
+            }
+          });
+
+        if (readerNo == "") {
+          alert("수정 또는 삭제할 ROW를 선택하십시오.");
+          return;
+        }
+
+        var param = {
+          readerNo: readerNo,
+          tranType: tranType,
+        };
+
+        if (tranType == "U" || tranType == "R") {
+          confirmR = confirm(cnt + "건을 수정하시겠습니까?");
+        } else if (tranType == "D") {
+          confirmR = confirm(cnt + "건을 삭제하시겠습니까?");
+        }
+
+        if (confirmR) {
+          loadAction(
+            param,
+            dom,
+            "/ibadmin/PMSADMATM001_102S.act",
+            function (data) {
+              inquiryDevice(1);
+            }
+          );
+        }
+      });
+  });
+  //]]>
+</script>

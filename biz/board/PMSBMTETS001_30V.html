@@ -1,0 +1,3845 @@
+<!--
+********************************************************************************
+* 업   무   명 : PMS > 게시판 관리 > 이벤트
+* 설        명 : 이벤트 등록/변경
+* 작   성   자 : 조성준(927074)
+* 작   성   일 : 2019. 03. 20
+* 관련 서비스  :
+				PMSBMTNTC001_206S 공통코드
+				PMSPMTPTR001_213S 이미지등록
+				PMSBMTETS001_402S 이벤트 등록
+				PMSBMTETS001_403S 이벤트 변경
+				PMSBMTETS001_404S 이벤트 정보조회
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+******************************************************************************** 
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2019. 03. 20/조성준)
+* </pre>
+********************************************************************************
+********************************************************************************
+********************************************************************************
+-->
+
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<style>
+input[readonly='readonly']{border-color:#bdbec1;background:#eceff3;}
+.adm-table-list .tag5{background:#8A0808;}
+
+*[class^="form"] input[type="checkbox"]:checked:disabled {filter: brightness(.7);}  
+
+*[class^="form"] input[type="checkbox"]:disabled {filter: brightness(.8);}  
+*[class^="form"] input[type="radio"]:disabled {filter: brightness(.8);}  
+*[class^="form"] input[type="text"]:disabled {filter: brightness(.8);}  
+</style>
+
+<script>
+var iFrameSize = "120px";
+</script>
+
+<!-- <%@include file="/product/smartEditor/SmartEditor2.jsp"%>
+
+
+<%@ page import="java.io.BufferedReader" %>
+<%@ page import="java.io.File" %>
+<%@ page import="java.io.FileReader" %>
+<%@ page import="java.io.IOException" %>
+<%@ page import="java.io.StringReader" %>
+<%@ page import="java.io.UnsupportedEncodingException" %>
+<%@ page import="java.util.HashMap" %>
+<%@ page import="java.util.List" %>
+<%@ page import="java.util.Map" %>
+<%@ page import="java.util.StringTokenizer" %>
+<%
+String sessionID = session.getId();
+%>
+ -->
+	<div id="PMSBMTETS00130V">
+	        <div class="adm-table-write">
+	            <table>
+	                <caption>이벤트 등록 변경</caption>
+	                <colgroup>
+	                    <col style="width:15%;">
+	                    <col style="width:35%;">
+	                    <col style="width:15%;">
+	                    <col style="width:35%;">
+	                </colgroup>
+					
+					<form id="htmlFrm" name="htmlFrm" method="POST">
+					<input type="hidden" data-name="SESSIONID" name="SESSIONID" id="SESSIONID" value="<%=sessionID%>"/>
+
+					<input type="hidden" data-name="SHORT_CONTENTS" name="SHORT_CONTENTS" id="SHORT_CONTENTS" value=""/>
+					<input type="hidden" data-name="CONTENTS" name="CONTENTS" id="CONTENTS" value=""/>
+
+					<input type="hidden" data-name="APPLY_TYPE_TMP" name="APPLY_TYPE_TMP" id="APPLY_TYPE_TMP" value=""/>
+					<input type="hidden" data-name="MARKET_TYPE_TMP" name="MARKET_TYPE_TMP" id="MARKET_TYPE_TMP" value=""/>
+
+					<input type="hidden" data-name="SEQNO" value="${ ACTION_DATA.SEQDATA }"/>
+					<iframe id="htmlIframe" name="htmlIframe" width="0" height="0" ></iframe>
+					</form>
+
+	                <tbody>
+	                	<tr style="display:none;" data-name="return_ROW">
+	                		<th scope="row">반려상태&nbsp;&nbsp;<span style="color:red;font-weight:bold" data-qtip="Required">* </span></th>
+	                		<td colspan="3">
+	                			<label id="return_TXT" data-name="return_TXT" style="color:#d0021b;"></label>
+	                		</td>
+	                	</tr>
+	                	<tr>
+	                		<th scope="row">ID</th>
+	                		<td colspan="3">
+	                			<label id="event_ID"></label>
+	                		</td>
+	                	</tr>
+	                    <tr>
+	                        <th scope="row"><ma3:message code='PMSBMT003032'>분류 선택</ma3:message>&nbsp;&nbsp;<span style="color:red;font-weight:bold" data-qtip="Required">* </span></th>
+	                        <td colspan="3">
+	                        <!-- 이벤트 등록 분류? -->
+	                           <select name="CTGRY_CD" data-name="CTGRY_CD" title="<ma3:message code='PMSBMT003028'>1차분류</ma3:message>" >
+						        	<option value="">분류선택</option>
+						       </select>
+						       <span class="form-wrap">
+	                                ( <span class="form-checkbox">
+	                                    <input type="checkbox" id="WM_YN" data-name="WM_YN">
+	                                    <label for="WM_YN"><ma3:message code='PMSBMT003091'>자산관리상품이벤트</ma3:message></label>	<!-- 웰쓰케어전용 -->
+	                                </span> )<!--<a href="#" data-name="BTN_BRING_EVT">가져오기</a>-->
+	                            </span>
+	                        </td>
+	                    </tr>
+	                    <tr>
+	                        <th scope="row">타입&nbsp;&nbsp;<span style="color:red;font-weight:bold" data-qtip="Required">* </span></th>
+	                        <td colspan="3">
+								<c:if test="${ ACTION_DATA.SEQDATA eq ''}">
+									<span class="form-radio">
+										<input type="radio" name="radio3" id="radio3_2" data-name="EVT_KIND" checked="true" value="C">
+										<label for="radio3_4">템플릿형</label>
+									</span>
+								</c:if>
+								<c:if test="${ ACTION_DATA.SEQDATA ne ''}">
+									<span class="form-radio">
+										<input type="radio" name="radio3" id="radio3_2" disabled data-name="EVT_KIND" checked="true" value="C">
+										<label for="radio3_4">템플릿형</label>
+									</span>
+								</c:if>
+	                        </td>
+	                    </tr>
+	                    <tr>
+	                        <th scope="row">기본 응모자 수&nbsp;&nbsp;<span style="color:red;font-weight:bold" data-qtip="Required">* </span></th>
+	                        <td colspan="3">
+	                            <span class="form-radio">
+	                                <input type="radio" name="radio5" id="radio5_1" data-name="EVT_APP_FLAG" checked="true" value="N">
+	                                <label for="radio5_1">미적용</label>
+	                            </span>
+	                            <span class="form-radio">
+	                                <input type="radio" name="radio5" id="radio5_2" data-name="EVT_APP_FLAG" value="Y">
+	                                <label for="radio5_2">적용</label>
+	                            </span>
+	                            <span class="form-wrap">
+	                                <input type="text" name="EVT_APP_CNT" data-name="EVT_APP_CNT" title="기본 응모자 수" maxlength="9" style="display:none;" placeholder="<ma3:message code="PMSSMT11341">숫자만 입력가능</ma3:message>">
+
+	                            </span>
+	                        </td>
+	                    </tr>
+	                    <tr>
+	                        <th scope="row"><ma3:message code='PMSBMT003092'>요청 담당자 행번</ma3:message></th>
+	                        <td><input type="text" class="tit" data-name="BUSINESS_ID" title="<ma3:message code='PMSBMT003092'>요청 담당자 행번</ma3:message>"></td>
+	                        <th scope="row"><ma3:message code='PMSBMT003093'>요청 담당자 명</ma3:message></th>
+	                        <td><input type="text" class="tit" data-name="BUSINESS_NM" title="<ma3:message code='PMSBMT003093'>요청 담당자 명</ma3:message>"></td>
+	                    </tr>
+	                    <tr>
+	                        <th scope="row"><ma3:message code='PMSBMT003022'>제목</ma3:message>&nbsp;&nbsp;<span style="color:red;font-weight:bold" data-qtip="Required">* </span></th>
+	                        <td colspan="3"><input type="text" class="tit" data-name="TITLE" title="<ma3:message code='PMSBMT003008'>검색어입력</ma3:message>" placeholder="30자까지 입력가능합니다." ></td>
+	                    </tr>
+	                    <tr>
+	                        <th scope="row"><ma3:message code='PMSBMT003023'>작성일</ma3:message>&nbsp;&nbsp;<span style="color:red;font-weight:bold" data-qtip="Required">* </span></th>
+	                        <td><input type="date"  title="<ma3:message code='PMSBMT003023'>작성일</ma3:message>"  name="W_DATE"  data-name="W_DATE" value="" ></td>
+	                        <th scope="row">원금손실가능성안내&nbsp;&nbsp;<span style="color:red;font-weight:bold" data-qtip="Required">* </span></th>
+	                        <td>
+	                            <span class="form-radio">
+	                                <input type="radio" name="radio4" id="radio4_1" data-name="EVT_PRICE_FLAG" checked="true" value="N">
+	                                <label for="radio4_1">없음</label>
+	                            </span>
+	                            <span class="form-radio">
+	                                <input type="radio" name="radio4" id="radio4_2" data-name="EVT_PRICE_FLAG" value="Y">
+	                                <label for="radio4_2">있음</label>
+	                            </span>
+	                        </td>
+	                    </tr>
+
+						<script>
+
+							var strOpt1	= "<span class='form-radio'>";
+							strOpt1		+= "	<input type='radio' name='radio8' id='radio8_1' data-name='APPLY_TYPE' checked='checked' value='Y' onClick='javascript:resultMad(false);'>";
+							strOpt1		+= "	<label for='radio8_1'>이용자번호로 응모</label>";
+							strOpt1		+= "</span>";
+							strOpt1		+= "<span class='form-radio'>";
+							strOpt1		+= "	<input type='radio' name='radio8' id='radio8_2' data-name='APPLY_TYPE' value='N' onClick='javascript:resultMad(false);'>";
+							strOpt1		+= "	<label for='radio8_2'>휴대폰번호로 응모</label>";
+							strOpt1		+= "</span>";
+
+							var strOpt2	= "<span class='form-radio'>";
+							strOpt2		+= "	<input type='radio' name='radio8' id='radio8_3' data-name='APPLY_TYPE' value='A' onClick='javascript:resultMad(false);'>";
+							strOpt2		+= "	<label for='radio8_3'>고객이 휴대폰번호+주소 입력</label>";
+							strOpt2		+= "</span>";
+							strOpt2		+= "<span class='form-radio'>";
+							strOpt2		+= "	<input type='radio' name='radio8' id='radio8_4' data-name='APPLY_TYPE' value='C' onClick='javascript:resultMad(false);'>";
+							strOpt2		+= "	<label for='radio8_4'>고객이 휴대폰번호 입력</label>";
+							strOpt2		+= "</span>";
+
+							var strOpt3	= "<span class='form-radio'>";
+							strOpt3		+= "	<input type='radio' name='radio9' id='radio9_1' data-name='MARKET_TYPE' checked='true' value='Y'>";
+							strOpt3		+= "	<label for='radio9_1'>마케팅+푸시 수신동의자</label>&nbsp;&nbsp;";
+							strOpt3		+= "</span>";
+							strOpt3		+= "<span class='form-radio'>";
+							strOpt3		+= "	<input type='radio' name='radio9' id='radio9_2' data-name='MARKET_TYPE' value='M'>";
+							strOpt3		+= "	<label for='radio9_2'>마케팅 수신동의자</label>&nbsp;&nbsp;";
+							strOpt3		+= "</span>";
+							strOpt3		+= "<span class='form-radio'>";
+							strOpt3		+= "	<input type='radio' name='radio9' id='radio9_3' data-name='MARKET_TYPE' value='P'>";
+							strOpt3		+= "	<label for='radio9_3'>푸시 수신동의자</label>";
+							strOpt3		+= "</span>";
+
+							var strOpt4	= "<span class='form-radio'>";
+							strOpt4		+= "	<input type='radio' name='radio9' id='radio9_4' data-name='MARKET_TYPE' value='N'>";
+							strOpt4		+= "	<label for='radio9_4'>상관없음</label>";
+							strOpt4		+= "</span>";
+
+							function targetMad(result, disType) {
+								$("#GRADE_TYPE1").attr("disabled", result);
+								$("#GRADE_TYPE2").attr("disabled", result);
+								$("#GRADE_TYPE3").attr("disabled", result);
+								$("#GRADE_TYPE4").attr("disabled", result);
+								
+								//이벤트 참여구분이 로그인 필수 일 경우
+								if (disType == "Y") {
+									$("#evtMstY1").show();
+									$("#evtMstY2").show();
+									$("#evtMstY3").show();
+									$("#evtMstN").hide();
+
+									$("#evtTstY1").attr("colspan", 1);
+									$("#evtTstY1").html(strOpt1);
+
+									$("#evtTstY2").attr("colspan", 1);
+									$("#evtTstY2").html(strOpt3);
+
+									$("#evtTstY1_1").show();
+									$("#evtTstY1_2").show();
+
+									$("#evtTstY2_1").show();
+									$("#evtTstY2_2").show();
+								
+								//이벤트 참여구분이 고객등급확인 일 경우
+								} else if (disType == "G"){
+									$("#evtMstY1").show();
+									$("#evtMstY2").show();
+									$("#evtMstY3").show();
+									$("#evtMstN").hide();
+
+									$("#evtTstY1").attr("colspan", 3);
+									$("#evtTstY1").html(strOpt1+strOpt2);
+
+									$("#evtTstY2").attr("colspan", 3);
+									$("#evtTstY2").html(strOpt3+strOpt4);
+
+									$("#evtTstY1_1").hide();
+									$("#evtTstY1_2").hide();
+
+									$("#evtTstY2_1").hide();
+									$("#evtTstY2_2").hide();
+
+								//이벤트 참여구분이 로그인 필수 아님 일 경우
+								} else {
+									$("#evtMstY1").hide();
+									$("#evtMstY2").hide();
+									$("#evtMstY3").hide();
+									$("#evtMstN").show();
+								}
+
+
+								//응모구분
+								var APPLY_TYPE = $("[name='radio8']");
+								if ($("#APPLY_TYPE_TMP").val() != "") {
+									for (var i = 0; i < APPLY_TYPE.length; i++) {
+										if (APPLY_TYPE[i].value == $("#APPLY_TYPE_TMP").val()) {
+											APPLY_TYPE[i].checked = true;
+										}
+									}
+								}
+
+								//응모가능여부
+								var MARKET_TYPE = $("[name='radio9']");
+								if ($("#MARKET_TYPE_TMP").val() != "") {
+									for (var i = 0; i < MARKET_TYPE.length; i++) {
+										if (MARKET_TYPE[i].value == $("#MARKET_TYPE_TMP").val()) {
+											MARKET_TYPE[i].checked = true;
+										}
+									}
+								}
+							}
+
+							function resultMad(result) {
+								$("#radio7_1").attr("disabled", result);
+								$("#radio7_2").attr("disabled", result);
+								$("#radio7_3").attr("disabled", result);
+								$("#radio7_4").attr("disabled", result);
+							}
+						</script>
+
+	                    <tr style="background-color:#EAEAEA;">
+	                        <th scope="row" style="background-color:#EAEAEA;">이벤트 참여구분&nbsp;&nbsp;<span style="color:red;font-weight:bold" data-qtip="Required">* </span></th>
+	                        <td colspan="3">
+	                            <span class="form-radio">
+	                                <input type="radio" name="radio6" id="radio6_1" data-name="TARGET_TYPE" checked="true" value="Y" onClick="javascript:targetMad(true, 'Y');">
+	                                <label for="radio6_1">로그인 필수</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	                            </span>
+	                            <span class="form-radio">
+	                                <input type="radio" name="radio6" id="radio6_3" data-name="TARGET_TYPE" value="N" onClick="javascript:targetMad(true, 'N');">
+	                                <label for="radio6_3">로그인 필수 아님</label>
+	                            </span>
+	                            <span class="form-radio">
+	                                <input type="radio" name="radio6" id="radio6_2" data-name="TARGET_TYPE" value="G" onClick="javascript:targetMad(false, 'G');">
+	                                <label for="radio6_2">고객등급확인</label>
+	                            </span>
+								<span class="form-checkbox">
+									<input type="checkbox" name="GRADE_TYPE1" id="GRADE_TYPE1" data-name="GRADE_TYPE1" value="Y" disabled>
+									<label for="GRADE_TYPE1">퍼스트PB</label>
+								</span>
+								<span class="form-checkbox">
+									<input type="checkbox" name="GRADE_TYPE2" id="GRADE_TYPE2" data-name="GRADE_TYPE2" value="Y" disabled>
+									<label for="GRADE_TYPE2">프라이어리티(PB)</label>
+								</span>
+								<span class="form-checkbox">
+									<input type="checkbox" name="GRADE_TYPE3" id="GRADE_TYPE3" data-name="GRADE_TYPE3" value="Y" disabled>
+									<label for="GRADE_TYPE3">프리미엄</label>
+								</span>
+								<span class="form-checkbox">
+									<input type="checkbox" name="GRADE_TYPE4" id="GRADE_TYPE4" data-name="GRADE_TYPE4" value="Y" disabled>
+									<label for="GRADE_TYPE4">퍼스널</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+								</span>
+	                        </td>
+	                    </tr>
+	                    <tr id="evtMstY1" style="background-color:#EAEAEA;">
+	                        <th scope="row" style="background-color:#EAEAEA;">응모구분&nbsp;&nbsp;<span style="color:red;font-weight:bold" data-qtip="Required">* </span></th>
+	                        <td id="evtTstY1">
+	                            <span class="form-radio">
+	                                <input type="radio" name="radio8" id="radio8_1" data-name="APPLY_TYPE" checked="checked" value="Y" onClick="javascript:resultMad(false);">
+	                                <label for="radio8_1">이용자번호로 응모</label>
+	                            </span>
+	                            <span class="form-radio">
+	                                <input type="radio" name="radio8" id="radio8_2" data-name="APPLY_TYPE" value="N" onClick="javascript:resultMad(true);">
+	                                <label for="radio8_2">휴대폰번호로 응모</label>
+	                            </span>
+	                        </td>
+	                        <th scope="row" style="background-color:#EAEAEA;" id="evtTstY1_1">응모결과 노출여부&nbsp;&nbsp;<span style="color:red;font-weight:bold" data-qtip="Required">* </span></th>
+	                        <td id="evtTstY1_2">
+	                            <span class="form-radio">
+	                                <input type="radio" name="radio7" id="radio7_1" data-name="RESULT_TYPE" checked="true" value="Y">
+	                                <label for="radio7_1">노출</label>
+	                            </span>
+	                            <span class="form-radio">
+	                                <input type="radio" name="radio7" id="radio7_2" data-name="RESULT_TYPE" value="N">
+	                                <label for="radio7_2">미노출</label>
+	                            </span>
+	                        </td>
+	                    </tr>
+	                    <tr id="evtMstY2" style="background-color:#EAEAEA;">
+	                        <th scope="row" style="background-color:#EAEAEA;">응모가능여부&nbsp;&nbsp;<span style="color:red;font-weight:bold" data-qtip="Required">* </span></th>
+	                        <td id="evtTstY2">
+	                            <span class="form-radio">
+	                                <input type="radio" name="radio9" id="radio9_1" data-name="MARKET_TYPE" checked="true" value="Y">
+	                                <label for="radio9_1">마케팅+푸시 수신동의자</label>&nbsp;&nbsp;
+	                            </span>
+	                            <span class="form-radio">
+	                                <input type="radio" name="radio9" id="radio9_2" data-name="MARKET_TYPE" value="M">
+	                                <label for="radio9_2">마케팅 수신동의자</label>&nbsp;&nbsp;
+	                            </span>
+	                            <span class="form-radio">
+	                                <input type="radio" name="radio9" id="radio9_3" data-name="MARKET_TYPE" value="P">
+	                                <label for="radio9_3">푸시 수신동의자</label>
+	                            </span>
+	                        </td>
+	                        <th scope="row" style="background-color:#EAEAEA;" id="evtTstY2_1">경품선택여부&nbsp;&nbsp;<span style="color:red;font-weight:bold" data-qtip="Required">* </span></th>
+	                        <td id="evtTstY2_2">
+	                            <span class="form-radio">
+	                                <input type="radio" name="radio12" id="radio12_1" data-name="ETC_TYPE1" checked="true" value="N">
+	                                <label for="radio9_1">선택 불가능</label>&nbsp;&nbsp;
+	                            </span>
+	                            <span class="form-radio">
+	                                <input type="radio" name="radio12" id="radio12_2" data-name="ETC_TYPE1" value="Y">
+	                                <label for="radio9_2">선택 가능</label>&nbsp;&nbsp;
+	                            </span>
+	                        </td>
+	                    </tr>
+						<!--
+	                    <tr id="evtMstY3" style="background-color:#EAEAEA;">
+	                        <th scope="row" style="background-color:#EAEAEA;">응모가능여부2&nbsp;&nbsp;<span style="color:red;font-weight:bold" data-qtip="Required">* </span></th>
+	                        <td colspan="3">
+	                            <span class="form-radio">
+	                                <input type="radio" name="radio13" id="radio13_1" data-name="ETC_TYPE3" checked="true" value="A">
+	                                <label for="radio13_1">전체</label>&nbsp;&nbsp;
+	                            </span>
+	                            <span class="form-radio">
+	                                <input type="radio" name="radio13" id="radio13_2" data-name="ETC_TYPE3" value="Y">
+	                                <label for="radio13_2">급여통장 등록고객</label>&nbsp;&nbsp;
+	                            </span>
+	                            <span class="form-radio">
+	                                <input type="radio" name="radio13" id="radio13_3" data-name="ETC_TYPE3" value="N">
+	                                <label for="radio13_3">급여통장 미등록고객</label>&nbsp;&nbsp;
+	                            </span>
+	                        </td>
+	                    </tr>
+						-->
+	                    <tr id="evtMstN" style="display:none;" style="background-color:#EAEAEA;">
+	                        <th scope="row" style="background-color:#EAEAEA;">주소수집여부&nbsp;&nbsp;<span style="color:red;font-weight:bold" data-qtip="Required">* </span></th>
+	                        <td style="background-color:#EAEAEA;">
+	                            <span class="form-radio">
+	                                <input type="radio" name="radio10" id="radio10_1" data-name="ADDR_TYPE" checked="true" value="Y">
+	                                <label for="radio10_1">주소 수집</label>
+	                            </span>
+	                            <span class="form-radio">
+	                                <input type="radio" name="radio10" id="radio10_2" data-name="ADDR_TYPE" value="N">
+	                                <label for="radio10_2">주소 미수집</label>
+	                            </span>
+	                        </td>
+	                        <th scope="row" style="background-color:#EAEAEA;">제휴연동여부&nbsp;&nbsp;<span style="color:red;font-weight:bold" data-qtip="Required">* </span></th>
+	                        <td style="background-color:#EAEAEA;">
+	                            <span class="form-radio">
+	                                <input type="radio" name="radio11" id="radio11_1" data-name="ALLIANCE_TYPE" checked="true" value="Y">
+	                                <label for="radio11_1">자사</label>
+	                            </span>
+	                            <span class="form-radio">
+	                                <input type="radio" name="radio11" id="radio11_2" data-name="ALLIANCE_TYPE" value="M">
+	                                <label for="radio11_2">제휴</label>
+	                            </span>
+	                        </td>
+	                    </tr>
+	                    <tr>
+	                        <th scope="row"><ma3:message code='PMSBMT003004'>게시여부</ma3:message> (<ma3:message code='PMSBMT003033'>게시기간</ma3:message>)&nbsp;&nbsp;<span style="color:red;font-weight:bold" data-qtip="Required">* </span></th>
+	                        <td colspan="3">
+	                            <span class="form-radio">
+	                                <input type="radio" name="radio1" id="radio1_1" data-name="D_FLAG" checked="true" value="Z00001">
+	                                <label for="radio1_1"><ma3:message code='PMSBMT003010'>게시</ma3:message></label>
+	                            </span>
+	                            <span class="form-radio">
+	                                <input type="radio" name="radio1" id="radio1_2" data-name="D_FLAG" value="Z00002">
+	                                <label for="radio1_2"><ma3:message code='PMSBMT003011'>비게시</ma3:message></label>
+	                            </span>
+	                            <span class="form-wrap">
+	                                <input type="date"  name="S_DATE" data-name="S_DATE" title="<ma3:message code='PMSBMT003033'>게시기간</ma3:message> <ma3:message code='PMSBMT003034'>시작일</ma3:message>">
+	                                <select name="S_TIME" data-name="S_TIME" title="<ma3:message code='PMSBMT003036'>시작시간</ma3:message>">
+	                                </select>
+	                                <input type="date" name="E_DATE" data-name="E_DATE" title="<ma3:message code='PMSBMT003033'>게시기간</ma3:message> <ma3:message code='PMSBMT003035'>종료일</ma3:message>">
+	                                <select name="E_TIME" data-name="E_TIME"  title="<ma3:message code='PMSBMT003037'>종료시간</ma3:message>">
+	                                </select>
+	                            </span>
+	                        </td>
+	                    </tr>
+	                    <tr>
+	                        <th scope="row"><ma3:message code='PMSBMT003038'>진행여부</ma3:message> (<ma3:message code='PMSBMT003001'>이벤트</ma3:message> <ma3:message code='PMSBMT003039'>기간</ma3:message>)&nbsp;&nbsp;<span style="color:red;font-weight:bold" data-qtip="Required">* </span></th>
+	                        <td colspan="3">
+	                            <span class="form-radio">
+	                                <input type="radio" name="radio2" id="radio2_1" data-name="EVT_FLAG" checked="true" value="Y">
+	                                <label for="radio2_1"><ma3:message code='PMSBMT003010'>게시</ma3:message></label>
+	                            </span>
+	                            <span class="form-radio">
+	                                <input type="radio" name="radio2" id="radio2_2" data-name="EVT_FLAG" value="N">
+	                                <label for="radio2_2"><ma3:message code='PMSBMT003011'>비게시</ma3:message></label>
+	                            </span>
+	                            <span class="form-wrap">
+	                                <input type="date"  name="EVT_S_DATE"  data-name="EVT_S_DATE" title="<ma3:message code='PMSBMT003001'>이벤트</ma3:message> <ma3:message code='PMSBMT003039'>기간</ma3:message> <ma3:message code='PMSBMT003034'>시작일</ma3:message>">
+	                                <select name="EVT_S_TIME" data-name="EVT_S_TIME" title="<ma3:message code='PMSBMT003036'>시작시간</ma3:message>">
+	                                </select>
+	                                ~
+	                                <input type="date"  name="EVT_E_DATE" data-name="EVT_E_DATE" title="<ma3:message code='PMSBMT003001'>이벤트</ma3:message> <ma3:message code='PMSBMT003039'>기간</ma3:message> <ma3:message code='PMSBMT003035'>종료일</ma3:message>">
+	                                <select name="EVT_E_TIME" data-name="EVT_E_TIME" title="<ma3:message code='PMSBMT003037'>종료시간</ma3:message>">
+	                                </select>
+	                            </span>
+	                        </td>
+	                    </tr>
+
+						<!--
+	                    <tr height="100px;">
+	                        <th scope="row"><ma3:message code='PMSBMT003001'>이벤트</ma3:message> <ma3:message code='PMSBMT003047'>요약설명</ma3:message>&nbsp;&nbsp;<span style="color:red;font-weight:bold" data-qtip="Required">* </span></th>
+	                        <td colspan="3">
+	                           <textarea cols="100" rows="8" style="width:810px;height:120px;" data-name="SHORT_CONTENTS" name="SHORT_CONTENTS" id="SHORT_CONTENTS" ></textarea>
+	                        </td>
+	                    </tr>
+						-->
+						<c:if test="${ ACTION_DATA.SEQDATA eq ''}">
+							<c:forEach var="fCnt" begin="1" end="9" step="1">
+								<input type="hidden" data-name="EVT_CNT${fCnt}" name="EVT_CNT${fCnt}" id="EVT_CNT${fCnt}" value="1">
+							</c:forEach>
+						</c:if>
+						<c:if test="${ ACTION_DATA.SEQDATA ne ''}">
+							<c:forEach items="${ACTION_DATA.evtItemTotList}"  var="result" varStatus="status"  >	
+								<c:set var="rCnt" value="${status.index + 1}" />
+								<input type="hidden" data-name="EVT_CNT${rCnt}" name="EVT_CNT${rCnt}" id="EVT_CNT${rCnt}" value="${result.EVT_CNT}">
+							</c:forEach>
+						</c:if>
+
+						<jsp:include page="/WEB-INF/views/pms/biz/board/PMSBMTETS001_50V.jsp" />
+						<!--
+	                    <tr>
+		                    <th scope="row"><ma3:message code='PMSBMT003066'>섬네일이미지</ma3:message></th>
+			                <td colspan="3">
+
+		                        <div class="adm-form-img"  >
+		                            <div class="adm-notice" data-name="ATTFILE_SNL_MOVE">
+		                                <em data-name="imgFileName"><ma3:message code='PMSBMT003068'>업로드 : 404055_e_green_6_pin.jpg</ma3:message> </em>
+		                                <button type="button" data-name="imgView" class="adm-btn-preview"><ma3:message code='PMSBMT003069'>미리보기</ma3:message></button>
+		                                <button type="button" data-name="imgDel" class="adm-btn-delete"><ma3:message code='PMSBMT003070'>삭제</ma3:message></button>
+		                            </div>
+
+		                            <input type="text" data-name="imgFileNmTxt" title="<ma3:message code='PMSBMT003073'>파일경로</ma3:message>" class="tit" disabled="true">
+		                            <button type="button" data-name="fileSerach1" class="adm-btn-search3"><ma3:message code='PMSBMT003071'>찾아보기</ma3:message></button>
+		                            <button type="button" class="adm-btn-regist" data-name="ATTFILE_SNL_ADD" ><ma3:message code='PMSBMT003072'>등록</ma3:message></button>
+		                            <p class="info"><ma3:message code='PMSBMT003074'>상품이미지는 (W)232 x (H)195로 jpg, png, gif만 등록하셔야 최적화 된 이미지를 노출하실 수 있습니다.</ma3:message></p>
+		                        </div>
+
+		                    </td>
+	                   </tr>
+					   -->
+
+	                   <tr>
+		                    <th scope="row">이벤트 이미지&nbsp;&nbsp;<span style="color:red;font-weight:bold" data-qtip="Required">* </span></th>
+			                <td colspan="3">
+
+		                        <div class="adm-form-img">
+		                            <div class="adm-notice" data-name="ATTFILE_KKO_MOVE" >
+		                                <em data-name="imgFileName2"><ma3:message code='PMSBMT003068'>업로드 : 404055_e_green_6_pin.jpg</ma3:message> </em>
+		                                <button type="button" data-name="imgView2" class="adm-btn-preview"><ma3:message code='PMSBMT003069'>미리보기</ma3:message></button>
+		                                <button type="button" data-name="imgDel2" class="adm-btn-delete"><ma3:message code='PMSBMT003070'>삭제</ma3:message></button>
+		                            </div>
+
+		                            <input type="text" data-name="imgFileNmTxt2" title="<ma3:message code='PMSBMT003073'>파일경로</ma3:message>" class="tit" disabled="true" placeholder="메인 비주얼 / 금융상품몰 / 이벤트 리스트 / 카카오톡 공유 이미지">
+		                            <button type="button" data-name="fileSerach5" class="adm-btn-search3"><ma3:message code='PMSBMT003071'>찾아보기</ma3:message></button>
+		                            <button type="button" class="adm-btn-regist" data-name="ATTFILE_KKO_ADD" ><ma3:message code='PMSBMT003072'>등록</ma3:message></button>
+		                            <p class="info">(W)800px X (H)800px으로 PNG 파일형식으로 디자인 가이드에 맞춰 등록해주세요.</p>
+		                        </div>
+
+		                    </td>
+	                   </tr>
+
+	                   <tr>
+		                    <th scope="row">나만의 혜택 배너 이미지</th>
+			                <td colspan="3">
+
+		                        <div class="adm-form-img">
+		                            <div class="adm-notice" data-name="ATTFILE_BNN_MOVE" >
+		                                <em data-name="imgFileName1"><ma3:message code='PMSBMT003068'>업로드 : 404055_e_green_6_pin.jpg</ma3:message> </em>
+		                                <button type="button" data-name="imgView1" class="adm-btn-preview"><ma3:message code='PMSBMT003069'>미리보기</ma3:message></button>
+		                                <button type="button" data-name="imgDel1" class="adm-btn-delete"><ma3:message code='PMSBMT003070'>삭제</ma3:message></button>
+		                            </div>
+
+		                            <input type="text" data-name="imgFileNmTxt1" title="<ma3:message code='PMSBMT003073'>파일경로</ma3:message>" class="tit" disabled="true" placeholder="나만의 혜택 메인 배너 이미지" />
+		                            <button type="button" data-name="fileSerach3" class="adm-btn-search3"><ma3:message code='PMSBMT003071'>찾아보기</ma3:message></button>
+		                            <button type="button" class="adm-btn-regist" data-name="ATTFILE_BNN_ADD" ><ma3:message code='PMSBMT003072'>등록</ma3:message></button>
+		                            <p class="info">(W)690px X (H)520px으로 PNG 파일형식으로 디자인 가이드에 맞춰 등록해주세요.</p>
+		                        </div>
+
+		                    </td>
+	                   </tr>
+
+<!--
+	                    <tr>
+	                        <th scope="row">이벤트 브릿지 페이지 썸네일&nbsp;&nbsp;<span style="color:red;font-weight:bold" data-qtip="Required">* </span></th>
+	                        <td>
+	                           <select name="EVT_BRDG_IMG_CODE" data-name="EVT_BRDG_IMG_CODE" title="이벤트 브릿지 페이지 썸네일" style="width:200px;">
+						        	<option value="">선택</option>
+									<c:forEach items="${ACTION_DATA.evtItemIcoList}"  var="result" varStatus="status"  >	
+										<option value="${fn:trim(result.ICN_CD)}">${result.ICN_NM}</option>
+									</c:forEach>
+						       </select>
+							   <button type="button" data-name="icoView" class="adm-btn-search3">이미지선택</button>
+
+							   <c:forEach items="${ACTION_DATA.evtItemIcoList}"  var="result" varStatus="status"  >	
+								   <img src="${ACTION_DATA.SERVER_URL}${result.SVD_ATTCHD_FILE_URL}${result.SVD_ATTCHD_FILE_NM}" data-name="${fn:trim(result.ICN_CD)}" width="40" height="40" style="display:none;">
+							   </c:forEach>
+	                        </td>
+	                        <th scope="row">배경 컬러&nbsp;&nbsp;<span style="color:red;font-weight:bold" data-qtip="Required">* </span></th>
+	                        <td>
+								
+	                           <select name="BACK_COLOR_RGB" data-name="BACK_COLOR_RGB" title="배경 컬러" style="width:200px;">
+						        	<option value="">선택</option>
+									<c:forEach items="${ACTION_DATA.evtItemColList}"  var="result" varStatus="status"  >	
+										<option value="${result.CD_NM}">${result.CD_NM}</option>
+									</c:forEach>
+						       </select>
+
+							   <button type="button" data-name="colView" class="adm-btn-search3">컬러선택</button>
+
+								<c:forEach items="${ACTION_DATA.evtItemColList}"  var="result" varStatus="status"  >
+									<span data-name="ICO_${result.CD_NM}" style="display:inline-block;display:none;width:30px;height:30px;background-color:${result.CD_NM};">&nbsp;</span>
+								</c:forEach>
+	                        </td>
+	                    </tr>
+-->
+
+	                   <tr>
+	                        <th scope="row"><ma3:message code='PMSBMT004053'>카카오 공유 딥링크 URL</ma3:message></th>
+	                        <td colspan="3"><input type="text" class="tit" data-name="ATTFILE_KKOD_URL" title="<ma3:message code='PMSBMT003008'>검색어입력</ma3:message>"></td>
+	                    </tr>
+
+	                </tbody>
+	            </table>
+	        </div>
+
+		<div class="adm-table-write" data-name="APPR_REQ_DSG" >
+			<jsp:include page="/WEB-INF/views/pms/biz/common/PMSCMMSAM001_20V.jsp" />
+	        <table>
+	            <caption><ma3:message code='PMSBMT000001'>승인요청내용 입력</ma3:message></caption>
+	            <colgroup>
+	                <col style="width:15%;">
+	                <col style="width:35%;">
+	                <col style="width:15%;">
+	                <col style="width:35%;">
+	            </colgroup>
+	            <tbody>
+	                <tr>
+	                    <th scope="row"><ma3:message code='PMSBMT000002'>승인요청내용</ma3:message> </th>
+	                    <td colspan="3">
+	                        <input type="text" class="tit" data-name="EVT_TGT_MTEXT" title="승인요청내용 입력">
+	                        <p class="info"><ma3:message code='PMSBMT000003'>승인 요청사항을 등록합니다.</ma3:message> </p>
+	                    </td>
+	                </tr>
+	            </tbody>
+	        </table>
+	    </div>
+
+		<div class="adm-table-write" data-name="APPR_REQ" >
+			<jsp:include page="/WEB-INF/views/pms/biz/common/PMSCMMSAM001_30V.jsp" />
+	        <table>
+	            <caption><ma3:message code='PMSBMT000001'>승인요청내용 입력</ma3:message></caption>
+	            <colgroup>
+	                <col style="width:15%;">
+	                <col style="width:35%;">
+	                <col style="width:15%;">
+	                <col style="width:35%;">
+	            </colgroup>
+	            <tbody>
+	                <tr>
+	                    <th scope="row"><ma3:message code='PMSBMT000002'>승인요청내용</ma3:message> </th>
+	                    <td colspan="3">
+	                        <textarea cols="100" rows="5" title="<ma3:message code='PMSBMT000001'>승인요청내용 입력</ma3:message>"  data-name="APPR_REQ_TXT"  ></textarea>
+	                        <p class="info"><ma3:message code='PMSBMT000003'>승인 요청사항을 등록합니다.</ma3:message> </p>
+	                        <input type="hidden" data-name="APP_STATUS">
+	                    </td>
+	                </tr>
+	            </tbody>
+	        </table>
+	    </div>
+
+	    <div class="adm-list-paging"  data-name="APPR_REQ1" >
+	        <div class="f-left">
+	            <a href="#none;" class="adm-btn-list"><ma3:message code='PMSBMT000004'>목록</ma3:message></a>
+	        </div>
+	        <div class="btn">
+	            <button type="button" class="adm-btn-write" data-name="BTN_DWN_SAVE" >HTML 내려받기</button>
+	            <button type="button" class="adm-btn-write" data-name="BTN_PRV_SAVE" >미리보기</button>
+	            <button type="button" class="adm-btn-write" data-name="BTN_TMP_SAVE" ><ma3:message code='PMSBMT000005'>임시저장</ma3:message></button>
+	            <a href="#none;" class="adm-btn-write" data-name="BTN_APPR_REQ_SAVE" ><ma3:message code='PMSBMT000006'>승인요청</ma3:message></a>
+	            <a href="#none;" class="adm-btn-write" data-name="BTN_APPR_REQ_SAVE_RE"  ><ma3:message code='PMSBMT000007'>재승인요청</ma3:message></a>
+	            <a href="#none;" class="adm-btn-cancel" data-name="BTN_APPR_REQ_SAVE_CANCLE" ><ma3:message code='PMSBMT000008'>승인요청 취소</ma3:message></a>
+	        </div>
+	    </div>
+
+	    <div class="adm-table-write"  data-name="APPR_SIGN1" >
+	        <table>
+	            <caption><ma3:message code='PMSBMT000009'>결재내용입력</ma3:message></caption>
+	            <colgroup>
+	                <col style="width:15%;">
+	                <col style="width:35%;">
+	                <col style="width:15%;">
+	                <col style="width:35%;">
+	            </colgroup>
+	            <tbody>
+	                <tr>
+	                    <th scope="row"><ma3:message code='PMSBMT000009'>결재내용입력</ma3:message></th>
+	                    <td colspan="3">
+	                        <textarea cols="100" rows="5" title="<ma3:message code='PMSBMT000009'>결재내용입력</ma3:message>" data-name="APPR_SIGN_TXT"  ></textarea>
+	                        <p class="info"><ma3:message code='PMSBMT000010'>결재 내용을 등록합니다.</ma3:message></p>
+	                    </td>
+	                </tr>
+	            </tbody>
+	        </table>
+	    </div>
+
+	    <div class="adm-list-paging" data-name="APPR_SIGN"  >
+	        <div class="f-left">
+	            <a href="#none;" class="adm-btn-list" data-name="BTN_LIST" ><ma3:message code='PMSBMT000004'>목록</ma3:message></a>
+	        </div>
+	        <div class="btn">
+	            <a href="#none;" class="adm-btn-cancel" data-name="BTN_APPR_SIGN_SAVE" ><ma3:message code='PMSBMT000011'>승인</ma3:message></a>
+	            <a href="#none;" class="adm-btn-cancel" data-name="BTN_APPR_SIGN_RETURN" ><ma3:message code='PMSBMT000012'>반려</ma3:message></a>
+	        </div>
+	    </div>
+
+	    <form id="ATTFILE_SNL" name="ATTFILE_SNL" method="post" enctype="multipart/form-data" onSubmit="return false;">
+		                            	<input type="file" id="imgFile" name="imgFile" data-name="fileSearach2" style="display:none;" />
+		                            	<input type="hidden" data-name="ATTFILE_SNL_IMG" value="" />
+		                            	<input type="hidden" data-name="ATTFILE_SNL_URL" value="" />
+       	</form>
+       	<form id="ATTFILE_BNN" name="ATTFILE_BNN" method="post" enctype="multipart/form-data" onSubmit="return false;">
+		                            	<input type="file" id="imgFile" name="imgFile" data-name="fileSearach4" style="display:none;" />
+		                            	<input type="hidden" data-name="ATTFILE_BNN_IMG" value="" />
+		                            	<input type="hidden" data-name="ATTFILE_BNN_URL" value="" />
+        </form>
+        <form id="ATTFILE_KKO" name="ATTFILE_KKO" method="post" enctype="multipart/form-data" onSubmit="return false;">
+		                            	<input type="file" id="imgFile" name="imgFile" data-name="fileSearach6" style="display:none;" />
+		                            	<input type="hidden" data-name="ATTFILE_KKO_IMG" value="" />
+		                            	<input type="hidden" data-name="ATTFILE_KKO_URL" value="" />
+        </form>
+
+<%
+		for (int i = 1; i <= 10 ; i++) {
+%>
+			<!--  경품모델 팝업 S -->
+			<div class="pop-content" id="modalm3_<%=i%>" title="경품모델 검색">
+
+				<div class="adm-top-search">
+					<span class="tit"><ma3:message code='PMSPMT004067'>검색</ma3:message></span>
+					<select title="<ma3:message code='PMSPMT004078'>상품구분</ma3:message>" id="schFlag" name="schFlag" data-name="schFlag_<%=i%>" >
+						<option value="" >전체</option>
+						<option value="1">이벤트명</option>
+						<option value="2">상품명</option>
+						<option value="3">담당자</option>
+					</select>
+					<input type="text" title="<ma3:message code='PMSPMT004084'>검색어입력</ma3:message>" value="" name="keyword" name="keyword" data-name="keyword_<%=i%>"  >
+					<button type="button" class="adm-btn-search" id="MODEL_BTN3_<%=i%>" name="MODEL_BTN3_<%=i%>" data-name="MODEL_BTN3_<%=i%>" ><ma3:message code='PMSPMT004067'>검색</ma3:message></button>
+				</div>
+
+				<div class="adm-table-list">
+					<table>
+						<caption>경품모델 리스트</caption>
+						<colgroup>
+							<col style="width:5%;">
+							<col style="width:auto;">
+							<col style="width:auto;">
+							<col style="width:auto;">
+							<col style="width:15%;">
+						</colgroup>		            
+						<thead>
+							<tr>
+								<th scope="col">번호</th>
+								<th scope="col">등록일자</th>
+								<th scope="col">이벤트명</th>
+								<th scope="col">상품명</th>
+								<th scope="col">담당자</th>
+							</tr>
+						</thead>
+						<tbody data-name="MODEL_LIST3_<%=i%>">
+						</tbody>
+					</table>
+				</div>
+			</div>
+			<!--  경품모델 팝업 E -->
+<%
+		}
+%>
+        <div class="pop-content" id="modal_1" title="<ma3:message code='PMSPMT004088'>이미지 미리보기</ma3:message>">
+    		<div class="adm-image-preview"><img src="" id="imgViewer" /></div>
+		</div>
+		<div class="pop-content" id="modal_2" title="<ma3:message code='PMSPMT004088'>이미지 미리보기</ma3:message>">
+    		<div class="adm-image-preview"><img src="" id="imgViewer1" /></div>
+		</div>
+		<div class="pop-content" id="modal_3" title="<ma3:message code='PMSPMT004088'>이미지 미리보기</ma3:message>">
+    		<div class="adm-image-preview"><img src="" id="imgViewer2" /></div>
+		</div>
+
+		<div class="pop-content" id="modal_4" title="썸네일 이미지 미리보기">
+    		<div class="adm-image-preview">
+				<table border="1" style="width:336px;">
+					<colgroup>
+						<col style="width:112px;">
+						<col style="width:112px;">
+						<col style="width:112px;">
+					</colgroup>	
+					<tr style="height:20px">
+						<c:forEach items="${ACTION_DATA.evtItemIcoList}"  var="result" varStatus="status"  >	
+							<c:set var="rCnt" value="${status.index + 1}" />
+
+							<td><img src="${ACTION_DATA.SERVER_URL}${result.SVD_ATTCHD_FILE_URL}${result.SVD_ATTCHD_FILE_NM}" data-name="ico_${fn:trim(result.ICN_CD)}" width="112" height="112" style="cursor:pointer;" onClick="javascript:icoSelect('${result.ICN_CD}');"></td>
+
+							<c:if test="${ rCnt % 3 == 0}">
+								</tr><tr style="height:112px">
+							</c:if>
+						</c:forEach>
+					</tr>
+				</table>
+			</div>
+		</div>
+
+		<div class="pop-content" id="modal_5" title="배경컬러 미리보기">
+    		<div class="adm-image-preview">
+				<table border="1" style="width:200px;">
+					<colgroup>
+						<col style="width:20px;">
+						<col style="width:20px;">
+						<col style="width:20px;">
+						<col style="width:20px;">
+						<col style="width:20px;">
+						<col style="width:20px;">
+						<col style="width:20px;">
+						<col style="width:20px;">
+						<col style="width:20px;">
+						<col style="width:20px;">
+					</colgroup>	
+					<tr style="height:20px">
+						<c:forEach items="${ACTION_DATA.evtItemColList}"  var="result" varStatus="status"  >	
+							<c:set var="rCnt" value="${status.index + 1}" />
+
+							<td bgcolor="#${result.CD_NM}" style="cursor:pointer;width:20px;" onClick="javascript:colSelect('${result.CD_NM}');" data-name="${result.CD_NM}">&nbsp;</td>
+							<c:if test="${ rCnt % 10 == 0}">
+								</tr><tr style="height:20px">
+							</c:if>
+						</c:forEach>
+					</tr>
+				</table>
+			</div>
+		</div>
+
+		<div class="pop-content" id="modal_6" title="이미지 타입 안내">
+			<img src="/resource/images/pms/layerPop_gift_ab.png" border="0">
+		</div>
+
+	</div>
+
+<script type="text/javascript">
+//<![CDATA[
+	documentReady("#PMSBMTETS00130V", function(dom) {
+		var SEQNO = '${ ACTION_DATA.SEQDATA }';
+		var APPR_CD = "${ ACTION_DATA.APPR_CD }";
+		var userId  = "${ L_SESSION.LOGIN_DATA.USER_ID   }" ;
+		var userLvl = "${ L_SESSION.LOGIN_DATA.USER_LVL  }" ;
+		var msgStat = "";
+
+		//document.getElementById('elIFrame').style.height="240px";
+		$("#elIFrame").css("height", "240px");
+
+		$(dom).find(".addItem3").bind("click", function() {
+			var cCnt = "3";
+			var table =  document.getElementById('EVT_TABLE'+cCnt);
+			var totalRowCnt = table.rows.length;
+			var rownum = $('#ROWNUM');
+			var rCnt = Number(Number(totalRowCnt + 1)/4) + 1;
+
+			if (rCnt > 10) {
+				alert("10개까지 추가 가능합니다.");
+				return false;
+			} else {
+				$(dom).find("[data-name=EVT_CNT"+cCnt+"]").val(rCnt);
+			}
+
+			var str1	= "<tr><td colspan='4' style='padding:0px;'></td></tr>";
+
+			var str2	= "<tr bgcolor='#EAEAEA'>"
+			str2		+= "	<td style='text-align:left'><strong>경품이미지</strong></td>"
+			str2		+= "	<td style='text-align:left'>"
+
+			str2		+= "		<!--선물모델 START-->"
+			str2		+= "		<span data-name='EVT_DIV"+cCnt+"_"+rCnt+"_N'>"
+			str2		+= "			<strong>선물모델 선택</strong>"
+			str2		+= "		<!--선물모델 END-->"
+			str2		+= "		</span>"
+
+			str2		+= "		<!--직접업로드 START-->"
+			str2		+= "		<span data-name='EVT_DIV"+cCnt+"_"+rCnt+"_Y' style='display:none;'>"
+			str2		+= "			<strong>이미지 타입</strong>"
+			str2		+= "		</span>"
+			str2		+= "		<!--직접업로드 END-->"
+
+			str2		+= "	</td>"
+			str2		+= "	<td style='text-align:left'>"
+
+			str2		+= "		<!--선물모델 START-->"
+			str2		+= "		<span data-name='EVT_DIV"+cCnt+"_"+rCnt+"_N'>"
+			str2		+= "			<strong>선물함으로 쿠폰 즉시 지급</strong>"
+			str2		+= "		<!--선물모델 END-->"
+			str2		+= "		</span>"
+
+			str2		+= "		<!--직접업로드 START-->"
+			str2		+= "		<span data-name='EVT_DIV"+cCnt+"_"+rCnt+"_Y' style='display:none;'>"
+			str2		+= "			<strong>이미지 업로드</strong>"
+			str2		+= "		</span>"
+			str2		+= "		<!--직접업로드 END-->"
+
+			str2		+= "	</td>"
+			str2		+= "	<td style='text-align:right'><em class='tag5 delItem"+cCnt+"_"+rCnt+"'>삭제</em></td>"
+			str2		+= "</tr>"
+
+			var str3	= "<tr>";
+			str3		+= "	<td style='text-align:left'>";
+			str3		+= "	   <select name='EVT_CATE1"+cCnt+"_"+rCnt+"' data-name='EVT_CATE1"+cCnt+"_"+rCnt+"' title='1차분류' style='width:200px;'>";
+			str3		+= "			<option value='Y'>선물모델</option>";
+			str3		+= "			<option value='N'>직접업로드</option>";
+			str3		+= "	   </select>";
+			str3		+= "	 </td>";
+			str3		+= "	 <td style='text-align:left'>";
+			str3		+= "		<!--선물모델 START-->";
+			str3		+= "		<span data-name='EVT_DIV"+cCnt+"_"+rCnt+"_N'>";
+			str3		+= "			<input type='text' class='tit' data-name='EVT_TITLE"+cCnt+"_"+rCnt+"' name='EVT_TITLE"+cCnt+"_"+rCnt+"' id='EVT_TITLE"+cCnt+"_"+rCnt+"' placeholder='경품모델' readonly='readonly' />";
+			str3		+= "			<button type='button' id='ATTFILE_EVT_SCH"+cCnt+"_"+rCnt+"' data-name='ATTFILE_EVT_SCH"+cCnt+"_"+rCnt+"' class='tag2'>조회</button>";
+			str3		+= "		</span>";
+			str3		+= "		<!--선물모델 END-->";
+			str3		+= "		<!--직접업로드 START-->";
+			str3		+= "		<span data-name='EVT_DIV"+cCnt+"_"+rCnt+"_Y' style='display:none;'>";
+			str3		+= "			<span class='form-radio'>";
+			str3		+= "				<input type='radio' name='EVT_CATE2"+cCnt+"_"+rCnt+"' id='EVT_CATE2"+cCnt+"_"+rCnt+"_1' data-name='EVT_CATE2"+cCnt+"_"+rCnt+"' checked='true' value='Y'>";
+			str3		+= "				<label for='EVT_CATE2"+cCnt+"_"+rCnt+"_1'>A타입</label>";
+			str3		+= "			</span>";																			
+			str3		+= "			<span class='form-radio'>";
+			str3		+= "				<input type='radio' name='EVT_CATE2"+cCnt+"_"+rCnt+"' id='EVT_CATE2"+cCnt+"_"+rCnt+"_2' data-name='EVT_CATE2"+cCnt+"_"+rCnt+"' value='N'>";
+			str3		+= "				<label for='EVT_CATE2"+cCnt+"_"+rCnt+"_2'>B타입</label>";
+			str3		+= "			</span>";
+			str3		+= "			<img src='/resource/images/pms/ic_help.gif' data-name='colHelp_"+cCnt+"' style='margin-top:7px;cursor:pointer;' border='0'>";
+			str3		+= "		</span>";
+			str3		+= "		<!--직접업로드 END-->";
+			str3		+= "	</td>";
+			str3		+= "	<td style='text-align:left;' colspan='2'>";
+			str3		+= "		<!--선물모델 START-->";
+			str3		+= "		<span data-name='EVT_DIV"+cCnt+"_"+rCnt+"_N'>";
+			str3		+= "			<span class='form-radio'>";
+			str3		+= "				<input type='radio' name='EVT_CATE3"+cCnt+"_"+rCnt+"' id='EVT_CATE3"+cCnt+"_"+rCnt+"_1' data-name='EVT_CATE3"+cCnt+"_"+rCnt+"' checked='true' value='Y'>";
+			str3		+= "				<label for='EVT_CATE3"+cCnt+"_"+rCnt+"_1'>사용</label>";
+			str3		+= "			</span>";
+			str3		+= "			<span class='form-radio'>";
+			str3		+= "				<input type='radio' name='EVT_CATE3"+cCnt+"_"+rCnt+"' id='EVT_CATE3"+cCnt+"_"+rCnt+"_2' data-name='EVT_CATE3"+cCnt+"_"+rCnt+"' value='N'>";
+			str3		+= "				<label for='EVT_CATE3"+cCnt+"_"+rCnt+"_2'>미사용</label>";
+			str3		+= "			</span>";
+			str3		+= "		</span>";
+			str3		+= "		<!--선물모델 END-->";
+			str3		+= "		<!--직접업로드 START-->";
+			str3		+= "		<span data-name='EVT_DIV"+cCnt+"_"+rCnt+"_Y' style='display:none;'>";
+			str3		+= "			<input type='text' name='imgFileNmTxt"+cCnt+"' style='width:240px' data-name='imgFileNmTxt"+cCnt+"_"+rCnt+"' title='파일경로' readonly='readonly' />";
+			str3		+= "			<button type='button' data-name='fileSerach"+cCnt+"_"+rCnt+"' class='tag1'>찾아보기</button>";
+			str3		+= "			<button type='button' data-name='ATTFILE_EVT_ADD"+cCnt+"_"+rCnt+"' class='tag2'>등록</button>";
+			str3		+= "			<span class='adm-notice' id='ATTFILE_EVT_MOVE"+cCnt+"_"+rCnt+"' data-name='ATTFILE_EVT_MOVE"+cCnt+"_"+rCnt+"'   style='display:none;'>";
+			str3		+= "				<button type='button' id='imgView"+cCnt+"_"+rCnt+"' data-name='imgView"+cCnt+"_"+rCnt+"' class='tag1'>미리보기</button>";
+			str3		+= "				<button type='button' id='imgDel"+cCnt+"_"+rCnt+"' data-name='imgDel"+cCnt+"_"+rCnt+"' class='tag2'>삭제</button>";
+			str3		+= "			</span>";
+			str3		+= "		</span>";
+			str3		+= "		<!--직접업로드 END-->";
+
+			str3		+= "		<form id='ATTFILE_EVT"+cCnt+"_"+rCnt+"' name='ATTFILE_EVT"+cCnt+"_"+rCnt+"' method='post' enctype='multipart/form-data' onSubmit='return false;'>";
+			str3		+= "			<input type='file' id='fileSearach"+cCnt+"_"+rCnt+"' name='imgFile' data-name='fileSearach"+cCnt+"_"+rCnt+"' style='display:none;' />";
+			str3		+= "			<input type='hidden' data-name='ATTFILE_EVT_IMG"+cCnt+"_"+rCnt+"' value='' />";
+			str3		+= "			<input type='hidden' data-name='ATTFILE_EVT_URL"+cCnt+"_"+rCnt+"' value='"+rCnt+"' />";
+			str3		+= "		</form>";
+
+
+
+			str3		+= "	</td>";
+			str3		+= "</tr>";
+
+			var str4	= "<tr>";
+			str4		+= "	<td style='text-align:left;' colspan='2'>";
+			str4		+= "	   <input type='text' style='width:385px;' class='tit' data-name='EVT_MAIN_TITLE"+cCnt+"_"+rCnt+"' name='EVT_MAIN_TITLE"+cCnt+"_"+rCnt+"' id='EVT_MAIN_TITLE"+cCnt+"_"+rCnt+"' placeholder='경품명' maxlength='30' />";
+			str4		+= "	</td>";
+			str4		+= "	<td style='text-align:left;'>";
+			str4		+= "	   <input type='text' style='width:385px;' class='tit' data-name='EVT_SUB_TITLE"+cCnt+"_"+rCnt+"' name='EVT_SUB_TITLE"+cCnt+"_"+rCnt+"' id='EVT_SUB_TITLE"+cCnt+"_"+rCnt+"' placeholder='서브 텍스트' maxlength='50' />";
+			str4		+= "	</td>";
+			str4		+= "	<td><input type='hidden' data-name='EVT_ETC1"+cCnt+"_"+rCnt+"' name='EVT_ETC1"+cCnt+"_"+rCnt+"' id='EVT_ETC1"+cCnt+"_"+rCnt+"' /></td>";
+			str4		+= "</tr>";
+
+			var newRow = table.insertRow();
+			newRow.style.backgroundColor = "#EAEAEA";
+			var newCell1 = newRow.insertCell(0);
+			newCell1.insertAdjacentHTML("afterend", str1);
+			newRow.deleteCell(0);
+			newRow.id = "evtTr"+cCnt+"_"+rCnt+"_1";
+
+			var newRow = table.insertRow();
+			newRow.style.backgroundColor = "#EAEAEA";
+			var newCell2 = newRow.insertCell(0);
+			newCell2.insertAdjacentHTML("afterend", str2);
+			newRow.deleteCell(0);
+			newRow.id = "evtTr"+cCnt+"_"+rCnt+"_2";
+
+			newRow = table.insertRow();
+			var newCell3 = newRow.insertCell(0);
+			newCell3.insertAdjacentHTML("afterend", str3);
+			newRow.deleteCell(0);
+			newRow.id = "evtTr"+cCnt+"_"+rCnt+"_3";
+
+			newRow = table.insertRow();
+			var newCell4 = newRow.insertCell(0);
+			newCell4.insertAdjacentHTML("afterend", str4);
+			newRow.deleteCell(0);
+			newRow.id = "evtTr"+cCnt+"_"+rCnt+"_4";
+
+
+			//공통코드 조회해야함!
+			var CMMN_CD = {
+				'smKind_CD' : "EV0"
+			};
+			loadAction(CMMN_CD,dom,'/board/PMSBMTNTC001_206S.act',	function(data) {
+
+				//================================
+				var tmpIconList =  data.icKind_DATA || {};
+
+				var EVT_CATE2 = 'EVT_CATE2_3_'+rCnt;
+
+				size = parseInt(tmpIconList.length);
+
+				delDataSelectAllOptions(EVT_CATE2);
+
+				if ( size > 0 ) {
+					for(var i = 0; i < size; i ++) {
+						var docIcon = tmpIconList[i];
+						var strOptionIconValue = docIcon.CD_ID;
+						addDataSelectOptions(EVT_CATE2 , docIcon.CD_NM, strOptionIconValue);
+					}
+				}
+
+			});
+		});
+
+		$(dom).find(".addItem5").bind("click", function() {
+			var cCnt = "5";
+			var table =  document.getElementById('EVT_TABLE'+cCnt);
+			var totalRowCnt = table.rows.length;
+			var rownum = $('#ROWNUM');
+			var rCnt = Number(Number(totalRowCnt + 1)/4) + 1;
+
+			if (rCnt > 10) {
+				alert("10개까지 추가 가능합니다.");
+				return false;
+			} else {
+				$(dom).find("[data-name=EVT_CNT"+cCnt+"]").val(rCnt);
+			}
+
+			var str1	= "<tr><td colspan='2' style='padding:0px;'></td></tr>";
+
+			var str2	= "<tr>";
+			str2		+= "	<td style='text-align:left'><input type='text' class='tit' data-name='EVT_TITLE"+cCnt+"_"+rCnt+"' name='EVT_TITLE"+cCnt+"_"+rCnt+"' id='EVT_TITLE"+cCnt+"_"+rCnt+"' placeholder='타이틀' maxlength='100' /></td>";
+			str2		+= "	<td style='text-align:right'><em class='tag5 delItem"+cCnt+"_"+rCnt+"'>삭제</em></td>";
+			str2		+= "</tr>";
+
+			var str3	= "<tr>";
+			str3		+= "	<td style='text-align:left' colspan='2'>";
+			str3		+= "	   <textarea cols='100' rows='3' style='width:810px;height:80px;' data-name='EVT_MAIN_TITLE"+cCnt+"_"+rCnt+"' name='EVT_MAIN_TITLE"+cCnt+"_"+rCnt+"' id='EVT_MAIN_TITLE"+cCnt+"_"+rCnt+"' placeholder='메인 텍스트' maxlength='1000'></textarea>";
+			str3		+= "	</td>";
+			str3		+= "</tr>";
+
+			var str4	= "<tr>";
+			str4		+= "	<td style='text-align:left' colspan='2'>";
+			str4		+= "	   <textarea cols='100' rows='3' style='width:810px;height:80px;' data-name='EVT_SUB_TITLE"+cCnt+"_"+rCnt+"' name='EVT_SUB_TITLE"+cCnt+"_"+rCnt+"' id='EVT_SUB_TITLE"+cCnt+"_"+rCnt+"' placeholder='서브 텍스트' maxlength='1000' ></textarea>";
+			str4		+= "	</td>";
+			str4		+= "</tr>";
+
+			var newRow = table.insertRow();
+			newRow.style.backgroundColor = "#EAEAEA";
+			var newCell1 = newRow.insertCell(0);
+			newCell1.insertAdjacentHTML("afterend", str1);
+			newRow.deleteCell(0);
+			newRow.id = "evtTr"+cCnt+"_"+rCnt+"_1";
+
+			newRow = table.insertRow();
+			var newCell2 = newRow.insertCell(0);
+			newCell2.insertAdjacentHTML("afterend", str2);
+			newRow.deleteCell(0);
+			newRow.id = "evtTr"+cCnt+"_"+rCnt+"_2";
+
+			newRow = table.insertRow();
+			var newCell3 = newRow.insertCell(0);
+			newCell3.insertAdjacentHTML("afterend", str3);
+			newRow.deleteCell(0);
+			newRow.id = "evtTr"+cCnt+"_"+rCnt+"_3";
+
+			newRow = table.insertRow();
+			var newCell4 = newRow.insertCell(0);
+			newCell4.insertAdjacentHTML("afterend", str4);
+			newRow.deleteCell(0);
+			newRow.id = "evtTr"+cCnt+"_"+rCnt+"_4";
+
+		});
+
+		$(dom).find(".addItem6").bind("click", function() {
+			var cCnt = "6";
+			var table =  document.getElementById('EVT_TABLE'+cCnt);
+			var totalRowCnt = table.rows.length;
+			var rownum = $('#ROWNUM');
+			var rCnt = Number(Number(totalRowCnt + 1)/7) + 1;
+
+			if (rCnt > 10) {
+				alert("10개까지 추가 가능합니다.");
+				return false;
+			} else {
+				$(dom).find("[data-name=EVT_CNT"+cCnt+"]").val(rCnt);
+			}
+
+			var str1	= "<tr><td colspan='4' style='padding:0px;'></td></tr>";
+
+			var str2	= "<tr bgcolor='#EAEAEA'>";
+			str2		+= "	<td style='text-align:left' colspan='2'><strong>버튼명</strong></td>";
+			str2		+= "	<td style='text-align:left' colspan='2'>";
+			str2		+= "		<span data-name='EVT_DIV"+cCnt+"_"+rCnt+"_C' style='display:none;'>";
+			str2		+= "			<strong>이동방식</strong>";
+			str2		+= "		</span>";
+			str2		+= "	</td>";
+			str2		+= "	<td style='text-align:right'><em class='tag5 delItem"+cCnt+"_"+rCnt+"'>삭제</em></td>";
+			str2		+= "</tr>";
+
+			var str3	= "<tr>";
+			str3		+= "	<td style='text-align:left'>";
+			str3		+= "		<span>";
+			str3		+= "		   <select name='EVT_CATE1"+cCnt+"_"+rCnt+"' data-name='EVT_CATE1"+cCnt+"_"+rCnt+"' title='1차분류' style='width:220px;'>";
+			str3		+= "				<option value='Y'>응모하기(일반)</option>";
+			str3		+= "				<option value='R'>응모하기(댓글)</option>";
+			str3		+= "				<option value='N'>고객등급확인</option>";
+			str3		+= "				<option value='C'>직접입력</option>";
+			str3		+= "		   </select>";
+			str3		+= "		</span>";
+			str3		+= "	</td>";
+			str3		+= "	<td style='text-align:left;'>";
+			str3		+= "		<span>";
+			str3		+= "			<input type='text' class='tit' data-name='EVT_TITLE"+cCnt+"_"+rCnt+"' name='EVT_TITLE"+cCnt+"_"+rCnt+"' id='EVT_TITLE"+cCnt+"_"+rCnt+"' placeholder='버튼명' style='width:215px;' maxlength='15' />";
+			str3		+= "		</span>";
+			str3		+= "	</td>";
+			str3		+= "	<td style='text-align:left;' colspan='3'>";
+			str3		+= "		<span data-name='EVT_DIV"+cCnt+"_"+rCnt+"_C' style='display:none;'>";
+			str3		+= "			<span class='form-radio'>";
+			str3		+= "				<input type='radio' name='EVT_CATE4"+cCnt+"_"+rCnt+"' id='EVT_CATE4"+cCnt+"_"+rCnt+"_1' data-name='EVT_CATE4"+cCnt+"_"+rCnt+"' checked='true' value='Y'>";
+			str3		+= "				<label for='EVT_CATE4"+cCnt+"_"+rCnt+"_1'>모바일뱅킹 내부 이동</label>";
+			str3		+= "			</span>";
+			/*
+			str3		+= "			<span class='form-radio'>";
+			str3		+= "				<input type='radio' name='EVT_CATE4"+cCnt+"_"+rCnt+"' id='EVT_CATE4"+cCnt+"_"+rCnt+"_2' data-name='EVT_CATE4"+cCnt+"_"+rCnt+"' value='N'>";
+			str3		+= "				<label for='EVT_CATE4"+cCnt+"_"+rCnt+"_2'>모바일뱅킹 내부 이동(제휴코드)</label>";
+			str3		+= "			</span>";
+			*/
+			str3		+= "			<span class='form-radio'>";
+			str3		+= "				<input type='radio' name='EVT_CATE4"+cCnt+"_"+rCnt+"' id='EVT_CATE4"+cCnt+"_"+rCnt+"_3' data-name='EVT_CATE4"+cCnt+"_"+rCnt+"' value='C'>";
+			str3		+= "				<label for='EVT_CATE4"+cCnt+"_"+rCnt+"_3'>외부 연결 이동</label>";
+			str3		+= "			</span>";
+			/*
+			str3		+= "			<span class='form-radio'>";
+			str3		+= "				<input type='radio' name='EVT_CATE4"+cCnt+"_"+rCnt+"' id='EVT_CATE4"+cCnt+"_"+rCnt+"_4' data-name='EVT_CATE4"+cCnt+"_"+rCnt+"' value='B'>";
+			str3		+= "				<label for='EVT_CATE4"+cCnt+"_"+rCnt+"_4'>외부 연결 이동(새창)</label>";
+			str3		+= "			</span>";
+			*/
+			str3		+= "		</span>";
+
+			str3		+= "		<span data-name='EVT_DIV"+cCnt+"_"+rCnt+"_R' style='display:none;'>";
+
+			/*
+			str3		+= "			<input type='text' class='tit' data-name='EVT_SUB_TITLE"+cCnt+"_"+rCnt+"' name='EVT_SUB_TITLE"+cCnt+"_"+rCnt+"' id='EVT_SUB_TITLE"+cCnt+"_"+rCnt+"' placeholder='의견 입력 란 플레이스 홀더' maxlength='500' />";
+			*/
+
+			str3		+= "			<textarea cols='100' rows='3' style='height:80px;' data-name='EVT_SUB_TITLE"+cCnt+"_"+rCnt+"' name='EVT_TYPE_TITLE"+cCnt+"_"+rCnt+"' id='EVT_SUB_TITLE"+cCnt+"_"+rCnt+"' placeholder='입력 란 플레이스 홀더' maxlength='500' ></textarea>";
+
+			str3		+= "		</span>";
+
+			str3		+= "	</td>";
+			str3		+= "</tr>";
+
+			var str4	= "<tr bgcolor='#EAEAEA' data-name='EVT_DIV_ROW"+cCnt+"_"+rCnt+"_C' style='display:none;'>";
+			str4		+= "	<td style='text-align:left' colspan='2'>";
+			str4		+= "		<span data-name='EVT_DIV"+cCnt+"_"+rCnt+"_C' style='display:none;'>";
+			str4		+= "			<strong>연결 URL</strong>";
+			str4		+= "		</span>";
+			str4		+= "	</td>";
+			str4		+= "	<td style='text-align:left' colspan='2'></td>";
+			str4		+= "	<td style='text-align:right'></td>";
+			str4		+= "</tr>";
+
+			var str5	= "<tr data-name='EVT_DIV_ROW"+cCnt+"_"+rCnt+"_C' style='display:none;'>";
+			str5		+= "	<td style='text-align:left;' colspan='5'>";
+			str5		+= "	   <input type='text' class='tit' data-name='EVT_TYPE_TITLE"+cCnt+"_"+rCnt+"' name='EVT_TYPE_TITLE"+cCnt+"_"+rCnt+"' id='EVT_TYPE_TITLE"+cCnt+"_"+rCnt+"' placeholder='연결 URL' maxlength='200' />";
+			str5		+= "	</td>";
+			str5		+= "</tr>";
+
+			var str6	= "<tr bgcolor='#EAEAEA' data-name='EVT_DIV_ROW"+cCnt+"_"+rCnt+"_R' style='display:none;'>";
+			str6		+= "	<td style='text-align:left' colspan='2'>";
+			str6		+= "		<span data-name='EVT_DIV"+cCnt+"_"+rCnt+"_C' style='display:none;'>";
+			str6		+= "			<strong>질문</strong>";
+			str6		+= "		</span>";
+			str6		+= "	</td>";
+			str6		+= "	<td style='text-align:left' colspan='2'></td>";
+			str6		+= "	<td style='text-align:right'></td>";
+			str6		+= "</tr>";
+
+			var str7	= "<tr data-name='EVT_DIV_ROW"+cCnt+"_"+rCnt+"_R' style='display:none;'>";
+			str7		+= "	<td style='text-align:left;' colspan='5'>";
+
+			/*
+			str7		+= "	   <input type='text' class='tit' data-name='EVT_MAIN_TITLE"+cCnt+"_"+rCnt+"' name='EVT_MAIN_TITLE"+cCnt+"_"+rCnt+"' id='EVT_MAIN_TITLE"+cCnt+"_"+rCnt+"' placeholder='타이틀' maxlength='500' />";
+			*/
+
+			str7		+= "			<textarea cols='100' rows='3' style='height:80px;' data-name='EVT_MAIN_TITLE"+cCnt+"_"+rCnt+"' name='EVT_MAIN_TITLE"+cCnt+"_"+rCnt+"' id='EVT_MAIN_TITLE"+cCnt+"_"+rCnt+"' placeholder='타이틀' maxlength='500' ></textarea>";
+
+			str7		+= "	</td>";
+			str7		+= "</tr>";
+
+
+			var newRow = table.insertRow();
+			newRow.style.backgroundColor = "#EAEAEA";
+			var newCell1 = newRow.insertCell(0);
+			newCell1.insertAdjacentHTML("afterend", str1);
+			newRow.deleteCell(0);
+			newRow.id = "evtTr"+cCnt+"_"+rCnt+"_1";
+
+			var newRow = table.insertRow();
+			newRow.style.backgroundColor = "#EAEAEA";
+			var newCell2 = newRow.insertCell(0);
+			newCell2.insertAdjacentHTML("afterend", str2);
+			newRow.deleteCell(0);
+			newRow.id = "evtTr"+cCnt+"_"+rCnt+"_2";
+
+			newRow = table.insertRow();
+			var newCell3 = newRow.insertCell(0);
+			newCell3.insertAdjacentHTML("afterend", str3);
+			newRow.deleteCell(0);
+			newRow.id = "evtTr"+cCnt+"_"+rCnt+"_3";
+
+			newRow = table.insertRow();
+			newRow.style.backgroundColor = "#EAEAEA";
+			newRow.style.display = "none";
+			var newCell4 = newRow.insertCell(0);
+			newCell4.insertAdjacentHTML("afterend", str4);
+			newRow.deleteCell(0);
+			newRow.id = "evtTr"+cCnt+"_"+rCnt+"_4";
+			newRow.setAttribute("data-name", "EVT_DIV_ROW"+cCnt+"_"+rCnt+"_C");
+			newRow.style.height = "46px";
+
+			newRow = table.insertRow();
+			newRow.style.display = "none";
+			var newCell5 = newRow.insertCell(0);
+			newCell5.insertAdjacentHTML("afterend", str5);
+			newRow.deleteCell(0);
+			newRow.id = "evtTr"+cCnt+"_"+rCnt+"_5";
+			newRow.setAttribute("data-name", "EVT_DIV_ROW"+cCnt+"_"+rCnt+"_C");
+
+			newRow = table.insertRow();
+			newRow.style.backgroundColor = "#EAEAEA";
+			newRow.style.display = "none";
+			var newCell6 = newRow.insertCell(0);
+			newCell6.insertAdjacentHTML("afterend", str6);
+			newRow.deleteCell(0);
+			newRow.id = "evtTr"+cCnt+"_"+rCnt+"_6";
+			newRow.setAttribute("data-name", "EVT_DIV_ROW"+cCnt+"_"+rCnt+"_R");
+			newRow.style.height = "46px";
+
+			newRow = table.insertRow();
+			newRow.style.display = "none";
+			var newCell7 = newRow.insertCell(0);
+			newCell7.insertAdjacentHTML("afterend", str7);
+			newRow.deleteCell(0);
+			newRow.id = "evtTr"+cCnt+"_"+rCnt+"_7";
+			newRow.setAttribute("data-name", "EVT_DIV_ROW"+cCnt+"_"+rCnt+"_R");
+		});
+
+		$(dom).find(".addItem8").bind("click", function() {
+			var cCnt = "8";
+			var table =  document.getElementById('EVT_TABLE'+cCnt);
+			var totalRowCnt = table.rows.length;
+			var rownum = $('#ROWNUM');
+			var rCnt = Number(Number(totalRowCnt + 1)/3) + 1;
+
+			if (rCnt > 10) {
+				alert("10개까지 추가 가능합니다.");
+				return false;
+			} else {
+				$(dom).find("[data-name=EVT_CNT"+cCnt+"]").val(rCnt);
+			}
+
+			var str1	= "<tr><td colspan='2' style='padding:0px;'></td></tr>";
+
+			var str2	= "<tr>";
+			str2		+= "	<td style='text-align:left'><input type='text' class='tit' data-name='EVT_TITLE"+cCnt+"_"+rCnt+"' name='EVT_TITLE"+cCnt+"_"+rCnt+"' id='EVT_TITLE"+cCnt+"_"+rCnt+"' placeholder='타이틀' maxlength='50' /></td>";
+			str2		+= "	<td style='text-align:right'><em class='tag5 delItem"+cCnt+"_"+rCnt+"'>삭제</em></td>";
+			str2		+= "</tr>";
+
+			var str3	= "<tr>";
+			str3		+= "	<td style='text-align:left' colspan='2'>";
+			str3		+= "	   <textarea cols='100' rows='3' style='width:810px;height:80px;' data-name='EVT_SUB_TITLE"+cCnt+"_"+rCnt+"' name='EVT_SUB_TITLE"+cCnt+"_"+rCnt+"' id='EVT_SUB_TITLE"+cCnt+"_"+rCnt+"' placeholder='※ 유의사항 텍스트 항목 1&#13※ 유의사항 텍스트 항목 2' ></textarea>";
+			str3		+= "	</td>";
+			str3		+= "</tr>";
+
+			var newRow = table.insertRow();
+			newRow.style.backgroundColor = "#EAEAEA";
+			var newCell1 = newRow.insertCell(0);
+			newCell1.insertAdjacentHTML("afterend", str1);
+			newRow.deleteCell(0);
+			newRow.id = "evtTr"+cCnt+"_"+rCnt+"_1";
+
+			newRow = table.insertRow();
+			var newCell2 = newRow.insertCell(0);
+			newCell2.insertAdjacentHTML("afterend", str2);
+			newRow.deleteCell(0);
+			newRow.id = "evtTr"+cCnt+"_"+rCnt+"_2";
+
+			newRow = table.insertRow();
+			var newCell3 = newRow.insertCell(0);
+			newCell3.insertAdjacentHTML("afterend", str3);
+			newRow.deleteCell(0);
+			newRow.id = "evtTr"+cCnt+"_"+rCnt+"_3";
+
+		});
+
+		$(dom).find(".addItem9").bind("click", function() {
+			var cCnt = "9";
+			var table =  document.getElementById('EVT_TABLE'+cCnt);
+			var totalRowCnt = table.rows.length;
+			var rownum = $('#ROWNUM');
+			var rCnt = Number(Number(totalRowCnt + 1)/2) + 1;
+
+			if (rCnt > 10) {
+				alert("10개까지 추가 가능합니다.");
+				return false;
+			} else {
+				$(dom).find("[data-name=EVT_CNT"+cCnt+"]").val(rCnt);
+			}
+
+			var str1	= "<tr><td colspan='2' style='padding:0px;'></td></tr>";
+
+			var str2	= "<tr>";
+			str2		+= "	<td style='text-align:left'><input type='text' class='tit' data-name='EVT_TITLE"+cCnt+"_"+rCnt+"' name='EVT_TITLE"+cCnt+"_"+rCnt+"' id='EVT_TITLE"+cCnt+"_"+rCnt+"' placeholder='심사필' maxlength='100' /></td>";
+			str2		+= "	<td style='text-align:right'><em class='tag5 delItem"+cCnt+"_"+rCnt+"'>삭제</em></td>";
+			str2		+= "</tr>";
+
+			var newRow = table.insertRow();
+			newRow.style.backgroundColor = "#EAEAEA";
+			var newCell1 = newRow.insertCell(0);
+			newCell1.insertAdjacentHTML("afterend", str1);
+			newRow.deleteCell(0);
+			newRow.id = "evtTr"+cCnt+"_"+rCnt+"_1";
+
+			newRow = table.insertRow();
+			var newCell2 = newRow.insertCell(0);
+			newCell2.insertAdjacentHTML("afterend", str2);
+			newRow.deleteCell(0);
+			newRow.id = "evtTr"+cCnt+"_"+rCnt+"_2";
+
+		});
+<%
+		for (int i = 1; i <= 10 ; i++) {
+%>
+
+			$(dom).on("click", ".delItem3_<%=i%>", function(){
+				document.getElementById("evtTr3_<%=i%>_1").remove();
+				document.getElementById("evtTr3_<%=i%>_2").remove();
+				document.getElementById("evtTr3_<%=i%>_3").remove();
+				document.getElementById("evtTr3_<%=i%>_4").remove();
+				//table.deleteRow(<%=(i-1)*3%>);
+
+
+				var rowNum = 3;
+
+				var rowMin = Number("<%=i%>");
+				var rowMax = Number($(dom).find("[data-name=EVT_CNT"+rowNum+"]").val());
+
+				for (var i1 = Number(rowMin) + 1; i1 <= rowMax; i1++) {
+					for (var i2 = 1; i2 <= 4; i2++) {
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("input").each(function(i, v) {
+							if ($(this).attr("name") != undefined) {
+								$(this).attr("name", $(this).attr("name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("id") != undefined) {
+								$(this).attr("id", $(this).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("data-name") != undefined) {
+								$(this).attr("data-name", $(this).attr("data-name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("textarea").each(function(i, v) {
+							if ($(this).attr("name") != undefined) {
+								$(this).attr("name", $(this).attr("name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("id") != undefined) {
+								$(this).attr("id", $(this).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("data-name") != undefined) {
+								$(this).attr("data-name", $(this).attr("data-name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("span").each(function(i, v) {
+							if ($(this).attr("name") != undefined) {
+								$(this).attr("name", $(this).attr("name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("id") != undefined) {
+								$(this).attr("id", $(this).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("data-name") != undefined) {
+								$(this).attr("data-name", $(this).attr("data-name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("button").each(function(i, v) {
+							if ($(this).attr("name") != undefined) {
+								$(this).attr("name", $(this).attr("name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("id") != undefined) {
+								$(this).attr("id", $(this).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("data-name") != undefined) {
+								$(this).attr("data-name", $(this).attr("data-name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+						});
+
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("select").each(function(i, v) {
+							if ($(this).attr("name") != undefined) {
+								$(this).attr("name", $(this).attr("name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("id") != undefined) {
+								$(this).attr("id", $(this).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("data-name") != undefined) {
+								$(this).attr("data-name", $(this).attr("data-name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("form").each(function(i, v) {
+							if ($(this).attr("name") != undefined) {
+								$(this).attr("name", $(this).attr("name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("id") != undefined) {
+								$(this).attr("id", $(this).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("data-name") != undefined) {
+								$(this).attr("data-name", $(this).attr("data-name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("label").each(function(i, v) {
+							$(this).attr("for", $(this).attr("for").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+						})
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("em").each(function(i, v) {
+							$(this).attr("class", $(this).attr("class").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).attr("id", $("#evtTr"+rowNum+"_"+i1+"_"+i2).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+					}
+
+
+					//$("#fileSearach3_"+Number(i1-1)).live("click", function() {
+					//	alert("1");
+					//});
+
+
+				}
+
+				$(dom).find("[data-name=EVT_CNT"+rowNum+"]").val(Number($(dom).find("[data-name=EVT_CNT"+rowNum+"]").val()) - 1);
+			});
+
+			$(dom).on("click", ".delItem5_<%=i%>", function(){
+				document.getElementById("evtTr5_<%=i%>_1").remove();
+				document.getElementById("evtTr5_<%=i%>_2").remove();
+				document.getElementById("evtTr5_<%=i%>_3").remove();
+				document.getElementById("evtTr5_<%=i%>_4").remove();
+
+				var rowNum = 5;
+
+				var rowMin = Number("<%=i%>");
+				var rowMax = Number($(dom).find("[data-name=EVT_CNT"+rowNum+"]").val());
+
+				for (var i1 = Number(rowMin) + 1; i1 <= rowMax; i1++) {
+					for (var i2 = 1; i2 <= 4; i2++) {
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("input").each(function(i, v) {
+							if ($(this).attr("name") != undefined) {
+								$(this).attr("name", $(this).attr("name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("id") != undefined) {
+								$(this).attr("id", $(this).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("data-name") != undefined) {
+								$(this).attr("data-name", $(this).attr("data-name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("textarea").each(function(i, v) {
+							if ($(this).attr("name") != undefined) {
+								$(this).attr("name", $(this).attr("name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("id") != undefined) {
+								$(this).attr("id", $(this).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("data-name") != undefined) {
+								$(this).attr("data-name", $(this).attr("data-name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("span").each(function(i, v) {
+							if ($(this).attr("name") != undefined) {
+								$(this).attr("name", $(this).attr("name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("id") != undefined) {
+								$(this).attr("id", $(this).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("data-name") != undefined) {
+								$(this).attr("data-name", $(this).attr("data-name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("button").each(function(i, v) {
+							if ($(this).attr("name") != undefined) {
+								$(this).attr("name", $(this).attr("name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("id") != undefined) {
+								$(this).attr("id", $(this).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("data-name") != undefined) {
+								$(this).attr("data-name", $(this).attr("data-name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+						});
+
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("select").each(function(i, v) {
+							if ($(this).attr("name") != undefined) {
+								$(this).attr("name", $(this).attr("name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("id") != undefined) {
+								$(this).attr("id", $(this).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("data-name") != undefined) {
+								$(this).attr("data-name", $(this).attr("data-name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("form").each(function(i, v) {
+							if ($(this).attr("name") != undefined) {
+								$(this).attr("name", $(this).attr("name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("id") != undefined) {
+								$(this).attr("id", $(this).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("data-name") != undefined) {
+								$(this).attr("data-name", $(this).attr("data-name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("label").each(function(i, v) {
+							$(this).attr("for", $(this).attr("for").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+						})
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("em").each(function(i, v) {
+							$(this).attr("class", $(this).attr("class").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).attr("id", $("#evtTr"+rowNum+"_"+i1+"_"+i2).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+					}
+
+
+					//$("#fileSearach3_"+Number(i1-1)).live("click", function() {
+					//	alert("1");
+					//});
+
+
+				}
+
+				$(dom).find("[data-name=EVT_CNT"+rowNum+"]").val(Number($(dom).find("[data-name=EVT_CNT"+rowNum+"]").val()) - 1);
+			});
+
+			$(dom).on("click", ".delItem6_<%=i%>", function(){
+				document.getElementById("evtTr6_<%=i%>_1").remove();
+				document.getElementById("evtTr6_<%=i%>_2").remove();
+				document.getElementById("evtTr6_<%=i%>_3").remove();
+				document.getElementById("evtTr6_<%=i%>_4").remove();
+				document.getElementById("evtTr6_<%=i%>_5").remove();
+				document.getElementById("evtTr6_<%=i%>_6").remove();
+				document.getElementById("evtTr6_<%=i%>_7").remove();
+
+
+				var rowNum = 6;
+
+				var rowMin = Number("<%=i%>");
+				var rowMax = Number($(dom).find("[data-name=EVT_CNT"+rowNum+"]").val());
+
+				for (var i1 = Number(rowMin) + 1; i1 <= rowMax; i1++) {
+					for (var i2 = 1; i2 <= 7; i2++) {
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("input").each(function(i, v) {
+							if ($(this).attr("name") != undefined) {
+								$(this).attr("name", $(this).attr("name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("id") != undefined) {
+								$(this).attr("id", $(this).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("data-name") != undefined) {
+								$(this).attr("data-name", $(this).attr("data-name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("textarea").each(function(i, v) {
+							if ($(this).attr("name") != undefined) {
+								$(this).attr("name", $(this).attr("name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("id") != undefined) {
+								$(this).attr("id", $(this).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("data-name") != undefined) {
+								$(this).attr("data-name", $(this).attr("data-name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("span").each(function(i, v) {
+							if ($(this).attr("name") != undefined) {
+								$(this).attr("name", $(this).attr("name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("id") != undefined) {
+								$(this).attr("id", $(this).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("data-name") != undefined) {
+								$(this).attr("data-name", $(this).attr("data-name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("button").each(function(i, v) {
+							if ($(this).attr("name") != undefined) {
+								$(this).attr("name", $(this).attr("name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("id") != undefined) {
+								$(this).attr("id", $(this).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("data-name") != undefined) {
+								$(this).attr("data-name", $(this).attr("data-name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("label").each(function(i, v) {
+							$(this).attr("for", $(this).attr("for").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+						})
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("em").each(function(i, v) {
+							$(this).attr("class", $(this).attr("class").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).attr("id", $("#evtTr"+rowNum+"_"+i1+"_"+i2).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+					}
+
+
+				}
+
+				$(dom).find("[data-name=EVT_CNT"+rowNum+"]").val(Number($(dom).find("[data-name=EVT_CNT"+rowNum+"]").val()) - 1);
+			});
+
+			$(dom).on("click", ".delItem8_<%=i%>", function(){
+				document.getElementById("evtTr8_<%=i%>_1").remove();
+				document.getElementById("evtTr8_<%=i%>_2").remove();
+				document.getElementById("evtTr8_<%=i%>_3").remove();
+
+				var rowNum = 8;
+
+				var rowMin = Number("<%=i%>");
+				var rowMax = Number($(dom).find("[data-name=EVT_CNT"+rowNum+"]").val());
+
+				for (var i1 = Number(rowMin) + 1; i1 <= rowMax; i1++) {
+					for (var i2 = 1; i2 <= 3; i2++) {
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("input").each(function(i, v) {
+							if ($(this).attr("name") != undefined) {
+								$(this).attr("name", $(this).attr("name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("id") != undefined) {
+								$(this).attr("id", $(this).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("data-name") != undefined) {
+								$(this).attr("data-name", $(this).attr("data-name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("textarea").each(function(i, v) {
+							if ($(this).attr("name") != undefined) {
+								$(this).attr("name", $(this).attr("name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("id") != undefined) {
+								$(this).attr("id", $(this).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("data-name") != undefined) {
+								$(this).attr("data-name", $(this).attr("data-name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("span").each(function(i, v) {
+							if ($(this).attr("name") != undefined) {
+								$(this).attr("name", $(this).attr("name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("id") != undefined) {
+								$(this).attr("id", $(this).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("data-name") != undefined) {
+								$(this).attr("data-name", $(this).attr("data-name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("button").each(function(i, v) {
+							if ($(this).attr("name") != undefined) {
+								$(this).attr("name", $(this).attr("name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("id") != undefined) {
+								$(this).attr("id", $(this).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("data-name") != undefined) {
+								$(this).attr("data-name", $(this).attr("data-name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+						});
+
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("select").each(function(i, v) {
+							if ($(this).attr("name") != undefined) {
+								$(this).attr("name", $(this).attr("name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("id") != undefined) {
+								$(this).attr("id", $(this).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("data-name") != undefined) {
+								$(this).attr("data-name", $(this).attr("data-name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("form").each(function(i, v) {
+							if ($(this).attr("name") != undefined) {
+								$(this).attr("name", $(this).attr("name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("id") != undefined) {
+								$(this).attr("id", $(this).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("data-name") != undefined) {
+								$(this).attr("data-name", $(this).attr("data-name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("label").each(function(i, v) {
+							$(this).attr("for", $(this).attr("for").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+						})
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("em").each(function(i, v) {
+							$(this).attr("class", $(this).attr("class").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).attr("id", $("#evtTr"+rowNum+"_"+i1+"_"+i2).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+					}
+
+
+					//$("#fileSearach3_"+Number(i1-1)).live("click", function() {
+					//	alert("1");
+					//});
+
+
+				}
+
+				$(dom).find("[data-name=EVT_CNT"+rowNum+"]").val(Number($(dom).find("[data-name=EVT_CNT"+rowNum+"]").val()) - 1);
+			});
+
+			$(dom).on("click", ".delItem9_<%=i%>", function(){
+				document.getElementById("evtTr9_<%=i%>_1").remove();
+				document.getElementById("evtTr9_<%=i%>_2").remove();
+
+
+				var rowNum = 9;
+
+				var rowMin = Number("<%=i%>");
+				var rowMax = Number($(dom).find("[data-name=EVT_CNT"+rowNum+"]").val());
+
+				for (var i1 = Number(rowMin) + 1; i1 <= rowMax; i1++) {
+					for (var i2 = 1; i2 <= 2; i2++) {
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("input").each(function(i, v) {
+							if ($(this).attr("name") != undefined) {
+								$(this).attr("name", $(this).attr("name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("id") != undefined) {
+								$(this).attr("id", $(this).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("data-name") != undefined) {
+								$(this).attr("data-name", $(this).attr("data-name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("textarea").each(function(i, v) {
+							if ($(this).attr("name") != undefined) {
+								$(this).attr("name", $(this).attr("name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("id") != undefined) {
+								$(this).attr("id", $(this).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("data-name") != undefined) {
+								$(this).attr("data-name", $(this).attr("data-name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("span").each(function(i, v) {
+							if ($(this).attr("name") != undefined) {
+								$(this).attr("name", $(this).attr("name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("id") != undefined) {
+								$(this).attr("id", $(this).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("data-name") != undefined) {
+								$(this).attr("data-name", $(this).attr("data-name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("button").each(function(i, v) {
+							if ($(this).attr("name") != undefined) {
+								$(this).attr("name", $(this).attr("name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("id") != undefined) {
+								$(this).attr("id", $(this).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("data-name") != undefined) {
+								$(this).attr("data-name", $(this).attr("data-name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+						});
+
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("select").each(function(i, v) {
+							if ($(this).attr("name") != undefined) {
+								$(this).attr("name", $(this).attr("name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("id") != undefined) {
+								$(this).attr("id", $(this).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("data-name") != undefined) {
+								$(this).attr("data-name", $(this).attr("data-name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("form").each(function(i, v) {
+							if ($(this).attr("name") != undefined) {
+								$(this).attr("name", $(this).attr("name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("id") != undefined) {
+								$(this).attr("id", $(this).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+							if ($(this).attr("data-name") != undefined) {
+								$(this).attr("data-name", $(this).attr("data-name").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+							}
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("label").each(function(i, v) {
+							$(this).attr("for", $(this).attr("for").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+						})
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).find("em").each(function(i, v) {
+							$(this).attr("class", $(this).attr("class").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+						});
+
+						$("#evtTr"+rowNum+"_"+i1+"_"+i2).attr("id", $("#evtTr"+rowNum+"_"+i1+"_"+i2).attr("id").replace(rowNum+"_"+i1, rowNum+"_"+Number(i1-1)))
+					}
+
+				}
+
+				$(dom).find("[data-name=EVT_CNT"+rowNum+"]").val(Number($(dom).find("[data-name=EVT_CNT"+rowNum+"]").val()) - 1);
+			});
+
+			$(dom).on("[data-name=EVT_CATE13_<%=i%>]").bind("change", function(e){
+				if($(dom).find("[data-name=EVT_CATE13_<%=i%>] option:selected").val() == 'N'){
+					$(dom).find("[data-name=EVT_DIV3_<%=i%>_Y]").show();
+					$(dom).find("[data-name=EVT_DIV3_<%=i%>_N]").hide();
+				}else{
+					$(dom).find("[data-name=EVT_DIV3_<%=i%>_Y]").hide();
+					$(dom).find("[data-name=EVT_DIV3_<%=i%>_N]").show();
+				}
+				return;
+			});
+
+			$(dom).on("[data-name=EVT_CATE16_<%=i%>]").bind("change", function(e){
+				if($(dom).find("[data-name=EVT_CATE16_<%=i%>] option:selected").val() == 'Y'){
+
+					$(dom).find("[data-name=EVT_DIV6_<%=i%>_Y]").show();
+					$(dom).find("[data-name=EVT_DIV6_<%=i%>_R]").hide();
+					$(dom).find("[data-name=EVT_DIV6_<%=i%>_N]").hide();
+					$(dom).find("[data-name=EVT_DIV6_<%=i%>_C]").hide();
+
+					$(dom).find("[data-name=EVT_DIV_ROW6_<%=i%>_Y]").show();
+					$(dom).find("[data-name=EVT_DIV_ROW6_<%=i%>_R]").hide();
+					$(dom).find("[data-name=EVT_DIV_ROW6_<%=i%>_N]").hide();
+					$(dom).find("[data-name=EVT_DIV_ROW6_<%=i%>_C]").hide();
+
+					/*
+					if($(dom).find(":radio[name=EVT_CATE26_<%=i%>]:checked").val() == "Y") {
+						$(dom).find("[data-name=EVT_DIV_ROW6_<%=i%>_R]").hide();
+						$(dom).find("[data-name=EVT_DIV_ROW6_<%=i%>_Y]").hide();
+					} else {
+						$(dom).find("[data-name=EVT_DIV_ROW6_<%=i%>_R]").show();
+						$(dom).find("[data-name=EVT_DIV_ROW6_<%=i%>_Y]").show();
+					}
+					*/
+				} else if ($(dom).find("[data-name=EVT_CATE16_<%=i%>] option:selected").val() == 'R') {
+					$(dom).find("[data-name=EVT_DIV6_<%=i%>_Y]").hide();
+					$(dom).find("[data-name=EVT_DIV6_<%=i%>_R]").show();
+					$(dom).find("[data-name=EVT_DIV6_<%=i%>_N]").hide();
+					$(dom).find("[data-name=EVT_DIV6_<%=i%>_C]").hide();
+
+					$(dom).find("[data-name=EVT_DIV_ROW6_<%=i%>_Y]").hide();
+					$(dom).find("[data-name=EVT_DIV_ROW6_<%=i%>_R]").show();
+					$(dom).find("[data-name=EVT_DIV_ROW6_<%=i%>_N]").hide();
+					$(dom).find("[data-name=EVT_DIV_ROW6_<%=i%>_C]").hide();
+				} else if ($(dom).find("[data-name=EVT_CATE16_<%=i%>] option:selected").val() == 'N') {
+
+					//$(dom).find("[data-name=EVT_DIV_ROW6_<%=i%>_R]").show();
+
+					$(dom).find("[data-name=EVT_DIV6_<%=i%>_Y]").hide();
+					$(dom).find("[data-name=EVT_DIV6_<%=i%>_R]").hide();
+					$(dom).find("[data-name=EVT_DIV6_<%=i%>_N]").show();
+					$(dom).find("[data-name=EVT_DIV6_<%=i%>_C]").hide();
+
+					$(dom).find("[data-name=EVT_DIV_ROW6_<%=i%>_Y]").hide();
+					$(dom).find("[data-name=EVT_DIV_ROW6_<%=i%>_R]").hide();
+					$(dom).find("[data-name=EVT_DIV_ROW6_<%=i%>_N]").show();
+					$(dom).find("[data-name=EVT_DIV_ROW6_<%=i%>_C]").hide();
+				} else {
+
+					//$(dom).find("[data-name=EVT_DIV_ROW6_<%=i%>_R]").show();
+
+					$(dom).find("[data-name=EVT_DIV6_<%=i%>_Y]").hide();
+					$(dom).find("[data-name=EVT_DIV6_<%=i%>_R]").hide();
+					$(dom).find("[data-name=EVT_DIV6_<%=i%>_N]").hide();
+					$(dom).find("[data-name=EVT_DIV6_<%=i%>_C]").show();
+
+					$(dom).find("[data-name=EVT_DIV_ROW6_<%=i%>_Y]").hide();
+					$(dom).find("[data-name=EVT_DIV_ROW6_<%=i%>_R]").hide();
+					$(dom).find("[data-name=EVT_DIV_ROW6_<%=i%>_N]").hide();
+					$(dom).find("[data-name=EVT_DIV_ROW6_<%=i%>_C]").show();
+				}
+
+				return;
+			});
+
+			$(dom).on("[data-name=EVT_CATE26_<%=i%>]").bind("change", function(e){
+
+				$("#EVT_CATE16_<%=i%>").trigger("change");
+				return;
+			});
+
+			/* 이미지 등록버튼 */
+			//$(dom).find(".adm-btn-regist").bind("click", function() {
+			var modelList3_<%=i%> =  $(dom).find("[data-name=MODEL_LIST3_<%=i%>]");
+			$(dom).on("click", "button[data-name='ATTFILE_EVT_SCH3_<%=i%>']", function(){
+				$("#MODEL_BTN3_<%=i%>").trigger("click");
+				$('#modalm3_<%=i%>').dialog('open');
+			});
+
+			$(dom).find("[data-name='keyword_<%=i%>']").keydown(function(key){
+				if(key.keyCode == 13){
+					$("#MODEL_BTN3_<%=i%>").trigger("click");
+					return false;	// 초기메뉴로넘어가는 이벤트 방지
+				}
+			});
+
+			$(dom).find("#MODEL_BTN3_<%=i%>").bind("click", function() {
+				
+				//조회구분 schFlag   이벤트명, 상품명, 담당자
+				//검색어  keyword
+				var paraJson = {};
+				
+				paraJson.paging = 1 || 1;
+				paraJson.schFlag = $(document).find('[data-name=schFlag_<%=i%>] option:selected').val();
+				paraJson.keyword = $(document).find('[data-name=keyword_<%=i%>]').val();
+
+				//선물모델 리스트 조회 
+				loadAction(paraJson, dom,'/board/PMSBMTETS001_405S.act', function(data) { 
+					modelList3_<%=i%>.empty();
+					var list = data.result || {};
+					var vHtml = "";
+
+					if(list.length > 0) {
+						$.each(list, function(idx, val) {
+							vHtml += "<tr id='" + val.GIFT_MDL_ID +"' style='cursor:pointer;' onClick=\"modelChk3('<%=i%>','"+val.GIFT_MDL_ID+"','"+val.TITLE+"','"+val.GOODS_NM+"','"+val.IMG_URL+"');\">";
+							vHtml += "	<td>" + val.RN + "</td>";			// 번호
+							vHtml += "	<td>" + val.REGIST_DT + "</td>";	// 등록일자
+							vHtml += "	<td>" + val.TITLE + "</td>";		// 이벤트명
+							vHtml += "	<td>" + val.GOODS_NM + "</td>";		// 상품명
+							vHtml += "	<td>" + val.BUSINESS_NM + "</td>";	// 담당자
+							vHtml += "</tr>";
+						});
+					}
+					modelList3_<%=i%>.append(vHtml);
+					//$('#modalm3_<%=i%>').dialog('open');
+				});
+			});
+
+			//========================================================경품 START
+
+			/* 이미지 뷰어 */
+			var imgViewer3_<%=i%> = $(dom).find("#modal3_<%=i%>");
+
+			$(dom).on("click", "button[data-name='fileSerach3_<%=i%>']", function(){
+				$(dom).find("[data-name=fileSearach3_<%=i%>]").click();
+			});
+
+			//$(dom).find("[data-name=fileSearach3_<%=i%>]").on("change", function(e){
+			$(dom).on("change", "#fileSearach3_<%=i%>", function(e){
+			//$('#fileSerach3_<%=i%>').bind('change', function(e){
+				handleImgFile3_<%=i%>(e);
+			});
+
+			/* 이미지 미리보기 */
+			$(dom).on("click", "button[data-name='imgView3_<%=i%>']", function(){
+				$('#modal3_<%=i%>').dialog('open');
+
+				//$(dom).find("[data-name=modal3_<%=i%>]").dialog('open');
+				//alert("<%=i%>");
+				//aa();
+			});
+
+			/* 이미지 삭제 */
+			$(dom).on("click", "button[data-name='imgDel3_<%=i%>']", function(){
+				//fileSearach2
+				//if ( $(dom).find("[data-name=fileSearach2]").val() != "") {
+					/* E11 다국어처리 필요 */
+					MessageDialog.confirm("'Alert", "<ma3:message code='PMSBMT003084'>등록된 이미지를 삭제 하시겠습니까?</ma3:message>", function(result) {
+						if ( result ) {
+							var file = $(dom).find("[data-name=fileSearach3_<%=i%>]");
+							file.replaceWith( file= file.clone( true));
+							file.val("");
+							$(dom).find("[data-name=imgFileTName3_<%=i%>]").text("");
+							$(dom).find("[data-name=imgFileNmTxt3_<%=i%>]").val("");
+							//$(dom).find(".adm-notice").hide();
+
+							$(dom).find("[data-name=ATTFILE_EVT_IMG3_<%=i%>]").val("");
+							$(dom).find("[data-name=ATTFILE_EVT_URL3_<%=i%>]").val("");
+							/* 미리보기 view 노출 */
+							$(imgViewer3_<%=i%>).find("#imgViewer3_<%=i%>").attr("src", "");
+
+							divControl('ATTFILE_EVT_MOVE3_<%=i%>','1');
+						}
+					});
+				//}
+			});
+
+			/* 이미지 등록버튼 */
+			//$(dom).find(".adm-btn-regist").bind("click", function() {
+			$(dom).on("click", "button[data-name='ATTFILE_EVT_ADD3_<%=i%>']", function(){
+
+				var imgValue = $(dom).find("[data-name=imgFileNmTxt3_<%=i%>]").val();
+				if ( !imgValue ) {
+					alert("<ma3:message code='PMSBMT003085'>이미지를 선택해 주세요.</ma3:message>");
+					return;
+
+				}
+				/* 파일업로드 */
+				doFileUpload($(dom).find("#ATTFILE_EVT3_<%=i%>") , '/board/PMSBMTETS001_205S.act', imgCallbackSuc3_<%=i%>);
+
+			});
+
+			/* 이미지 업로드 성공시 */
+			var imgCallbackSuc3_<%=i%> = function (data) {
+				//alert(data.imgFileName);
+				//alert(data.imgFileUrl);
+				$(dom).find("[data-name=ATTFILE_EVT_IMG3_<%=i%>]").val(data.imgFileName);
+				$(dom).find("[data-name=ATTFILE_EVT_URL3_<%=i%>]").val(data.imgFileUrl);
+				alert("<ma3:message code='PMSBMT003086'>이미지 등록 성공</ma3:message>");
+			}
+
+			/* 이미지 핸들러 */
+			function handleImgFile3_<%=i%>(e) {
+
+				var fileNm = $(dom).find("[data-name=fileSearach3_<%=i%>]").val();
+				var files = e.target.files;
+				var filesArr = Array.prototype.slice.call(files);
+
+				filesArr.forEach(function(f){
+					if ( ! f.type.match("image.*")) {
+						MessageDialog.alert("Alert", "<ma3:message code='PMSBMT003087'>확장자는 이미지만 가능 합니다.</ma3:message>");
+						return false;
+					}
+
+					sel_file = f;
+
+					var reader = new FileReader();
+					/* E11 다국어 */
+					reader.onload = function (e){
+						$(dom).find("[data-name=imgFileNmTxt3_<%=i%>]").val(fileNm);
+						$(dom).find("[data-name=imgFileName3_<%=i%>]").text("<ma3:message code='PMSBMT003088'>업로드</ma3:message> : " + fileNm);
+						//$(dom).find(".adm-notice").show();
+						/* 이미지뷰어 src */
+						$(imgViewer3_<%=i%>).find("#imgViewer3_<%=i%>").attr("src",  e.target.result);
+
+						divControl('ATTFILE_EVT_MOVE3_<%=i%>','2');
+					}
+					reader.readAsDataURL(f);
+				});
+			}
+			//========================================================경품 END
+
+			$('#modalm3_<%=i%>').dialog({
+				autoOpen: false,
+				modal: true,
+				resizable: false,
+				height: 550,
+				width: 800,
+				buttons: {
+					/* '삭제': function(){
+						$(this).dialog('close');
+					}, */
+					'close': function(){
+						$(this).dialog('close');
+					},
+				},
+				open: function() {
+					$('html').css({'overflow-y':'hidden'});
+				},
+				close: function() {
+					$('html').css({'overflow-y':'auto'});
+				}
+			});
+
+			$('#modal3_<%=i%>').dialog({
+				autoOpen: false,
+				modal: true,
+				resizable: false,
+				height: 550,
+				width: 800,
+				buttons: {
+					/* '삭제': function(){
+						$(this).dialog('close');
+					}, */
+					'close': function(){
+						$(this).dialog('close');
+					},
+				},
+				open: function() {
+					$('html').css({'overflow-y':'hidden'});
+				},
+				close: function() {
+					$('html').css({'overflow-y':'auto'});
+				}
+			});
+
+
+			/* 이미지 미리보기 */
+
+
+			$(dom).on("click", "[data-name=colHelp_<%=i%>]", function(){
+
+				$('#modal_6').dialog('open');
+
+			});
+<%
+		}
+%>
+
+
+		/* 이벤트 타입설정 */		
+		$(dom).find("#radio3_4").bind("click", function() {	
+			if (confirm("이벤트 타입을 변경하시면 입력하신 정보가 삭제됩니다.\n변경하시겠습니까?")) {
+				var json = {};
+				loadView("/board/PMSBMTETS001_30V.view", dom, json);
+			}
+		});
+
+		/* 이벤트 타입설정 */
+		$(dom).find("#radio5_1").bind("click", function() {
+			$(dom).find("[data-name=EVT_APP_CNT]").hide();
+		});
+
+		$(dom).find("#radio5_2").bind("click", function() {
+			$(dom).find("[data-name=EVT_APP_CNT]").show();
+		});
+
+		$(dom).find("#event_ID").text(SEQNO);
+		 /* 취소버튼 클릭 */
+		/*$(dom).find(".adm-list-paging .btn > a").on("click", function() {
+			var json = {};
+			json.paging = "${ACTION_DATA.paging}";
+			json.pageSize = "${ACTION_DATA.pageSize}";
+			json.D_FLAG = "${ACTION_DATA.D_FLAG}";
+			json.keyword = "${ACTION_DATA.keyword}";
+			json.schFlag = "${ACTION_DATA.schFlag}";
+			json.EVT_FLAG = "${ACTION_DATA.EVT_FLAG}";
+			json.CTGRY_CD = "${ACTION_DATA.CTGRY_CD}";
+			json.WINN_HDL_YN = "${ACTION_DATA.WINN_HDL_YN}";
+
+			loadView("/board/PMSBMTETS001_10V.view", dom, json);
+		}); */
+
+		/* 목록 */
+		$(dom).find(".adm-btn-list").on("click", function () {
+			if ( !APPR_CD ) {
+				/* 결제로 들어오지 않았을 경우 */
+				loadView("/board/PMSBMTETS001_10V.view", "", "");
+			} else {
+				/* 결제로 들어왔을 경우 */
+				loadView("/authorization/PMSAMTSAM001_11V.view", dom, {});
+			}
+		});
+
+		//임시저장
+		//$(dom).find(".adm-list-paging .btn > button").bind("click", function() {
+		$(dom).find("[data-name=BTN_TMP_SAVE]").bind("click", function() {
+			SEND_PROCESS_NEXT("INSERT");
+		});
+
+		$(dom).find("[data-name=BTN_PRV_SAVE]").bind("click", function() {
+			SEND_PROCESS_NEXT("PREVIEW");
+		});
+
+
+		$(dom).find("[data-name=BTN_DWN_SAVE]").bind("click", function() {
+			SEND_PROCESS_NEXT("DOWNLOAD");
+		});
+
+		function SEND_PROCESS_NEXT(isModify ){
+			var inputParam = {};
+			$(dom).find('[data-name]').inputToJson(inputParam);
+			inputParam.apprMenuId 	= "PMSBMTETS001_30V" ;
+
+			// 고객등급확인(퍼스트PB)
+			var isChk = $(dom).find('[data-name=GRADE_TYPE1]').prop("checked");
+			var GRADE_TYPE1 = "";
+			if ( isChk ) {
+				GRADE_TYPE1 = '1';
+			} else {
+				GRADE_TYPE1 = '0';
+			}
+			inputParam.GRADE_TYPE1 = GRADE_TYPE1;
+
+			// 고객등급확인(프라이어리티(PB))
+			var isChk = $(dom).find('[data-name=GRADE_TYPE2]').prop("checked");
+			var GRADE_TYPE2 = "";
+			if ( isChk ) {
+				GRADE_TYPE2 = '1';
+			} else {
+				GRADE_TYPE2 = '0';
+			}
+			inputParam.GRADE_TYPE2 = GRADE_TYPE2;
+
+			// 고객등급확인(프리미엄)
+			var isChk = $(dom).find('[data-name=GRADE_TYPE3]').prop("checked");
+			var GRADE_TYPE3 = "";
+			if ( isChk ) {
+				GRADE_TYPE3 = '1';
+			} else {
+				GRADE_TYPE3 = '0';
+			}
+			inputParam.GRADE_TYPE3 = GRADE_TYPE3;
+
+			// 고객등급확인(퍼스널)
+			var isChk = $(dom).find('[data-name=GRADE_TYPE4]').prop("checked");
+			var GRADE_TYPE4 = "";
+			if ( isChk ) {
+				GRADE_TYPE4 = '1';
+			} else {
+				GRADE_TYPE4 = '0';
+			}
+			inputParam.GRADE_TYPE4 = GRADE_TYPE4;
+
+			//로그인 필수일 경우 문자조합
+			if (inputParam.TARGET_TYPE == "Y") {
+
+				inputParam.SHORT_CONTENTS = "";
+
+				tempShortContent = "entry";
+
+				// 응모구분
+				if (inputParam.APPLY_TYPE == "Y") {
+					tempShortContent = tempShortContent+"id";
+				} else {
+					tempShortContent = tempShortContent+"hp";
+				}
+
+				// 응모결과 노출여부
+				if ($(dom).find('[data-name=EVT_CATE13_1]').val() == "Y") {
+					tempShortContent = tempShortContent+"coupon";
+				} else {
+					if (inputParam.APPLY_TYPE == "Y") {
+						if (inputParam.RESULT_TYPE == "Y") {
+							tempShortContent = tempShortContent+"result";
+						} else {
+							tempShortContent = tempShortContent+"check";
+						}
+					} else {
+						tempShortContent = tempShortContent+"check";
+					}
+				}
+
+				// 응모가능여부
+				if (inputParam.MARKET_TYPE != "Y") {
+					if (inputParam.MARKET_TYPE == "M") {
+						tempShortContent = tempShortContent+"sms";
+					} else {
+						tempShortContent = tempShortContent+"push";
+					}
+				}
+
+				inputParam.SHORT_CONTENTS = tempShortContent;
+			} else {
+				inputParam.SHORT_CONTENTS = "";
+			}
+
+			if(inputParam.CTGRY_CD == null || inputParam.CTGRY_CD ==""){
+				alert("<ma3:message code='PMSBMT003075'>분류를 선택해주세요.</ma3:message>");
+					$(dom).find("[data-name='CTGRY_CD']").focus();
+				return;
+			}
+
+			var EVT_APP_FLAG = $(dom).find("[data-name='EVT_APP_FLAG']");
+			if (EVT_APP_FLAG[0].checked == true) {
+				$(dom).find("[data-name=EVT_APP_CNT]").val("0");
+				inputParam.EVT_APP_CNT = 0;
+			} else {
+				if ($(dom).find("[data-name=EVT_APP_CNT]").val() == "") {
+					alert("기본 응모자수를 입력해주세요.");
+					$(dom).find("[data-name='EVT_APP_CNT']").focus();
+					return;
+				}
+			}
+
+			if(inputParam.TITLE ==null || inputParam.TITLE ==""){
+				alert("제목을 입력해주세요.");
+				$(dom).find("[data-name='TITLE']").focus();
+				return;
+			}
+
+			//게시일때 체크
+			if(inputParam.D_FLAG =="Z00001"){
+
+				if(inputParam.S_DATE ==null || inputParam.S_DATE ==""){
+					alert("<ma3:message code='PMSBMT003077'>게시시작일자를입력해주세요.</ma3:message>");
+					$(dom).find("[data-name='S_DATE']").focus();
+					return;
+				}
+
+				if(inputParam.E_DATE ==null || inputParam.E_DATE ==""){
+					alert("<ma3:message code='PMSBMT003078'>게시종료일자를입력해주세요.</ma3:message>");
+					$(dom).find("[data-name='E_DATE']").focus();
+					return;
+				}
+			}
+
+			if(inputParam.W_DATE ==null || inputParam.W_DATE ==""){
+				alert("작성일을 입력해주세요.");
+				$(dom).find("[data-name='W_DATE']").focus();
+				return;
+			}
+
+			//게시일때 체크
+			if(inputParam.EVT_FLAG == "Y"){
+				if(inputParam.EVT_S_DATE ==null || inputParam.EVT_S_DATE ==""){
+					alert("<ma3:message code='PMSBMT003079'>이벤트진행시작일자를입력해주세요.</ma3:message>");
+					$(dom).find("[data-name='EVT_S_DATE']").focus();
+					return;
+				}
+
+				if(inputParam.EVT_E_DATE ==null || inputParam.EVT_E_DATE ==""){
+					alert("<ma3:message code='PMSBMT003080'>이벤트진행종료일자를입력해주세요.</ma3:message>");
+					$(dom).find("[data-name='EVT_E_DATE']").focus();
+					return;
+				}
+			}
+
+			var startTime = JUtilFormat.toNumber(inputParam.S_DATE.toString() + inputParam.S_TIME.toString());
+			var endTime = JUtilFormat.toNumber(inputParam.E_DATE.toString() + inputParam.E_TIME.toString());
+			if ( startTime > endTime ) {
+				alert("<ma3:message code='PMSBMT003081'>게시일자를 다시 선택해 주세요.</ma3:message>");
+				$(dom).find("[data-name='S_DATE']").focus();
+				return;
+			}
+
+			var startTime1 = JUtilFormat.toNumber(inputParam.EVT_S_DATE.toString() + inputParam.EVT_S_TIME.toString());
+			var endTime1 = JUtilFormat.toNumber(inputParam.EVT_E_DATE.toString() + inputParam.EVT_E_TIME.toString());
+			if ( startTime1 > endTime1 ) {
+				$(dom).find("[data-name='EVT_S_DATE']").focus();
+				alert("<ma3:message code='PMSBMT003082'>이벤트일자를 다시 선택해 주세요.</ma3:message>");
+				return;
+			}
+
+			//if(getTextArea("SHORT_CONTENTS") ==null || getTextArea("SHORT_CONTENTS") =="" || getTextArea("SHORT_CONTENTS") =="<br>"){
+			//	alert("이벤트요약설명을 입력해주세요.");
+			//	return;
+			//}
+
+			/*
+			if(inputParam.EVT_TITLE2_1 ==null || inputParam.EVT_TITLE2_1 ==""){
+				alert("이벤트 대상을 입력해주세요.");
+				$(dom).find("[data-name='EVT_TITLE2_1']").focus();
+				return;
+			}
+
+			if(inputParam.EVT_SUB_TITLE2_1 ==null || inputParam.EVT_SUB_TITLE2_1 ==""){
+				alert("이벤트 대상을 입력해주세요.");
+				$(dom).find("[data-name='EVT_SUB_TITLE2_1']").focus();
+				return;
+			}
+			*/
+
+			if(inputParam.EVT_TITLE8_1 ==null || inputParam.EVT_TITLE8_1 ==""){
+				alert("유의사항을 입력해주세요.");
+				$(dom).find("[data-name='EVT_TITLE8_1']").focus();
+				return;
+			}
+
+			if(inputParam.EVT_SUB_TITLE8_1 ==null || inputParam.EVT_SUB_TITLE8_1 ==""){
+				alert("유의사항을 입력해주세요.");
+				$(dom).find("[data-name='EVT_SUB_TITLE8_1']").focus();
+				return;
+			}
+
+			if (isModify == "INSERT") {
+				//if(inputParam.ATTFILE_SNL_IMG ==null || inputParam.ATTFILE_SNL_IMG ==""){
+				//	alert("이벤트 이미지를 등록해주세요.");
+				//	$(dom).find("[data-name='ATTFILE_SNL_IMG']").focus();
+				//	return;
+				//}
+			}
+
+			/*
+			if(inputParam.EVT_BRDG_IMG_CODE ==null || inputParam.EVT_BRDG_IMG_CODE ==""){
+				alert("이벤트 브릿지 페이지 썸네일을 선택해주세요.");
+				$(dom).find("[data-name='EVT_BRDG_IMG_CODE']").focus();
+				return;
+			}
+
+			if(inputParam.BACK_COLOR_RGB ==null || inputParam.BACK_COLOR_RGB ==""){
+				alert("배경 컬러을 선택해주세요.");
+				$(dom).find("[data-name='BACK_COLOR_RGB']").focus();
+				return;
+			}
+			*/
+
+			var SessionId = $(dom).find("[data-name='SESSIONID']").val();
+			if (isModify == "DOWNLOAD") {
+				loadAction(inputParam,dom,'/board/PMSBMTETS001_406S.act',	success_etsData_down);
+			} else if (isModify == "PREVIEW") {
+				loadAction(inputParam,dom,'/board/PMSBMTETS001_406S.act',	success_etsData_prev);
+			} else {
+				loadAction(inputParam,dom,'/board/PMSBMTETS001_406S.act',	success_etsData_insert);
+			}
+
+		}
+
+		function success_etsData_down (data) {
+			var CONTENTS = data.htmlResult.replace(/&#39;/gi,"\'");
+			//makeEditor('SHORT_CONTENTS', SHORT_CONTENTS);
+			$(dom).find("[data-name='CONTENTS']").val(CONTENTS);
+
+
+			var inputParam = {};
+			$(dom).find('[data-name]').inputToJson(inputParam);
+			inputParam.apprMenuId 	= "PMSBMTETS001_30V" ;
+			var SessionId = $(dom).find("[data-name='SESSIONID']").val();
+
+			$("#htmlFrm").attr( {target:"htmlIframe", action:"/board/PMSBMTETS001_40V.view?SESSIONID="+SessionId }).submit();
+		}
+
+		function success_etsData_prev (data) {
+			var CONTENTS = data.htmlResult.replace(/&#39;/gi,"\'");
+			//makeEditor('SHORT_CONTENTS', SHORT_CONTENTS);
+			$(dom).find("[data-name='CONTENTS']").val(CONTENTS);
+			window.open('/preview.html?ver=4', '_blank', 'width=500, height=900');
+		}
+
+		function success_etsData_insert (data) {
+			var CONTENTS = data.htmlResult.replace(/&#39;/gi,"\'");
+			//makeEditor('SHORT_CONTENTS', SHORT_CONTENTS);
+			$(dom).find("[data-name='CONTENTS']").val(CONTENTS);
+			SEND_PROCESS("INSERT");
+		}
+
+		function SEND_PROCESS(isModify ){
+			var inputParam = {};
+			$(dom).find('[data-name]').inputToJson(inputParam);
+
+			// WM전용여부
+			var isChk = $(dom).find('[data-name=WM_YN]').prop("checked");
+			var WM_YN = "";
+			if ( isChk ) {
+				WM_YN = '1';
+			} else {
+				WM_YN = '0';
+			}
+			inputParam.WM_YN = WM_YN;
+
+			// 고객등급확인(퍼스트PB)
+			var isChk = $(dom).find('[data-name=GRADE_TYPE1]').prop("checked");
+			var GRADE_TYPE1 = "";
+			if ( isChk ) {
+				GRADE_TYPE1 = '1';
+			} else {
+				GRADE_TYPE1 = '0';
+			}
+			inputParam.GRADE_TYPE1 = GRADE_TYPE1;
+
+			// 고객등급확인(프라이어리티(PB))
+			var isChk = $(dom).find('[data-name=GRADE_TYPE2]').prop("checked");
+			var GRADE_TYPE2 = "";
+			if ( isChk ) {
+				GRADE_TYPE2 = '1';
+			} else {
+				GRADE_TYPE2 = '0';
+			}
+			inputParam.GRADE_TYPE2 = GRADE_TYPE2;
+
+			// 고객등급확인(프리미엄)
+			var isChk = $(dom).find('[data-name=GRADE_TYPE3]').prop("checked");
+			var GRADE_TYPE3 = "";
+			if ( isChk ) {
+				GRADE_TYPE3 = '1';
+			} else {
+				GRADE_TYPE3 = '0';
+			}
+			inputParam.GRADE_TYPE3 = GRADE_TYPE3;
+
+			// 고객등급확인(퍼스널)
+			var isChk = $(dom).find('[data-name=GRADE_TYPE4]').prop("checked");
+			var GRADE_TYPE4 = "";
+			if ( isChk ) {
+				GRADE_TYPE4 = '1';
+			} else {
+				GRADE_TYPE4 = '0';
+			}
+			inputParam.GRADE_TYPE4 = GRADE_TYPE4;
+
+			//로그인 필수(일반)일 경우 문자조합
+			if (inputParam.TARGET_TYPE == "Y") {
+
+				inputParam.SHORT_CONTENTS = "";
+
+				tempShortContent = "entry";
+
+				// 응모구분
+				if (inputParam.APPLY_TYPE == "Y") {
+					tempShortContent = tempShortContent+"id";
+				} else {
+					tempShortContent = tempShortContent+"hp";
+				}
+
+				// 응모결과 노출여부
+				if ($(dom).find('[data-name=EVT_CATE13_1]').val() == "Y") {
+					tempShortContent = tempShortContent+"coupon";
+				} else {
+					if (inputParam.APPLY_TYPE == "Y") {
+						if (inputParam.RESULT_TYPE == "Y") {
+							tempShortContent = tempShortContent+"result";
+						} else {
+							tempShortContent = tempShortContent+"check";
+						}
+					} else {
+						tempShortContent = tempShortContent+"check";
+					}
+				}
+
+				// 응모가능여부
+				if (inputParam.MARKET_TYPE != "Y") {
+					if (inputParam.MARKET_TYPE == "M") {
+						tempShortContent = tempShortContent+"sms";
+					} else {
+						tempShortContent = tempShortContent+"push";
+					}
+				}
+
+				inputParam.SHORT_CONTENTS = tempShortContent;
+			} else {
+				inputParam.SHORT_CONTENTS = "";
+			}
+
+			if(inputParam.CTGRY_CD == null || inputParam.CTGRY_CD ==""){
+				alert("<ma3:message code='PMSBMT003075'>분류를 선택해주세요.</ma3:message>");
+				return;
+			}
+
+			var EVT_APP_FLAG = $(dom).find("[data-name='EVT_APP_FLAG']");
+			if (EVT_APP_FLAG[0].checked == true) {
+				$(dom).find("[data-name=EVT_APP_CNT]").val("0");
+				inputParam.EVT_APP_CNT = 0;
+			} else {
+				if ($(dom).find("[data-name=EVT_APP_CNT]").val() == "") {
+					alert("기본 응모자수를 입력해주세요.");
+					return;
+				}
+			}
+
+			if(inputParam.TITLE ==null || inputParam.TITLE ==""){
+				alert("<ma3:message code='PMSBMT003076'>타이틀을 입력해주세요.</ma3:message>");
+				return;
+			}
+
+			//게시일때 체크
+			if(inputParam.D_FLAG =="Z00001"){
+
+				if(inputParam.S_DATE ==null || inputParam.S_DATE ==""){
+					alert("<ma3:message code='PMSBMT003077'>게시시작일자를입력해주세요.</ma3:message>");
+					return;
+				}
+
+				if(inputParam.E_DATE ==null || inputParam.E_DATE ==""){
+					alert("<ma3:message code='PMSBMT003078'>게시종료일자를입력해주세요.</ma3:message>");
+					return;
+				}
+			}
+
+			//게시일때 체크
+			if(inputParam.EVT_FLAG == "Y"){
+				if(inputParam.EVT_S_DATE ==null || inputParam.EVT_S_DATE ==""){
+					alert("<ma3:message code='PMSBMT003079'>이벤트진행시작일자를입력해주세요.</ma3:message>");
+					return;
+				}
+
+				if(inputParam.EVT_E_DATE ==null || inputParam.EVT_E_DATE ==""){
+					alert("<ma3:message code='PMSBMT003080'>이벤트진행종료일자를입력해주세요.</ma3:message>");
+					return;
+				}
+			}
+
+			var startTime = JUtilFormat.toNumber(inputParam.S_DATE.toString() + inputParam.S_TIME.toString());
+			var endTime = JUtilFormat.toNumber(inputParam.E_DATE.toString() + inputParam.E_TIME.toString());
+			if ( startTime > endTime ) {
+				alert("<ma3:message code='PMSBMT003081'>게시일자를 다시 선택해 주세요.</ma3:message>");
+				return;
+			}
+
+			var startTime1 = JUtilFormat.toNumber(inputParam.EVT_S_DATE.toString() + inputParam.EVT_S_TIME.toString());
+			var endTime1 = JUtilFormat.toNumber(inputParam.EVT_E_DATE.toString() + inputParam.EVT_E_TIME.toString());
+			if ( startTime1 > endTime1 ) {
+				alert("<ma3:message code='PMSBMT003082'>이벤트일자를 다시 선택해 주세요.</ma3:message>");
+				return;
+			}
+
+		    ////내용
+			//inputParam.CONTENTS = getTextArea("ntcInfo");
+
+			//이벤트요약설명!! 이부분 확인!
+			//inputParam.SHORT_CONTENTS = getTextArea("SHORT_CONTENTS");
+		    //inputParam.SHORT_CONTENTS  = "테스트";
+
+		    //섬네일 이미지 사이즈
+		    inputParam.ATTFILE_SNL_SIZE  = "";
+
+		    //배너이미지
+		    inputParam.ATTFILE_BNN_SIZE = "";
+
+		    inputParam.REGIST_ID = userId;
+			//화면ID
+			inputParam.apprMenuId 	= "PMSBMTETS001_30V" ;
+			inputParam.isModify 	= isModify;
+			inputParam.apprStatus  	= isModify;
+
+			//하단 메시지 처리
+			msgStat =  isModify;
+
+			if ( SEQNO != null && SEQNO != "" ) {
+				/* 변경 */
+				inputParam.SEQNO = SEQNO;
+				loadAction(inputParam,dom,'/board/PMSBMTETS001_403S.act',	success_etsData);
+			} else {
+				/* 등록 */
+				loadAction(inputParam,dom,'/board/PMSBMTETS001_402S.act',	success_etsData);
+			}
+		}
+
+		/* 등록/변경 성공시 */
+		function success_etsData (data) {
+
+			var menuLink = "/board/PMSBMTETS001_10V.view";
+			var jsonData = {};
+			//alert("정상적으로 등록 되었습니다.");
+			//alert("정상적으로 등록 되었습니다.");
+			if(msgStat =="INSERT"){
+				alert("<ma3:message code='PMSBMT003083'>정상적으로 등록 되었습니다.</ma3:message>");
+				menuLink = "/board/PMSBMTETS001_30V.view";
+				if ( data.seqno ) jsonData.SEQNO = data.seqno;
+			}
+			else if(msgStat =="PF4013"){
+				alert("<ma3:message code='PMSBMT000013'>승인요청 되었습니다.</ma3:message>");
+			}else if(msgStat =="PF4012"){
+				alert("<ma3:message code='PMSBMT000014'>승인요청취소되었습니다.</ma3:message>");
+			}else if(msgStat =="PF4005"){
+				alert("<ma3:message code='PMSBMT000015'>승인완료되었습니다.</ma3:message>");
+				menuLink = "/authorization/PMSAMTSAM001_12V.view";
+			}else if(msgStat =="PF4004"){
+				alert("<ma3:message code='PMSBMT000016'>반려되었습니다.</ma3:message>");
+				menuLink = "/authorization/PMSAMTSAM001_12V.view";
+			}
+
+			loadView(menuLink , dom, jsonData);
+		}
+
+		//============승인 관련 컨트롤 start=============================================================================
+		//승인요청
+		$(dom).find("[data-name=BTN_APPR_REQ_SAVE]").bind("click", function() {
+
+			var aDesignUseId = $(dom).find("[data-name=aDesignUseId]").val();
+			if( aDesignUseId == "" || aDesignUseId ==null ){
+				alert("1차 결재자 정보를 선택해주세요.");
+				$(dom).find("[data-name=aDesignUseId]").focus();
+				return;
+			}
+
+			var apprReqTxt = $(dom).find("[data-name=EVT_TGT_MTEXT]").val();
+			if( apprReqTxt == "" || apprReqTxt ==null ){
+				alert("<ma3:message code='PMSBMT000017'>승인요청내용을 입력하여 주십시요.</ma3:message>(디자인)");
+				$(dom).find("[data-name=EVT_TGT_MTEXT]").focus();
+				return;
+			}
+
+			var apprReqTxt = $(dom).find("[data-name=APPR_REQ_TXT]").val();
+			if( apprReqTxt == "" || apprReqTxt ==null ){
+				alert("<ma3:message code='PMSBMT000017'>승인요청내용을 입력하여 주십시요.</ma3:message>");
+				$(dom).find("[data-name=APPR_REQ_TXT]").focus();
+				return;
+			}
+			SEND_PROCESS("PF4013");
+		});
+
+		//재승인요청
+		$(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").bind("click", function() {
+
+			var aDesignUseId = $(dom).find("[data-name=aDesignUseId]").val();
+			if( aDesignUseId == "" || aDesignUseId ==null ){
+				alert("1차 결재자 정보를 선택해주세요.");
+				$(dom).find("[data-name=aDesignUseId]").focus();
+				return;
+			}
+
+			var apprReqTxt = $(dom).find("[data-name=EVT_TGT_MTEXT]").val();
+			if( apprReqTxt == "" || apprReqTxt ==null ){
+				alert("<ma3:message code='PMSBMT000017'>승인요청내용을 입력하여 주십시요.</ma3:message>(디자인)");
+				$(dom).find("[data-name=EVT_TGT_MTEXT]").focus();
+				return;
+			}
+
+			var apprReqTxt = $(dom).find("[data-name=APPR_REQ_TXT]").val();
+			if( apprReqTxt == "" || apprReqTxt ==null ){
+				alert("<ma3:message code='PMSBMT000017'>승인요청내용을 입력하여 주십시요.</ma3:message>");
+				$(dom).find("[data-name=APPR_REQ_TXT]").focus();
+				return;
+			}
+			SEND_PROCESS("PF4003");
+		});
+
+		//승인요청취소
+		$(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").bind("click", function() {
+			var apprReqTxt = $(dom).find("[data-name=APPR_REQ_TXT]").val();
+			if( apprReqTxt == "" || apprReqTxt ==null ){
+				alert("<ma3:message code='PMSBMT000018'>승인요청취소내용을 입력하여 주십시요.</ma3:message>");
+				$(dom).find("[data-name=APPR_REQ_TXT]").focus();
+				return;
+			}
+			SEND_PROCESS("PF4012");
+		});
+
+		//승인
+		$(dom).find("[data-name=BTN_APPR_SIGN_SAVE]").bind("click", function() {
+			SEND_PROCESS("PF4005");
+		});
+
+		//반려
+		$(dom).find("[data-name=BTN_APPR_SIGN_RETURN]").bind("click", function() {
+			SEND_PROCESS("PF4004");
+		});
+
+
+		function addDataSelectOptions(addObjNm, optTxt, optVal, optSel){
+			$("select[data-name=" + addObjNm + "]").append("<option value="+ optVal +" "+( optSel == optVal ? "selected" : "")+">" + optTxt + "</option>");
+		}
+
+
+		function delDataSelectAllOptions(objNm){
+			$("select[data-name=" + objNm + "]").empty();
+		}
+
+		//============승인 관련 컨트롤 end=============================================================================
+
+		$(dom).find("[data-name=BTN_BRING_EVT]").bind("click", function() {
+			var seqParam = {};
+			alert(1);
+			seqParam.SEQNO = "2220";
+			seqParam.APPR_CD = APPR_CD;
+			loadAction(seqParam,dom,'/board/PMSBMTETS001_404S.act', success_etsInfo);
+		});
+
+		/* 이벤트 상세 화면 open, DB 조회 */
+		function setPage() {
+
+
+			//승인요청내용
+			$(dom).find("[data-name=APPR_REQ]").hide();
+			$(dom).find("[data-name=APPR_REQ_DSG]").hide();
+			$(dom).find("[data-name=APPR_REQ1]").hide();
+
+			$(dom).find("[data-name=APPR_SIGN1]").hide();
+
+			if(userLvl =="PUL003"  ){
+				//작성자 버튼
+				$(dom).find("[data-name=APPR_REQ1]").show();
+				//임시저장버튼
+				$(dom).find("[data-name=BTN_TMP_SAVE]").show();
+				//결재자 숨김
+				$(dom).find("[data-name=APPR_SIGN]").hide();
+				$(dom).find("[data-name=APPR_SIGN1]").hide();
+			}else{
+				//결재자 숨김
+				//$(dom).find("[data-name=APPR_SIGN]").hide();
+				//목록
+				$(dom).find("[data-name=BTN_LIST]").show();
+				$(dom).find("[data-name=BTN_APPR_SIGN_SAVE]").hide();
+				$(dom).find("[data-name=BTN_APPR_SIGN_RETURN]").hide();
+			}
+
+			//작성자 버튼
+			$(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+			$(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+			$(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+			$(dom).find("[data-name=ATTFILE_SNL_MOVE]").hide()
+			$(dom).find("[data-name=ATTFILE_BNN_MOVE]").hide()
+			$(dom).find("[data-name=ATTFILE_KKO_MOVE]").hide()
+			utilDate();
+			//작성일 당일자 셋팅
+			$(dom).find('[data-name=W_DATE]').val(nowDate());
+
+			//게시 기간설정 시간 옵션 추가
+			delSelectAllOptions("S_TIME");
+			delSelectAllOptions("E_TIME");
+			for (var timeCnt = 0; timeCnt < 24; timeCnt++) {
+				if (timeCnt < 10) {
+					timeCnt = "0" + timeCnt;
+				}
+				addSelectOptions("S_TIME", timeCnt + '<ma3:message code="PMSBMT003012">시</ma3:message>', timeCnt);
+				addSelectOptions("E_TIME", timeCnt + '<ma3:message code="PMSBMT003012">시</ma3:message>', timeCnt);
+				addSelectOptions("EVT_S_TIME", timeCnt + '<ma3:message code="PMSBMT003012">시</ma3:message>', timeCnt);
+				addSelectOptions("EVT_E_TIME", timeCnt + '<ma3:message code="PMSBMT003012">시</ma3:message>', timeCnt);
+			}
+
+			//공통코드 조회해야함!
+			var CMMN_CD = {
+				'smKind_CD' : "EV0"
+			};
+			loadAction(CMMN_CD,dom,'/board/PMSBMTNTC001_206S.act',	function(data) {
+
+				//================================
+				var tmpList =  data.smKind_DATA || {};
+				var CTGRY_CD = 'CTGRY_CD';
+
+				var size = parseInt(tmpList.length);
+
+				delSelectAllOptions(CTGRY_CD);
+				addSelectOptions(CTGRY_CD , "분류선택", "");
+
+				if ( size > 0 ) {
+					for(var i = 0; i < size; i ++) {
+						var doc = tmpList[i];
+						var strOptionValue = doc.CTGRY_CD;
+						addSelectOptions(CTGRY_CD , doc.CD_NM, strOptionValue);
+					}
+				}
+
+				var tmpIconList =  data.icKind_DATA || {};
+				var EVT_CATE2 = 'EVT_CATE2_3';
+
+				size = parseInt(tmpIconList.length);
+
+				delSelectAllOptions(EVT_CATE2);
+
+				if ( size > 0 ) {
+					for(var i = 0; i < size; i ++) {
+						var docIcon = tmpIconList[i];
+						var strOptionIconValue = docIcon.EVT_CATE2;
+						addSelectOptions(EVT_CATE2 , docIcon.CD_NM, strOptionIconValue);
+					}
+				}
+
+				//qryBoardList(paging);
+				/* 등록버튼으로 진입시 발생 */
+				if (SEQNO == null || SEQNO == "") {
+					//makeEditor('ntcInfo');
+					//makeEditor('SHORT_CONTENTS');
+					return;
+				}
+
+				/*상세조회*/
+				var seqParam = {};
+				seqParam.SEQNO = SEQNO;
+				seqParam.APPR_CD = APPR_CD;
+				loadAction(seqParam,dom,'/board/PMSBMTETS001_404S.act', success_etsInfo);
+
+			});
+		}
+
+
+
+		//========================================================썸네일이미지 START
+
+		/* 이미지 뷰어 */
+		var imgViewer = $(dom).find("#modal_1");
+
+		/* 이미지파일찾기 */
+		$(dom).find("[data-name=fileSerach1]").bind("click", function() {
+			$(dom).find("[data-name=fileSearach2]").click();
+		});
+
+		$(dom).find("[data-name=fileSearach2]").bind("change", function(e){
+			handleImgFile(e);
+		});
+
+		/* 이미지 미리보기 */
+		$(dom).find("[data-name=imgView]").bind("click", function() {
+			$('#modal_1').dialog('open');
+		});
+
+		/* 이미지 삭제 */
+		$(dom).find('[data-name=imgDel]').bind("click", function() {
+			//fileSearach2
+			//if ( $(dom).find("[data-name=fileSearach2]").val() != "") {
+				/* E11 다국어처리 필요 */
+				MessageDialog.confirm("'Alert", "<ma3:message code='PMSBMT003084'>등록된 이미지를 삭제 하시겠습니까?</ma3:message>", function(result) {
+					if ( result ) {
+						var file = $(dom).find("[data-name=fileSearach2]");
+						file.replaceWith( file= file.clone( true));
+						file.val("");
+						$(dom).find("[data-name=imgFileNmTxt]").val("");
+						//$(dom).find(".adm-notice").hide();
+						$(dom).find("[data-name=ATTFILE_SNL_MOVE]").hide();
+
+						$(dom).find("[data-name=ATTFILE_SNL_IMG]").val("");
+						$(dom).find("[data-name=ATTFILE_SNL_URL]").val("");
+						/* 미리보기 view 노출 */
+						$(imgViewer).find("#imgViewer").attr("src", "");
+					}
+				});
+			//}
+		});
+
+		/* 이미지 등록버튼 */
+		//$(dom).find(".adm-btn-regist").bind("click", function() {
+		$(dom).find("[data-name=ATTFILE_SNL_ADD]").bind("click", function() {
+
+			var imgValue = $(dom).find("[data-name=imgFileNmTxt]").val();
+			if ( !imgValue ) {
+				alert("<ma3:message code='PMSBMT003085'>이미지를 선택해 주세요.</ma3:message>");
+				return;
+
+			}
+			/* 파일업로드 */
+			doFileUpload($(dom).find("#ATTFILE_SNL") , '/board/PMSBMTETS001_205S.act', imgCallbackSuc);
+
+		});
+
+		/* 이미지 업로드 성공시 */
+		var imgCallbackSuc = function (data) {
+			$(dom).find("[data-name=ATTFILE_SNL_IMG]").val(data.imgFileName);
+			$(dom).find("[data-name=ATTFILE_SNL_URL]").val(data.imgFileUrl);
+			alert("<ma3:message code='PMSBMT003086'>이미지 등록 성공</ma3:message>");
+		}
+
+		/* 이미지 핸들러 */
+		function handleImgFile(e) {
+
+			var fileNm = $(dom).find("[data-name=fileSearach2]").val();
+			var files = e.target.files;
+			var filesArr = Array.prototype.slice.call(files);
+
+			filesArr.forEach(function(f){
+				if ( ! f.type.match("image.*")) {
+					MessageDialog.alert("Alert", "<ma3:message code='PMSBMT003087'>확장자는 이미지만 가능 합니다.</ma3:message>");
+					return false;
+				}
+
+				sel_file = f;
+
+				var reader = new FileReader();
+				/* E11 다국어 */
+				reader.onload = function (e){
+					$(dom).find("[data-name=imgFileNmTxt]").val(fileNm);
+					$(dom).find("[data-name=imgFileName]").text("<ma3:message code='PMSBMT003088'>업로드</ma3:message> : " + fileNm);
+					//$(dom).find(".adm-notice").show();
+					$(dom).find("[data-name=ATTFILE_SNL_MOVE]").show();
+					/* 이미지뷰어 src */
+					$(imgViewer).find("#imgViewer").attr("src",  e.target.result);
+				}
+				reader.readAsDataURL(f);
+			});
+		}
+		//========================================================썸네일이미지 END
+
+
+		//========================================================배너 START
+		/* 이미지 뷰어 */
+		var imgViewer1 = $(dom).find("#modal_2");
+
+		/* 이미지파일찾기 */
+		$(dom).find("[data-name=fileSerach3]").bind("click", function() {
+			$(dom).find("[data-name=fileSearach4]").click();
+		});
+
+		$(dom).find("[data-name=fileSearach4]").bind("change", function(e){
+			handleImgFile1(e);
+		});
+
+		/* 이미지 미리보기 */
+		$(dom).find("[data-name=imgView1]").bind("click", function() {
+			$('#modal_2').dialog('open');
+		});
+
+		/* 이미지 삭제 */
+		$(dom).find('[data-name=imgDel1]').bind("click", function() {
+			//fileSearach2
+			//if ( $(dom).find("[data-name=fileSearach4]").val() != "") {
+				/* E11 다국어처리 필요 */
+				MessageDialog.confirm("'Alert", "<ma3:message code='PMSBMT003084'>등록된 이미지를 삭제 하시겠습니까?</ma3:message>", function(result) {
+					if ( result ) {
+						var file = $(dom).find("[data-name=fileSearach4]");
+						file.replaceWith( file= file.clone( true));
+						file.val("");
+						$(dom).find("[data-name=imgFileNmTxt1]").val("");
+						//$(dom).find(".adm-notice").hide();
+						$(dom).find("[data-name=ATTFILE_BNN_MOVE]").hide();
+						$(dom).find("[data-name=ATTFILE_BNN_IMG]").val("");
+						$(dom).find("[data-name=ATTFILE_BNN_URL]").val("");
+						/* 미리보기 view 노출 */
+						//$(dom).find("#imgUrlTxt").attr("src", "");
+						$(imgViewer1).find("#imgViewer1").attr("src", "");
+
+					}
+				});
+			//}
+		});
+
+		/* 이미지 등록버튼 */
+		$(dom).find("[data-name=ATTFILE_BNN_ADD]").bind("click", function() {
+
+			var imgValue = $(dom).find("[data-name=imgFileNmTxt1]").val();
+			if ( !imgValue ) {
+				alert("<ma3:message code='PMSBMT003085'>이미지를 선택해 주세요.</ma3:message>");
+				return;
+
+			}
+			/* 파일업로드 */
+			doFileUpload($(dom).find('[name=ATTFILE_BNN]'), '/board/PMSBMTETS001_205S.act', imgCallbackSuc1);
+		});
+
+		/* 이미지 업로드 성공시 */
+		var imgCallbackSuc1 = function (data) {
+			$(dom).find("[data-name=ATTFILE_BNN_IMG]").val(data.imgFileName);
+			$(dom).find("[data-name=ATTFILE_BNN_URL]").val(data.imgFileUrl);
+			alert("<ma3:message code='PMSBMT003086'>이미지 등록 성공</ma3:message>");
+		}
+
+		/* 이미지 핸들러 */
+		function handleImgFile1(e) {
+
+			var fileNm = $(dom).find("[data-name=fileSearach4]").val();
+			var files = e.target.files;
+			var filesArr = Array.prototype.slice.call(files);
+
+			filesArr.forEach(function(f){
+				if ( ! f.type.match("image.*")) {
+					MessageDialog.alert("Alert", "<ma3:message code='PMSBMT003087'>확장자는 이미지만 가능 합니다.</ma3:message>");
+					return false;
+				}
+
+				sel_file = f;
+
+				var reader = new FileReader();
+				/* E11 다국어 */
+				reader.onload = function (e){
+					$(dom).find("[data-name=imgFileNmTxt1]").val(fileNm);
+					$(dom).find("[data-name=imgFileName1]").text("<ma3:message code='PMSBMT003088'>업로드</ma3:message> : " + fileNm);
+					//$(dom).find(".adm-notice").show();
+					$(dom).find("[data-name=ATTFILE_BNN_MOVE]").show();
+					/* 이미지뷰어 src */
+					$(imgViewer1).find("#imgViewer1").attr("src",  e.target.result);
+				}
+				reader.readAsDataURL(f);
+			});
+		}
+		//========================================================배너이미지 END
+
+
+		//========================================================카카오 공유 이미지 START
+
+		/* 이미지 뷰어 */
+		var imgViewer2 = $(dom).find("#modal_3");
+
+		/* 이미지파일찾기 */
+		$(dom).find("[data-name=fileSerach5]").bind("click", function() {
+			$(dom).find("[data-name=fileSearach6]").click();
+		});
+
+		$(dom).find("[data-name=fileSearach6]").bind("change", function(e){
+			handleImgFile2(e);
+		});
+
+		/* 이미지 미리보기 */
+		$(dom).find("[data-name=imgView2]").bind("click", function() {
+			$('#modal_3').dialog('open');
+		});
+
+		/* 이미지 삭제 */
+		$(dom).find('[data-name=imgDel2]').bind("click", function() {
+			//fileSearach6
+			//if ( $(dom).find("[data-name=fileSearach6]").val() != "") {
+				/* E11 다국어처리 필요 */
+				MessageDialog.confirm("'Alert", "<ma3:message code='PMSBMT003084'>등록된 이미지를 삭제 하시겠습니까?</ma3:message>", function(result) {
+					if ( result ) {
+						var file = $(dom).find("[data-name=fileSearach6]");
+						file.replaceWith( file= file.clone( true));
+						file.val("");
+						$(dom).find("[data-name=imgFileNmTxt2]").val("");
+						//$(dom).find(".adm-notice").hide();
+						$(dom).find("[data-name=ATTFILE_KKO_MOVE]").hide();
+
+						$(dom).find("[data-name=ATTFILE_KKO_IMG]").val("");
+						$(dom).find("[data-name=ATTFILE_KKO_URL]").val("");
+						/* 미리보기 view 노출 */
+						$(imgViewer2).find("#imgViewer2").attr("src", "");
+					}
+				});
+			//}
+		});
+
+		/* 이미지 등록버튼 */
+		//$(dom).find(".adm-btn-regist").bind("click", function() {
+		$(dom).find("[data-name=ATTFILE_KKO_ADD]").bind("click", function() {
+
+			var imgValue = $(dom).find("[data-name=imgFileNmTxt2]").val();
+			if ( !imgValue ) {
+				alert("<ma3:message code='PMSBMT003085'>이미지를 선택해 주세요.</ma3:message>");
+				return;
+
+			}
+			/* 파일업로드 */
+			doFileUpload($(dom).find('[name=ATTFILE_KKO]'), '/board/PMSBMTETS001_205S.act', imgCallbackSuc2);
+
+		});
+
+		/* 이미지 업로드 성공시 */
+		var imgCallbackSuc2 = function (data) {
+			$(dom).find("[data-name=ATTFILE_KKO_IMG]").val(data.imgFileName);
+			$(dom).find("[data-name=ATTFILE_KKO_URL]").val(data.imgFileUrl);
+			alert("<ma3:message code='PMSBMT003086'>이미지 등록 성공</ma3:message>");
+		}
+
+		/* 이미지 핸들러 */
+		function handleImgFile2(e) {
+
+			var fileNm = $(dom).find("[data-name=fileSearach6]").val();
+			var files = e.target.files;
+			var filesArr = Array.prototype.slice.call(files);
+
+			filesArr.forEach(function(f){
+				if ( ! f.type.match("image.*")) {
+					MessageDialog.alert("Alert", "<ma3:message code='PMSBMT003087'>확장자는 이미지만 가능 합니다.</ma3:message>");
+					return false;
+				}
+
+				sel_file = f;
+
+				var reader = new FileReader();
+				/* E11 다국어 */
+				reader.onload = function (e){
+					$(dom).find("[data-name=imgFileNmTxt2]").val(fileNm);
+					$(dom).find("[data-name=imgFileName2]").text("<ma3:message code='PMSBMT003088'>업로드</ma3:message> : " + fileNm);
+					//$(dom).find(".adm-notice").show();
+					$(dom).find("[data-name=ATTFILE_KKO_MOVE]").show();
+					/* 이미지뷰어 src */
+					$(imgViewer2).find("#imgViewer2").attr("src",  e.target.result);
+				}
+				reader.readAsDataURL(f);
+			});
+		}
+		//========================================================카카오 공유 이미지 END
+
+
+		/* 이미지 미리보기 */
+		$(dom).find("[data-name=icoView]").bind("click", function() {
+			$('#modal_4').dialog('open');
+		});
+
+		/* 이미지 미리보기 */
+		$(dom).find("[data-name=colView]").bind("click", function() {
+			$('#modal_5').dialog('open');
+		});
+
+		$(dom).find("[data-name=EVT_BRDG_IMG_CODE]").bind("change", function(e){
+			icoSelect($(dom).find("[data-name=EVT_BRDG_IMG_CODE] option:selected").val());
+		});
+
+		$(dom).find("[data-name=BACK_COLOR_RGB]").bind("change", function(e){
+			colSelect($(dom).find("[data-name=BACK_COLOR_RGB] option:selected").val());
+			//$(dom).find("[data-name=BACK_COLOR_RGB]").css("color", "#"+$(dom).find("[data-name=BACK_COLOR_RGB] option:selected").val());
+		});
+
+		/* 변경 DB조회를 통해서 화면에 출력 */
+		function success_etsInfo(resultData) {
+
+            var resultJson = resultData.result || {};
+			//카테고리
+			/* 결재자 조회 */
+			checkerCheck(resultJson.APP_STATUS, resultJson.APP_STATUS_HIST , function() {
+				$(dom).find("[data-name=CTGRY_CD]").val(resultJson.CTGRY_CD).trigger("change");
+			});
+
+			//return_ROW
+			//return_TXT
+
+			if (resultJson.APP_STATUS_HIST == "PF4004" && resultJson.EVT_TGT_STEXT != "") {
+				$(dom).find("[data-name='return_ROW']").show();
+				$(dom).find("[data-name='return_TXT']").text("반려사유 : "+resultJson.EVT_TGT_STEXT);
+			}
+
+			//제목
+			$(dom).find("[data-name='TITLE']").val(resultJson.TITLE.replace(/&#39;/gi,"\'"));
+			//작성일
+			$(dom).find("[data-name='W_DATE']").val(resultJson.W_DATE);
+
+			//응모자수 관련
+			var EVT_APP_FLAG = $(dom).find("[data-name='EVT_APP_FLAG']");
+			for (var i = 0; i < EVT_APP_FLAG.length; i++) {
+				if (EVT_APP_FLAG[i].value == resultJson.EVT_APP_FLAG) {
+					EVT_APP_FLAG[i].checked = true;
+				}
+			}
+			if (resultJson.EVT_APP_FLAG == "Y") {
+				$(dom).find("[data-name=EVT_APP_CNT]").show();
+			} else {
+				$(dom).find("[data-name=EVT_APP_CNT]").hide();
+			}
+			$(dom).find("[data-name='EVT_APP_CNT']").val(resultJson.EVT_APP_CNT);
+
+			//이벤트 참여구분1
+			var TARGET_TYPE = $(dom).find("[data-name='TARGET_TYPE']");
+			for (var i = 0; i < TARGET_TYPE.length; i++) {
+				if (TARGET_TYPE[i].value == resultJson.TARGET_TYPE) {
+					TARGET_TYPE[i].checked = true;
+				}
+			}
+
+			if (resultJson.TARGET_TYPE == "G") {
+				targetMad(false, resultJson.TARGET_TYPE);
+			} else {
+				targetMad(true, resultJson.TARGET_TYPE);
+			}
+
+			//응모구분
+			var APPLY_TYPE = $(dom).find("[data-name='APPLY_TYPE']");
+			for (var i = 0; i < APPLY_TYPE.length; i++) {
+				if (APPLY_TYPE[i].value == resultJson.APPLY_TYPE) {
+					APPLY_TYPE[i].checked = true;
+				}
+			}
+
+			//응모결과 노출여부
+			var RESULT_TYPE = $(dom).find("[data-name='RESULT_TYPE']");
+			for (var i = 0; i < RESULT_TYPE.length; i++) {
+				if (RESULT_TYPE[i].value == resultJson.RESULT_TYPE) {
+					RESULT_TYPE[i].checked = true;
+				}
+			}
+
+			if (resultJson.APPLY_TYPE == "N") {
+				RESULT_TYPE[0].disabled = true;
+				RESULT_TYPE[1].disabled = true;
+			}
+
+			//응모가능여부
+			var MARKET_TYPE = $(dom).find("[data-name='MARKET_TYPE']");
+			for (var i = 0; i < MARKET_TYPE.length; i++) {
+				if (MARKET_TYPE[i].value == resultJson.MARKET_TYPE) {
+					MARKET_TYPE[i].checked = true;
+				}
+			}
+
+			$(dom).find("[data-name='APPLY_TYPE_TMP']").val(resultJson.APPLY_TYPE);
+			$(dom).find("[data-name='MARKET_TYPE_TMP']").val(resultJson.MARKET_TYPE);
+
+			//급여통장 등록여부
+			var ETC_TYPE3 = $(dom).find("[data-name='ETC_TYPE3']");
+			for (var i = 0; i < ETC_TYPE3.length; i++) {
+				if (ETC_TYPE3[i].value == resultJson.ETC_TYPE3) {
+					ETC_TYPE3[i].checked = true;
+				}
+			}
+
+			//경품선택 가능여부
+			var ETC_TYPE1 = $(dom).find("[data-name='ETC_TYPE1']");
+			for (var i = 0; i < ETC_TYPE1.length; i++) {
+				if (ETC_TYPE1[i].value == resultJson.ETC_TYPE1) {
+					ETC_TYPE1[i].checked = true;
+				}
+			}
+
+			//주소수집여부
+			var ADDR_TYPE = $(dom).find("[data-name='ADDR_TYPE']");
+			for (var i = 0; i < ADDR_TYPE.length; i++) {
+				if (ADDR_TYPE[i].value == resultJson.ADDR_TYPE) {
+					ADDR_TYPE[i].checked = true;
+				}
+			}
+
+			//제휴연동여부
+			var ALLIANCE_TYPE = $(dom).find("[data-name='ALLIANCE_TYPE']");
+			for (var i = 0; i < ALLIANCE_TYPE.length; i++) {
+				if (ALLIANCE_TYPE[i].value == resultJson.ALLIANCE_TYPE) {
+					ALLIANCE_TYPE[i].checked = true;
+				}
+			}
+
+			//게시여부
+			var DFLAG = $(dom).find("[data-name='D_FLAG']");
+			 for (var i = 0; i < DFLAG.length; i++) {
+				if (DFLAG[i].value == resultJson.D_FLAG) {
+					DFLAG[i].checked = true;
+				}
+			}
+
+			//WM전용여부
+			if(resultJson.WM_YN =='1'){
+				$(dom).find("#WM_YN").attr("checked", true);
+			}
+
+			//고객등급확인(퍼스트PB)
+			if(resultJson.GRADE_TYPE1 =='1'){
+				$(dom).find("#GRADE_TYPE1").attr("checked", true);
+			}
+
+			//고객등급확인(프라이어리티(PB))
+			if(resultJson.GRADE_TYPE2 =='1'){
+				$(dom).find("#GRADE_TYPE2").attr("checked", true);
+			}
+
+			//고객등급확인(프리미엄)
+			if(resultJson.GRADE_TYPE3 =='1'){
+				$(dom).find("#GRADE_TYPE3").attr("checked", true);
+			}
+
+			//고객등급확인(퍼스널)
+			if(resultJson.GRADE_TYPE4 =='1'){
+				$(dom).find("#GRADE_TYPE4").attr("checked", true);
+			}
+
+
+			$(dom).find("[data-name='WM_YN']").val(resultJson.WM_YN);
+
+			//게시시작시작일
+			$(dom).find("[data-name='S_DATE']").val(resultJson.S_DATE);
+			//게시시작시간
+			$(dom).find("[data-name='S_TIME']").val(resultJson.S_TIME);
+			//게시종료일
+			$(dom).find("[data-name='E_DATE']").val(resultJson.E_DATE);
+			//게시종료시간
+			$(dom).find("[data-name='E_TIME']").val(resultJson.E_TIME);
+
+			//이벤트진행여부
+			var EVT_FLAG = $(dom).find("[data-name='EVT_FLAG']");
+			 for (var i = 0; i < EVT_FLAG.length; i++) {
+				if (EVT_FLAG[i].value == resultJson.EVT_FLAG) {
+					EVT_FLAG[i].checked = true;
+				}
+			}
+			//게시시작시작일
+			$(dom).find("[data-name='EVT_S_DATE']").val(resultJson.EVT_S_DATE);
+			//게시시작시간
+			$(dom).find("[data-name='EVT_S_TIME']").val(resultJson.EVT_S_TIME);
+			//게시종료일
+			$(dom).find("[data-name='EVT_E_DATE']").val(resultJson.EVT_E_DATE);
+			//게시종료시간
+			$(dom).find("[data-name='EVT_E_TIME']").val(resultJson.EVT_E_TIME);
+
+			//이벤트 요청자 정보
+			$(dom).find("[data-name='BUSINESS_ID']").val(resultJson.BUSINESS_ID);
+			$(dom).find("[data-name='BUSINESS_NM']").val(resultJson.BUSINESS_NM);
+
+			//원금손실가능성
+			var EVT_PRICE_FLAG = $(dom).find("[data-name='EVT_PRICE_FLAG']");
+			 for (var i = 0; i < EVT_PRICE_FLAG.length; i++) {
+				if (EVT_PRICE_FLAG[i].value == resultJson.EVT_PRICE_FLAG) {
+					EVT_PRICE_FLAG[i].checked = true;
+				}
+			}
+			
+			//이벤트 브릿지 페이지 썸네일
+			//$(dom).find("[data-name='EVT_BRDG_IMG_CODE']").val(resultJson.EVT_BRDG_IMG_CODE.trim());
+			//$("[data-name="+resultJson.EVT_BRDG_IMG_CODE.trim()+"]").show();
+			//배경 컬러
+			//$(dom).find("[data-name='BACK_COLOR_RGB']").val(resultJson.BACK_COLOR_RGB);
+			//$(dom).find("[data-name=BACK_COLOR_RGB]").css("color", "#"+resultJson.BACK_COLOR_RGB);
+			//$("[data-name="+resultJson.BACK_COLOR_RGB+"]").html("<font color=\"#FFFFFF\">V</font>");
+
+			//$("[data-name=ICO_"+resultJson.BACK_COLOR_RGB+"]").css("display", "inline-block");
+			//$("[data-name=ICO_"+resultJson.BACK_COLOR_RGB+"]").css("background-color","#"+resultJson.BACK_COLOR_RGB);
+
+			$(dom).find("[data-name='CONTENTS']").val(resultJson.CONTENTS);
+
+
+			//이벤트요약설명
+			$(dom).find("[data-name='SHORT_CONTENTS']").val(resultJson.SHORT_CONTENTS);
+			//makeEditor('SHORT_CONTENTS', resultJson.SHORT_CONTENTS);
+
+			//내용
+			var CONTENTS = resultJson.CONTENTS.replace(/&#39;/gi,"\'");
+			//makeEditor('ntcInfo', CONTENTS);
+
+
+
+			//이미지처리
+			var imgSrc = resultJson.ATTFILE_SNL_URL + resultJson.ATTFILE_SNL_IMG;
+			if ( imgSrc ) {
+				//$(dom).find(".adm-notice").show();
+				$(dom).find("[data-name=ATTFILE_SNL_MOVE]").show()
+				$(dom).find("[data-name=imgFileName]").text("<ma3:message code='PMSBMT003088'>업로드</ma3:message> : " + resultJson.ATTFILE_SNL_IMG);
+				$(imgViewer).find("#imgViewer").attr("src", SERVER_URL + imgSrc );
+			}
+			$(dom).find('[data-name=ATTFILE_SNL_IMG]').val(resultJson.ATTFILE_SNL_IMG);
+			$(dom).find('[data-name=ATTFILE_SNL_URL]').val(resultJson.ATTFILE_SNL_URL);
+			//$(dom).find('[data-name=RPRSNT_SRC]').attr('src', imgSrc);
+
+			//이미지처리
+			var imgSrc1 = resultJson.ATTFILE_BNN_URL + resultJson.ATTFILE_BNN_IMG;
+			if ( imgSrc1 ) {
+				//$(dom).find(".adm-notice").show();
+				$(dom).find("[data-name=ATTFILE_BNN_MOVE]").show()
+				$(dom).find("[data-name=imgFileName1]").text("<ma3:message code='PMSBMT003088'>업로드</ma3:message> : " + resultJson.ATTFILE_BNN_IMG);
+				$(imgViewer1).find("#imgViewer1").attr("src", SERVER_URL + imgSrc1 );
+			}
+			$(dom).find('[data-name=ATTFILE_BNN_IMG]').val(resultJson.ATTFILE_BNN_IMG);
+			$(dom).find('[data-name=ATTFILE_BNN_URL]').val(resultJson.ATTFILE_BNN_URL);
+			//$(dom).find('[data-name=RPRSNT_SRC]').attr('src', imgSrc1);
+
+			//이미지처리
+			var imgSrc2 = resultJson.ATTFILE_KKO_URL + resultJson.ATTFILE_KKO_IMG;
+			if ( imgSrc2 ) {
+				//$(dom).find(".adm-notice").show();
+				$(dom).find("[data-name=ATTFILE_KKO_MOVE]").show()
+				$(dom).find("[data-name=imgFileName2]").text("<ma3:message code='PMSBMT003088'>업로드</ma3:message> : " + resultJson.ATTFILE_KKO_IMG);
+				$(imgViewer2).find("#imgViewer2").attr("src", SERVER_URL + imgSrc2 );
+			}
+			$(dom).find('[data-name=ATTFILE_KKO_IMG]').val(resultJson.ATTFILE_KKO_IMG);
+			$(dom).find('[data-name=ATTFILE_KKO_URL]').val(resultJson.ATTFILE_KKO_URL);
+			//$(dom).find('[data-name=RPRSNT_SRC]').attr('src', imgSrc2);
+
+			//카카오 공유 딥링크 URL
+			$(dom).find("[data-name='ATTFILE_KKOD_URL']").val(resultJson.ATTFILE_KKOD_URL);
+
+			//승인상태
+			$(dom).find("[data-name='APP_STATUS']").val(resultJson.APP_STATUS);
+
+			//사용자ㅣ
+			if(userLvl =="PUL003"  ){
+				//승인자 숨기기
+				$(dom).find("[data-name=APPR_SIGN]").hide();
+
+				//승인상태에 따른 화면 visible true false
+				status_control(resultJson.APP_STATUS,resultJson.APP_STATUS_HIST );
+			}
+			//결재자인경우
+			else if(userLvl =="PUL002"  ){
+				//작성자 승인요청내역
+				$(dom).find("[data-name=APPR_REQ]").hide();
+				//작성자 버튼
+				$(dom).find("[data-name=APPR_REQ1]").hide();
+
+				//결재자
+				$(dom).find("[data-name=APPR_SIGN]").show();
+				$(dom).find("[data-name=APPR_SIGN1]").show();
+				$(dom).find("[data-name=BTN_APPR_SIGN_SAVE]").show();
+				$(dom).find("[data-name=BTN_APPR_SIGN_RETURN]").show();
+
+				//승인완료건이면!!
+				if( resultJson.APP_STATUS =="PF4005" & resultJson.APP_STATUS_HIST == "PF4005" ){
+					//작성자 승인요청내역
+					$(dom).find("[data-name=APPR_REQ]").hide();
+					//작성자 버튼
+					$(dom).find("[data-name=APPR_REQ1]").hide();
+					//결재자
+					//$(dom).find("[data-name=APPR_SIGN]").hide();
+					$(dom).find("[data-name=APPR_SIGN1]").hide();
+
+					//목록
+					$(dom).find("[data-name=BTN_LIST]").show();
+					$(dom).find("[data-name=BTN_APPR_SIGN_SAVE]").hide();
+					$(dom).find("[data-name=BTN_APPR_SIGN_RETURN]").hide();
+
+
+				}
+				//결재자이나 접근을 리스트에서 했으면 모든버튼 비활성화
+				if(APPR_CD =="" || APPR_CD == null){
+					//작성자 승인요청내역
+					$(dom).find("[data-name=APPR_REQ]").hide();
+					//작성자 버튼
+					$(dom).find("[data-name=APPR_REQ1]").hide();
+
+					//결재자
+					//$(dom).find("[data-name=APPR_SIGN]").hide();
+					$(dom).find("[data-name=APPR_SIGN1]").hide();
+
+					//목록
+					$(dom).find("[data-name=BTN_LIST]").show();
+					$(dom).find("[data-name=BTN_APPR_SIGN_SAVE]").hide();
+					$(dom).find("[data-name=BTN_APPR_SIGN_RETURN]").hide();
+
+				}
+
+			}
+
+		}
+
+		/* 결재자 조회 */
+		var checkerCheck = function(APP_STATUS, APP_STATUS_HIST, callBackFn) {
+			var showChecker = 'N';
+
+			if(APP_STATUS =="PF4001" ||APP_STATUS =="PF4002" ){
+				showChecker = 'Y';
+			} else if( APP_STATUS =="PF4005"  ){
+				if(APP_STATUS_HIST =="PF4002" ){
+					showChecker = 'Y';
+			 	}
+			}
+			if ( showChecker = 'Y' ) {
+				loadAction({}, {}, "/my/PMSMYPMYM001_101S.act", function(data) {
+					var vResult = data.vResult || '';
+					if ( vResult ) {
+						$("#aVoterUserId").val(vResult.USER_ID);
+						$("#aVoterUserNm").val(vResult.USER_NM);
+						$("#aVoterUserPst").val(vResult.USER_PST);
+						$("#aVoterUserDept").val(vResult.USER_DEPT);
+					}
+					callBackFn();
+				});
+			} else {
+				callBackFn();
+			}
+		}
+
+		//승인상태에 따른 화면 컨트롤
+		function status_control(APP_STATUS,APP_STATUS_HIST){
+
+			//alert(APP_STATUS)
+			//alert(APP_STATUS_HIST)
+
+			//PF4001 임시저장상태
+			if(APP_STATUS =="PF4001" ||APP_STATUS =="PF4002" ){
+
+				//임시저장버튼
+				$(dom).find("[data-name=BTN_TMP_SAVE]").show();
+				//승인요청버튼
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE]").show();
+				//재승인요청
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+				//승인요청내용입력
+				$(dom).find("[data-name=APPR_REQ]").show();
+				$(dom).find("[data-name=APPR_REQ_TXT]").show();
+				$(dom).find("[data-name=APPR_REQ_DSG]").show();
+
+				//승인요청취소버튼
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+
+			 //승인요청이후 취소버튼활성화
+			}else if(APP_STATUS =="PF4003" || APP_STATUS =="PF4013"){
+				//임시저장버튼
+				$(dom).find("[data-name=BTN_TMP_SAVE]").hide();
+				//승인요청버튼
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+				//재승인요청
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+
+				//승인요청내용입력
+				$(dom).find("[data-name=APPR_REQ]").show();
+				$(dom).find("[data-name=APPR_REQ_TXT]").show();
+				//승인요청취소버튼
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").show();
+				$(dom).find("#PMSCMMSAM00110V").hide();
+			//승인완료
+			}else if( APP_STATUS =="PF4005"  ){
+				//APP_STATUS_HIST PF4005 가 아니면 완료건을 수정했다고 판단됨!!
+				//임시저장후
+				if(APP_STATUS_HIST =="PF4002" ){
+					//임시저장버튼
+					$(dom).find("[data-name=BTN_TMP_SAVE]").show();
+					//승인요청버튼
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE]").show();
+					//재승인요청
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+					//승인요청내용입력
+					$(dom).find("[data-name=APPR_REQ]").show();
+					$(dom).find("[data-name=APPR_REQ_TXT]").show();
+					$(dom).find("[data-name=APPR_REQ_DSG]").show();
+
+					//승인요청취소버튼
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+				}
+				//승인요청후
+				else if(APP_STATUS_HIST =="PF4003" || APP_STATUS_HIST =="PF4013"){
+					//임시저장버튼
+					$(dom).find("[data-name=BTN_TMP_SAVE]").hide();
+					//승인요청버튼
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+					//재승인요청
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+					//재승인요청내용입력_DSG
+					$(dom).find("[data-name=APPR_REQ_DSG]").hide();
+					//승인요청내용입력
+					$(dom).find("[data-name=APPR_REQ]").show();
+					$(dom).find("[data-name=APPR_REQ_TXT]").show();
+					//승인요청취소버튼
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").show();
+					$(dom).find("#PMSCMMSAM00110V").hide();
+					$(dom).find("#PMSCMMSAM00120V").hide();
+				}
+				//승인완료
+				else if(APP_STATUS_HIST =="PF4005" ){
+					//임시저장버튼
+					$(dom).find("[data-name=BTN_TMP_SAVE]").show();
+					//승인요청버튼
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+					//재승인요청
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+					//승인요청내용입력
+					$(dom).find("[data-name=APPR_REQ]").hide();
+					$(dom).find("[data-name=APPR_REQ_TXT]").hide();
+					//승인요청취소버튼
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+				}//승인취소 반려
+				else if(APP_STATUS_HIST =="PF4012" || APP_STATUS_HIST =="PF4004" ){
+					//임시저장버튼
+					$(dom).find("[data-name=BTN_TMP_SAVE]").show();
+					//승인요청버튼
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+					//재승인요청
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+					//재승인요청내용입력_DSG
+					$(dom).find("[data-name=APPR_REQ_DSG]").hide();
+					//승인요청내용입력
+					$(dom).find("[data-name=APPR_REQ]").hide();
+					$(dom).find("[data-name=APPR_REQ_TXT]").hide();
+					//승인요청취소버튼
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+				}else{
+					//임시저장버튼
+					$(dom).find("[data-name=BTN_TMP_SAVE]").show();
+					//승인요청버튼
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+					//재승인요청
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+					//승인요청내용입력
+					$(dom).find("[data-name=APPR_REQ]").hide();
+					$(dom).find("[data-name=APPR_REQ_TXT]").hide();
+					//승인요청취소버튼
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+				}
+
+			//승인취소
+			}else if(APP_STATUS =="PF4012" || APP_STATUS =="PF4004"){
+				//임시저장버튼
+				$(dom).find("[data-name=BTN_TMP_SAVE]").show();
+				//승인요청버튼
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+				//재승인요청
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+				//승인요청내용입력
+				$(dom).find("[data-name=APPR_REQ]").hide();
+				$(dom).find("[data-name=APPR_REQ_TXT]").hide();
+				//승인요청취소버튼
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+
+			//반려
+			}else if(APP_STATUS =="PF4004" ){
+				//임시저장버튼
+				$(dom).find("[data-name=BTN_TMP_SAVE]").hide();
+				//승인요청버튼
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+				//재승인요청
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").show();
+				//승인요청내용입력
+				$(dom).find("[data-name=APPR_REQ]").hide();
+				$(dom).find("[data-name=APPR_REQ_TXT]").hide();
+				//승인요청취소버튼
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").show();
+
+			}else{
+				//임시저장버튼
+				$(dom).find("[data-name=BTN_TMP_SAVE]").show();
+				//승인요청버튼
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+				//재승인요청
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+				//승인요청내용입력
+				$(dom).find("[data-name=APPR_REQ]").hide();
+				$(dom).find("[data-name=APPR_REQ_TXT]").hide();
+				//승인요청취소버튼
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+			}
+		}
+
+
+		function nowDate(){
+			var StringDate = JUtilDate.getYear() + "-" + JUtilDate.getMonth()+ "-" + JUtilDate.getDay();
+			return StringDate;
+		}
+
+
+        /* 이미지 미리보기 모달4 */
+
+		$('#modal_1').dialog({
+	        autoOpen: false,
+	        modal: true,
+	        resizable: false,
+	        height: 550,
+	        width: 800,
+	        buttons: {
+	            'close': function(){
+	                $(this).dialog('close');
+	            },
+	        },
+	        open: function() {
+	            $('html').css({'overflow-y':'hidden'});
+	        },
+	        close: function() {
+	            $('html').css({'overflow-y':'auto'});
+	        }
+	    });
+		$('#modal_2').dialog({
+	        autoOpen: false,
+	        modal: true,
+	        resizable: false,
+	        height: 550,
+	        width: 800,
+	        buttons: {
+	            'close': function(){
+	                $(this).dialog('close');
+	            },
+	        },
+	        open: function() {
+	            $('html').css({'overflow-y':'hidden'});
+	        },
+	        close: function() {
+	            $('html').css({'overflow-y':'auto'});
+	        }
+	    });
+		$('#modal_3').dialog({
+	        autoOpen: false,
+	        modal: true,
+	        resizable: false,
+	        height: 550,
+	        width: 800,
+	        buttons: {
+	            'close': function(){
+	                $(this).dialog('close');
+	            },
+	        },
+	        open: function() {
+	            $('html').css({'overflow-y':'hidden'});
+	        },
+	        close: function() {
+	            $('html').css({'overflow-y':'auto'});
+	        }
+	    });
+
+		$('#modal_4').dialog({
+	        autoOpen: false,
+	        modal: true,
+	        resizable: false,
+	        height: 440,
+	        width: 760,
+	        buttons: {
+	            /* '삭제': function(){
+	                $(this).dialog('close');
+	            }, */
+	            'close': function(){
+	                $(this).dialog('close');
+	            },
+	        },
+	        open: function() {
+	            $('html').css({'overflow-y':'hidden'});
+	        },
+	        close: function() {
+	            $('html').css({'overflow-y':'auto'});
+	        }
+	    });
+
+		$('#modal_5').dialog({
+	        autoOpen: false,
+	        modal: true,
+	        resizable: false,
+	        height: 240,
+	        width: 220,
+	        buttons: {
+	            /* '삭제': function(){
+	                $(this).dialog('close');
+	            }, */
+	            'close': function(){
+	                $(this).dialog('close');
+	            },
+	        },
+	        open: function() {
+	            $('html').css({'overflow-y':'hidden'});
+	        },
+	        close: function() {
+	            $('html').css({'overflow-y':'auto'});
+	        }
+	    });
+
+		$('#modal_6').dialog({
+	        autoOpen: false,
+	        modal: true,
+	        resizable: false,
+	        height: 440,
+	        width: 760,
+	        buttons: {
+	            /* '삭제': function(){
+	                $(this).dialog('close');
+	            }, */
+	            'close': function(){
+	                $(this).dialog('close');
+	            },
+	        },
+	        open: function() {
+	            $('html').css({'overflow-y':'hidden'});
+	        },
+	        close: function() {
+	            $('html').css({'overflow-y':'auto'});
+	        }
+	    });
+
+		setPage();
+
+	});
+
+	function divControl(id, sts) {
+		if (sts == "1") {
+			$("#"+id).hide();
+		} else {
+			$("#"+id).show();
+		}
+	}
+	function modelChk3(num, idx, tit1, tit2, tit3) {
+		$("[data-name=EVT_ETC13_"+num+"]").val(idx);
+		$("[data-name=EVT_TITLE3_"+num+"]").val(tit1);
+		$("[data-name=EVT_MAIN_TITLE3_"+num+"]").val(tit2);
+		$("[data-name=ATTFILE_EVT_URL3_"+num+"]").val(tit3);
+
+		$('#modalm3_'+num).dialog('close');
+	}
+
+	function icoSelect(colValue) { 
+		colValue = colValue.trim();
+		if (colValue != "") {
+			$("[data-name=EVT_BRDG_IMG_CODE]").val(colValue);
+			<c:forEach items="${ACTION_DATA.evtItemIcoList}"  var="result" varStatus="status"  >	
+				$("[data-name=${fn:trim(result.ICN_CD)}]").hide();
+			</c:forEach>
+			$("[data-name="+colValue+"]").show();
+			$('#modal_4').dialog('close');
+		} else {
+			<c:forEach items="${ACTION_DATA.evtItemIcoList}"  var="result" varStatus="status"  >	
+				$("[data-name=${fn:trim(result.ICN_CD)}]").hide();
+			</c:forEach>
+		}
+	}
+
+
+	function colSelect(colValue) {
+		if (colValue != "") {
+			$("[data-name=BACK_COLOR_RGB]").val(colValue);
+			<c:forEach items="${ACTION_DATA.evtItemColList}"  var="result" varStatus="status"  >
+				$("[data-name=${result.CD_NM}]").html("&nbsp;");
+				$("[data-name=ICO_${result.CD_NM}]").css("display", "none");
+			</c:forEach>
+			$("[data-name=ICO_"+colValue+"]").css("display", "inline-block");
+			$("[data-name=ICO_"+colValue+"]").css("background-color","#"+colValue);
+			$("[data-name="+colValue+"]").html("<font color=\"#FFFFFF\">V</font>");
+			$('#modal_5').dialog('close');
+		} else {
+			<c:forEach items="${ACTION_DATA.evtItemColList}"  var="result" varStatus="status"  >	
+				$("[data-name=${result.CD_NM}]").html("&nbsp;");
+			</c:forEach>
+		}
+	}
+//]]>
+</script>

@@ -1,0 +1,408 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 통계 > 추가인증방식 구분 * 설 명 : 추가인증방식 구분 조회 *
+작 성 자 : 서홍민 (926876) * 작 성 일 : 2019. 02. 27 * 관련 서비스 : *
+PMSSDTNES003_101S ( NTB/ETB 통계 조회 ) * * Copyright ⓒ SC제일은행. All Right
+Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2019. 02. 27/서홍민)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSDTFDB001_10V">
+  <!-- #content -->
+  <form id="frm" name="frm" method="POST">
+    <iframe id="excelIframe" name="excelIframe" width="0" height="0"></iframe>
+
+    <div class="adm-table-write">
+      <table>
+        <caption>
+          <ma3:message code="PMSSDT004001"
+            >모바일뱅킹 피드백 통계 검색</ma3:message
+          >
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 85%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row" rowspan="2">
+              <ma3:message code="PMSSDT004002">검색기간</ma3:message>
+            </th>
+            <td>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio1"
+                  id="radio1_1"
+                  value="1"
+                  checked="checked"
+                />
+                <label for="radio1_1"
+                  ><ma3:message code="PMSSDT004003">기간별</ma3:message></label
+                >
+              </span>
+              <input type="date" id="sDate" data-name="sDate" title="시작일" />
+              ~
+              <input type="date" id="eDate" data-name="eDate" title="종료일" />
+              <button type="button" id="admBtn01" class="adm-btn1">
+                1개월
+              </button>
+              <button type="button" id="admBtn02" class="adm-btn1">
+                3개월
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="form-radio">
+                <input type="radio" name="radio1" id="radio1_2" value="2" />
+                <label for="radio1_2"
+                  ><ma3:message code="PMSSDT004004">월별</ma3:message></label
+                >
+              </span>
+              <select name="sYear" data-name="sYear" title="시작1"></select>
+              <select name="sMonth" data-name="sMonth" title="시작2"></select>
+              ~
+              <select name="eYear" data-name="eYear" title="종료1"></select>
+              <select name="eMonth" data-name="eMonth" title="종료2"></select>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">조회기준</th>
+            <td>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="cType"
+                  id="cType1"
+                  value="1"
+                  checked="checked"
+                />
+                <label for="cType1">일자</label>
+              </span>
+              <span class="form-radio">
+                <input type="radio" name="cType" id="cType2" value="2" />
+                <label for="cType2">전체데이터</label>
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="adm-list-paging">
+      <div class="btn">
+        <button type="button" id="admBtnSearch" class="adm-btn-search">
+          <ma3:message code="PMSSDT004006">검색</ma3:message>
+        </button>
+      </div>
+    </div>
+
+    <dl class="adm-text-dot">
+      <dt><ma3:message code="PMSSDT004007">검색기간</ma3:message></dt>
+      <dd><span id="sDateTxt"></span> ~ <span id="eDateTxt"></span></dd>
+      <dt><span id="cTypeTxt"></span></dt>
+    </dl>
+
+    <div class="adm-list-top">
+      <div class="f-right">
+        <button type="button" id="admBtnDownload" class="adm-btn-search">
+          <ma3:message code="PMSSDT004008">엑셀저장</ma3:message>
+        </button>
+      </div>
+    </div>
+
+    <div class="adm-table-list">
+      <table>
+        <caption>
+          모바일뱅킹 피드백 구분
+        </caption>
+        <thead>
+          <tr id="tbList">
+            <th scope="col">일자</th>
+            <th scope="col">Android<br />고객수</th>
+            <th scope="col">Android<br />평점(평균)</th>
+            <th scope="col">iOS<br />고객수</th>
+            <th scope="col">iOS<br />평점(평균)</th>
+            <th scope="col">전체<br />고객수</th>
+            <th scope="col">전체<br />평점(평균)</th>
+          </tr>
+        </thead>
+        <tbody id="bodyTr"></tbody>
+      </table>
+    </div>
+  </form>
+  <!-- // #content -->
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSSDTFDB001_10V", function (dom) {
+    var json = {};
+    var bodyList = $(dom).find("#bodyTr");
+
+    //날짜 기본세팅
+    var sDate = $(dom).find("[data-name=sDate]").val();
+    var eDate = $(dom).find("[data-name=eDate]").val();
+
+    if (sDate.length < 10 || eDate.length < 10) {
+      var curDate = new Date();
+      utilDate();
+      var sDate = JUtilDate.getAddMonth(-1, "");
+      var eDate =
+        JUtilDate.getYear() +
+        "-" +
+        JUtilDate.getMonth() +
+        "-" +
+        JUtilDate.getDay();
+    }
+
+    $(dom).find("[data-name=sDate]").val(sDate);
+    $(dom).find("[data-name=eDate]").val(eDate);
+
+    /* 엑셀 다운로드 */
+    $(dom)
+      .find("#admBtnDownload")
+      .bind("click", function () {
+        var sDate = "";
+        var eDate = "";
+        var cTypeNm = $(dom).find(":radio[name=cType]:checked").val();
+        if ($(dom).find(":radio[name=radio1]:checked").val() == "1") {
+          sDate = $(dom).find("[data-name=sDate]").val();
+          eDate = $(dom).find("[data-name=eDate]").val();
+        } else {
+          sDate =
+            $(dom).find("[data-name=sYear]").val() +
+            "-" +
+            $(dom).find("[data-name=sMonth]").val() +
+            "-" +
+            "01";
+          eDate =
+            $(dom).find("[data-name=eYear]").val() +
+            "-" +
+            $(dom).find("[data-name=eMonth]").val() +
+            "-" +
+            getToday(
+              $(dom).find("[data-name=eYear]").val(),
+              $(dom).find("[data-name=eMonth]").val()
+            );
+        }
+
+        $("#frm")
+          .attr({
+            target: "excelIframe",
+            action:
+              "/statics/PMSSDTFDB001_102S.act?sDate=" +
+              sDate +
+              "&eDate=" +
+              eDate +
+              "&cTypeNm=" +
+              cTypeNm,
+          })
+          .submit();
+      });
+
+    /* 1개월 클릭 */
+    $(dom)
+      .find("#admBtn01")
+      .click(function () {
+        if ($(dom).find("[data-name=eDate]").val() == "") {
+          alert(
+            "<ma3:message code='PMSSDT004014'>종료기간을 선택해 주세요.</ma3:message>"
+          );
+          $(dom).find("[data-name=eDate]").focus();
+          return false;
+        }
+        $(dom)
+          .find("[data-name=sDate]")
+          .val(
+            JUtilDate.getAddMonth(
+              -1,
+              JUtilDate.toDateString($(dom).find("[data-name=eDate]").val())
+            )
+          );
+      });
+
+    /* 2개월 클릭 */
+    $(dom)
+      .find("#admBtn02")
+      .click(function () {
+        if ($(dom).find("[data-name=eDate]").val() == "") {
+          alert(
+            "<ma3:message code='PMSSDT004014'>종료기간을 선택해 주세요.</ma3:message>"
+          );
+          $(dom).find("[data-name=eDate]").focus();
+          return false;
+        }
+        $(dom)
+          .find("[data-name=sDate]")
+          .val(
+            JUtilDate.getAddMonth(
+              -3,
+              JUtilDate.toDateString($(dom).find("[data-name=eDate]").val())
+            )
+          );
+      });
+
+    /* 시작년도 세팅 */
+    fncGetYear("sYear", "eYear");
+    /* 시작 월 세팅 */
+    fncGetMonth("sMonth", "eMonth");
+
+    /* 검색 */
+    $(dom)
+      .find("#admBtnSearch")
+      .click(function () {
+        $("#tbList").show();
+
+        var sDate = "";
+        var eDate = "";
+        var cTypeNm = $(dom).find(":radio[name=cType]:checked").val();
+
+        if ($(dom).find(":radio[name=radio1]:checked").val() == "1") {
+          if ($(dom).find("[data-name=sDate]").val() == "") {
+            alert(
+              "<ma3:message code='PMSSDT004015'>시작기간을 입력해 주세요.</ma3:message>"
+            );
+            return false;
+          }
+
+          if ($(dom).find("[data-name=eDate]").val() == "") {
+            alert(
+              "<ma3:message code='PMSSDT004016'>종료기간을 입력해 주세요.</ma3:message>"
+            );
+            return false;
+          }
+
+          sDate = $(dom).find("[data-name=sDate]").val();
+          eDate = $(dom).find("[data-name=eDate]").val();
+        } else {
+          sDate =
+            $(dom).find("[data-name=sYear]").val() +
+            "-" +
+            $(dom).find("[data-name=sMonth]").val() +
+            "-" +
+            "01";
+          eDate =
+            $(dom).find("[data-name=eYear]").val() +
+            "-" +
+            $(dom).find("[data-name=eMonth]").val() +
+            "-" +
+            getToday(
+              $(dom).find("[data-name=eYear]").val(),
+              $(dom).find("[data-name=eMonth]").val()
+            );
+        }
+
+        if (
+          JUtilDate.getDaysBetween(
+            JUtilDate.toDate2String(sDate),
+            JUtilDate.toDate2String(eDate)
+          ) < 0
+        ) {
+          alert(
+            "<ma3:message code='PMSSDT004017'>시작일이 종료일보다 작을 수 없습니다.</ma3:message>"
+          );
+          return false;
+        }
+
+        $(dom).find("#sDateTxt").text(sDate);
+        $(dom).find("#eDateTxt").text(eDate);
+        if (cTypeNm == 1) {
+          $(dom).find("#cTypeTxt").text("일자");
+          $("#tbList").show();
+        } else {
+          $(dom).find("#cTypeTxt").text("전체데이터");
+          $("#tbList").hide();
+        }
+
+        /* SQL 조회 */
+        doList(sDate, eDate);
+      });
+
+    function doList(sDate, eDate) {
+      var cTypeNm = $(dom).find(":radio[name=cType]:checked").val();
+      json = {};
+
+      // lister 영역 초기화
+      bodyList.empty();
+
+      json.isType = "doList";
+
+      json.sDate = sDate;
+      json.eDate = eDate;
+      json.cType = $(dom).find(":radio[name=cType]:checked").val();
+
+      loadAction(json, null, "/statics/PMSSDTFDB001_101S.act", function (data) {
+        /* 조회 Data 출력  시작 */
+        var html = "";
+        var dataList = data.result;
+
+        if (cTypeNm == 1) {
+          // 조회 결과 처리
+          if (dataList && dataList.length > 0) {
+            for (var i = 0; i < dataList.length; i++) {
+              var dataValue = dataList[i];
+              var REGIST_DT = dataValue.REGIST_DT;
+              var AND_CNT = dataValue.AND_CNT;
+              var AND_AVG = dataValue.AND_AVG;
+              var IOS_CNT = dataValue.IOS_CNT;
+              var IOS_AVG = dataValue.IOS_AVG;
+              var TOTAL_CNT = dataValue.TOTAL_CNT;
+              var TOTAL_AVG = dataValue.TOTAL_AVG;
+
+              html += "<tr>";
+              html += "	<td>" + REGIST_DT + "</td>";
+              html += "	<td>" + AND_CNT + "</td>";
+              html += "	<td>" + AND_AVG + "</td>";
+              html += "	<td>" + IOS_CNT + "</td>";
+              html += "	<td>" + IOS_AVG + "</td>";
+              html += "	<td>" + TOTAL_CNT + "</td>";
+              html += "	<td>" + TOTAL_AVG + "</td>";
+              html += "</tr>";
+            }
+            bodyList.empty().append(html);
+
+            /* 조회 Data 출력  끝 */
+          } else {
+            $(bodyList)
+              .empty()
+              .append(
+                "<tr><td colspan='7'>" +
+                  "<ma3:message code='PMSSDT002007'>데이터가 없습니다</ma3:message>" +
+                  "</td></tr>"
+              );
+          }
+        } else {
+          if (dataList && dataList.length > 0) {
+            $(bodyList)
+              .empty()
+              .append(
+                "<tr><td colspan='7'>전체데이터 검색이 완료 되었습니다. 엑셀로 저장해주세요.</td></tr>"
+              );
+            /* 조회 Data 출력  끝 */
+          } else {
+            $(bodyList)
+              .empty()
+              .append(
+                "<tr><td colspan='7'>" +
+                  "<ma3:message code='PMSSDT002007'>데이터가 없습니다</ma3:message>" +
+                  "</td></tr>"
+              );
+          }
+        }
+      });
+    }
+
+    /* 최초 조회 */
+    // 	doList(1);
+  });
+  //]]>
+</script>

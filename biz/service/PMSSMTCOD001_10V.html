@@ -1,0 +1,423 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 서비스관리 > 공통코드관리 * 설 명 : 공통코드관리 조회 & 수정
+* 작 성 자 : 정연주 (935671) * 작 성 일 : 2021. 02. 26 * 관련 서비스 : *
+Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2021. 02. 26/정연주)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSMTCOD001_10V">
+  <!-- #content -->
+
+  <input type="hidden" id="isType" data-name="isType" />
+  <input type="hidden" id="overlap" data-name="overlap" value="N" />
+  <input type="hidden" id="cmmCode" data-name="cmmCode" />
+
+  <div class="adm-top-search">
+    <div class="inner">
+      <span class="tit">게시물검색</span>
+      <select id="schFlag" data-name="schFlag" title="전체">
+        <option value="ALL">전체</option>
+        <option value="CODE_GRP">CODE_GRP</option>
+        <option value="CODE_NM">CODE_NM</option>
+        <option value="CODE">CODE</option>
+      </select>
+      <input type="text" id="keyword" data-name="keyword" title="검색어입력" />
+      <button type="button" id="BtnSearch" class="adm-btn-search">검색</button>
+    </div>
+  </div>
+
+  <div class="adm-list-top">
+    <span class="total">상품건수 : 총 <span id="totalCnt"></span> 건</span>
+  </div>
+  <div class="adm-table-border">
+    <table>
+      <caption>
+        공통코드등록/수정
+      </caption>
+      <colgroup>
+        <col style="width: 15%" />
+        <col style="width: 15%" />
+        <col style="width: auto" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th scope="row" rowspan="4">공통코드등록/수정</th>
+          <th scope="row">CODE_GRP</th>
+          <td class="f-left">
+            <input
+              type="text"
+              id="CODE_GRP"
+              data-name="CODE_GRP"
+              data-filter=":len[1,20]"
+              title="CODE_GRP"
+            />
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">CODE</th>
+          <td class="f-left">
+            <input
+              type="text"
+              id="CODE"
+              data-name="CODE"
+              title="CODE"
+              data-filter=":len[1,7]"
+            />
+            <a href="#" id="admBtnSearch" class="adm-btn">중복조회</a>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">CODE_NM</th>
+          <td class="f-left">
+            <input
+              type="text"
+              id="CODE_NM"
+              data-name="CODE_NM"
+              data-filter=":len[1,100]"
+              title="CODE_NM"
+            />
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">USE_FLG</th>
+          <td class="f-left">
+            <input
+              type="text"
+              id="USE_FLG"
+              data-name="USE_FLG"
+              data-filter=":len[1]"
+              title="USE_FLG"
+            />
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="adm-list-paging">
+    <div class="btn">
+      <c:if test="${ L_SESSION.LOGIN_DATA.USER_LVL eq 'PUL003'}">
+        <button type="button" id="admBtnExcel" class="adm-btn-excel">
+          액셀업로드
+        </button>
+        <button type="button" id="admBtnReset" class="adm-btn-reset">
+          초기화
+        </button>
+        <button type="button" id="admBtnWrite" class="adm-btn-write">
+          등록
+        </button>
+      </c:if>
+    </div>
+  </div>
+
+  <div class="adm-table-list">
+    <table>
+      <caption>
+        상품리스트
+      </caption>
+      <colgroup>
+        <col style="width: 8%" />
+        <col style="width: 15%" />
+        <col style="width: 15%" />
+        <col style="width: auto" />
+        <col style="width: 15%" />
+        <col style="width: 7%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">선택삭제</th>
+          <th scope="col">CODE_GRP</th>
+          <th scope="col">CODE</th>
+          `
+          <th scope="col">CODE_NM</th>
+          <th scope="col">USE_FLG</th>
+          <th scope="col">수정</th>
+        </tr>
+      </thead>
+      <tbody id="listTr"></tbody>
+    </table>
+  </div>
+
+  <!-- paging -->
+  <div class="adm-list-paging">
+    <div id="pagingDiv" class="adm-list-paging"></div>
+    <c:if test="${ L_SESSION.LOGIN_DATA.USER_LVL eq 'PUL003'}">
+      <div class="f-left">
+        <button type="button" id="admBtnDel" class="adm-btn-write">
+          선택삭제
+        </button>
+      </div>
+    </c:if>
+  </div>
+  <!-- //paging -->
+
+  <!-- // #content -->
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSSMTCOD001_10V", function (dom) {
+    var unique = "";
+    var json = {};
+    var doSearch = false;
+    /* 중복조회 클릭 */
+    $(dom)
+      .find("#admBtnSearch")
+      .bind("click", function () {
+        var CODE_GRP = $(dom).find("[data-name=CODE_GRP]");
+        var CODE = $(dom).find("[data-name=CODE]");
+        if ($.trim(CODE_GRP.val()) == "") {
+          alert("CODE_GRP를 입력해 주세요.");
+          CODE_GRP.focus();
+          return false;
+        }
+        if ($.trim(CODE.val()) == "") {
+          alert("CODE를 입력해 주세요.");
+          CODE.focus();
+          return false;
+        }
+
+        json = {};
+        json.CODE_GRP = $.trim(CODE_GRP.val());
+        json.CODE = $.trim(CODE.val());
+        loadAction(
+          json,
+          $(dom),
+          "/service/PMSSMTCOD001_102S.act",
+          function (data) {
+            if (data.result != "Y") {
+              alert("이미 등록된 코드 입니다.");
+              $(dom).find("[data-name=CODE]").val("");
+              return false;
+            } else {
+              alert("사용가능한 코드 입니다.");
+              $(dom).find("[data-name=overlap]").val(data.result);
+              $(dom).find("#admBtnWrite").focus();
+              return false;
+            }
+          }
+        );
+        unique = CODE.val();
+      });
+    /* 검색 */
+    $(dom)
+      .find("#BtnSearch")
+      .bind("click", function () {
+        doSearch = true;
+        doList(1);
+      });
+    /* 액셀 업로드 */
+    $(dom)
+      .find("#admBtnExcel")
+      .bind("click", function () {
+        loadView("/service/PMSSMTCOD001_20V.view", dom, json);
+      });
+    /* 초기화버튼 클릭 */
+    $(dom)
+      .find("#admBtnReset")
+      .bind("click", function () {
+        $(dom).find("[data-name=CODE_GRP]").val("");
+        $(dom).find("[data-name=CODE_NM]").val("");
+        $(dom).find("[data-name=CODE]").val("");
+        $(dom).find("[data-name=USE_FLG]").val("");
+        $(dom).find("#admBtnWrite").html("등록");
+        $(dom).find("[data-name=CODE_GRP]").prop("disabled", false);
+        $(dom).find("[data-name=CODE]").prop("disabled", false);
+        $(dom).find("[data-name=isType]").val("");
+        $(dom).find("#admBtnSearch").show();
+      });
+
+    /* 등록/수정버튼 클릭 */
+    $(dom)
+      .find("#admBtnWrite")
+      .bind("click", function () {
+        if ($(dom).find("[data-name=isType]").val() != "doModify") {
+          if ($(dom).find("[data-name=overlap]").val() != "Y") {
+            alert("중복체크를 해주세요.");
+            $(dom).find("[data-name=overlap]").focus();
+            return false;
+          }
+          var CODE_GRP = $(dom).find("[data-name=CODE_GRP]");
+          if ($.trim(CODE_GRP.val()) == "") {
+            alert("CODE_GRP를 입력해 주세요.");
+            CODE_GRP.focus();
+            return false;
+          }
+          if ($(dom).find("[data-name=CODE]").val() == "") {
+            alert("CODE를 선택해 주세요.");
+            $(dom).find("[data-name=CODE]").focus();
+            return false;
+          }
+        }
+
+        if ($(dom).find("[data-name=CODE_NM]").val() == "") {
+          alert("CODE_NM를 입력해 주세요.");
+          $(dom).find("[data-name=CODE_NM]").focus();
+          return false;
+        }
+
+        var alertMsg01 = "등록 하시겠습니까?";
+        var alertMsg02 = "정상적으로 등록 되었습니다.";
+        if ($(dom).find("[data-name=isType]").val() == "doModify") {
+          alertMsg01 = "수정 하시겠습니까?";
+          alertMsg02 = "정상적으로 수정 되었습니다.";
+        }
+        if (confirm(alertMsg01)) {
+          json = {};
+          $(dom).find("[data-name]").inputToJson(json);
+          loadAction(
+            json,
+            dom,
+            "/service/PMSSMTCOD001_103S.act",
+            function (data) {
+              alert(alertMsg02);
+              json = {};
+              loadView("/service/PMSSMTCOD001_10V.view", $(dom), json);
+            }
+          );
+        }
+      });
+    /* 삭제기능 */
+    $(dom)
+      .find("#admBtnDel")
+      .bind("click", function () {
+        json = {};
+        var checkbox = $(dom).find(":checkbox[name=checkbox]");
+        var CODE = "";
+        var CODE_GRP = "";
+        $.each(checkbox, function () {
+          if (this.checked) {
+            if (CODE != "") CODE += ",";
+            if (CODE_GRP != "") CODE_GRP += ",";
+            CODE += $(this).val().split(":")[1];
+            CODE_GRP += $(this).val().split(":")[0];
+          }
+        });
+        if (CODE == "" || CODE_GRP == "") {
+          alert("삭제할 항목을 선택해 주세요.");
+          checkbox.eq(0).focus();
+          return false;
+        }
+
+        if (confirm("삭제하시겠습니까?")) {
+          json.CODE = CODE;
+          json.CODE_GRP = CODE_GRP;
+          loadAction(
+            json,
+            dom,
+            "/service/PMSSMTCOD001_104S.act",
+            function (data) {
+              alert("삭제 되었습니다.");
+              json = {};
+              loadView("/service/PMSSMTCOD001_10V.view", dom, json);
+            }
+          );
+        }
+      });
+
+    /* 코드 정보 DB조회 */
+    function doList(cPage) {
+      json = {};
+      if (doSearch) {
+        json = {};
+        json.keyword = $(dom).find("[data-name=keyword]").val(); //검색
+        json.schFlag = $(dom).find("[data-name=schFlag]").val(); //옵션값
+      }
+      json.paging = cPage || 1;
+      loadAction(json, dom, "/service/PMSSMTCOD001_101S.act", function (data) {
+        /* 조회 결과 처리 */
+        var html = "";
+        var dataList = data.result;
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (inx, value) {
+            var dataBd =
+              value.CODE_GRP +
+              ":" +
+              value.CODE_NM +
+              ":" +
+              value.CODE +
+              ":" +
+              value.USE_FLG;
+
+            html +=
+              "<tr>" +
+              "	<td>" +
+              "		<span class='form-checkbox alone'>" +
+              "			<input type='checkbox' id='checkbox1_" +
+              inx +
+              "' name='checkbox' value=" +
+              dataBd +
+              ">" +
+              "			<label for='checkbox1_" +
+              inx +
+              "'>선택</label>" +
+              "		</span>" +
+              "	</td>" +
+              "	<td>" +
+              value.CODE_GRP +
+              "</td>" +
+              "	<td>" +
+              value.CODE +
+              "</td>" +
+              "	<td>" +
+              value.CODE_NM +
+              "</td>" +
+              "	<td>" +
+              value.USE_FLG +
+              "</td>" +
+              "	<td><a href='javascript:doModify(\"" +
+              value.CODE_GRP +
+              '", "' +
+              value.CODE_NM +
+              '", "' +
+              value.CODE +
+              '", "' +
+              value.USE_FLG +
+              "\")'>[수정]</a></td>" +
+              "</tr>";
+          });
+        }
+        $(dom).find("#listTr").empty().append(html);
+        $(dom).find("#totalCnt").text(data.totalCount);
+
+        /* 페이지 등록 */
+        ext.paging.create(
+          "#pagingDiv",
+          data.totalCount,
+          10,
+          function (num) {
+            doList(num);
+          },
+          false
+        );
+      });
+    }
+
+    /* 수정버튼 클릭 */
+    doModify = function (CODE_GRP, CODE_NM, CODE, USE_FLG) {
+      $(dom).find("#admBtnWrite").html("수정");
+      $(dom).find("[data-name=isType]").val("doModify");
+      $(dom).find("[data-name=CODE_GRP]").prop("disabled", true);
+      $(dom).find("[data-name=CODE]").prop("disabled", true);
+      $(dom).find("#admBtnSearch").hide();
+      $(dom).find("[data-name=CODE_GRP]").val(CODE_GRP);
+      $(dom).find("[data-name=CODE_NM]").val(CODE_NM);
+      $(dom).find("[data-name=CODE]").val(CODE);
+      var use_flg = $(dom).find("[data-name=USE_FLG]").val(USE_FLG);
+      if (use_flg.val() == " ") use_flg.val("");
+      $(dom).find("#admBtnWrite").focus();
+    };
+
+    /* 최초 조회 */
+    doList(1);
+  });
+  //]]>
+</script>

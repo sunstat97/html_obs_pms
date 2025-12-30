@@ -1,0 +1,516 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 게시판 관리 > FAQ * 설 명 : FAQ 리스트 노출시킵니다. * 작 성
+자 : 조성준(927074) * 작 성 일 : 2019. 03. 20 * 관련 서비스 : PMSBMTFAQ001_102S
+FAQ 조회 PMSBMTFAQ001_103S FAQ 1차 카테고리 조회 PMSBMTFAQ001_104S FAQ 2차
+카테고리 조회 * Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2019. 03. 20/조성준)
+* </pre
+>
+********************************************************************************
+--> <link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSBMTFAQ00110V" data-page-first="Y">
+  <div class="adm-top-search">
+    <span class="tit"
+      ><ma3:message code="PMSBMT002002">게시물 검색</ma3:message></span
+    >
+    <!-- 게시물 검색 -->
+    <select
+      name="APP_STATUS"
+      data-name="APP_STATUS"
+      title="<ma3:message code='PMSBMT002012'>게시여부</ma3:message>"
+    >
+      <!-- 게시여부 -->
+      <option value="">
+        <ma3:message code="PMSBMT002019">전체</ma3:message>
+      </option>
+      <!-- 전체 -->
+      <option value="PF4005">
+        <ma3:message code="PMSBMT002039">승인완료</ma3:message>
+      </option>
+      <!-- 승인완료 -->
+      <option value="PF4004">
+        <ma3:message code="PMSBMT002040">반려</ma3:message>
+      </option>
+      <!-- 반려 -->
+      <option value="PF4003">
+        <ma3:message code="PMSBMT002041">결재대기</ma3:message>
+      </option>
+      <!-- 결재대기 -->
+      <option value="PF4012">
+        <ma3:message code="PMSBMT002042">승인요청취소</ma3:message>
+      </option>
+      <!-- 승인요청취소 -->
+      <option value="PF4002">
+        <ma3:message code="PMSBMT002043">입력</ma3:message>
+      </option>
+      <!-- 입력 -->
+    </select>
+    <select
+      name="PRDCT_CD1"
+      data-name="PRDCT_CD1"
+      title="<ma3:message code='PMSBMT002006'>구분</ma3:message>"
+    >
+      <!-- 구분 -->
+      <option value="">
+        <ma3:message code="PMSBMT002019">전체</ma3:message>
+      </option>
+      <!-- 전체 -->
+    </select>
+    <select
+      name="PRDCT_CD2"
+      data-name="PRDCT_CD2"
+      title="<ma3:message code='PMSBMT002023'>2차분류</ma3:message>"
+    >
+      <!-- 2차분류 -->
+      <option value="">
+        <ma3:message code="PMSBMT002019">전체</ma3:message>
+      </option>
+      <!-- 전체 -->
+    </select>
+    <select
+      name="PRDCT_CD3"
+      data-name="PRDCT_CD3"
+      title="<ma3:message code='PMSBMT002024'>3차분류</ma3:message>"
+    >
+      <!-- 3차분류 -->
+      <option value="">
+        <ma3:message code="PMSBMT002019">전체</ma3:message>
+      </option>
+      <!-- 전체 -->
+      <option value="1">
+        <ma3:message code="PMSBMT002011">제목</ma3:message>
+      </option>
+      <!-- 제목 -->
+      <option value="2">
+        <ma3:message code="PMSBMT002018">내용</ma3:message>
+      </option>
+      <!-- 내용 -->
+    </select>
+    <input
+      type="text"
+      title="<ma3:message code='PMSBMT002005'>검색어입력</ma3:message>"
+      name="keyword"
+      data-name="keyword"
+    />
+    <!-- 검색어입력 -->
+    <button type="button" class="adm-btn-search" name="search">
+      <ma3:message code="PMSBMT002003">검색</ma3:message>
+    </button>
+    <!-- 검색 -->
+  </div>
+
+  <div class="adm-list-top">
+    <a href="#" class="adm-btn-list"
+      ><ma3:message code="PMSBMT002025">전체목록</ma3:message></a
+    >
+    <!-- 전체목록 -->
+    <p class="total">
+      <ma3:message code="PMSBMT002014">검색결과 : </ma3:message
+      ><ma3:message code="PMSBMT002015">총 </ma3:message
+      ><span id="totalCnt"></span
+      ><ma3:message code="PMSBMT002016"> 건</ma3:message>
+    </p>
+    <!-- 검색결과 : 총 건 -->
+  </div>
+
+  <div class="adm-table-list">
+    <table>
+      <caption>
+        <ma3:message code="PMSBMT002001">FAQ</ma3:message>
+        <ma3:message code="PMSBMT002026">리스트</ma3:message>
+      </caption>
+      <!-- FAQ 리스트 -->
+      <colgroup>
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: 12%" />
+        <col style="width: 12%" />
+        <col style="width: 12%" />
+        <col style="width: auto" />
+        <col style="width: 10%" />
+        <col style="width: 10%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">
+            <ma3:message code="PMSBMT002007">번호</ma3:message>
+          </th>
+          <!-- 번호 -->
+          <th scope="col">
+            <ma3:message code="PMSBMT002044">승인상태</ma3:message>
+          </th>
+          <!-- 승인상태 -->
+          <th scope="col">
+            <ma3:message code="PMSBMT002054">언어분류선택</ma3:message>
+          </th>
+          <!-- 승인상태 -->
+          <th scope="col">
+            <ma3:message code="PMSBMT002008">1차</ma3:message>
+          </th>
+          <!-- 1차 -->
+          <th scope="col">
+            <ma3:message code="PMSBMT002009">2차</ma3:message>
+          </th>
+          <!-- 2차 -->
+          <th scope="col">
+            <ma3:message code="PMSBMT002010">3차</ma3:message>
+          </th>
+          <!-- 3차 -->
+          <th scope="col">
+            <ma3:message code="PMSBMT002011">제목</ma3:message>
+          </th>
+          <!-- 제목 -->
+          <th scope="col">
+            <ma3:message code="PMSBMT002012">게시여부</ma3:message>
+          </th>
+          <!-- 게시여부 -->
+          <th scope="col">
+            <ma3:message code="PMSBMT002013">작성일</ma3:message>
+          </th>
+          <!-- 작성일 -->
+        </tr>
+      </thead>
+      <tbody id="boardList">
+        <tr>
+          <!-- E11 DB 키값 세팅 그리드의 컬럼속성설정 정렬-->
+          <td data-name="RN1"></td>
+          <td data-name="APP_STATUS"></td>
+          <td data-name="LOCTN_CD"></td>
+          <td data-name="CTGRY_NM"></td>
+          <td data-name="CTGRY_NM_2"></td>
+          <td data-name="CTGRY_NM_3"></td>
+          <td><a href="#none;" data-name="TITLE"></a></td>
+          <td><em data-name="D_FLAG"></em></td>
+          <td data-name="W_DATE"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="adm-list-paging">
+    <div id="pagingDiv"></div>
+    <div class="btn" data-name="BTN_ADD_OPEN">
+      <a href="#none;" class="adm-btn-write"
+        ><ma3:message code="PMSBMT002006">등록></ma3:message>
+      </a>
+      <!-- <button type="button" id="admBtnEdit" class="adm-btn-edit">등록</button> -->
+    </div>
+  </div>
+</div>
+<!--
+<head>
+  <title>
+    PMS > <ma3:message code='PMSBMT002001'>FAQ</ma3:message> > <ma3:message
+    code='PMSBMT002026'>리스트</ma3:message>
+  </title>
+  <!-- FAQ > 리스트 -->
+</head>
+-->
+<script type="text/javascript">
+  //<![CDATA[
+  var codeListTr = null;
+  documentReady("#PMSBMTFAQ00110V", function (dom) {
+    var json = {};
+    var userLvl = "${ L_SESSION.LOGIN_DATA.USER_LVL  }";
+    var isSearch = true;
+    var PRDCT_CD1 = "";
+    var PRDCT_CD2 = "";
+    var PRDCT_CD3 = "";
+    var paging = "1";
+    var textJson = {
+      btnConfirm: '<ma3:message code="PMSBMT002006">등록</ma3:message>',
+    };
+    /*
+		'LOCALKR' : '<ma3:message code="PMSBMTNTC018">국문</ma3:message>'       
+			'LOCALEN' : '<ma3:message code="PMSBMTNTC019">영문</ma3:message>'
+		*/
+    /* List생성 */
+    codeListTr = $(dom).find("#boardList").lister();
+    codeListTr.ready().effect("fold", 10);
+
+    function setPage() {
+      if (userLvl != "PUL003") {
+        $(dom).find("[data-name=BTN_ADD_OPEN]").hide();
+      }
+
+      /* 이전화면으로 오는 값 세팅*/
+      paging = "${ACTION_DATA.paging}";
+      var pageSize = "${ACTION_DATA.pageSize}";
+      var D_FLAG = "${ACTION_DATA.D_FLAG}";
+      var keyword = "${ACTION_DATA.keyword}";
+      PRDCT_CD1 = "${ACTION_DATA.PRDCT_CD1}";
+      PRDCT_CD2 = "${ACTION_DATA.PRDCT_CD2}";
+      PRDCT_CD3 = "${ACTION_DATA.PRDCT_CD3}";
+
+      $(dom).find("[data-name=D_FLAG]").val(D_FLAG);
+      $(dom).find("[data-name=keyword]").val(keyword);
+
+      qryFirCate("PRDCT_CD");
+      //qryBoardList(paging);
+    }
+    /* 전체목록 */
+    $(dom)
+      .find(".adm-list-top > a")
+      .bind("click", function () {
+        json = {
+          D_FLAG: "",
+          keyword: "",
+          schFlag: "",
+          PRDCT_CD1: "",
+          PRDCT_CD2: "",
+          PRDCT_CD3: "",
+        };
+        ext.paging.nowPageNo = 1;
+        qryBoardList(1);
+      });
+    /* 검색버튼 클릭 */
+    $(dom)
+      .find(".adm-btn-search")
+      .bind("click", function () {
+        isSearch = true;
+        ext.paging.nowPageNo = 1;
+        qryBoardList(1);
+      });
+
+    /* 페이지 이동, 등록 */
+    $(dom)
+      .find(".adm-btn-write")
+      .on("click", function (evt) {
+        //$(dom).find('.adm-list-paging').on("click", "a", function(evt) {
+        loadView("/board/PMSBMTFAQ001_20V.view", dom, json);
+      });
+
+    //콤보데이터 db조회
+    /* 1차분류 선택 시 2차분류검색 */
+
+    $(dom)
+      .find("select[name=PRDCT_CD1]")
+      .bind("change", function () {
+        var TagName = "PRDCT_CD";
+        var CateId = $(this).val();
+        CateId = CateId.substring(0, CateId.indexOf("@"));
+
+        var secCateparam = {
+          TagName: TagName,
+          CTGRY_CD: CateId,
+          CTGRY: CateId,
+        };
+
+        loadAction(
+          secCateparam,
+          dom,
+          "/board/PMSBMTFAQ001_104S.act",
+          success_secCate
+        );
+      });
+
+    /* 2차분류 세팅 */
+
+    function success_secCate(resultData) {
+      var tmpList = resultData.secCateList;
+      var TagName = resultData.TagName;
+
+      var size = parseInt(tmpList.length);
+
+      delSelectAllOptions(TagName + "2");
+      addSelectOptions(
+        TagName + "2",
+        "<ma3:message code='PMSBMT002019'>전체</ma3:message>",
+        ""
+      );
+
+      if (size > 0) {
+        for (var i = 0; i < size; i++) {
+          var doc = tmpList[i];
+          var strOptionValue = doc.CTGRY_CD;
+          addSelectOptions(TagName + "2", doc.CTGRY_NM, strOptionValue + "@0");
+        }
+      }
+
+      qryBoardList(1);
+      /*
+			delSelectAllOptions(TagName + "3");
+			addSelectOptions(TagName + "3", "전체", "");
+			if ( PRDCT_CD2 != null && PRDCT_CD2 != "" ) {
+				$(dom).find("[data-name=PRDCT_CD2]").val(PRDCT_CD2).trigger("change");
+			} else {
+				qryBoardList(paging);
+			}
+			*/
+    }
+
+    /* 3차분류 선택 */
+    /*
+		$(dom).find("select[name=PRDCT_CD2]").bind("change", function() {
+			var TagName = "PRDCT_CD";
+			var CateId2 = $(this).val();
+			
+			CateId2 = CateId2.substring(0,CateId2.indexOf("@"));
+			
+			
+			//dom = $("select[name=PRDCT_CD2]").html();
+			
+			var thrCateparam = {
+					"TagName":TagName,
+					"CTGRY_CD" :CateId2,
+					"CTGRY" :CateId2,
+			};
+			qryBoardList(paging);
+			//loadAction(thrCateparam, dom, "/faq/PMSBMTFAQ001_105S.act", success_thrCate);
+		});
+		*/
+    /* 3차분류 리스트 조회 성공 */
+    /*PRDCT_CD3 = 전체,제목,내용 으로 
+		function success_thrCate(resultData) {
+			var tmpList = resultData.dbData;
+			var CHKPRD = resultData.CHKPRD;
+			var TagName =  resultData.TagName;
+	
+			var size = parseInt(tmpList.length);
+			
+			delSelectAllOptions(TagName + "3");
+			addSelectOptions(TagName + "3", "전체", "");
+			
+			if(size > 0) {
+				for(var i = 0; i < size; i ++) {
+					var doc = tmpList[i];
+					
+					if(CHKPRD == "Y"){
+						var strOptionValue = doc.CTGRY_CD;
+						strOptionValue.substring(0,6) + "00"
+						strOptionValue += "@" + doc.PRDCT_ID;
+					}else{
+						strOptionValue = doc.CTGRY_CD + "@" + doc.PRODUCT_ID;
+					}
+					addSelectOptions(TagName + "3", doc.CTGRY_NM, strOptionValue);
+				}
+			}
+			if ( PRDCT_CD3 != null && PRDCT_CD3 != "" ) {
+				$(dom).find("[data-name=PRDCT_CD3]").val(PRDCT_CD3);
+			}
+			qryBoardList(paging);
+			
+		}
+*/
+    /* 게시판 정보 DB조회 */
+    function qryBoardList(cPage) {
+      if (isSearch == true) {
+        json = {};
+        $(dom).find("[data-name]").inputToJson(json);
+        PRDCT_CD1 = json.PRDCT_CD1;
+        PRDCT_CD2 = json.PRDCT_CD2;
+        PRDCT_CD3 = json.PRDCT_CD3;
+        var PRDCT_CD3_ID = json.PRDCT_CD3;
+        if (PRDCT_CD1 != "" && PRDCT_CD1 != null) {
+          json.PRDCT_CD1 = PRDCT_CD1.substring(0, 4);
+        }
+
+        if (PRDCT_CD2 != "" && PRDCT_CD2 != null) {
+          json.PRDCT_CD2 = PRDCT_CD2.substring(0, 6);
+        }
+        //if ( PRDCT_CD3 != "" ) {
+        //	json.PRDCT_CD3 = PRDCT_CD3.substring(0,PRDCT_CD3.indexOf("@"));
+        //	json.PRDCT_CD3_ID = PRDCT_CD3_ID.substring(PRDCT_CD3.indexOf("@")+1,PRDCT_CD3.length);
+        //}
+        isSearch = false;
+      }
+      json.paging = cPage || 1;
+      loadAction(json, dom, "/board/PMSBMTFAQ001_102S.act", function (data) {
+        codeListTr.empty();
+        var dataList = data.CODE_LIST;
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (inx, value) {
+            // lister에 추가
+            codeListTr.add(value, function (row, item) {
+              //$(row).jsonToInput(item, "", textJson);/* E11 */
+
+              //게시여부
+              if (item.D_FLAG == "Z00001") {
+                item.D_FLAG =
+                  '<ma3:message code="PMSBMT002020">게시</ma3:message>';
+                $(row).find("[data-name=D_FLAG]").addClass("tag3");
+              } else if (item.D_FLAG == "Z00002") {
+                item.D_FLAG =
+                  '<ma3:message code="PMSBMT002021">비게시</ma3:message>';
+                $(row).find("[data-name=D_FLAG]").addClass("tag4");
+              }
+
+              if (item.LOCTN_CD == "LN1001") {
+                item.LOCTN_CD = "국문";
+              } else if (item.LOCTN_CD == "LN1002") {
+                item.LOCTN_CD = "영문";
+              }
+
+              $(row).jsonToInput(item, ""); /* E11 */
+              // 각 Row의 이벤트는 여기서 처리
+              $(row).bind("click", function () {
+                json.SEQNO = item.SEQNO;
+                loadView("/board/PMSBMTFAQ001_20V.view", dom, json);
+              });
+            });
+          });
+        }
+        /* 페이지 등록 */
+        ext.paging.create(
+          "#pagingDiv",
+          data.TOTAL_COUNT,
+          "20",
+          function (num) {
+            qryBoardList(num);
+            paging = num;
+            //}, false, textJson);
+          },
+          false
+        );
+        $(dom).find("#totalCnt").text(data.TOTAL_COUNT);
+      });
+    }
+    /* 카테고리 1차 분류 시작 */
+    function qryFirCate(TagName) {
+      var firCateParam = {
+        TagName: TagName,
+      };
+      loadAction(
+        firCateParam,
+        dom,
+        "/board/PMSBMTFAQ001_103S.act",
+        success_firCate
+      );
+    }
+
+    function success_firCate(resultData) {
+      var tmpList = resultData.firCateList;
+      var TagName = resultData.TagName;
+      var size = parseInt(tmpList.length);
+
+      delSelectAllOptions(TagName + "1");
+      addSelectOptions(
+        TagName + "1",
+        "<ma3:message code='PMSBMT002019'>전체</ma3:message>",
+        ""
+      );
+
+      if (size > 0) {
+        for (var i = 0; i < size; i++) {
+          var doc = tmpList[i];
+          var strOptionValue = doc.CTGRY_CD;
+          addSelectOptions(TagName + "1", doc.CTGRY_NM, strOptionValue + "@0");
+        }
+      }
+      if (PRDCT_CD1 != null && PRDCT_CD1 != "") {
+        $(dom).find("[data-name=PRDCT_CD1]").val(PRDCT_CD1).trigger("change");
+      } else {
+        qryBoardList(1);
+      }
+    }
+    /* 카테고리 1차 분류 끝 */
+
+    setPage();
+  });
+  //]]>
+</script>

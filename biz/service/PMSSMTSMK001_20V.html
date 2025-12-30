@@ -1,0 +1,322 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 서비스관리 > 추천 검색어 관리 * 설 명 : 추천 검색어 관리 등록
+* 작 성 자 : 서홍민 (926876) * 작 성 일 : 2019. 02. 27 * 관련 서비스 : *
+PMSSMTSMK001_201S ( 추천 검색어 관리 등록) * PMSSMTSMK001_202S ( 추천 검색어
+관리 중복조회) * * Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2019. 02. 27/서홍민)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSMTSMK001_20V">
+  <!-- #content -->
+  <input type="hidden" id="overlapChk" data-name="overlapChk" value="N" />
+  <input
+    type="hidden"
+    id="overlapChkNm"
+    data-name="overlapChkNm"
+    value="${ result.KEYW_NM}"
+  />
+
+  <div class="adm-table-write">
+    <table>
+      <caption>
+        <ma3:message code="PMSSMT11101">추천 검색어 관리</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 15%" />
+        <col style="width: 85%" />
+      </colgroup>
+      <tbody>
+        <tr></tr>
+        <tr>
+          <th scpoe="row">
+            <ma3:message code="PMSSMT11102">언어분류선택</ma3:message>
+          </th>
+          <td>
+            <span class="form-radio">
+              <input
+                type="radio"
+                id="loctnCd_1"
+                name="loctnCd"
+                data-name="loctnCd"
+                value="LN1001"
+                checked="checked"
+              />
+              <label for="loctnCd_1"
+                ><ma3:message code="PMSSMT11103">국문</ma3:message></label
+              >
+            </span>
+            <span class="form-radio">
+              <input
+                type="radio"
+                id="loctnCd_2"
+                name="loctnCd"
+                data-name="loctnCd"
+                value="LN1002"
+              />
+              <label for="loctnCd_2"
+                ><ma3:message code="PMSSMT11104">영문</ma3:message></label
+              >
+            </span>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSSMT11105">추천 검색어</ma3:message>
+          </th>
+          <td>
+            <input
+              type="text"
+              id="keywNm"
+              data-name="keywNm"
+              title="추천 검색어"
+              class="tit"
+              maxlength="20"
+            />
+            <button type="button" id="admBtnCheck" class="adm-btn-check">
+              <ma3:message code="PMSSMT11106">중복조회</ma3:message>
+            </button>
+            <p class="info">
+              <ma3:message code="PMSSMT11107"
+                >추천 검색어는 최대 10글자로 입력해 주시기
+                바랍니다.</ma3:message
+              >
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSSMT11108">게시여부</ma3:message>
+          </th>
+          <td>
+            <span class="form-radio">
+              <input
+                type="radio"
+                id="dFlag_1"
+                name="dFlag"
+                data-name="dFlag"
+                value="Z00001"
+                checked="checked"
+              />
+              <label for="dFlag_1"
+                ><ma3:message code="PMSSMT11109">게시</ma3:message></label
+              >
+            </span>
+            <span class="form-radio">
+              <input
+                type="radio"
+                id="dFlag_2"
+                name="dFlag"
+                data-name="dFlag"
+                value="Z00002"
+              />
+              <label for="dFlag_2"
+                ><ma3:message code="PMSSMT11110">비게시</ma3:message></label
+              >
+            </span>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSSMT11111">게시기간</ma3:message>
+          </th>
+          <td>
+            <input
+              type="date"
+              id="sDate"
+              data-name="sDate"
+              title="게시기간 시작일"
+            />
+            <select name="sTime" data-name="sTime" title="시작시간"></select>
+            ~
+            <input
+              type="date"
+              id="eDate"
+              data-name="eDate"
+              title="게시기간 종료일"
+            />
+            <select name="eTime" data-name="eTime" title="종료시간"></select>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSSMT11112">노출순서</ma3:message>
+          </th>
+          <td>
+            <input
+              type="text"
+              id="sortOrd"
+              data-name="sortOrd"
+              title="노출순서"
+              class="short"
+            />
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="adm-list-paging">
+    <div class="f-left">
+      <a href="javascript:void(0);" id="admBtnList" class="adm-btn-list"
+        ><ma3:message code="PMSSMT11113">목록</ma3:message></a
+      >
+    </div>
+    <div class="btn">
+      <button type="button" id="admBtnWrite" class="adm-btn-write">
+        <ma3:message code="PMSSMT11114">저장</ma3:message>
+      </button>
+      <!--             <button type="button" id="admBtnClear" class="adm-btn-clear">삭제</button> -->
+      <!--             <button type="button" id="admBtnCancel" class="adm-btn-cancel">취소</button> -->
+    </div>
+  </div>
+
+  <!-- // #content -->
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSSMTSMK001_20V", function (dom) {
+    var json = {};
+
+    /* 목록 */
+    $(dom)
+      .find("#admBtnList")
+      .click(function () {
+        json = {};
+        loadView("/service/PMSSMTSMK001_10V.view", dom, json);
+      });
+
+    /* 중복조회 */
+    $(dom)
+      .find("#admBtnCheck")
+      .click(function () {
+        var keywNm = $(dom).find("[data-name=keywNm]");
+        if (keywNm.val() == "") {
+          alert(
+            "<ma3:message code='PMSSMT11115'>추천 검색어를 입력해 주세요.</ma3:message>"
+          );
+          keywNm.focus();
+          return false;
+        }
+
+        json = {};
+        json.keywNm = keywNm.val();
+        loadAction(
+          json,
+          dom,
+          "/service/PMSSMTSMK001_202S.act",
+          function (data) {
+            if (data.overlap != "S_01") {
+              alert(
+                "<ma3:message code='PMSSMT11116'>이미 등록된 키워드 입니다. 다시 입력해 주세요.</ma3:message>"
+              );
+              $(dom).find("[data-name=keywNm]").focus();
+              return false;
+            } else {
+              $(dom).find("[data-name=overlapChk]").val("Y");
+              $(dom).find("[data-name=overlapChkNm]").val(data.keywNm);
+              alert(
+                "<ma3:message code='PMSSMT11117'>사용 가능한 키워드 입니다.</ma3:message>"
+              );
+              return false;
+            }
+          }
+        );
+      });
+
+    /* 저장 */
+    $(dom)
+      .find("#admBtnWrite")
+      .click(function () {
+        if ($(dom).find("[data-name=overlapChk]").val() != "Y") {
+          alert(
+            "<ma3:message code='PMSSMT11118'>중복조회를 해주세요.</ma3:message>"
+          );
+          return false;
+        }
+
+        if (
+          $(dom).find("[data-name=keywNm]").val() !=
+          $(dom).find("[data-name=overlapChkNm]").val()
+        ) {
+          alert(
+            "<ma3:message code='PMSSMT11118'>중복조회를 해주세요.</ma3:message>"
+          );
+          return false;
+        }
+
+        var sDate = JUtilDate.toDateString(
+          $(dom).find("[data-name=sDate]").val()
+        );
+        var eDate = JUtilDate.toDateString(
+          $(dom).find("[data-name=eDate]").val()
+        );
+
+        if (sDate == "") {
+          alert(
+            "<ma3:message code='PMSSMT11119'>게시기간 시작일을 선택해 해주세요.</ma3:message>"
+          );
+          $(dom).find("[data-name=sDate]").focus();
+          return false;
+        }
+
+        if (eDate == "") {
+          alert(
+            "<ma3:message code='PMSSMT11120'>게시기간 종료일을 선택해 해주세요.</ma3:message>"
+          );
+          $(dom).find("[data-name=eDate]").focus();
+          return false;
+        }
+
+        if (JUtilDate.getDaysBetween(sDate, eDate) < 0) {
+          alert(
+            "<ma3:message code='PMSSMT022042'>시작일이 종료일보다 작을 수 없습니다.</ma3:message>"
+          );
+          return false;
+        }
+
+        if ($(dom).find("[data-name=sortOrd]").val() == "") {
+          alert(
+            "<ma3:message code='PMSSMT11121'>노출순서를 입력해 주세요.</ma3:message>"
+          );
+          $(dom).find("[data-name=sortOrd]").focus();
+          return false;
+        }
+
+        if (
+          confirm(
+            "<ma3:message code='PMSSMT11122'>등록 하시겠습니까?</ma3:message>"
+          )
+        ) {
+          //서비스호출
+          json = {};
+          json.type = "doSave";
+          $(dom).find("[data-name]").inputToJson(json);
+          loadAction(
+            json,
+            dom,
+            "/service/PMSSMTSMK001_201S.act",
+            function (data) {
+              alert(
+                "<ma3:message code='PMSSMT11123'>정상적으로 등록 되었습니다.</ma3:message>"
+              );
+              json = {};
+              loadView("/service/PMSSMTSMK001_10V.view", dom, json);
+            }
+          );
+        }
+      });
+
+    /* option 24시간 설정  */
+    fncGetTime("sTime", " eTime");
+  }); //documentReady
+  //]]>
+</script>

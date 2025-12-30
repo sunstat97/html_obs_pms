@@ -1,0 +1,460 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 서비스 관리 > 약관관리 * 설 명 : 약관관리 정보를
+노출시킵니다. * 작 성 자 : 박명훈 (926639) * 작 성 일 : 2019. 02. 20 * 관련
+서비스 : DB조회거래 * MA30_PRDCT_PRVSN_MGT - 상품약관관리 * SUB_CD - 공통 코드 *
+Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2019.02.20/박명훈)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSSMTTCM00110V" data-page-first="Y">
+  <div class="adm-top-search">
+    <div class="inner" data-name="LOCTN_LIST"></div>
+    <div class="inner" data-name="BP_LIST"></div>
+    <div class="inner">
+      <span class="tit"
+        ><ma3:message code="PMSSMT000014">검색조건</ma3:message></span
+      >
+      <select
+        data-name="PRVSN_MK"
+        name="PRVSN_MK"
+        title="<ma3:message code='PMSSMT000015'>구분</ma3:message>"
+      ></select>
+      <input type="text" data-name="keyword" title="<ma3:message
+        code="PMSSMT000018"
+        >검색어입력</ma3:message
+      >">
+      <button type="button" class="adm-btn-search">
+        <ma3:message code="PMSSMT000019">검색</ma3:message>
+      </button>
+    </div>
+  </div>
+
+  <div class="adm-list-top">
+    <span class="total"
+      ><ma3:message code="PMSSMT000020">상품건수 : </ma3:message
+      ><ma3:message code="PMSSMT000021">총 </ma3:message>
+      <span id="totalCnt"></span
+      ><ma3:message code="PMSSMT000022"> 건</ma3:message></span
+    >
+    <select
+      data-name="pageSize"
+      title="<ma3:message code='PMSSMT000030'>리스트</ma3:message> <ma3:message code='PMSSMT000023'>출력수</ma3:message>"
+    >
+      <option value="10" selected>
+        <ma3:message code="PMSSMT000024">10개</ma3:message>
+      </option>
+      <option value="30">
+        <ma3:message code="PMSSMT000025">30개</ma3:message>
+      </option>
+      <option value="50">
+        <ma3:message code="PMSSMT000026">50개</ma3:message>
+      </option>
+      <option value="100">
+        <ma3:message code="PMSSMT000027">100개</ma3:message>
+      </option>
+      <option value="200">
+        <ma3:message code="PMSSMT000028">200개</ma3:message>
+      </option>
+    </select>
+  </div>
+
+  <div class="adm-table-list">
+    <table>
+      <caption>
+        <ma3:message code="PMSSMT000029">약관관리</ma3:message>
+        <ma3:message code="PMSSMT000030">리스트</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 5%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: auto" />
+        <col style="width: 25%" />
+        <col style="width: auto" />
+        <col style="width: auto" />
+        <col style="width: 10%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">
+            <ma3:message code="PMSSMT000031">선택</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSSMT000032">번호</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSSMT000033">게시위치</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSSMT000034">분류</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSSMT000035">약관코드</ma3:message>
+          </th>
+          <th scope="col">구분</th>
+          <th scope="col">
+            <ma3:message code="PMSSMT000037">약관명</ma3:message>
+          </th>
+          <th scope="col">게시여부</th>
+          <th scope="col">
+            <ma3:message code="PMSSMT000041">등록일</ma3:message>
+          </th>
+        </tr>
+      </thead>
+      <tbody id="boardList">
+        <td>
+          <span class="form-checkbox alone">
+            <input type="checkbox" id="checkBox" />
+          </span>
+        </td>
+        <td data-name="RNCNT"></td>
+        <td data-name="LOCTN_NM"></td>
+        <td data-name="PRDCT_MK_NM"></td>
+        <td data-name="PRVSN_CD"></td>
+        <td data-name="PRVSN_MK_NM"></td>
+        <td data-name="PRVSN_NM"></td>
+        <td data-name="USE_YN"></td>
+        <td data-name="REGIST_DT"></td>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="adm-list-paging">
+    <div id="pagingDiv"></div>
+    <div class="btn">
+      <a href="javascript:void(0);" id="deleteBt" class="adm-btn-write"
+        ><ma3:message code="PMSSMT000055">삭제</ma3:message></a
+      >
+      <a href="javascript:void(0);" id="applyBt" class="adm-btn-write"
+        ><ma3:message code="PMSSMT000056">등록</ma3:message></a
+      >
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  var codeListTr = null;
+  documentReady("#PMSSMTTCM00110V", function (dom) {
+    var json = {};
+    var isSearch = true;
+    var pageSize = "10"; /* 페이지 사이즈 */
+    var LOCTN_CD = ""; /* 분류코드 'LN1' 언어 분류 LN1001 : 한글 LN1002 영문 */
+    var PRDCT_MK_CD =
+      ""; /* 상품 분류코드 BP1000(상품공통) 노출되지 않음. BP1001~BP1008 PMSPMTPTR001_10V 참조 */
+    var PRVSN_MK = ""; /* 약관 분류코드 'ATF' */
+    var paging = ""; /* 몇 페이지인지 */
+    var isCheck = false;
+    /* List 생성 */
+    codeListTr = $(dom).find("#boardList").lister();
+    codeListTr.ready().effect("fold", 10);
+
+    function setPage() {
+      paging = "${ACTION_DATA.paging}";
+      var keyword = "${ACTION_DATA.keyword}";
+      PRVSN_MK = "${ACTION_DATA.PRVSN_MK}";
+      LOCTN_CD = "${ACTION_DATA.LOCTN_CD}";
+      PRDCT_MK_CD = "${ACTION.PRDCT_MK_CD}";
+      pageSize = "${ACTION_DATA.pageSize}";
+
+      $(dom).find("[data-name=keyword]").val(keyword);
+      $(dom)
+        .find("[data-name=pageSize]")
+        .val(pageSize || "10");
+      /* SUB_CD - 분류코드 - 언어분류 */
+      var langData = {
+        cmmnCd: "LN1",
+      };
+      /* 언어리스트 */
+      loadAction(
+        langData,
+        dom,
+        "/service/PMSSMTTCM001_103S.act",
+        success_langList
+      );
+    }
+
+    /* 언어리스트 */
+    var success_langList = function (data) {
+      var lang_List = data.CMMN_LIST || {};
+      if (lang_List.length > 0) {
+        var langHtml =
+          '<span class="tit"><ma3:message code="PMSSMT000002">분류선택</ma3:message></span>';
+        for (var i = 0; i < lang_List.length; i++) {
+          var checked = "";
+          if (!LOCTN_CD) LOCTN_CD = "LN1001";
+          if (lang_List[i].CTGRY_CD.trim() == LOCTN_CD) {
+            checked = "checked";
+          }
+          /* 
+					CTGRY_CD = SUB_CD( CMMN_CD||SUB_CD )생성
+					CD_NM = 노출값(한글)
+					*/
+          langHtml += '<span class="form-radio">';
+          langHtml +=
+            '<input type="radio" name="LOCTN_CD" id="' +
+            lang_List[i].CTGRY_CD +
+            '" data-name="LOCTN_CD" value="' +
+            lang_List[i].CTGRY_CD.trim() +
+            '" ' +
+            checked +
+            ">";
+          langHtml +=
+            '<label for="' +
+            lang_List[i].CTGRY_CD +
+            '">' +
+            lang_List[i].CD_NM +
+            "</label>";
+          langHtml += "</span>";
+        }
+      }
+      $(dom).find("[data-name=LOCTN_LIST]").empty().append(langHtml);
+      /* SUB_CD - 분류코드 - 상품분류 */
+      var BPData = {
+        cmmnCd: "BP1",
+      };
+      /* 상품리스트-검색조건 */
+      loadAction(BPData, dom, "/service/PMSSMTTCM001_103S.act", success_BPList);
+    };
+
+    /* 상품리스트-검색조건 */
+    var success_BPList = function (data) {
+      var bp_List = data.CMMN_LIST || {};
+      if (bp_List.length > 0) {
+        var bpHtml =
+          '<span class="tit"><ma3:message code="PMSSMT000005">상품분류</ma3:message></span>';
+        var checked = "";
+        /* 검색 조건 전체일 경우 모든 값 검색 */
+        if (!PRDCT_MK_CD) checked = "checked";
+        bpHtml += '<span class="form-radio">';
+        bpHtml +=
+          '<input type="radio" name="BPLIST" id="ALL" data-name="PRDCT_MK_CD" value="" ' +
+          checked +
+          ">";
+        bpHtml +=
+          '<label for="ALL"><ma3:message code="PMSSMT000006">전체</ma3:message></label>';
+        bpHtml += "</span>";
+        for (var i = 0; i < bp_List.length; i++) {
+          checked = "";
+          if (bp_List[i].CTGRY_CD == PRDCT_MK_CD) {
+            checked = "checked";
+          }
+          bpHtml += '<span class="form-radio">';
+          bpHtml +=
+            '<input type="radio" name="BPLIST" id="' +
+            bp_List[i].CTGRY_CD +
+            '" data-name="PRDCT_MK_CD" value="' +
+            bp_List[i].CTGRY_CD +
+            '" ' +
+            checked +
+            ">";
+          bpHtml +=
+            '<label for="' +
+            bp_List[i].CTGRY_CD +
+            '">' +
+            bp_List[i].CD_NM +
+            "</label>";
+          bpHtml += "</span>";
+        }
+      }
+      $(dom).find("[data-name=BP_LIST]").empty().append(bpHtml);
+      /* 검색조건(약관종류) - ATF분류코드 (CMMN_CD) */
+      var ATFData = {
+        cmmnCd: "ATF",
+      };
+      loadAction(
+        ATFData,
+        dom,
+        "/service/PMSSMTTCM001_103S.act",
+        success_ATFList
+      );
+    };
+    /* 약관분류 리스트 */
+    var success_ATFList = function (data) {
+      var atf_List = data.CMMN_LIST || {};
+      delSelectAllOptions("PRVSN_MK");
+      addSelectOptions(
+        "PRVSN_MK",
+        "<ma3:message code='PMSSMT000006'>전체</ma3:message>",
+        ""
+      );
+      for (var i = 0; i < atf_List.length; i++) {
+        addSelectOptions("PRVSN_MK", atf_List[i].CD_NM, atf_List[i].CTGRY_CD);
+      }
+      if (PRVSN_MK) {
+        $(dom).find("[data-name=PRVSN_MK]").val(PRVSN_MK);
+      }
+      qryBoardList(paging);
+    };
+
+    /* 전체목록 */
+    $(dom)
+      .find(".adm-list-top > a")
+      .bind("click", function () {
+        json = {
+          PRDCT_MK_CD: "" /* 상품분류 코드 */,
+          keyword: "" /* 검색 키워드 */,
+          LOCTN_CD: "" /* 언어구분코드 */,
+          PRVSN_MK: "" /* 상품검색조건 */,
+          pageSize: $(dom)
+            .find("[data-name=pageSize]")
+            .val() /* 페이지 사이즈 */,
+        };
+        qryBoardList(1);
+      });
+
+    /* 검색버튼 클릭 */
+    $(dom)
+      .find(".adm-btn-search")
+      .bind("click", function () {
+        isSearch = true;
+        paging = 1;
+        ext.paging.nowPageNo = 1;
+        qryBoardList(1);
+      });
+
+    /* 약관 선택삭제 */
+    $(dom)
+      .find("#deleteBt")
+      .on("click", function (evt) {
+        ///service/PMSSMTTCM001_104S.act
+        var checkList = $($(dom).find("#boardList")).find(
+          "td > span > input[type=checkBox]"
+        );
+        var checkLength = 0;
+        var checkArray = [];
+        var checkType = [];
+        for (var i = 0; i < checkList.length; i++) {
+          if (checkList[i].checked == true) {
+            checkArray.push(checkList[i].value);
+            checkType.push(checkList[i].id);
+            checkLength++;
+          }
+        }
+
+        /* 선택약관 1건이상일시 */
+        if (!checkLength > 0) {
+          alert(
+            "<ma3:message code='PMSSMT000057'>1건 이상 선택해 주세요.</ma3:message>"
+          );
+          return;
+        }
+
+        /* 선택약관 ArrayList */
+        var deleteJson = {
+          checkArray: checkArray,
+          checkType: checkType,
+          checkLength: checkLength,
+        };
+        MessageDialog.confirm(
+          "Alert",
+          "<ma3:message code='PMSSMT000058'>약관을 삭제하시겠습니까?</ma3:message>",
+          function (result) {
+            /* 선택약관삭제 */
+            loadAction(
+              deleteJson,
+              dom,
+              "/service/PMSSMTTCM001_104S.act",
+              function (data) {
+                alert(
+                  "<ma3:message code='PMSSMT000059'>삭제되었습니다.</ma3:message>"
+                );
+                paging = 1;
+                ext.paging.nowPageNo = 1;
+                qryBoardList(1);
+              }
+            );
+          }
+        );
+      });
+    /* 페이지 등록 */
+    $(dom)
+      .find("#applyBt")
+      .on("click", function (evt) {
+        loadView("/service/PMSSMTTCM001_20V.view", dom, json);
+      });
+
+    /* pageSize 변경 */
+    $(dom)
+      .find("[data-name=pageSize]")
+      .bind("change", function () {
+        pageSize = $(this).val();
+        isSearch = true;
+        paging = 1;
+        ext.paging.nowPageNo = 1;
+        qryBoardList(1);
+      });
+
+    /* 게시판 정보 DB조회 */
+    function qryBoardList(cPage) {
+      if (isSearch == true) {
+        json = {};
+        $(dom).find("[data-name]").inputToJson(json);
+        isSearch = false;
+      }
+      json.paging = cPage || 1; /* 값이 없을경우 1페이지 노출 */
+      loadAction(json, dom, "/service/PMSSMTTCM001_102S.act", function (data) {
+        codeListTr.empty();
+        var dataList = data.CODE_LIST;
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (inx, value) {
+            // lister에 추가
+            codeListTr.add(value, function (row, item) {
+              if (item.USE_YN == "Y") {
+                item.USE_YN =
+                  "<ma3:message code='PMSSMT000060'>게시</ma3:message>";
+              } else if (item.USE_YN == "N") {
+                item.USE_YN =
+                  "<ma3:message code='PMSSMT000061'>비게시</ma3:message>";
+              }
+              $(row).jsonToInput(item, "");
+              $(row).find("input[type=checkBox]").val(item.PRVSN_CD);
+              $(row).find("input[type=checkBox]").attr("id", item.LOCTN_CD);
+              $(row)
+                .find("input[type=checkBox]")
+                .on("click", function () {
+                  isCheck = true;
+                  return;
+                });
+              // 각 Row의 이벤트는 여기서 처리
+              $(row).bind("click", function () {
+                if (isCheck) {
+                  isCheck = false;
+                  return;
+                }
+                /* 약관코드를 중심으로 검색 */
+                json.PRVSN_CD = item.PRVSN_CD;
+                json.loctnCd = item.LOCTN_CD;
+                loadView("/service/PMSSMTTCM001_20V.view", dom, json);
+              });
+            });
+          });
+        }
+        /* 목록, 취소 페이징 처리 */
+        ext.paging.nowPageNo = paging || 1;
+        /* 페이지 등록 */
+        ext.paging.create(
+          "#pagingDiv",
+          data.TOTAL_COUNT,
+          pageSize,
+          function (num) {
+            qryBoardList(num);
+            paging = num;
+          },
+          false
+        );
+        $(dom).find("#totalCnt").text(data.TOTAL_COUNT);
+      });
+    }
+    setPage();
+  });
+  //]]>
+</script>

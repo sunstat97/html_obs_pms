@@ -1,0 +1,310 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > IB ADMIN > 보안카드 미사용자 관리 * 설 명 : * 작 성 자 :
+신정선 (920120) * 작 성 일 : 2023. 02. 17 * 관련 서비스 : * Copyright ⓒ
+SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2023. 02. 17/신정선)
+* </pre
+>
+********************************************************************************
+********************************************************************************
+********************************************************************************
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSADMSEC001_10V">
+  <h2 class="adm-tit">검색조건</h2>
+
+  <div class="adm-top-search">
+    <div class="inner">
+      <span class="tit">주민등록번호</span>
+      <input type="text" name="ResistJumin" data-name="ResistJumin" value="" />
+    </div>
+    <div class="inner">
+      <span class="tit">서비스구분</span>
+      <select type="text" name="SvcKind" data-name="SvcKind">
+        <option value="1">인터넷뱅킹</option>
+        <option value="2">텔레뱅킹</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="adm-list-paging">
+    <div class="btn">
+      <button type="button" id="search" class="adm-btn-search">조회</button>
+    </div>
+  </div>
+
+  <div id="registInfo" style="display: none">
+    <h2 class="adm-tit">등록인정보</h2>
+    <div class="adm-table-border top">
+      <table>
+        <thead>
+          <tr>
+            <th>주민등록번호</th>
+            <th>성명</th>
+            <th>보안카드구분</th>
+            <th>미사용등록여부</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="registInfoBody"></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="adm-table-border top">
+      <table>
+        <thead>
+          <tr>
+            <th>매체구분</th>
+            <th>이용자번호</th>
+            <th>보안카드종류</th>
+            <th>상태</th>
+            <th>1회이체한도</th>
+            <th>1일이체한도</th>
+            <th>처리구분</th>
+          </tr>
+        </thead>
+        <tbody id="registInfoBody2"></tbody>
+      </table>
+    </div>
+    <br />
+    <ul class="adm-text-dot">
+      <li>
+        이체한도가 1천만원 이상인 경우, 1천만원으로 조정됩니다. (고객앞 반드시
+        고지하기 바랍니다.)
+      </li>
+      <li>
+        보안매체 미사용하도록 등록한 후에 보안매체 상태를 정상으로 만들려면
+        영업점에서 보안매체를 등록하여 안전카드 상태를 정상으로 만들고
+        관리자페이지에서 보안매체 미사용상태를 미등록상태로 처리해줘야 합니다.
+      </li>
+    </ul>
+  </div>
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSADMSEC001_10V", function (dom) {
+    var resistJumin = "";
+
+    $(dom)
+      .find("#search")
+      .bind("click", function () {
+        var param = {};
+
+        $(dom).find("[data-name]").inputToJson(param);
+
+        if (param["ResistJumin"] == "" || param["ResistJumin"].length < 13) {
+          alert("주민번호를 입력해주세요.");
+          return;
+        }
+
+        param["ProcessKind"] = "1";
+
+        loadAction(
+          param,
+          dom,
+          "/ibadmin/PMSADMSEC001_101S.act",
+          function (data) {
+            resistJumin = data.ResistJumin;
+
+            var registInfo = "";
+            var registInfo2 = "";
+
+            registInfo +=
+              "<td>" + JUtilMask.maskData("06", data.ResistJumin) + "</td>";
+            registInfo += "<td>" + data.ResistName + "</td>";
+
+            if (data.SecretKind == "1") {
+              registInfo += "<td>동시사용</td>";
+            } else {
+              registInfo += "<td>개별사용</td>";
+            }
+
+            if (data.ResistInfo == "9") {
+              registInfo += "<td>기등록</td>";
+            } else {
+              registInfo += "<td>미등록</td>";
+            }
+
+            if (data.PCUsid != "") {
+              registInfo2 += "<tr>";
+              registInfo2 += "<td>인터넷뱅킹</td>";
+              registInfo2 += "<td>" + data.PCUsid + "</td>";
+
+              if (data.PCSecretKind == "1") {
+                registInfo2 += "<td>안전카드</td>";
+              } else if (data.PCSecretKind == "2") {
+                registInfo2 += "<td>구OTP카드</td>";
+              } else if (data.PCSecretKind == "3") {
+                registInfo2 += "<td>OTP카드</td>";
+              } else {
+                registInfo2 += "<td>NONE</td>";
+              }
+
+              if (data.PCSecretStatus == "0") {
+                registInfo2 += "<td>미사용</td>";
+              } else if (data.PCSecretStatus == "1") {
+                registInfo2 += "<td>정상사용중</td>";
+              } else if (data.PCSecretStatus == "2") {
+                registInfo2 += "<td>분실등록</td>";
+              } else if (data.PCSecretStatus == "3") {
+                registInfo2 += "<td>오류횟수초과</td>";
+              } else {
+                registInfo2 += "<td>NONE</td>";
+              }
+
+              registInfo2 +=
+                "<td>" + JUtilFormat.toMoney(data.PCLimit1) + "</td>";
+              registInfo2 +=
+                "<td>" + JUtilFormat.toMoney(data.PCLimit2) + "</td>";
+
+              if (data.ResistInfo == "9") {
+                if (data.PCSecretStatus == "1") {
+                  registInfo2 +=
+                    '<td><input type="button" name="tranRequest" data-usidtype="PC" data-pcusid="' +
+                    data.PCUsid +
+                    '" data-processkind="2" value="등록" class="adm-btn-search" /></td>';
+                } else if (data.PCSecretStatus == "0") {
+                  registInfo2 +=
+                    '<td><input type="button" name="tranRequest" data-usidtype="PC" data-pcusid="' +
+                    data.PCUsid +
+                    '" data-processkind="3" value="취소" class="adm-btn-search" /></td>';
+                }
+              } else {
+                if (data.PCSecretStatus == "0" || data.PCSecretStatus == "1") {
+                  registInfo2 +=
+                    '<td><input type="button" name="tranRequest" data-usidtype="PC" data-pcusid="' +
+                    data.PCUsid +
+                    '" data-processkind="2" value="등록" class="adm-btn-search" /></td>';
+                }
+              }
+              registInfo2 += "</tr>";
+            }
+
+            if (data.TBUsid != "") {
+              registInfo2 += "<tr>";
+              registInfo2 += "<td>텔레뱅킹</td>";
+              registInfo2 += "<td>" + data.TBUsid + "</td>";
+
+              if (data.TELESecretKind == "1") {
+                registInfo2 += "<td>안전카드</td>";
+              } else if (data.TELESecretKind == "2") {
+                registInfo2 += "<td>구OTP카드</td>";
+              } else if (data.TELESecretKind == "3") {
+                registInfo2 += "<td>OTP카드</td>";
+              } else {
+                registInfo2 += "<td>NONE</td>";
+              }
+
+              if (data.TELESecretStatus == "0") {
+                registInfo2 += "<td>미사용</td>";
+              } else if (data.TELESecretStatus == "1") {
+                registInfo2 += "<td>정상사용중</td>";
+              } else if (data.TELESecretStatus == "2") {
+                registInfo2 += "<td>분실등록</td>";
+              } else if (data.TELESecretStatus == "3") {
+                registInfo2 += "<td>오류횟수초과</td>";
+              } else {
+                registInfo2 += "<td>NONE</td>";
+              }
+
+              registInfo2 +=
+                "<td>" + JUtilFormat.toMoney(data.TBLimit1) + "</td>";
+              registInfo2 +=
+                "<td>" + JUtilFormat.toMoney(data.TBLimit2) + "</td>";
+
+              if (data.ResistInfo == "9") {
+                if (data.TELESecretStatus == "1") {
+                  registInfo2 +=
+                    '<td><input type="button" name="tranRequest" data-usidtype="TB" data-tbusid="' +
+                    data.TBUsid +
+                    '" data-processkind="2" value="등록" class="adm-btn-search" /></td>';
+                } else if (data.TELESecretStatus == "0") {
+                  registInfo2 +=
+                    '<td><input type="button" name="tranRequest" data-usidtype="TB" data-tbusid="' +
+                    data.TBUsid +
+                    '" data-processkind="3" value="취소" class="adm-btn-search" /></td>';
+                }
+              } else {
+                if (
+                  data.TELESecretStatus == "0" ||
+                  data.TELESecretStatus == "1"
+                ) {
+                  registInfo2 +=
+                    '<td><input type="button" name="tranRequest" data-usidtype="TB" data-tbusid="' +
+                    data.TBUsid +
+                    '" data-processkind="2" value="등록" class="adm-btn-search" /></td>';
+                }
+              }
+
+              registInfo2 += "</tr>";
+            }
+
+            $(dom).find("#registInfoBody").html(registInfo);
+            $(dom).find("#registInfoBody2").html(registInfo2);
+
+            $(dom)
+              .find("[name='tranRequest']")
+              .bind("click", function () {
+                doNotify(this);
+              });
+
+            $(dom).find("#registInfo").show();
+          },
+          function (data) {
+            var errorCode = data["error.code"];
+            var errorMsg = data["error.message"];
+
+            alert(errorCode + "\n" + errorMsg);
+          }
+        );
+      });
+
+    function doNotify(obj) {
+      var processKind = $(dom).find(obj).data("processkind");
+      var usidType = $(dom).find(obj).data("usidtype");
+      var resistUserID = "";
+      var svcKind = "";
+
+      if (usidType == "PC") {
+        resistUserID = $(dom).find(obj).data("pcusid");
+        svcKind = "1";
+      } else if (usidType == "TB") {
+        resistUserID = $(dom).find(obj).data("tbusid");
+        svcKind = "2";
+      }
+
+      var param = {
+        SvcKind: svcKind,
+        ProcessKind: processKind,
+        ResistUserID: resistUserID,
+        ResistJumin: resistJumin,
+      };
+
+      loadAction(
+        param,
+        dom,
+        "/ibadmin/PMSADMSEC001_101S.act",
+        function (data) {
+          if (processKind == "2") {
+            alert("정상적으로 등록 되었습니다.");
+          } else {
+            alert("정상적으로 취소 되었습니다.");
+          }
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    }
+  });
+  //]]>
+</script>

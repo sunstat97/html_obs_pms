@@ -1,0 +1,482 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 서비스관리 > 제휴코드 관리 * 설 명 : 제휴코드 관리 쿠폰 등록
+* 작 성 자 : 서홍민 (926876) * 작 성 일 : 2019. 02. 27 * 관련 서비스 : *
+PMSSMTACM001_402S ( 제휴 이벤트 마스터 조회) * PMSSMTACM001_403S ( 제휴사 쿠폰
+이벤트 리스트 엑셀 다운로드) * PMSSMTACM001_404S ( 제휴사 쿠폰 이벤트 리스트
+엑셀 업로드) * PMSSMTACM001_405S ( 제휴사 쿠폰 이벤트 리스트 엑셀 등록) *
+PMSSMTACM001_406S ( 제휴사 쿠폰 이벤트 중복조회) * * Copyright ⓒ SC제일은행. All
+Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2019. 02. 27/서홍민)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSMTACM001_40V">
+  <!-- #content -->
+
+  <h2 class="adm-tit">
+    <ma3:message code="PMSSMT074001">제휴 이벤트 연결</ma3:message>
+  </h2>
+
+  <div class="adm-table-write">
+    <table>
+      <caption>
+        <ma3:message code="PMSSMT074001">제휴 이벤트 연결</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 30%" />
+        <col style="width: 85%" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSSMT074002">이벤트 조회</ma3:message>
+          </th>
+          <td>
+            <span class="form-radio">
+              <input
+                type="radio"
+                id="evntStatus_1"
+                name="evntStatus"
+                data-name="evntStatus"
+                value=""
+                checked="checked"
+              />
+              <label for="evntStatus_1"
+                ><ma3:message code="PMSSMT074003">전체</ma3:message></label
+              >
+            </span>
+            <span class="form-radio">
+              <input
+                type="radio"
+                id="evntStatus_2"
+                name="evntStatus"
+                data-name="evntStatus"
+                value="E"
+              />
+              <label for="evntStatus_2"
+                ><ma3:message code="PMSSMT074004">진행</ma3:message></label
+              >
+            </span>
+            <span class="form-radio">
+              <input
+                type="radio"
+                id="evntStatus_3"
+                name="evntStatus"
+                data-name="evntStatus"
+                value="F"
+              />
+              <label for="evntStatus_3"
+                ><ma3:message code="PMSSMT074005">종료</ma3:message></label
+              >
+            </span>
+
+            <button type="button" id="openLinkAllincEvnt" class="adm-btn">
+              <ma3:message code="PMSSMT074006">코드 조회</ma3:message>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="adm-tit">
+    <ma3:message code="PMSSMT074008">제휴 이벤트 쿠폰 등록</ma3:message>
+  </h2>
+
+  <div class="adm-table-write">
+    <form id="frm" name="frm" method="POST" enctype="multipart/form-data">
+      <iframe name="excelIframe" width="0" height="0"></iframe>
+      <c:set var="alCode" value="${ACTION_DATA.allincCode}" />
+      <input type="hidden" data-name="allincCode" name="allincCode" value="0" />
+      <input
+        type="hidden"
+        data-name="allincEvntId"
+        name="allincEvntId"
+        value="0"
+      />
+      <input type="hidden" data-name="fileIdx" name="fileIdx" value="0" />
+      <table>
+        <caption>
+          <ma3:message code="PMSSMT074009">쿠폰번호 업로드</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 25%" />
+        </colgroup>
+        <tbody id="fileTr">
+          <c:forEach
+            items="${ ACTION_DATA.result}"
+            var="result"
+            varStatus="status"
+          >
+            <tr>
+              <th scope="row">${ result.COUPON_NM}</th>
+              <td colspan="3">
+                <input type="file" id="excelFile_${ status.count}"
+                name="excelFile_${ status.count}" title="<ma3:message
+                  code="PMSSMT074010"
+                  >파일 첨부</ma3:message
+                >">
+              </td>
+              <td>
+                <ma3:message code="PMSSMT074015">성공</ma3:message> : 0
+                <ma3:message code="PMSSMT074016">건</ma3:message>
+              </td>
+              <td>
+                <ma3:message code="PMSSMT074017">전체</ma3:message> : ${
+                result.CNT} <ma3:message code="PMSSMT074016">건</ma3:message>
+              </td>
+              <td colspan="3">
+                <div class="btn">
+                  <a
+                    href="javascript:void(0);"
+                    onclick="couponReg('${ status.count}', '${ result.ALLINC_CODE}', '${ result.ALLINC_EVNT_ID}' );"
+                    class="adm-btn-cancel"
+                    ><ma3:message code="PMSSMT074013">쿠폰등록</ma3:message></a
+                  >
+                  <a
+                    href="javascript:void(0);"
+                    onclick="couponExcelDownload('${ status.count}', '${ result.ALLINC_CODE}', '${ result.ALLINC_EVNT_ID}' );"
+                    class="adm-btn-cancel"
+                    ><ma3:message code="PMSSMT074014">다운로드</ma3:message></a
+                  >
+                </div>
+              </td>
+            </tr>
+          </c:forEach>
+        </tbody>
+      </table>
+
+      <div class="adm-list-paging">
+        <div class="btn">
+          <a href="#" id="admBtnCancel" class="adm-btn-cancel">목록</a>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- // #content -->
+
+  <!-- modal pop-->
+  <div
+    class="pop-content"
+    id="modal_1"
+    title="<ma3:message code='PMSSMT074018'>제휴사 쿠폰 이벤트 검색</ma3:message>"
+  >
+    <div class="adm-table-list">
+      <table>
+        <caption>
+          <ma3:message code="PMSSMT074018">제휴사 쿠폰 이벤트 검색</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 10%" />
+          <col style="width: 10%" />
+          <col style="width: auto" />
+          <col style="width: 30%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">
+              <ma3:message code="PMSSMT074019">선택</ma3:message>
+            </th>
+            <th scope="col">
+              <ma3:message code="PMSSMT074020">번호</ma3:message>
+            </th>
+            <th scope="col">
+              <ma3:message code="PMSSMT074021">제목</ma3:message>
+            </th>
+            <th scope="col">
+              <ma3:message code="PMSSMT074022">제휴처명</ma3:message>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="modalListTr"></tbody>
+      </table>
+    </div>
+  </div>
+  <!-- //modal pop-->
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSSMTACM001_40V", function (dom) {
+    //사용자가 아니면 등록/수정 버튼 숨김처리
+    var sessUserLvl = "${ L_SESSION.LOGIN_DATA.USER_LVL}";
+    if (sessUserLvl != "PUL003") {
+      $(dom).find("#btn").hide();
+    }
+
+    removeDialog();
+
+    var json = {};
+
+    /* modal 리스트 Object */
+    var modalListTr = $(dom).find("#modalListTr");
+
+    /* 리스트 Object */
+    var listTr = $(dom).find("#listTr");
+
+    /* 취소 */
+    $(dom)
+      .find("#admBtnCancel")
+      .click(function () {
+        json = {};
+        loadView("/service/PMSSMTACM001_10V.view", dom, json);
+      });
+
+    /*  제휴사 쿠폰 이벤트 리스트 조회 */
+    $(dom)
+      .find("#openLinkAllincEvnt")
+      .click(function () {
+        $("#modal_1").dialog("open");
+        modalPop($(dom).find(":radio[name=evntStatus]:checked").val());
+      });
+
+    /* 쿠폰등록 생성 */
+    function allincEvntReturn(data) {
+      var rowCnt = $(dom).find("#fileTr tr").length + 1;
+
+      var allincCode = "${ alCode }";
+      var allincEvntId = data.split(":")[0];
+      var allincEvntNm = data.split(":")[1];
+
+      var html = "";
+      html +=
+        "<tr>" +
+        "	<th scope='row'>" +
+        allincEvntNm +
+        "</th>" +
+        "	<td colspan='3'>" +
+        "		<input type='file' id='excelFile_" +
+        rowCnt +
+        "' name='excelFile_" +
+        rowCnt +
+        "'title='<ma3:message code='PMSSMT074010'>파일 첨부</ma3:message>'>" +
+        "	</td>" +
+        "		<td><ma3:message code='PMSSMT074015'>성공</ma3:message> : - <ma3:message code='PMSSMT074016'>건</ma3:message></td>" +
+        "		<td><ma3:message code='PMSSMT074017'>전체</ma3:message> : - <ma3:message code='PMSSMT074016'>건</ma3:message></td>" +
+        "		<td colspan='3'>" +
+        "			<div class='btn'>" +
+        "				<a href='javascript:void(0);' id='btn' onclick='couponReg(\"" +
+        rowCnt +
+        '", "' +
+        allincCode +
+        '", "' +
+        allincEvntId +
+        "\");' class='adm-btn-write'><ma3:message code='PMSSMT074013'>쿠폰등록</ma3:message></a>" +
+        "				<a href='javascript:void(0);' onclick='couponExcelDownload(\"" +
+        rowCnt +
+        '", "' +
+        allincCode +
+        '", "' +
+        allincEvntId +
+        "\");' class='adm-btn-cancel'><ma3:message code='PMSSMT074014'>다운로드</ma3:message></a>" +
+        "			</div>" +
+        "	</td>" +
+        "</tr>";
+      $(dom).find("#fileTr").append(html);
+    }
+
+    /* 쿠폰 다운로드 클릭 */
+    couponExcelDownload = function (idx, cd, id) {
+      $("#frm")
+        .attr({
+          target: "excelIframe",
+          action:
+            "/service/PMSSMTACM001_403S.act?resultCode=" +
+            cd +
+            "&resultEvntId=" +
+            id,
+        })
+        .submit();
+    };
+
+    /* 쿠폰 등록 클릭 */
+    couponReg = function (idx, cd, id) {
+      $(dom).find("[data-name=fileIdx]").val(idx);
+      $(dom).find("[data-name=allincCode]").val(cd);
+      $(dom).find("[data-name=allincEvntId]").val(id);
+      var file = $.trim(
+        $(dom)
+          .find("#excelFile_" + idx)
+          .val()
+      );
+      if (file == "") {
+        alert(
+          "<ma3:message code='PMSSMT074023'>파일을 등록해 주세요.</ma3:message>"
+        );
+        return false;
+      }
+
+      var ext = file.split(".").pop().toLowerCase();
+      if ($.inArray(ext, ["xls"])) {
+        alert(
+          "<ma3:message code='PMSSMT074024'>확장자는 xls만 가능 합니다.</ma3:message>"
+        );
+        return false;
+      }
+
+      /* 엑셀 파일업로드 */
+      doFileUpload(
+        $(dom).find("[name=frm]"),
+        "/service/PMSSMTACM001_404S.act",
+        callbackSuc
+      );
+    };
+    /* 엑셀파일 업로드 콜백 */
+    function callbackSuc(result) {
+      var sAllincCode = result.allincCode;
+      var sAllincEvntId = result.allincEvntId;
+
+      json = {};
+      json.filePath = result.excelFileUrl2; //파일경로 필수
+      json.allincCode = sAllincCode;
+      json.allincEvntId = sAllincEvntId;
+      setTimeout(
+        loadAction(
+          json,
+          dom,
+          "/service/PMSSMTACM001_405S.act",
+          function (data) {
+            if (data.result == "01") {
+              alert(
+                "<ma3:message code='PMSSMT074025'>이미 등록된 쿠폰 정보가 존재 합니다. 확인 후 다시 등록해 주세요.</ma3:message>"
+              );
+              return false;
+            } else if (data.result == "03") {
+              alert(
+                "<ma3:message code='PMSSMT074026'>정상적으로 등록 되었습니다.</ma3:message> [ 성공 : " +
+                  data.successCnt +
+                  " 건 / 전체 : " +
+                  data.totalCnt +
+                  " 건]"
+              );
+              json = {};
+              json.allincCode = sAllincCode;
+              json.allincEvntId = sAllincEvntId;
+              loadView("/service/PMSSMTACM001_40V.view", dom, json);
+            }
+          }
+        ),
+        1000
+      );
+    }
+
+    /* modal 제휴사 쿠폰 이벤트 리스트 조회 */
+    function modalPop(key) {
+      modalListTr.empty();
+
+      json = {};
+      json.evntStatus = key;
+      loadAction(json, dom, "/service/PMSSMTACM001_402S.act", function (data) {
+        // 조회 결과 처리
+        var html = "";
+        var dataList = data.result;
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (idx, value) {
+            var dataBd = value.SEQNO + ":" + value.TITLE;
+            html +=
+              "<tr>" +
+              "	<td>" +
+              '		<span class="form-radio alone">' +
+              '			<input type="radio" id="allincEvntCd_' +
+              idx +
+              '" name="allincEvntCd" value="' +
+              dataBd +
+              '">' +
+              '			<label for="allincEvntCd_' +
+              idx +
+              '"></label>' +
+              "		</span>" +
+              "	</td>" +
+              "	<td>" +
+              value.SEQNO +
+              "</td>" +
+              "	<td>" +
+              value.TITLE +
+              "</td>" +
+              "	<td>" +
+              value.COUPON_NM +
+              "</td>" +
+              "</tr>";
+          });
+          modalListTr.empty().append(html);
+        } else {
+          modalListTr
+            .empty()
+            .append(
+              "<tr><td colspan='3'>" +
+                "<ma3:message code='PMSSMT074027'>데이터가 없습니다.</ma3:message>" +
+                "<td></tr>"
+            );
+        }
+      });
+    }
+
+    /* dialog 옵션 */
+    $(dom)
+      .find("#modal_1")
+      .dialog({
+        autoOpen: false,
+        modal: true,
+        resizable: false,
+        height: 600,
+        width: 850,
+        buttons: {
+          확인: function () {
+            //여기서 데이터 세팅
+            var allincEvntCd = $("input:radio[name=allincEvntCd]:checked");
+            if (
+              allincEvntCd.val() == undefined ||
+              allincEvntCd.val() == "undefined"
+            ) {
+              alert(
+                "<ma3:message code='PMSSMT074028'>이벤트 목록을 선택해 주세요.</ma3:message>"
+              );
+              return false;
+            }
+
+            //중복 체크
+            allincEvntCdChk(allincEvntCd.val());
+
+            $(this).dialog("close");
+          },
+          취소: function () {
+            $(this).dialog("close");
+          },
+        },
+        open: function () {
+          $("html").css({ "overflow-y": "hidden" });
+        },
+        close: function () {
+          $("html").css({ "overflow-y": "auto" });
+        },
+      });
+
+    /* 쿠폰 중복체크 */
+    function allincEvntCdChk(data) {
+      var result = data;
+      json = {};
+      json.allincCode = "${ alCode}";
+      json.allincEvntId = result.split(":")[0];
+      loadAction(json, dom, "/service/PMSSMTACM001_406S.act", function (data) {
+        if (data.result == "01") {
+          alert(
+            "<ma3:message code='PMSSMT074029'>이미 등록된 쿠폰 정보가 존재 합니다. 확인 후 다시 등록해 주세요.</ma3:message>"
+          );
+          return false;
+        } else if (data.result == "02") {
+          //파일 row 생성
+          allincEvntReturn(result);
+        }
+      });
+    }
+  }); //documentReady
+  //]]>
+</script>

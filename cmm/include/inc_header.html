@@ -1,0 +1,97 @@
+<%@page import="java.util.Map"%> <%@page import="java.util.HashMap"%> <%@page
+import="java.util.ArrayList"%> <%@page import="java.net.URLEncoder"%> <%@page
+import="com.scbank.ma30.common.context.Ma30Context"%> <%@page
+import="com.scbank.ma30.common.data.Ma30Data"%> <%@page
+import="com.scbank.ma30.common.model.menu.MenuBean"%> <%@page
+import="com.scbank.ma30.common.utils.SystemUtils"%> <%@page
+import="com.scbank.ma30.common.enums.RunningMode"%> <%@page
+import="com.scbank.ma30.common.session.Ma30Session"%> <%@page
+import="com.scbank.ma30.common.constants.Ma30Constants"%> <%@page
+import="com.scbank.cmm.extension.log.SCBKLogger"%> <%@page
+import="com.scbank.cmm.extension.session.SessionManager"%> <%@page
+import="com.scbank.cmm.commons.utils.StringUtils"%> <%@page
+import="com.scbank.cmm.commons.utils.PropertiesUtil"%> <%@ taglib prefix="c"
+uri="http://java.sun.com/jsp/jstl/core" %> <%@ taglib prefix="fn"
+uri="http://java.sun.com/jsp/jstl/functions" %> <%@ taglib prefix="fmt"
+uri="http://java.sun.com/jsp/jstl/fmt" %> <%@ taglib prefix="form"
+uri="http://www.springframework.org/tags/form" %> <%@ taglib prefix="ma3"
+uri="/WEB-INF/tld/scbank_mo3_tag.tld" %> <%@ taglib prefix="spring"
+uri="http://www.springframework.org/tags" %> <%@page
+import="com.scbank.ma30.common.session.Ma30LoginSession"%> <%@page
+import="com.scbank.ma30.common.session.Ma30LoginData"%>
+<!--
+<fmt:setLocale value="ko_kr" /> -->
+<% Ma30Context MA30_CTX =
+(Ma30Context)request.getAttribute(Ma30Constants.REQUEST_ATT_NAME_MA30_CONEXT);
+Ma30Data MA30_OUTPUT = null; Map<String, Object>
+  ACTION_DATA = new HashMap<String, Object
+    >(); Map<String, Object>
+      COMMON_DATA = new HashMap<String, Object
+        >(); Ma30Session MA30_SESS = null; if ( MA30_CTX != null ){ MA30_SESS =
+        MA30_CTX.getMa30Session(); MA30_OUTPUT =
+        (Ma30Data)request.getAttribute(Ma30Constants.REQUEST_ATT_NAME_MA30_ACTION_DATA);
+        if ( MA30_OUTPUT != null ) { COMMON_DATA = MA30_OUTPUT.getCommonData();
+        ACTION_DATA = MA30_OUTPUT.getBodyData(); } } //S - pageStack용 menuinfo
+        MenuBean headerMenuBean = MA30_CTX.getMenuBean(); String
+        incHeaderMenuName = "";//header에 선언된 menuName try{ incHeaderMenuName
+        = StringUtils.nvl(headerMenuBean.getMenuName()); }catch(Exception e){
+        SCBKLogger.debug("@@@ header menuBean error :" + e.getMessage()); } //E
+        - pageStack용 menuinfo //S - session data 항목 el로 만들기 Map<String,
+          Object
+        >
+          LOGIN_SESS_DATA = new HashMap<String, Object
+            >(); if(MA30_SESS != null && SessionManager.isLogined()){
+            Ma30LoginSession MA30_LOGIN_SESS = MA30_SESS.getLoginSession();
+            if(MA30_LOGIN_SESS != null){ Ma30LoginData MA30_LOGIN_DATA =
+            MA30_LOGIN_SESS.getLoginData(); for(Object o :
+            MA30_LOGIN_DATA.keySet()){ LOGIN_SESS_DATA.put((String)o,
+            MA30_LOGIN_DATA.get(o)); } } } LOGIN_SESS_DATA.put("LOGIN_YN",
+            SessionManager.isLogined()?"Y":"N");
+            if(RunningMode.LOCAL.equals(SystemUtils.getRunningMode())){
+            System.out.println("@@@ @@@ @@@ @@@ @@@ @@@ @@@ @@@ @@@ @@@ @@@ @@@
+            @@@ "); System.out.println("@@@ 로그인 세션에 있는 목록
+            ["+LOGIN_SESS_DATA.toString()+"]"); System.out.println("@@@ @@@ @@@
+            @@@ @@@ @@@ @@@ @@@ @@@ @@@ @@@ @@@ @@@ "); } %>
+
+            <c:set var="ACTION_DATA" value="<%=ACTION_DATA %>" />
+            <c:set var="COMMON_DATA" value="<%=COMMON_DATA %>" />
+            <c:set var="incHeaderMenuName" value="<%=incHeaderMenuName %>" />
+
+            <c:set var="L_SESSION" value="<%=LOGIN_SESS_DATA %>" />
+
+            <script type="text/javascript">
+              //<![CDATA[
+              $(document).ready(function () {
+                var L_SESSION_YN = "${ L_SESSION.LOGIN_YN}";
+                if (L_SESSION_YN != "Y") {
+                  // 		alert("로그인이 필요한 화면 입니다.");
+                  // 		window.location = "/login/PMSLGNLIN003.mnu?ma30_cur_mnu=PMSLGNLIN003";
+                }
+
+                var menuName = "${incHeaderMenuName}";
+                removeDialog();
+                ext.paging.nowPageNo = 1;
+                if (menuName != "") {
+                  $(".pageStack:last").data("menu-name", menuName);
+                }
+              });
+
+              //PASM 프로젝트 윈도우 종료 이벤트 캐치
+              //로그아웃 버튼을 제외한 비정상 로그아웃은 다음 로그인 시 해당 시간 -1초로 Update 하기로 정보보안부와 합의
+              /*
+$(window).on('beforeunload',function(e){
+	
+	loadMenu("PMSLGNOUT000");		
+	
+	return "로그아웃 되었습니다.";	
+});
+*/
+
+              //]]>
+            </script></String,
+          ></String,
+        ></String,
+      ></String,
+    ></String,
+  ></String,
+>

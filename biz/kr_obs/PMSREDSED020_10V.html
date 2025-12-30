@@ -1,0 +1,372 @@
+<link
+  rel="stylesheet"
+  href="../../resource/css/admin.css"
+/><!-- 퍼블리셔 확인용(기존 include 파일 사용하시면 css 적용됩니다.) -->
+
+<div id="PMSREDSED020_10V">
+  <div class="adm-top-search">
+    <form id="frm" name="frm" method="POST">
+      <button type="button" id="excelBtn" class="adm-btn-download">
+        <ma3:message code="">엑셀다운로드</ma3:message>
+      </button>
+      <iframe id="excelIframe" name="excelIframe" width="0" height="0"></iframe>
+      <div class="inner">
+        <span class="tit"><ma3:message code="">검색조건</ma3:message></span>
+        <select data-name="" name="" title="검색항목">
+          <option value="">
+            <ma3:message code="">전체</ma3:message>
+          </option>
+          <option value="">
+            <ma3:message code="">공지</ma3:message>
+          </option>
+          <option value="">
+            <ma3:message code="">혜택</ma3:message>
+          </option>
+          <option value="">
+            <ma3:message code="">기타</ma3:message>
+          </option>
+        </select>
+        <input type="text" value="" style="display: none" />
+        <input
+          type="text"
+          name="keyword"
+          data-name="keyword"
+          style="width: 700px"
+          title="검색어입력"
+        />
+        <button type="button" id="searchBt" class="adm-btn-search">
+          <ma3:message code="">검색</ma3:message>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="adm-list-top">
+    <span class="total"
+      ><ma3:message code="PMSPMT001015">건수 : </ma3:message
+      ><ma3:message code="PMSPMT001016">총 </ma3:message
+      ><span id="totalCnt">25</span
+      ><ma3:message code="PMSPMT001017"> 건</ma3:message></span
+    >
+    <select
+      data-name="pageSize"
+      title="<ma3:message code=''>리스트</ma3:message> <ma3:message code=''>출력수</ma3:message>"
+    >
+      <option value="10">
+        <ma3:message code="PMSPMT001018">10개</ma3:message>
+      </option>
+      <option value="30">
+        <ma3:message code="PMSPMT001019">30개</ma3:message>
+      </option>
+      <option value="50">
+        <ma3:message code="PMSPMT001020">50개</ma3:message>
+      </option>
+      <option value="100">
+        <ma3:message code="PMSPMT001021">100개</ma3:message>
+      </option>
+      <option value="200">
+        <ma3:message code="PMSPMT001022">200개</ma3:message>
+      </option>
+    </select>
+  </div>
+
+  <div class="adm-table-list">
+    <table>
+      <caption>
+        주기성 발송 리스트
+      </caption>
+      <colgroup>
+        <col style="width: 7%" />
+        <col style="width: 10%" />
+        <col style="width: 11%" />
+        <col style="width: 10%" />
+        <col style="width: 13%" />
+        <col style="width: 13%" />
+        <col style="width: 14%" />
+        <col style="width: 12%" />
+        <col style="width: 10%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">No</th>
+          <th scope="col">타입</th>
+          <th scope="col">서브 타입</th>
+          <th scope="col">등록자</th>
+          <th scope="col">제목</th>
+          <th scope="col">발송 주기</th>
+          <th scope="col">최근 발송</th>
+          <th scope="col">승인 상태</th>
+          <th scope="col">이력보기</th>
+        </tr>
+      </thead>
+      <tbody id="boardList">
+        <tr>
+          <td data-name="">10</td>
+          <td data-name="">공지</td>
+          <td data-name="">요금</td>
+          <td data-name="">홍길동</td>
+          <td data-name="">
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >제목 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td data-name="">
+            <a href="#" class="t-center p-l0">매일 10:30</a>
+          </td>
+          <td data-name="">2026-05-02 14:00</td>
+          <td data-name="">승인완료</td>
+          <td data-name=""><a href="#" class="tag2">보기</a></td>
+        </tr>
+        <tr>
+          <td data-name="">9</td>
+          <td data-name="">혜택</td>
+          <td data-name="">굴리굴리</td>
+          <td data-name="">김제일</td>
+          <td data-name="">
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >제목 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td data-name="">
+            <a href="#" class="t-center p-l0">매월 1일 10:30</a>
+          </td>
+          <td data-name="">2026-05-01 10:30</td>
+          <td data-name="">반려</td>
+          <td data-name=""><a href="#" class="tag2">보기</a></td>
+        </tr>
+        <tr>
+          <td data-name="">8</td>
+          <td data-name="">기타</td>
+          <td data-name="">기타</td>
+          <td data-name="">홍길동</td>
+          <td data-name="">
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >제목 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td data-name="">
+            <a href="#" class="t-center p-l0">매주 화 14:00</a>
+          </td>
+          <td data-name="">2026-05-05 14:00</td>
+          <td data-name="">결재대기중</td>
+          <td data-name=""><a href="#" class="tag2">보기</a></td>
+        </tr>
+        <tr>
+          <td data-name="">7</td>
+          <td data-name="">공지</td>
+          <td data-name="">요금</td>
+          <td data-name="">홍길동</td>
+          <td data-name="">
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >제목 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td data-name="">
+            <a href="#" class="t-center p-l0">매일 10:30</a>
+          </td>
+          <td data-name="">2026-05-02 14:00</td>
+          <td data-name="">입력중</td>
+          <td data-name=""><a href="#" class="tag2">보기</a></td>
+        </tr>
+        <tr>
+          <td data-name="">6</td>
+          <td data-name="">공지</td>
+          <td data-name="">요금</td>
+          <td data-name="">홍길동</td>
+          <td data-name="">
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >제목 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td data-name="">
+            <a href="#" class="t-center p-l0">매일 10:30</a>
+          </td>
+          <td data-name="">2026-05-02 14:00</td>
+          <td data-name="">취소요청</td>
+          <td data-name=""><a href="#" class="tag2">보기</a></td>
+        </tr>
+        <tr>
+          <td data-name="">5</td>
+          <td data-name="">공지</td>
+          <td data-name="">요금</td>
+          <td data-name="">홍길동</td>
+          <td data-name="">
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >제목 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td data-name="">
+            <a href="#" class="t-center p-l0">매일 10:30</a>
+          </td>
+          <td data-name="">2026-05-02 14:00</td>
+          <td data-name="">승인완료</td>
+          <td data-name=""><a href="#" class="tag2">보기</a></td>
+        </tr>
+        <tr>
+          <td data-name="">4</td>
+          <td data-name="">공지</td>
+          <td data-name="">요금</td>
+          <td data-name="">홍길동</td>
+          <td data-name="">
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >제목 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td data-name="">
+            <a href="#" class="t-center p-l0">매일 10:30</a>
+          </td>
+          <td data-name="">2026-05-02 14:00</td>
+          <td data-name="">승인완료</td>
+          <td data-name=""><a href="#" class="tag2">보기</a></td>
+        </tr>
+        <tr>
+          <td data-name="">3</td>
+          <td data-name="">공지</td>
+          <td data-name="">요금</td>
+          <td data-name="">홍길동</td>
+          <td data-name="">
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >제목 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td data-name="">
+            <a href="#" class="t-center p-l0">매일 10:30</a>
+          </td>
+          <td data-name="">2026-05-02 14:00</td>
+          <td data-name="">승인완료</td>
+          <td data-name=""><a href="#" class="tag2">보기</a></td>
+        </tr>
+        <tr>
+          <td data-name="">2</td>
+          <td data-name="">공지</td>
+          <td data-name="">요금</td>
+          <td data-name="">홍길동</td>
+          <td data-name="">
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >제목 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td data-name="">
+            <a href="#" class="t-center p-l0">매일 10:30</a>
+          </td>
+          <td data-name="">2026-05-02 14:00</td>
+          <td data-name="">승인완료</td>
+          <td data-name=""><a href="#" class="tag2">보기</a></td>
+        </tr>
+        <tr>
+          <td data-name="">1</td>
+          <td data-name="">공지</td>
+          <td data-name="">요금</td>
+          <td data-name="">홍길동</td>
+          <td data-name="">
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >제목 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td data-name="">
+            <a href="#" class="t-center p-l0">매일 10:30</a>
+          </td>
+          <td data-name="">2026-05-02 14:00</td>
+          <td data-name="">승인완료</td>
+          <td data-name=""><a href="#" class="tag2">보기</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="adm-list-paging">
+    <div id="pagingDiv"></div>
+    <div class="btn" data-name="BTN_ADD_OPEN">
+      <a href="javascript:void(0);" id="applyBt" class="adm-btn-write">등록</a>
+    </div>
+  </div>
+</div>

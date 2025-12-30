@@ -1,0 +1,89 @@
+<!--
+********************************************************************************
+* <pre>
+* 업   무   명 : 캐시갱신 팝업
+* 서브  업무명 : 캐시갱신 팝업
+* 설        명 : 
+* 작   성   자 : 최성돈 (926311)
+* 작   성   일 : 2019. 06. 19
+* 관련 서비스  : 
+*				PMSSYMCMM001_101S ( 모바일 3.0 서버 목록을 가져온다. )
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* 최초작성 (1.0/2019. 06. 19/최성돈)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSYMCMM001_10P">
+	<input type="hidden" id="type" name="type" value="${ACTION_DATA.TYPE }" />
+	<div class="pop-content" title="캐시갱신">
+	    <ul class="adm-text-dot">
+	        <li>'캐시갱신' 버튼을 클릭하여 해당서버 캐시갱신을 진행합니다.</li>
+	    </ul>
+	
+	    <div class="adm-table-list">
+	        <table>
+	            <caption>캐시갱신 인스턴스목록</caption>
+	            <colgroup>
+	                <col style="width:10%;">
+	                <col style="width:10%;">
+	                <col style="width:15%;">
+	                <col style="width:15%;">
+	                <col style="width:40%;">
+	                <col style="width:10%;">
+	            </colgroup>
+	            <thead>
+	                <tr>
+	                    <th scope="col">센터구분</th>
+	                    <th scope="col">인스턴스ID</th>
+	                    <th scope="col">IP</th>
+	                    <th scope="col">포트</th>
+	                    <th scope="col">설명</th>
+	                    <th scope="col">관리</th>
+	                </tr>
+	            </thead>
+	            <tbody>
+					<c:forEach var="info" items="${ACTION_DATA.LIST }">
+						<tr>
+							<td>${info.CENTER }</td>
+							<td>${info.ID }</td>
+							<td>${info.IP }</td>
+							<td>${info.PORT }</td>
+							<td>${info.DESC }</td>
+							<td><button type="button" data-server-id="${info.ID }" class="adm-btn-search doAction">캐시갱신</td>
+						</tr>
+    				</c:forEach>
+	            </tbody>
+	        </table>
+	    </div>
+	</div>
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSSYMCMM001_10P", function(dom){
+	
+	$(dom).find('.doAction').bind('click', function () {
+		var serverId = $(this).data('server-id');
+		var type = $(dom).find('#type').val();
+		var retval = confirm('해당서버에 캐시갱신[' + type + '] 요청을 하시겠습니까?');
+		if (retval == true) {
+			
+			//alert('instanceId -> ' + serverId + ", type -> " + type);
+			
+			var json = {
+				'instanceId' : serverId,
+				'type' : type
+			};
+			loadAction(json, null, "/system/PMSSYMCMM001_102S.act", function(data){
+				alert('정상 처리되었습니다.')
+			});			
+		}
+	});
+ });
+//]]>
+</script>

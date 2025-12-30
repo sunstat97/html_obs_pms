@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no"
+    />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+
+    <title>500-에러페이지</title>
+    <link rel="stylesheet" href="../resource/css/commonui.css" />
+    <script
+      type="text/javascript"
+      src="../resource/js/jquery/jquery-3.3.1.min.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="../resource/js/cmm/commonui.js"
+    ></script>
+
+    <link rel="stylesheet" href="../resource/css/admin.css" />
+  </head>
+  <body>
+    <!-- #content -->
+    <section id="contents">
+      <div class="pageStack">
+        <div data-ui-name="error" class="btn">
+          <div class="error-wrap">
+            <p class="tit">서비스에 접속할 수 없습니다.</p>
+            <p class="txt">죄송합니다. 기술적인 문제로</p>
+            <p class="txt">일시적으로 접속되지 않습니다.</p>
+            <p class="txt">잠시 후 다시 이용 부탁드리며</p>
+            <p class="txt">이용에 불편을 드려 사과드립니다.</p>
+          </div>
+
+          <div class="cmm-btn-box-bottom">
+            <div class="inner">
+              <button id="_gohome_" type="button" class="cmm-btn-confirm">
+                확인
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script type="text/javascript">
+      $(document).ready(function () {
+        $("#_gohome_").bind("click", function () {
+          window.location = "/login/PMSLGNLIN003.mnu?ma30_cur_mnu=PMSLGNLIN003";
+        });
+      });
+    </script>
+  </body>
+</html>

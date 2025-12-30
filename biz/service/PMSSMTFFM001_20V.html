@@ -1,0 +1,263 @@
+<!--
+********************************************************************************
+* 업   무   명 : PMS > 서비스관리 > Fund Fitness 관리(펀드)
+* 설        명 :  Fund Fitness 관리(펀드) 등록
+* 작   성   자 : 서홍민 (926876).
+* 작   성   일 : 2019. 02. 27
+* 관련 서비스  : 
+*				PMSSMTFFM001_102S ( FUND_FITNESS 등록)
+*
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2019. 02. 27/서홍민)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+
+<div id="PMSSMTFFM001_20V">
+	<!-- #content -->
+	
+	<c:set var="result" value="${ACTION_DATA.result}" />
+	
+    <div class="adm-table-write">
+        <table>
+            <caption><ma3:message code="PMSSMT062045">Fund Fitness 관리(펀드)</ma3:message></caption>
+            <colgroup>
+                <col style="width:15%;">
+                <col style="width:auto;">
+                <col style="width:auto;">
+                <col style="width:auto;">
+                <col style="width:auto;">
+                <col style="width:auto;">
+            </colgroup>
+            <tbody>
+                
+                <tr>
+                    <th scope="row"><ma3:message code="PMSSMT062001">항목명</ma3:message></th>
+                    <td colspan="5">
+                        <input type="text" id="fitnessChkNm" data-name="fitnessChkNm" class="full" title="<ma3:message code="PMSSMT062001">항목명</ma3:message>" />
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code="PMSSMT062002">알고리즘 대상</ma3:message></th>
+                    <td colspan="5">
+                        <select title="sel1" id="fitnessChk" name="fitnessChk" data-name="fitnessChk">
+							<option value="A"><ma3:message code="PMSSMT062003">검증값1</ma3:message></option>
+	                        <option value="B"><ma3:message code="PMSSMT062004">검증값2</ma3:message></option>
+	                        <option value="D"><ma3:message code="PMSSMT062005">검증값3</ma3:message></option>
+                            <option value="C"><ma3:message code="PMSSMT062006">모델포트폴리오</ma3:message></option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code="PMSSMT062007">검증값 체크</ma3:message></th>
+                    <td colspan="5">
+                        <select title="sel2" id="fitnessChkYn" name="fitnessChkYn" data-name="fitnessChkYn">
+                        	<option value="X"><ma3:message code="PMSSMT062008">해당없음</ma3:message></option>
+                            <option value="N"><ma3:message code="PMSSMT062009">흐림</ma3:message></option>
+                            <option value="Y"><ma3:message code="PMSSMT062010">맑음</ma3:message></option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row" rowspan="2"><ma3:message code="PMSSMT062011">모델포트폴리오 대비</ma3:message></th>
+                    <th scope="col" class="t-center"><ma3:message code="PMSSMT062012">현금</ma3:message></td>
+                    <th scope="col" class="t-center"><ma3:message code="PMSSMT062013">주식</ma3:message></td>
+                    <th scope="col" class="t-center"><ma3:message code="PMSSMT062014">채권</ma3:message></td>
+                    <th scope="col" class="t-center"><ma3:message code="PMSSMT062015">대안</ma3:message></td>
+                    <th scope="col" class="t-center"><ma3:message code="PMSSMT062016">원자재</ma3:message></td>
+                </tr>
+                <tr>
+                    <td>
+                        <select title="sel3" id="modelChkYn1" name="modelChkYn" data-name="modelChkYn1">
+                            <option value="X"><ma3:message code="PMSSMT062017">해당없음</ma3:message></option>
+                            <option value="Y"><ma3:message code="PMSSMT062018">충분</ma3:message></option>
+                            <option value="N"><ma3:message code="PMSSMT062019">부족</ma3:message></option>
+                        </select>
+                    </td>
+                    <td>
+                        <select title="sel4" id="modelChkYn2" name="modelChkYn" data-name="modelChkYn2">
+                           <option value="X"><ma3:message code="PMSSMT062020">해당없음</ma3:message></option>
+                            <option value="Y"><ma3:message code="PMSSMT062021">충분</ma3:message></option>
+                            <option value="N"><ma3:message code="PMSSMT062022">부족</ma3:message></option>
+                        </select>
+                    </td>
+                    <td>
+                        <select title="sel5" id="modelChkYn3" name="modelChkYn" data-name="modelChkYn3">
+                            <option value="X"><ma3:message code="PMSSMT062023">해당없음</ma3:message></option>
+                            <option value="Y"><ma3:message code="PMSSMT062024">충분</ma3:message></option>
+                            <option value="N"><ma3:message code="PMSSMT062025">부족</ma3:message></option>
+                        </select>
+                    </td>
+                    <td>
+                        <select title="sel6" id="modelChkYn4" name="modelChkYn" data-name="modelChkYn4">
+                            <option value="X"><ma3:message code="PMSSMT062026">해당없음</ma3:message></option>
+                            <option value="Y"><ma3:message code="PMSSMT062027">충분</ma3:message></option>
+                            <option value="N"><ma3:message code="PMSSMT062028">부족</ma3:message></option>
+                        </select>
+                    </td>
+                    <td>
+                        <select title="sel7" id="modelChkYn5" name="modelChkYn" data-name="modelChkYn5">
+                            <option value="X"><ma3:message code="PMSSMT062029">해당없음</ma3:message></option>
+                            <option value="Y"><ma3:message code="PMSSMT062030">충분</ma3:message></option>
+                            <option value="N"><ma3:message code="PMSSMT062031">부족</ma3:message></option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code="PMSSMT062032">고객설명문구</ma3:message></th>
+                    <td colspan="5">
+                        <textarea cols="100" id="fundFitnessContents" data-name="fundFitnessContents" rows="5" title="<ma3:message code="PMSSMT062032">고객설명문구</ma3:message>"></textarea>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code="PMSSMT062033">알고리즘 설명</ma3:message></th>
+                    <td colspan="5">
+                        <textarea cols="100" id="fundFitnessAlgo" data-name="fundFitnessAlgo" rows="5" title="<ma3:message code="PMSSMT062033">알고리즘 설명</ma3:message>"></textarea>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code="PMSSMT062034">게시여부</ma3:message></th>
+                    <td colspan="5">
+                        <span class="form-radio">
+                            <input type="radio" id="useInd_1" name="useInd" data-name="useInd" value="Y" checked="checked" />
+                            <label for="useInd_1"><ma3:message code="PMSSMT062035">게시</ma3:message></label>
+                        </span>
+                        <span class="form-radio">
+                            <input type="radio" id="useInd_2" name="useInd" data-name="useInd" value="N" />
+                            <label for="useInd_2"><ma3:message code="PMSSMT062036">비게시</ma3:message></label>
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="adm-list-paging">
+        <div class="btn">
+            <a href="javascript:void(0);" id="admBtnNew" class="adm-btn-new"><ma3:message code="PMSSMT062037">등록</ma3:message></a>
+            <a href="javascript:void(0);" id="admBtnCancel" class="adm-btn-cancel"><ma3:message code="PMSSMT062038">취소</ma3:message></a>
+        </div>
+    </div>
+	
+	<!-- // #content -->	
+</div>
+
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSSMTFFM001_20V", function(dom) {
+	
+	var json = {};
+	
+	var objFitness = $(dom).find("[data-name=fitnessChk]"); //알고리즘 대상
+	var objModelYn = $(dom).find("select[name=modelChkYn]"); //모델포트폴리오 대비
+	var objFitnessNm = $(dom).find("[data-name=fitnessChkNm]"); //항목명
+	var objFitnessYn = $(dom).find("[data-name=fitnessChkYn]"); //검증값 체크
+	
+	objFitnessNm.prop("disabled", true);
+	objModelYn.prop("disabled", true);
+	
+	if ( objFitness.val() == "A") {
+		objFitnessNm.val("펀드 투자비중은 어떤가요?");
+	}
+	
+	/* 알고리즘 대상 컨트롤 */
+	objFitness.change(function (){
+		objModelYn.prop("disabled", true);
+		objFitnessYn.prop("disabled", true);
+		
+		var value = $(this).val();
+		var html = "";
+		if ( value == "A") {
+			html = "펀드 투자비중은 어떤가요?";
+			objFitnessYn.prop("disabled", false);
+		} else if ( value == "B") {
+			html = "펀드는 분산 투자하고 있나요?";
+			objFitnessYn.prop("disabled", false);
+		} else if ( value == "D") {
+			html = "모델포트폴리오 대비(주식/채권 부족유무)";
+			objFitnessYn.prop("disabled", false);
+		} else if ( value == "C") { //모델포트폴리오
+			html = "추천펀드(포커스펀드)에 가입하셨나요?";
+			objModelYn.prop("disabled", false);
+		}
+		
+		//초기화
+		if ( value == "C") {
+			$("#fitnessChkYn option:eq(0)").prop("selected", true);
+		} else {
+			
+			$("#modelChkYn1 option:eq(0)").prop("selected", true);
+			$("#modelChkYn2 option:eq(0)").prop("selected", true);
+			$("#modelChkYn3 option:eq(0)").prop("selected", true);
+			$("#modelChkYn4 option:eq(0)").prop("selected", true);
+			$("#modelChkYn5 option:eq(0)").prop("selected", true);
+		}
+		
+		objFitnessNm.val(html);
+		
+	});
+	
+	/* 취소 */
+	$(dom).find("#admBtnCancel").click( function (){
+		json = {};
+		loadView("/service/PMSSMTFFM001_10V.view", dom, json);
+	});
+	
+	/* 등록 */
+	$(dom).find("#admBtnNew").click( function (){
+		
+		if ( $(dom).find("[data-name=fitnessChk]").val() == "C") {
+			var check = false;
+			$.each($(dom).find("select[name=modelChkYn]"), function (i, item) {
+				if ( item.value != "X") {
+					check = true;
+				}
+			})
+			if ( ! check) {
+				alert("<ma3:message code='PMSSMT062039'>모델포트폴리오 대비를 선택해 주십시오.</ma3:message>");
+				return false;	
+			}
+		} else {
+			
+			if ( $(dom).find("[data-name=fitnessChkYn]").val() == "X") {
+				alert("<ma3:message code='PMSSMT062040'>검증값 체크를 선택해 주십시오.</ma3:message>");
+				$(dom).find("[data-name=fitnessChkYn]").focus();
+				return false;
+			}
+		}
+		
+		if ( $.trim($(dom).find("[data-name=fundFitnessContents]").val()) == "") {
+			alert("<ma3:message code='PMSSMT062041'>고객설명문구를 입력해 주십시오.</ma3:message>");
+			$(dom).find("[data-name=fundFitnessContents]").focus();
+			return false;
+		}
+		
+		if ( $.trim($(dom).find("[data-name=fundFitnessAlgo]").val()) == "") {
+			alert("<ma3:message code='PMSSMT062042'>알고리즘 설명을 입력해 주십시오.</ma3:message>");
+			$(dom).find("[data-name=fundFitnessAlgo]").focus();
+			return false;
+		}
+		
+		if ( confirm("<ma3:message code='PMSSMT062043'>입력된 내용으로 등록하시겠습니까?</ma3:message>")) {
+			
+			json = {};
+			json.type = "save";
+			$(dom).find('[data-name]').inputToJson(json);
+			loadAction(json, dom, "/service/PMSSMTFFM001_102S.act", function(data) {
+				alert("<ma3:message code='PMSSMT062044'>정상적으로 등록 되었습니다.</ma3:message>");
+				json = {};
+				loadView("/service/PMSSMTFFM001_10V.view", dom, json);
+			});
+		}
+	});
+	
+}); //documentReady
+//]]>
+</script>

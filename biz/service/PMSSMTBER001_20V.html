@@ -1,0 +1,370 @@
+<!--
+********************************************************************************
+* 업   무   명 : PMS > 서비스관리 > 뱅킹에러관리 > 등록/수정
+* 설        명 : 뱅킹에러관리 > 등록/수정
+* 작   성   자 : 손상수 (925420)
+* 작   성   일 : 2019.05.31
+* 관련 서비스  : 
+				PMSSMTBER001_101S (채널구분)
+				PMSSMTBER001_103S (등록/수정)
+				
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* [변경내용요약] (1.0/20xx.xx.xx/홍길동)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSMTBER001_20V" >
+<!-- #content start-->
+	    <form>
+		    <div class="adm-table-write">
+		        <table>
+		            <caption><ma3:message code="PMSSMT11324">뱅킹에러관리 등록/수정</ma3:message></caption>
+		            <colgroup>
+		                <col style="width:15%;">
+		                <col style="width:%;">
+		            </colgroup>
+		            <tbody>
+						<tr> 
+						    <th scope="row"><ma3:message code="PMSSMT11325">CHANNEL</ma3:message></th>	
+							<td id="CHNNL_LIST">
+							</td>
+						</tr>		            		            	
+		                <tr>
+		                    <th scope="row"><ma3:message code="PMSSMT11327">오류코드</ma3:message></th>		                    
+		                    <td>		                        
+	                            <input type="text"  style="width:200px;" data-name="ERR_CD"  name="ERR_CD"  title="<ma3:message code='PMSSMT11327'>오류코드</ma3:message>" data-filter=":len[1,16]:num" placeholder="<ma3:message code="PMSSMT11341">숫자만 입력가능</ma3:message>">
+	                            <c:if test="${ACTION_DATA.req_ERR_CD eq '' or empty ACTION_DATA.req_ERR_CD}">
+	                            	<a href="#" id="admBtnSearch" class="adm-btn"><ma3:message code="PMSSMT011003">중복조회</ma3:message></a>
+	                            </c:if>
+								<input type="hidden" id="codeDupCheck" data-name="codeDupCheck" value="N" />
+		                    </td>
+		                </tr>
+		                <tr>
+		                    <th scope="row"><ma3:message code="PMSSMT11328">오류모드</ma3:message></th>
+		                    <td>
+	                            <input type="text" style="width:200px;"  data-name="ERR_MODE"  name="ERR_MODE" title="<ma3:message code='PMSSMT11328'>오류모드</ma3:message>" data-filter=":len[1,16]" >
+		                    </td>
+		                </tr>
+		                <tr>
+		                    <th scpoe="row"><ma3:message code="PMSSMT11315">MSG(한글)</ma3:message></th>
+		                    <td>
+		                    	<input type="text" style="width:100%;"  data-name="ERR_MSG"  name="ERR_MSG" title="<ma3:message code='PMSSMT11315'>MSG(한글)</ma3:message>" data-filter=":len[1,200]" placeholder="<ma3:message code="PMSSMT11329">200자까지 입력가능합니다.</ma3:message>">		                        
+		                    </td>
+		                </tr>
+		                <tr>
+		                    <th scpoe="row"><ma3:message code="PMSSMT11316">MSG(영문)</ma3:message></th>
+		                    <td>
+		                    	<input type="text" style="width:100%;"  data-name="ERR_MSG1"  name="ERR_MSG1" title="<ma3:message code='PMSSMT11316'>MSG(영문)</ma3:message>" data-filter=":len[1,200]" placeholder="<ma3:message code="PMSSMT11329">200자까지 입력가능합니다.</ma3:message>">		                        
+		                    </td>
+		                </tr>
+		                <tr>
+		                    <th scope="row"><ma3:message code="PMSSMT11330">사용상태</ma3:message></th>
+		                    <td>
+								<select data-name="USE_FLG" name="USE_FLG"  title="<ma3:message code="PMSSMT11330">사용상태</ma3:message>">		                            
+						            <option value=""><ma3:message code='PMSSMT11350'>선택</ma3:message></option>
+						            <option value="Y"><ma3:message code='PMSSMT11305'>사용중</ma3:message></option>
+						            <option value="N"><ma3:message code='PMSSMT11306'>비사용</ma3:message></option>
+		                        </select>
+		                    </td>
+		                </tr>
+		                <tr>
+		                    <th scope="row"><ma3:message code="PMSSMT11331">사용시스템</ma3:message></th>
+		                    <td>
+								<select data-name="ERR_INFO_SLCT_FLG" name="ERR_INFO_SLCT_FLG"  title="<ma3:message code="PMSSMT11330PMSSMT11330">사용시스템</ma3:message>">		                            
+						            <option value=""><ma3:message code='PMSSMT11350'>선택</ma3:message></option>
+						            <option value="1" <c:if test="${ ACTION_DATA.ERR_INFO_SLCT_FLG eq '1'}">selected</c:if>><ma3:message code='PMSSMT11332'>DB</ma3:message></option>
+						            <option value="2" <c:if test="${ ACTION_DATA.ERR_INFO_SLCT_FLG eq '2'}">selected</c:if>><ma3:message code='PMSSMT11333'>HOST</ma3:message></option>
+		                        </select>
+		                    </td>
+		                </tr>
+		                <tr>
+		                    <th scpoe="row"><ma3:message code="PMSSMT11334">등록일</ma3:message></th>
+		                    <td data-name="REGIST_DT" readonly></td>
+		                </tr>
+		            </tbody>
+		        </table>
+		    </div>
+<!-- </section> -->
+	        <div class="adm-list-paging">
+	            <div class="f-left">
+	                <a href="#none;" id="btnList" class="adm-btn-list"><ma3:message code='PMSSMT11318'>목록</ma3:message></a>
+	            </div>
+	            <div class="btn">
+	                <button type="button" class="adm-btn-write"><ma3:message code="PMSSMT11335">저장</ma3:message></button>
+	                <a href="#none;" id="btnCancel"  class="adm-btn-cancel"><ma3:message code="PMSSMT11336">취소</ma3:message></a>
+	            </div>
+	        </div>
+	    </form>
+	</div>
+
+<script type="text/javascript">
+	//<![CDATA[
+	documentReady("#PMSSMTBER001_20V", function(dom) {
+		var req_CHNNL_MK_CD = "${ ACTION_DATA.req_CHNNL_MK_CD }";
+		var req_ERR_CD = "${ ACTION_DATA.req_ERR_CD }";
+		var req_ERR_MODE = "${ ACTION_DATA.req_ERR_MODE }";
+		var isModify = false;
+		var userId  = "${ L_SESSION.LOGIN_DATA.USER_ID   }" ;		
+		var userLvl = "${ L_SESSION.LOGIN_DATA.USER_LVL  }" ; 
+
+		/* 입력 화면 구성, DB 조회 */
+		function setPage() {
+			utilDate();
+			$(dom).find('[data-name=REGIST_DT]').text(nowDate());
+
+			var chnData = {
+					"chnnlCd" : "-"
+			}
+			loadAction(chnData, dom, "/service/PMSSMTBER001_103S.act", function(data) {
+				/*카테고리 설정 CHNNL_MK_CD*/
+				var chnJson = data.CHNNL_LIST || {};
+				var td_CHNNL_LIST = $(dom).find("#CHNNL_LIST");
+				var listHtml = "";
+				if ( chnJson.length > 0 ) {
+					for (var i=0; i < chnJson.length; i++) {
+						listHtml += '<span class="form-checkbox">';
+						listHtml += '	<input type="checkbox" id="checkbox_'+i+'" value="' + chnJson[i].CHNNL_MK_CD +'">';
+						listHtml += '	<label for="checkbox_' + i + '">'
+								+ chnJson[i].CHNNL_NM + '</label>';
+						listHtml += '</span>';
+						if (i % 6 == 5)
+							listHtml += '<br>';
+					}
+				}
+				
+				td_CHNNL_LIST.empty().append(listHtml);
+				
+				/* 등록버튼으로 진입시 발생 */
+ 				if (req_ERR_CD == null || req_ERR_CD == "") {
+ 					return;
+				}else{
+	 				var seqParam = {};
+	 				seqParam.codeDupCheck = "N";
+					seqParam.CHNNL_MK_CD = req_CHNNL_MK_CD;
+					seqParam.ERR_CD = req_ERR_CD;
+					seqParam.ERR_MODE = req_ERR_MODE;
+				
+					//상세조회
+					loadAction(seqParam, dom, "/service/PMSSMTBER001_202S.act", success_errMgtInfo);
+				}
+ 			});
+		}
+
+		/* 조회내역 화면에 출력 */
+		function success_errMgtInfo(result) {
+
+			var resultJson = result.DATA_INFO || {};
+
+ 			//채널구분코드
+			if(resultJson.CHNNL_MK_CD != null && resultJson.CHNNL_MK_CD !="") {	
+				if(resultJson.CHNNL_MK_CD.length > 0  ) {
+					var RT_CHNNL_MK_CD = resultJson.CHNNL_MK_CD;
+					var rt_array = RT_CHNNL_MK_CD.split('|');
+								
+					var td_arrChnnl = $(dom).find("#CHNNL_LIST > span > input");
+					for (var i = 0; i < td_arrChnnl.length; i++) {					
+						for(var j=0;j <rt_array.length;j++) {	
+							if (td_arrChnnl[i].value == rt_array[j]) {
+								td_arrChnnl[i].checked = true;
+							}
+							td_arrChnnl[i].disabled = true;
+						}	
+					}		
+				}	
+			}
+
+			//오류코드
+			$(dom).find("[data-name='ERR_CD']").val(resultJson.ERR_CD);
+			//오류모드				
+			$(dom).find("[data-name='ERR_MODE']").val(resultJson.ERR_MODE);
+			/*한글오류메시지*/				
+			$(dom).find("[data-name='ERR_MSG']").val(resultJson.ERR_MSG);
+			/*영문오류메시지*/				
+			$(dom).find("[data-name='ERR_MSG1']").val(resultJson.ERR_MSG1);
+			/*사용여부*/				
+			$(dom).find("[data-name='USE_FLG']").val(resultJson.USE_FLG);
+			/*시스템구분*/				
+			$(dom).find("[data-name='ERR_INFO_SLCT_FLG']").val(resultJson.ERR_INFO_SLCT_FLG);
+			//등록일			
+			$(dom).find("[data-name='REGIST_DT']").text(resultJson.REGIST_DT);
+
+			$(dom).find("[data-name='ERR_CD']").attr("readonly", true).attr("disabled", false).css("background-color","#eeeeee");
+			$(dom).find("[data-name='ERR_MODE']").attr("readonly", true).attr("disabled", false).css("background-color","#eeeeee");
+		}
+		
+		/* 목록 버튼 클릭시 */
+		$(dom).find('#btnList').bind("click", function() {
+			var json = {};
+			json.paging = "${ACTION_DATA.paging}";
+			json.pageSize = "${ACTION_DATA.pageSize}";
+			json.schChnnlCd = "${ACTION_DATA.schChnnlCd}";
+			json.schStatCd = "${ACTION_DATA.schStatCd}";
+			json.schKword = "${ACTION_DATA.schKword}";
+			loadView("/service/PMSSMTBER001_10V.view", dom, json);
+			return;
+		});
+
+		/* 취소버튼 클릭 */
+		$(dom).find("#btnCancel").bind("click", function() {
+			if(confirm('<ma3:message code="PMSSMT11337">취소하시겠습니까?</ma3:message>') ==true){
+				var json = {};
+				json.paging = "${ACTION_DATA.paging}";
+				json.pageSize = "${ACTION_DATA.pageSize}";
+				json.schChnnlCd = "${ACTION_DATA.schChnnlCd}";
+				json.schStatCd = "${ACTION_DATA.schStatCd}";
+				json.schKword = "${ACTION_DATA.schKword}";
+				loadView("/service/PMSSMTBER001_10V.view", dom, json);
+				return;
+			}
+			return;
+		});
+		
+		/* 중복조회 클릭 */
+		$(dom).find('#admBtnSearch').bind("click", function(){
+			
+			if ( $.trim($(dom).find("[data-name='ERR_CD']").val()) == "") {
+				alert("<ma3:message code='PMSSMT11339'>오류코드를 입력해 주세요.</ma3:message>");
+				$(dom).find("[data-name='ERR_CD']").focus();
+				return false;
+			}
+			
+			json = {};
+			json.codeDupCheck = "Y";
+			json.ERR_CD = $(dom).find("[data-name='ERR_CD']").val();
+			loadAction(json, $(dom), "/service/PMSSMTBER001_202S.act", function(result){
+				if ( result.CODE_INFO != "Y") {
+					alert("<ma3:message code='PMSSMT11342'>이미 등록된 오류코드 입니다. 다른 오류코드를 입력해 주세요.</ma3:message>");
+					return false;
+				} else {
+					alert("<ma3:message code='PMSSMT11343'>사용 가능한 오류코드 입니다.</ma3:message>");
+					$(dom).find("[data-name='codeDupCheck']").val("Y");
+					$(dom).find("[data-name='ERR_MODE']").focus();
+					return false;
+				}
+			});
+		});
+		
+		//오류코드 변경시 중복체크변수 초기화
+		$(dom).find("[data-name='ERR_CD']").bind('change',function() {
+			$(dom).find("[data-name='codeDupCheck']").val("N");
+			return false;
+		});
+		
+		/* 저장 버튼 클릭시 */
+		$(dom).find(".adm-list-paging .btn > button").bind("click", function() {
+			var inputParam = {};
+			$(dom).find('[data-name]').inputToJson(inputParam);
+			
+			//UPDATE시 셋팅
+			if ( req_ERR_CD != null && req_ERR_CD != '' ) {
+				isModify = true;
+				inputParam.paging = "${ACTION_DATA.paging}";
+				inputParam.pageSize = "${ACTION_DATA.pageSize}";
+				inputParam.schChnnlCd = "${ACTION_DATA.schChnnlCd}";
+				inputParam.schStatCd = "${ACTION_DATA.schStatCd}";
+				inputParam.schKword = "${ACTION_DATA.schKword}";
+			} else {
+				if ( $(dom).find("[data-name=codeDupCheck]").val() != "Y") {
+					alert("<ma3:message code='PMSSMT11352'>오류코드 입력 후 중복조회를 해주세요.</ma3:message>");
+					$(dom).find("[data-name=ERR_CD]").focus();
+					return false;
+				}
+			}
+			inputParam.isModify = isModify;
+
+			/* 채널 조회 */
+			var chnnl_List = $(dom).find("#CHNNL_LIST > span > input");
+			var arrChnnlCheck = [];
+			for (var i = 0; i < chnnl_List.length; i++) {
+				if (chnnl_List[i].checked == true) {
+					arrChnnlCheck.push(chnnl_List[i].value);
+				}
+			}
+			inputParam.chnnl_List = arrChnnlCheck.join("|");
+			if ( inputParam.chnnl_List =="" || inputParam.chnnl_List == null  ) {
+				alert('<ma3:message code="PMSSMT11338">한개 이상의 채널을 선택해 주세요.</ma3:message>');
+				return;
+			}
+			
+			var errCd_len = $(dom).find("[data-name='ERR_CD']").val();
+			if(errCd_len.length == 0 ){
+				alert('<ma3:message code="PMSSMT11339">오류코드를 입력해 주세요.</ma3:message>');
+				return;
+			}
+			
+			var errMode = $(dom).find("[data-name='ERR_MODE']").val();
+			if ( JUtilInput.isHangul(errMode) ) {
+				alert("<ma3:message code='PMSSMT11340'>오류모드는 한글을 입력할 수 없습니다.</ma3:message>")
+				return;
+			}
+			
+			var errMsgKr_len = $(dom).find("[data-name='ERR_MSG']").val();
+			var errMsgEn_len = $(dom).find("[data-name='ERR_MSG1']").val();
+			if(errMsgKr_len.length == 0 && errMsgEn_len == 0 ){
+				alert('<ma3:message code="PMSSMT11344">한글 또는 영문 오류메세지 중 하나는 입력하셔야 합니다.</ma3:message>');
+				return;
+			}
+
+			if(errMsgEn_len != 0 ){
+				var errMsgEn = $(dom).find("[data-name='ERR_MSG1']").val();
+				if ( JUtilInput.isHangul(errMsgEn) ) {
+					alert("<ma3:message code='PMSSMT11351'>MSG(영문)에는 한글을 입력할 수 없습니다.</ma3:message>")
+					return;
+				}
+			}
+			
+			var errUseFlg_len = $(dom).find("[data-name='USE_FLG']").val();
+			if(errUseFlg_len.length == 0 ){
+				alert('<ma3:message code="PMSSMT11345">사용상태를 선택해 주세요.</ma3:message>');
+				return;
+			}
+
+			var errInfoSlctFlg_len = $(dom).find("[data-name='ERR_INFO_SLCT_FLG']").val();
+			if(errInfoSlctFlg_len.length == 0 ){
+				alert('<ma3:message code="PMSSMT11346">사용시스템을 선택해 주세요.</ma3:message>');
+				return;
+			}
+			
+			inputParam.REGIST_ID = userId ;
+			
+			if(confirm('<ma3:message code="PMSSMT11347">저장하시겠습니까?</ma3:message>') == true){
+				loadAction(inputParam, dom, "/service/PMSSMTBER001_203S.act", success_errMgtData);
+			}
+		});
+
+		/* 등록/변경 성공시 */
+		function success_errMgtData() {
+			var json = {};
+			json.paging = "${ACTION_DATA.paging}";
+			json.pageSize = "${ACTION_DATA.pageSize}";
+			json.schChnnlCd = "${ACTION_DATA.schChnnlCd}";
+			json.schStatCd = "${ACTION_DATA.schStatCd}";
+			json.schKword = "${ACTION_DATA.schKword}";
+
+			if (isModify){
+				alert('<ma3:message code="PMSSMT11348">정상적으로 수정되었습니다.</ma3:message>' );
+				loadView("/service/PMSSMTBER001_10V.view", dom, json);
+			} else {
+				alert('<ma3:message code="PMSSMT11348">정상적으로 등록되었습니다.</ma3:message>' );
+				loadView("/service/PMSSMTBER001_10V.view", dom, {});
+			}
+			return;
+		}
+
+		function nowDate() {
+			var StringDate = JUtilDate.getYear() + "-"
+					+ JUtilDate.getMonth() + "-" + JUtilDate.getDay();
+			return StringDate;
+		}
+
+		setPage();
+		
+	});
+	//]]>
+</script>

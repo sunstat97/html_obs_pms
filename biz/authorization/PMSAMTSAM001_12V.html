@@ -1,0 +1,222 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 결재관리 > 서비스 승인/미승인 관리 > (Tab)승인 내역 * 설 명 :
+(Tab)미승인 내역 을 조회한다 * 작 성 자 : 서홍민 (926876) * 작 성 일 : 2019. 02.
+27 * 관련 서비스 : * PMSAMTSAM001_101S ( 미승인 내역조회 ) * * Copyright ⓒ
+SC제일은행. All Right Reserved
+********************************************************************************
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2019. 02. 27/서홍민)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSAMTSAM001_12V">
+  <!-- #content -->
+
+  <div class="adm-tab">
+    <a href="javascript:void(0);" id="doAppHistr"
+      ><ma3:message code="PMSAMT001001">미승인 내역</ma3:message></a
+    >
+    <!--<a href="javascript:void(0);" id="doDsgHistr">디자인 미승인 내역</a>-->
+    <a href="javascript:void(0);" id="doUppHistr" class="active"
+      ><ma3:message code="PMSAMT001002">승인 내역</ma3:message></a
+    >
+  </div>
+
+  <div class="adm-list-top">
+    <p class="total">
+      <ma3:message code="PMSAMT001003">검색결과</ma3:message> :
+      <ma3:message code="PMSAMT001004">총 </ma3:message
+      ><span id="totalCnt"></span>
+      <ma3:message code="PMSAMT001005">건</ma3:message>
+    </p>
+    <span class="txt"
+      ><ma3:message code="PMSAMT001006"
+        >* 제목을 클릭하시면 승인 상세 정보를 확인하실 수 있습니다.</ma3:message
+      ></span
+    >
+  </div>
+
+  <div class="adm-table-list">
+    <table>
+      <caption>
+        디자인 승인 처리내역
+      </caption>
+      <colgroup>
+        <col style="width: 7%" />
+        <col style="width: 13%" />
+        <col style="width: 15%" />
+        <col style="width: 13%" />
+        <col style="width: auto" />
+        <col style="width: 10%" />
+        <col style="width: 10%" />
+        <col style="width: 15%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">
+            <ma3:message code="PMSAMT001008">번호</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSAMT001009">승인구분</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSAMT001010">서비스분류</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSAMT001011">메뉴명</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSAMT001012">제목</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSAMT001015">기안자 ID</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSAMT001013">기안자</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSAMT001014">기안일</ma3:message>
+          </th>
+        </tr>
+      </thead>
+      <tbody id="bodyTr"></tbody>
+    </table>
+  </div>
+
+  <!-- paging -->
+  <div class="adm-list-paging">
+    <div id="pagingDiv"></div>
+  </div>
+  <!-- //paging -->
+
+  <!-- // #content -->
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  var bodyList = null;
+  documentReady("#PMSAMTSAM001_12V", function (dom) {
+    var json = {};
+
+    /* List 생성 */
+    bodyList = $(dom).find("#bodyTr");
+
+    /* 미승인 내역 */
+    $(dom)
+      .find("#doAppHistr")
+      .click(function () {
+        json = {};
+        json.isType = "doAppHistr";
+        loadView("/authorization/PMSAMTSAM001_11V.view", dom, json);
+      });
+
+    /* 승인 내역 */
+    $(dom)
+      .find("#doDsgHistr")
+      .click(function () {
+        json = {};
+        json.isType = "doDsgHistr";
+        loadView("/authorization/PMSAMTSAM001_13V.view", dom, json);
+      });
+
+    /* 게시판 정보 DB조회 */
+    function doList(cPage, isType) {
+      json = {};
+      json.isType = isType;
+      json.paging = cPage || 1;
+      loadAction(
+        json,
+        dom,
+        "/authorization/PMSAMTSAM001_101S.act",
+        function (data) {
+          bodyList.empty();
+
+          var html = "";
+          var dataList = data.result;
+          var dataType = data.resuntType;
+
+          if (dataList && dataList.length > 0) {
+            $.each(dataList, function (i, v) {
+              html +=
+                "<tr>" +
+                "	<td>" +
+                v.RCNT +
+                "</td>" +
+                "	<td>" +
+                v.APPR_STATUS_NM +
+                "</td>" +
+                "	<td>" +
+                v.SVC_NM +
+                "</td>" +
+                "	<td>" +
+                v.MENU_NM +
+                "</td>" +
+                "	<td onclick='doModify(\"" +
+                v.APPR_CD +
+                '", "' +
+                v.APPR_DATE +
+                '", "' +
+                v.APPR_REQ_ID +
+                '", "' +
+                v.APPR_MENU_ID +
+                "\");'>" +
+                v.APPR_TITLE +
+                "</td>" +
+                "	<td>" +
+                (v.APPR_REQ_LVL == "PUL002" ? v.APPR_SIGN_ID : v.APPR_REQ_ID) +
+                "</td>" +
+                "	<td>" +
+                v.APPR_REQ_NM +
+                "</td>" +
+                "	<td>" +
+                v.APPR_REQ_DT +
+                "</td>" +
+                "</tr>";
+            });
+
+            bodyList.empty().append(html);
+          } else {
+            bodyList
+              .empty()
+              .append(
+                "<tr><td colspan='8'><ma3:message code='PMSAMT001016'>데이터가 없습니다.</ma3:message></td></tr>"
+              );
+          }
+
+          ext.paging.create(
+            "#pagingDiv",
+            data.totalCount,
+            10,
+            function (num) {
+              doList(num, isType);
+            },
+            false
+          );
+
+          $(dom).find("#totalCnt").text(data.totalCount);
+        }
+      );
+    }
+
+    /* 승인자 정보 조회 */
+    doModify = function (apprCd, apprDate, apprReqId, apprMenuId) {
+      json = {};
+      json.apprCd = apprCd;
+      json.apprDate = apprDate;
+      json.apprReqId = apprReqId;
+      json.apprMenuId = apprMenuId;
+
+      loadView("/authorization/PMSAMTSAM001_30V.view", dom, json);
+    };
+
+    /* 최초 조회   */
+    doList(1, "doUppHistr");
+  });
+  //]]>
+</script>

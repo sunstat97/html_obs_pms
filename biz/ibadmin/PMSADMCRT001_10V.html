@@ -1,0 +1,1284 @@
+<!--
+********************************************************************************
+* 업   무   명 : PMS > IB ADMIN > 금결원 인증정보 조회  
+* 설        명 : 
+* 작   성   자 : 신정선 (920120)
+* 작   성   일 : 2023. 01. 26
+* 관련 서비스  : 
+*				
+*
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2023. 01. 26/신정선)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<style type="text/css">
+
+.pagetop th {
+	background : #ebebeb;
+}
+</style>
+<div id='PMSADMCRT001_10V' class="pagetop">
+	<div class="adm-top-search">
+		 <div class="inner">
+			<span class="tit">이용자번호</span>
+			<input type="text" id="userId" name="userId" data-name="userId" value="" title="이용자번호 입력" maxlength="8" /> 
+			<span class="tit">주민/사업자번호</span>
+			<input type="text" id="perNo" name="perNo" data-name="perNo" value="" title="주민번호 입력" maxlength="13"/>
+		</div>
+		<div class="inner">* 이용자번호와 주민/사업자번호 중 하나만 입력하시기 바랍니다.</div>
+	</div>
+
+    <div class="adm-list-paging">
+		<div class="btn">
+			<button type="button"  id="admBtnSearch" class="adm-btn-search">검색</button>
+		</div>
+	</div>
+	
+	<div id="certInfo1" style="display:none">
+		<h2 class="adm-tit">금결원 인증정보 조회</h2>
+	    <div class="adm-table-write" >
+	        <table>
+	            <colgroup>
+	                <col style="width:15%;">
+	                <col style="width:auto;">
+	                <col style="width:15%;">
+	                <col style="width:auto;">
+	            </colgroup>
+	            <tbody>
+	                <tr>
+	                    <th scope="row">고객구분</th>
+	                    <td id="personGubun"></td>
+	                    <th scope="row">주민/사업자번호</th>
+	                    <td><input type="text" id="perNoField" data-name="perNoField" value="" disabled></td>
+	                </tr>
+	                <tr colspan="2">
+	                    <th scope="row">등록 및 미발급 정보삭제</th>
+	                    <td>
+	                        <select id="policyGubun" data-name="policyGubun" value="">
+	                        	<option value="00">인증서구분</option>
+								<option value="04">1. 개인공동(구 공인)</option>
+								<option value="01">2. 개인범용</option>
+								<option value="02">3. 기업공동(구 공인)</option>
+								<option value="05">4. 기업범용</option>
+								<option value="68">5. 전자세금계산서용</option>
+								<option value="16">6. 개인금융</option>
+								<option value="84">7. 조합번호용인증서</option>
+	                        </select>
+	                        <button type="button"  id="policyGubunBtn" class="adm-btn-search">확인</button>
+	                    </td>
+		
+	                </tr>
+	                <tr colspan="2">
+	                    <th scope="row">공동인증 수수료환출</th>
+	                    <td>
+	                        <select id="ssrGubun" data-name=""ssrGubun"" value="">
+	                        	<option value="0">환출구분</option>						
+								<option value="1">1. 환출</option>	
+	                        </select>
+	                        <button type="button"  id="ssrGubunBtn" class="adm-btn-search">확인</button>
+	                    </td>
+	                    
+	                </tr>
+	               
+	            </tbody>
+	        </table>
+	    </div>
+	    <br>
+    </div>
+    
+    <div id="certInfo2" style="display:none">
+    	<div class="adm-table-border top">
+	        <table>
+	        	<thead>
+	                <tr>
+	                    <th scope="col" rowspan="2">No</th>
+	                    <th scope="col" rowspan="2">Serial</th>
+	                    <th scope="col" colspan="2">RA이용자번호</th>
+	                    <th scope="col" colspan="2">주민등록번호</th>
+	                    <th scope="col" colspan="2">발급일</th>
+	                    <th scope="col" rowspan="2">발급기관</th>
+	                    <th scope="col" rowspan="2">인증서종류</th>
+	                    <th scope="col" rowspan="2">상태</th>
+	                    <th scope="col" rowspan="2">비고</th>
+	                </tr>
+	                <tr>
+	                    <th colspan="2" style="border-left:solid 1px #ddd">조회한이용자번호</th>
+	                    <th colspan="2">사업자번호</th>
+	                    <th colspan="2">만기일</th>
+	                    
+	                </tr>
+	        	</thead>
+	            <tbody id="certInfo2Body">
+
+	            </tbody>
+	        </table>
+	    </div>
+	    <br>
+	    <ul class="adm-text-dot">
+	    	<li>호스트정보를 확인하시려면 이용자 번호를 클릭하여주시기 바랍니다.  </li>
+		    <li>RA이용자번호는 RA에 등록된 이용자번호를 시리얼번호로 조회한 결과입니다.</li>
+			<li>RA이용자번호는 인증서 폐기가 된 경우에는 조회가 되지 않습니다.</li>
+			<li>조회한이용자번호는 검색 조건에서 입력한 이용자번호 입니다.</li>
+		</ul> 
+    </div>
+    
+    <div id="certInfo3" style="display:none">
+    	<h2 class="adm-tit">금결원 인증정보</h2>
+     	<div class="adm-table-border top">
+	        <table>
+	        	<colgroup>
+	                <col style="width:5%;;">
+	                <col style="width:auto;">
+	                <col style="width:auto;">
+	                <col style="width:5%;">
+	                <col style="width:5%;">
+	                <col style="width:5%;">
+	                <col style="width:5%;">
+	                <col style="width:auto;">
+	                <col style="width:auto;">
+	                <col style="width:5%;">
+	                <col style="width:10%;">
+	                <col style="width:auto;">									
+	            </colgroup>
+	            <thead>
+	        		<tr>
+	                    <th scope="col" rowspan="2">No</th>
+	                    <th scope="col" rowspan="2">일련번호</th>
+	                    <th scope="col" rowspan="2">TimeID</th>
+	                    <th scope="col" colspan="2">주민등록번호</th>
+	                    <th scope="col" colspan="2">발급일</th>
+	                    <th scope="col" colspan="2">발급기관</th>
+	                    <th scope="col" rowspan="2">상태</th>
+	                    <th scope="col" rowspan="2">비고1</th>
+	                    <th scope="col" rowspan="2">비고2</th>
+	                </tr>
+	                <tr>
+	                    <th colspan="2" style="border-left:solid 1px #ddd">사업자번호</th>
+	                    <th colspan="2">만기일</th>
+	                    <th colspan="2">인증서종류</th>
+	                </tr>
+				</thead>
+	            <tbody id="certInfo3Body">
+
+	            </tbody>
+	        </table>
+	    </div>
+	    <br>
+	</div>
+    
+    <div id="hostInfo" style="display:none">
+    	<h2 class="adm-tit">호스트 인증정보</h2>
+     	<div class="adm-table-border top">
+	        <table>
+	        	<colgroup>
+	                <col style="width:5%;">
+	                <col style="width:auto;">
+	                <col style="width:2%;">
+	                <col style="width:auto;">
+	                <col style="width:auto;">
+	                <col style="width:2%;">
+	                <col style="width:auto;">
+	                <col style="width:auto;">
+	                <col style="width:2%;">
+	                <col style="width:auto;">	
+	                <col style="width:2%;">
+	                <col style="width:auto;">
+	                <col style="width:auto;">
+	                <col style="width:2%;">			
+	                <col style="width:auto;">
+	                <col style="width:2%;">				
+	        	</colgroup>
+	        	<thead>
+	        		<tr>
+	                    <th scope="col" colspan="2">발급기관</th>
+	                    <th scope="col" colspan="2">발급자<br>구분</th>
+	                    <th scope="col" rowspan="2">주민<br>사업자번호</th>
+	                    <th scope="col" colspan="2">인증서<br>발급일</th>
+	                    <th scope="col" rowspan="2">인증서<br>만료일</th>
+	                    <th scope="col" colspan="2">수수료<br>상태</th>
+	                    <th scope="col" colspan="2">수수료<br>시작일</th>
+	                    <th scope="col" rowspan="2">수수료<br>납부일</th>
+	                    <th scope="col" colspan="2">효력정지일</th>
+	                    <th scope="col" colspan="2">처리<br>구분</th>
+	                </tr>
+	                <tr>
+	                    <th colspan="2">인증서<br>종류</th>
+	                    <th colspan="2">인증서<br>은행코드</th>
+	                    <th colspan="2">인증서<br>폐기일</th>
+	                    <th colspan="2">환불<br>횟수</th>
+	                    <th colspan="2">수수료<br>만료일</th>
+	                    <th colspan="2">효력회복일</th>
+	                    <th colspan="2">수정<br>여부</th>
+	                </tr>
+	        	</thead>
+	            <tbody id="hostInfoBody">
+
+	            </tbody>
+	        </table>
+	    </div>
+    </div>
+    
+     <div id="policyGubunResultInfo" style="display:none">
+    	<h2 class="adm-tit">등록 및 미발급 정보 삭제</h2>
+     	<div class="adm-table-border">
+	        <table>
+	            <tbody>
+	            	<tr style="height:80px">
+	            		<th scope="row" style="width:200px">
+	            			등록 및 미발급 정보 삭제결과
+	            		</th>
+	            		<td id="policyGubunResult" style="text-align:left">
+	            			
+	            		</td>
+	            	</tr>
+	            </tbody>
+	        </table>
+	    </div>
+    </div>
+    
+    <div id="ssrInfo" style="display:none">
+    	<h2 class="adm-tit">공동인증 수수료 환출</h2>
+     	<div class="adm-table-border">
+	        <table>
+	            <tbody>
+	            	<tr style="height:80px">
+	            		<th scope="row" style="width:200px">
+	            			ID(이용자번호)
+	            		</th>
+	            		<td id="ssrInfo_UserID" style="text-align:left">
+	            			
+	            		</td>
+	            		<th scope="row" style="width:200px">
+	            			고객명
+	            		</th>
+	            		<td id="ssrInfo_CustName" style="text-align:left">
+	            			
+	            		</td>
+	            	</tr>
+	            	<tr style="height:80px">
+	            		<th scope="row" style="width:200px">
+	            			주민(사업자)등록번호
+	            		</th>
+	            		<td id="ssrInfo_PerNo" style="text-align:left">
+	            			
+	            		</td>
+	            		<th scope="row" style="width:200px">
+	            			조회대상일
+	            		</th>
+	            		<td id="ssrInfo_SearchDate" style="text-align:left">
+	            			
+	            		</td>
+	            	</tr>
+	            </tbody>
+	        </table>
+	    </div>
+	    
+	    <br>
+	    <br>
+	    
+	    * 아래의 납부 명세중 취소를 원하는 명세의 취소버튼을 클릭해 주시기 바랍니다.
+	    <br>
+	    
+		<div class="adm-table-border">
+	        <table>
+	        	<colgroup>
+	        		<col style="width:auto;">
+	                <col style="width:auto;">
+	        		<col style="width:auto;">
+	                <col style="width:auto;">
+	        		<col style="width:2%;">
+	                <col style="width:auto;">
+	        		<col style="width:auto;">
+	                <col style="width:auto;">
+	        		<col style="width:auto;">
+	                <col style="width:auto;">	                	                
+	        	</colgroup>
+	            <thead>
+	        		<tr>
+	                    <th scope="col" rowspan="2">납부일시</th>
+	                    <th scope="col" rowspan="2">납부번호</th>
+	                    <th scope="col" rowspan="2">주민(사업자)번호</th>
+	                    <th scope="col" rowspan="2">출금계좌</th>
+	                    <th scope="col" colspan="2">수수료</th>
+	                    <th scope="col" rowspan="2">수수료입금계좌</th>
+	                    <th scope="col" rowspan="2">CMS Code</th>
+	                    <th scope="col" rowspan="2">인증서종류</th>
+	                    <th scope="col" rowspan="2">취소여부</th>
+	                </tr>
+	                <tr>
+	                    <th colspan="2" style="border-left:solid 1px #ddd">부가가치세</th>
+	                </tr>
+				</thead>
+	            <tbody id="ssrInfoList">
+
+	            </tbody>
+	        </table>
+	    </div>
+	    
+	    <br>
+	    
+	    <div id="ssrNextBtnDiv" style="text-align: center;">
+	    </div>
+    </div>
+    
+     <div id="ssrCencelResult" style="display:none">
+    	<h2 class="adm-tit">공동인증 수수료 환출</h2>
+    	 <ul class="adm-text-dot">
+	    	<li>인증서 수수료 납부 취소가 완료되었습니다.</li>
+		    <li>인터넷뱅킹을 이용하시려면 인증서를 다시 발급받으셔야 하며, 발급시 수수료가 징구됩니다.</li>
+			<li>인증서를 강제폐기하려면 아래의 '강제폐기'버튼을 클릭하여 주세요.</li>
+		</ul> 
+		<div class="adm-table-border">
+	        <table>
+	            <tbody>
+	            	<tr style="height:40px">
+	            		<th scope="row" style="width:150px">수수료 취소일자</th>
+	            		<td id="ssrCencelResult_cancelDate" style="text-align:left" colspan="3"></td>
+	            	</tr>
+	            	<tr style="height:40px">
+	            		<th scope="row" style="width:150px">이용자번호</th>
+	            		<td id="ssrCencelResult_userId" style="text-align:left"></td>
+	            		<th scope="row" style="width:150px">주민사업자번호</th>
+	            		<td id="ssrCencelResult_perNo" style="text-align:left"></td>
+	            	</tr>
+	            	<tr style="height:40px">
+	            		<th scope="row" style="width:150px">고객명</th>
+	            		<td id="ssrCencelResult_personName" style="text-align:left" colspan="3"></td>
+	            	</tr>
+	            	<tr style="height:40px">
+	            		<th scope="row" style="width:150px">수수료금액</th>
+	            		<td id="ssrCencelResult_cancelSSR" style="text-align:left"></td>
+	            		<th scope="row" style="width:150px">부가세금액</th>
+	            		<td id="ssrCencelResult_cancelVAT" style="text-align:left"></td>	            		
+	            	</tr>
+	            	<tr style="height:40px">
+	            		<th scope="row" style="width:150px">입금계좌번호</th>
+	            		<td id="ssrCencelResult_gjno" style="text-align:left"></td>
+	            		<th scope="row" style="width:150px">CMS Code</th>
+	            		<td id="ssrCencelResult_cms" style="text-align:left"></td>	            		
+	            	</tr>
+	            	<tr style="height:40px">
+	            		<th scope="row" style="width:150px">취소조작자</th>
+	            		<td id="ssrCencelResult_cancelOper" style="text-align:left"></td>
+	            	</tr>	            		            		            	
+	            </tbody>
+			</table>
+		</div>
+	 </div>
+	 <br>
+	 <br>
+	 
+	<div id="deleteResult" style="display:none">
+    	<h2 class="adm-tit" id="deleteTitle">등록정보삭제</h2>
+     	<div class="adm-table-border">
+	        <table>
+	            <tbody>
+	            	<tr style="height:80px">
+	            		<th scope="row" style="width:200px" id="deleteHeader">
+	            			등록정보삭제결과
+	            		</th>
+	            		<td id="deleteResultText" style="text-align:left">
+	            		</td>
+	            	</tr>
+	            </tbody>
+	        </table>
+	    </div>
+	</div>
+</div>
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSADMCRT001_10V", function(dom){
+	var gubunCd = "";
+	var custGubun = "1";
+	var raGubun = "2";
+	var serial = "";	
+	var tempXmlDoc = "";
+	var userId = "";
+	var perNo = "";
+	var certResult = "";
+	var oppResult ;
+	
+	
+	var gubunName = {
+		"1":"개인용인증서 발급고객",
+		"2":"개인사업자용인증서 발급고객",
+		"3":"법인용인증서 발급고객",
+	}
+	
+	var caGubunName = {
+		"0":"선택",
+		"1":"제일사설",
+		"2":"금결원",
+		"3":"정보인증",
+		"4":"증권전산",
+		"5":"한국전산원",
+		"6":"전자인증",
+		"7":"무역정보통신",
+		"8":"블록체인",
+		"9":"이니텍"
+	}
+	
+	var issueBankName = {
+		"000":"없음",
+		"002":"산업",
+		"003":"기업",
+		"004":"국민",
+		"005":"외환",
+		"007":"수협",
+		"011":"농협",
+		"012":"단농",
+		"020":"우리",
+		"023":"제일",
+		"088":"신한",
+		"027":"시티",
+		"031":"대구",
+		"032":"부산",
+		"034":"광주",
+		"035":"제주",
+		"037":"전북",
+		"039":"경남",
+		"045":"마을",
+		"048":"신협",
+		"050":"상호",
+		"054":"홍콩",
+		"055":"도이",
+		"056":"암로",						
+		"058":"강교",
+		"059":"도쿄",						
+		"071":"우체국",
+		"081":"하나",
+		"089":"케이",
+		"":"이니텍"
+	}
+	
+	var custGubunName = {
+		"0":"선택",
+		"1":"개인",
+		"2":"기업"
+	}
+	
+	var feeStatusName = {
+		"1":"납부",
+		"2":"환출",
+		"3":"무료"
+	}
+	
+	var raGubunName = {
+		"0":"선택",
+		"1":"공동(구 공인)",
+		"2":"범용",
+		"3":"전자세금계산서용",
+		"6":"금융(금융인증서)",
+		"7":"블록체인",
+		"8":"사설",
+		"9":"타기관"
+	}
+	
+	$(dom).find("#admBtnSearch").bind("click", function() {
+		userId = $(dom).find("#userId").val();
+		perNo = $(dom).find("#perNo").val();
+		var actionName = "";
+		var param = {};
+		
+		$(dom).find("#certInfo1").hide();
+		$(dom).find("#certInfo2").hide();
+		$(dom).find("#certInfo3").hide();
+		$(dom).find("#hostInfo").hide();
+		$(dom).find("#ssrInfo").hide();
+		$(dom).find("#deleteResult").hide();
+		$(dom).find("#ssrCencelResult").hide();
+		$(dom).find("#policyGubunResultInfo").hide();
+		
+		if(userId == "" && perNo == "") {
+			alert('이용자번호와 주민/사업자번호 중 하나를 입력하십시오.');
+			return;
+		}
+		
+		if(userId != "" && perNo != "") {
+			alert('이용자번호와 주민/사업자번호 중 하나만 입력하십시오.');
+			return;
+		}
+		
+		if(userId != "") {
+			userId = userId.toUpperCase();
+
+		}
+		
+		if(perNo.length > 0) {
+			if(perNo.length == 10 ) {
+				gubunCd = "2";
+				custGubun = "2";
+			}else{
+				gubunCd = "1";
+				custGubun = "1";
+			}
+			
+			param = {
+				"PersonOrCompanyCode":gubunCd,
+				"RegNo":perNo
+			}
+			
+			
+			$(dom).find("#personGubun").html(gubunName[gubunCd]);
+			$(dom).find("#perNoField").val(bizNoJuminMask(perNo))
+			findCert();
+		} else {
+			param = {
+				"UserID" : userId
+			}
+			
+			loadAction(param, dom, "/ibadmin/PMSADMCRT001_101S.act", function(data) {
+				perNo = data.hostResult.bodyData.RegNo;
+				gubunCd = data.hostResult.bodyData.PersonOrCompanyCode
+				
+				$(dom).find("#personGubun").html(gubunName[gubunCd]);
+				$(dom).find("#perNoField").val(bizNoJuminMask(perNo))
+				findCert();
+			}, function(data) {
+				var errorCode = data["error.code"];
+				var errorMsg = data["error.message"];
+				
+				alert(errorCode + "\n" + errorMsg);
+			});
+
+		}
+		
+
+	})
+	
+	function findCert() {
+		$(dom).find("#certInfo1").show();
+		
+		var param = {
+			"PerNo":perNo,
+			"UserID":userId,
+			"CustGubun":custGubun,
+			"RAGubun":raGubun
+		}
+		
+		loadAction(param, dom, "/ibadmin/PMSADMCRT001_102S.act", function(data) {
+			//oppra 조회 성공 케이스
+			oppResult = data.OPPRESULT;
+			//var fidoInfo = data.fidoInfo;
+			var certInfo2 = "";
+			$(dom).find("#certInfo2Body").html("");
+			
+			//console.log("oppResult : " + JSON.stringify(oppResult));
+			//console.log("oppResult : " + JSON.stringify(fidoInfo));
+			
+			$.each(oppResult, function(idx, obj) {	
+				var bigo = obj.bigo;
+				certInfo2 += '<tr>';
+				certInfo2 += '	<td rowspan="2">' + obj.noCert + "</td>";
+				certInfo2 += '	<td rowspan="2">' + obj.serial + "</td>";
+				certInfo2 += '	<td colspan="2"><a href="#" onclick="sendHostInfo(\'' + obj.UserID + '\')">' + obj.UserID + "</a></td>";
+				certInfo2 += '	<td colspan="2">' + bizNoJuminMask(obj.PerNo) + "</td>";
+				certInfo2 += '	<td colspan="2">' + JUtilFormat.format("date", obj.IssueDate) + "</td>";
+				certInfo2 += '	<td rowspan="2">' + obj.BankName2 + "</td>";
+				certInfo2 += '	<td rowspan="2">' + obj.CertPolicyH + "</td>";
+				certInfo2 += '	<td rowspan="2">' + obj.status + "</td>";
+				
+				var delParam = {
+						serial:obj.serial,
+						PerNo:obj.PerNo,
+						CivilNum:obj.CivilNum,
+						CertPolicyCode:obj.CertPolicy2,
+						UserID:obj.UserID,
+						inputUserID:obj.inputUserID,
+						CustGubun:obj.CustGubun,
+						RAGubun:obj.RAGubun,
+						status:obj.status,
+						bigo:obj.bigo
+					}
+					
+					var delParamString = JSON.stringify(delParam);
+				
+				if(bigo == "1") {
+					certInfo2 += '	<td rowspan="2"><button type="button" onClick=\'certDelete(' + delParamString + ')\'" class="adm-btn-search">강제폐기</button></td>';
+				} else if(bigo == "2") {
+					certInfo2 += '	<td rowspan="2"><button type="button" onClick=\'certDelete(' + delParamString + ')\'" class="adm-btn-search">정보삭제</button></td>';
+				} else {
+					certInfo2 += '	<td rowspan="2"></td>';					
+				}
+				
+				certInfo2 += "</tr>";
+				certInfo2 += "<tr>";
+				certInfo2 += '	<td colspan="2" style="border-left:solid 1px #ddd"><a href="#" onclick="sendHostInfo(\'' + obj.inputUserID + '\')">' + obj.inputUserID + "</a></td>";
+				certInfo2 += '	<td colspan="2">' + bizNoJuminMask(obj.CivilNum) + "</td>";
+				certInfo2 += '	<td colspan="2">' + JUtilFormat.format("date", obj.ExpireDate) + "</td>";				
+				certInfo2 += "</tr>";
+				
+			})
+			
+			//fido 정보
+			/*$.each(fidoInfo, function(idx, obj) {
+				certInfo2 += '<tr>';
+				certInfo2 += '	<td rowspan="2">' + obj.noCert + "</td>";
+				certInfo2 += '	<td rowspan="2">' + obj.serial + "</td>";
+				certInfo2 += '	<td colspan="2">' + obj.UserID + '</td>';
+				certInfo2 += '	<td colspan="2">' + bizNoJuminMask(obj.CivilNum) + "</td>";
+				certInfo2 += '	<td colspan="2">' + JUtilFormat.format("date", obj.IssueDate) + "</td>";
+				certInfo2 += '	<td rowspan="2">' + obj.BankName2 + "</td>";
+				certInfo2 += '	<td rowspan="2">' + obj.CertPolicyH + "</td>";
+				certInfo2 += '	<td rowspan="2">' + obj.status + "</td>";
+				certInfo2 += '	<td rowspan="2"></td>';
+				certInfo2 += "</tr>";
+				certInfo2 += "<tr>";
+				certInfo2 += '	<td colspan="2" style="border-left:solid 1px #ddd">' + obj.inputUserID + "</td>";
+				certInfo2 += '	<td colspan="2">' + bizNoJuminMask(obj.CivilNum) + "</td>";
+				certInfo2 += '	<td colspan="2">' + JUtilFormat.format("date", obj.ExpireDate) + "</td>";				
+				certInfo2 += "</tr>";
+			})*/
+			
+			$(dom).find("#certInfo2Body").append(certInfo2);
+			$(dom).find("#certInfo2").show();
+			
+		}, function(data) {
+			//oppra 조회 실패 케이스
+			//host 거래 시작
+			var errorCode = data["error.code"];
+			var errorMsg = data["error.message"];
+			oppResult = "";
+			
+			alert(errorCode + "\n" + errorMsg);
+			
+			if(errorCode == "APPL_0001") {
+				sendHostInfo(userId);
+			} 
+		});
+		
+	}
+	
+	sendHostInfo = function(userIdResult){
+		
+		var param = {
+			"UserID":userIdResult,
+			"CancelYubu":"2", // 1.수수료납부내역조회, 2.인증정보 조회
+			"CancelOP":"Admin",
+			"UserGubun":"2", // 2:관리자
+			"JuminNo":perNo,
+			"CustGubun":"1"
+		}
+		
+		//userid 세팅
+		userId = userIdResult;
+		
+		loadAction(param, dom, "/ibadmin/PMSADMCRT001_103S.act", function(data) {
+			makeAuthInfoHtml(data);
+		}, function(data) {
+			var errorCode = data["error.code"];
+			var errorMsg = data["error.message"];
+			var errModule = data["error.module"];
+			
+			//HOST 정보가 없을 경우.
+			if(errorCode == "1056" && errModule == "PB982006") {
+				alert(errorCode + " - " + errModule + "\n" + errorMsg);
+				makeAuthInfoHtml({});
+			} else {
+				alert(errorCode + "\n" + errorMsg);
+			}
+		})
+	}
+	
+	function makeAuthInfoHtml(data) {
+		var certInfo3 = "";
+		var hostInfo = "";
+		$(dom).find("#certInfo3Body").html("");
+		$(dom).find("#hostInfoBody").html("");
+		
+		var hostResult = data.TR006Rec;
+		
+		//OPPRA SET
+		$.each(oppResult, function(idx, obj) {
+			var bigo = obj.bigo;
+			certInfo3 += '<tr>';
+			certInfo3 += '	<td rowspan="2">' + obj.noCert + '</td>';
+			certInfo3 += '	<td rowspan="2">' + obj.serial + '</td>';
+			certInfo3 += '	<td rowspan="2">' + obj.timeID + '</td>';				
+			certInfo3 += '	<td colspan="2">' + bizNoJuminMask(obj.PerNo) + '</td>';
+			certInfo3 += '	<td colspan="2">' + JUtilFormat.format("date", obj.IssueDate) + '</td>';
+			certInfo3 += '	<td colspan="2">' + obj.BankName2 + '</td>';
+			certInfo3 += '	<td rowspan="2">' + obj.status + '</td>';
+			
+			var delParam = {
+					serial:obj.serial,
+					PerNo:obj.PerNo,
+					CivilNum:obj.CivilNum,
+					CertPolicyCode:obj.CertPolicy2,
+					UserID:obj.UserID,
+					inputUserID:obj.inputUserID,
+					CustGubun:obj.CustGubun,
+					RAGubun:obj.RAGubun,
+					status:obj.status,
+					bigo:obj.bigo
+				}
+			
+			var delParamString = JSON.stringify(delParam);
+			
+			if(bigo == "1") {
+				certInfo3 += '	<td rowspan="2"><button type="button" onClick=\'certDelete(' + delParamString + ')\'" class="adm-btn-search">강제폐기</button></td>';
+			} else if(bigo == "2") {
+				certInfo3 += '	<td rowspan="2"><button type="button" onClick=\'certDelete(' + delParamString + ')\'" class="adm-btn-search">정보삭제</button></td>';
+			} else {
+				certInfo3 += '	<td rowspan="2"></td>';					
+			}
+			certInfo3 += '	<td rowspan="2"></td>';	
+			
+			certInfo3 += '</tr>';
+			certInfo3 += '<tr>';
+			certInfo3 += '	<td colspan="2"  style="border-left:solid 1px #ddd">' + bizNoJuminMask(obj.CivilNum) + '</td>';
+			certInfo3 += '	<td colspan="2">' + JUtilFormat.format("date", obj.ExpireDate) + '</td>';
+			certInfo3 += '	<td colspan="2">' + obj.CertPolicyH + '</td>';				
+			certInfo3 += '</tr>';				
+			
+		});
+		
+		//HOST SET
+		$.each(hostResult, function(idx, obj) {
+			hostInfo += makeHostResultHtml(obj, idx, false);
+		})
+		
+		//마지막 신규데이터 추가 행
+		if(typeof(hostResult) == 'undefined') {
+			hostInfo += makeHostResultHtml({},0, true);
+		} else {
+			hostInfo += makeHostResultHtml({},hostResult.length, true);
+		}
+		
+		
+		$(dom).find("#hostInfoBody").append(hostInfo);
+		$(dom).find("#certInfo3Body").append(certInfo3);
+		$(dom).find("#certInfo2").hide();
+		$(dom).find("#certInfo3").show();
+		$(dom).find("#hostInfo").show();
+	}
+	
+	
+	
+	
+	function makeHostResultHtml(obj, idx, flag) {
+		var hostInfo = "";
+		
+		hostInfo += '<tr id="input' + idx + '">';
+		//발급기관
+		hostInfo += '<td colspan="2">';
+		hostInfo += '<select data-name="CAGubun">';
+		hostInfo += createSelectOption(caGubunName, obj.ChargeCAGubun);
+		hostInfo += '</select>';
+		hostInfo += '</td>';
+		
+		//발급자구분
+		hostInfo += '<td colspan="2">';
+		hostInfo += '<select data-name="CustGubun">';
+		hostInfo += createSelectOption(custGubunName, obj.ChargeCustGubun);
+		hostInfo += '</select>';
+		hostInfo += '</td>';
+		
+		//주민사업자번호
+		if(flag == true ) {
+			hostInfo += '<td rowspan="2"><input type="text" data-name="JuminSaupjaNo" maxlength="13" value="" style="width:90px"></td>'	
+		} else {
+			hostInfo += '<td rowspan="2" class="">' + bizNoJuminMask(obj.JuminSaupjaNo) + '<input type="hidden" class="JuminSaupjaNo" value="' + obj.JuminSaupjaNo + '"/></td>'
+		}
+		
+		//인증서 발급일/만료일
+		hostInfo += '<td colspan="2"><input type="text" data-name="IssueDate" maxlength="8" value="' + obj.IssueDate + '" style="width:90px"></td>'
+		hostInfo += '<td rowspan="2"><input type="text" data-name="ExpireDate" maxlength="8" value="' + obj.ExpireDate + '" style="width:90px"></td>'
+			
+		
+		//수수료 상태
+		hostInfo += '<td colspan="2">';
+		hostInfo += '<select data-name="FeeStatus">';
+		hostInfo += createSelectOption(feeStatusName, obj.FeeStatus);
+		hostInfo += '</select>';
+		hostInfo += '</td>';
+		
+		//수수료시작일
+		hostInfo += '<td colspan="2"><input type="text" data-name="FeeFrom" maxlength="8" value="' + obj.FeeFrom + '" style="width:90px"></td>'
+		
+		//수수료납부일
+		hostInfo += '<td rowspan="2"><input type="text" data-name="FeePay" maxlength="8" value="' + obj.FeePay + '" style="width:90px"></td>'
+		
+		//효력정지일
+		hostInfo += '<td colspan="2"><input type="text" data-name="SuspendDate" maxlength="8" value="' + obj.SuspendDate + '" style="width:90px"></td>'
+		
+		//처리구분
+		if(flag == true) {
+			hostInfo += '<td colspan="2"></td>'			
+		} else {
+			hostInfo += '<td colspan="2"><select data-name="CancelYuBu"><option value="2">수정</option><option value="4">삭제</option></select></td>'	
+		}
+		hostInfo += '</tr>';
+		
+		hostInfo += '<tr id="input' + idx + '_1">';
+		//인증서 종류
+		hostInfo += '<td colspan="2">';
+		hostInfo += '<select data-name="RAGubun">';
+		hostInfo += createSelectOption(raGubunName, obj.ChargeRAGubun);
+		hostInfo += '</select>';
+		hostInfo += '</td>';
+		
+		//인증서 은행코드
+		hostInfo += '<td colspan="2">';
+		hostInfo += '<select data-name="IssueBank">';
+		hostInfo += createSelectOption(issueBankName, obj.IssueBank);
+		hostInfo += '</select>';
+		hostInfo += '</td>';
+		
+		//인증서 폐기일
+		hostInfo += '<td colspan="2"><input type="text" data-name="CloseDate" maxlength="8" value="' + obj.CloseDate + '" style="width:90px"></td>'
+		
+		//환불횟수
+		hostInfo += '<td colspan="2"><input type="text" data-name="FeeBack" maxlength="8" value="' + obj.FeeBack + '" style="width:90px"></td>'
+		
+		//수수료 만료일
+		hostInfo += '<td colspan="2"><input type="text" data-name="FeeTo" maxlength="8" value="' + obj.FeeTo + '" style="width:90px"></td>'
+		
+		//효력회복일
+		hostInfo += '<td colspan="2"><input type="text" data-name="RecoverDate" maxlength="8" value="' + obj.RecoverDate + '" style="width:90px"></td>'
+		
+		//수정여부
+		hostInfo += '<td colspan="2">'
+		
+		if(flag == true) {
+			hostInfo += '<button type="button" onClick="insertRequest(\'input' + idx + '\')" class="adm-btn-search">추가</button>';
+		} else {
+			hostInfo += '<button type="button" onClick="updateRequest(\'input' + idx + '\')" class="adm-btn-search">확인</button>';
+		}
+		
+		
+		hostInfo += '</td>';
+		
+		hostInfo += '</tr>';
+		
+		if(flag == true) {
+			hostInfo = JUtilFormat.replaceAll(hostInfo, "undefined", "");
+		}
+		
+		return hostInfo;
+	}
+	
+	//certInfo2 강제폐기 action
+	certDelete = function(param) {
+		
+		var actName = "";
+		
+		if(param.bigo == "1") {
+			actName = "강제폐기";
+		} else if(param.bigo == "2") {
+			actName = "정보삭제";
+		}
+		
+		if(param.status == "폐기") {
+			alert("'폐기'상태에서는 인증서폐기 및 등록정보삭제가 불가능합니다.");	
+			return ;	
+		} 
+		
+		if(!confirm("인증서 " + actName + "를 진행하시겠습니까?", "확인", "취소")){
+			return ;
+		}
+		
+		if(param.PerNo.length == 0) {
+			param["RegNo"] = param.CivilNum;
+			param["JuminSaupjaNo"] = param.CivilNum;
+		} else {
+			param["RegNo"] = param.PerNo;
+			param["JuminSaupjaNo"] = param.PerNo;			
+		}
+		
+		if(param.UserID.length == 0 && param.inputUserID.length == 0) {
+			alert("이용자번호를 확인하여 주세요");
+			return;
+		}
+		
+		if(param.UserID.length == 0 ) {
+			param.UserID = param.inputUserID;
+		} 
+		
+		if(param.bigo == '1' || param.bigo == '2'  ) {
+			
+			//oppra
+			loadAction(param, dom, "/ibadmin/PMSADMCRT001_106S.act", function(data) {
+				var resCode = data.ResCode;
+				var resMsg = data.ResMsg;
+
+				
+				if(resCode == "999") {
+					alert(resCode + "\n" + resMsg);
+				} else {
+					
+					if(data.bigo == "1") { //폐기
+						//HOST Tran(D006)
+						loadAction(data, dom, "/ibadmin/PMSADMCRT001_107S.act", function(data) {
+							showDelResult("인증서 강제폐기", "인증서 강제폐기 결과", "인증서가 정상적으로 폐기되었습니다.");
+						}, function(data) {
+							var errorCode = data["error.code"];
+							var errorMsg = data["error.message"];
+							alert(errorCode + "\n" + errorMsg);
+						});
+					} else if(data.bigo == "2") { //정보삭제
+						showDelResult("등록정보삭제", "등록정보삭제결과", resMsg);	
+					}
+				}
+			}, function(data) {
+				var errorCode = data["ResCode"];
+				var errorMsg = data["ResMsg"];
+				
+				alert(errorCode + "\n" + errorMsg);
+			})
+		} else {
+			alert("정의되지 않은 비고값(" + param.bigo + ")이 입력되었습니다.");
+		}
+	}
+	
+	function createSelectOption(arrObj, selectedKey) {
+		var html = "";
+		$.each(arrObj, function(key, name) {
+			if(key == selectedKey ) {
+				html += '<option value="' + key + '" selected="true">' + name + '</option>';
+			} else {
+				html += '<option value="' + key + '">' + name + '</option>';
+			}
+		})
+		
+		return html;
+	}
+	
+	//hostInfo 확인
+	updateRequest = function(rowName) {
+		var param = {};
+		
+		$("#" + rowName).find("[data-name]").inputToJson(param);
+		$("#" + rowName +"_1").find("[data-name]").inputToJson(param);
+		param["JuminSaupjaNo"] = $(dom).find("#" + rowName).find(".JuminSaupjaNo").val(); 
+		param["UserID"] = userId;
+		param["JuminNo"] = perNo;
+		
+		console.log("param : " + JSON.stringify(param));
+		
+		if(requestValidation(param)) {
+			loadAction(param, dom, "/ibadmin/PMSADMCRT001_108S.act", function(data) {
+				alert('인증정보 갱신이 완료되었습니다.');
+			}, function(data) {
+				var errorCode = data["error.code"];
+				var errorMsg = data["error.message"];
+				
+				alert(errorCode + "\n" + errorMsg);
+			});			
+		}
+	}
+
+	insertRequest = function(rowName) {
+		var param = {};
+		
+		$("#" + rowName).find("[data-name]").inputToJson(param);
+		$("#" + rowName +"_1").find("[data-name]").inputToJson(param);
+		
+		param["UserID"] = userId;
+		param["JuminNo"] = perNo;
+		param["CancelYuBu"] = "3";
+		
+		console.log("param : " + JSON.stringify(param));
+		
+		requestValidation(param);
+		
+		loadAction(param, dom, "/ibadmin/PMSADMCRT001_108S.act", function(data) {
+			alert('인증정보 갱신이 완료되었습니다.');
+		}, function(data) {
+			var errorCode = data["error.code"];
+			var errorMsg = data["error.message"];
+			
+			alert(errorCode + "\n" + errorMsg);
+		});
+		
+	}
+	
+	function requestValidation(param) {
+		var msgJson = {
+			"CAGubun":"발급기관",
+			"CustGubun":"발급자구분",
+			"JuminSaupjaNo":"주민사업자번호",
+			"IssueBank":"인증서은행코드",
+			"FeeStatus":"수수료상태",
+			"RAGubun":"인증서종류",
+			"IssueDate":"인증서발급일",
+			"CloseDate":"인증서폐기일",
+			"ExpireDate":"인증서만료일",
+			"FeeBack":"환불횟수",
+			"FeeFrom":"수수료시작일",
+			"FeeTo":"수수료만료일",
+			"FeePay":"수수료납부일",
+			"SuspendDate":"효력정지일",
+			"RecoverDate":"효력회복일"
+		}
+		var checkVal = true;
+		
+		$.each(param, function(k, v) {
+			if(k == "CAGubun" || k == "CustGubun" || k == "RAGubun" || k == "IssueBank") {
+				if(v == "0" || v == "000") {
+					alert(msgJson[k] + "을 확인해주세요.");
+					checkVal = false;
+					return false;
+				}
+			} else {
+				if(typeof(msgJson[k]) != 'undefined' && v == "") {
+					alert(msgJson[k] + "을 확인해주세요.");
+					checkVal = false;
+					return false;
+				}	
+			}
+			
+			if(k == "JuminSaupjaNo" && (v.length < 10 || v.length > 13) ) {
+				alert(msgJson[k] + "을 확인해주세요.");
+				checkVal = false;
+				return false;
+			}
+		})
+		
+		return checkVal;
+	}
+	
+	
+	
+	$(dom).find("#policyGubunBtn").bind("click", function() {
+		var policyGubun = $(dom).find("#policyGubun").val();
+		if(policyGubun == "00") {
+			alert("등록 및 미발급 정보삭제을 확인하여 주세요");
+			return;
+		}
+		
+		var param = {
+			"PerNo":perNo,
+			"UserID":userId,
+			"PolicyGubun":policyGubun
+		}
+		
+		loadAction(param, dom, "/ibadmin/PMSADMCRT001_104S.act", function(data) {
+			var resCode = data["ResCode"];
+			var resMsg = data["ResMsg"];
+			
+			if(resCode == "999") {
+				alert(resCode + "\n" + resMsg);
+			} else {
+				$(dom).find("#policyGubunResult").html(data.resMsg);
+				
+				$(dom).find("#certInfo1").hide();
+				$(dom).find("#certInfo2").hide();
+				$(dom).find("#certInfo3").hide();
+				$(dom).find("#hostInfo").hide();
+				$(dom).find("#policyGubunResultInfo").show();
+			}
+			
+		}, function(data) {
+			var errorCode = data["error.code"];
+			var errorMsg = data["error.message"];
+			
+			alert(errorCode + "\n" + errorMsg);
+		});
+		
+	})
+	
+	
+	$(dom).find("#ssrGubunBtn").bind("click", function() {
+		ssrSearch();
+	})
+	
+	function ssrSearch(processStp, keyFDate, keyTDate, keyMSeq) {
+		$(dom).find("#ssrInfoList").html("");
+		
+		var ssrGubun = $(dom).find("#ssrGubun").val();
+		if(ssrGubun == "0") {
+			alert("공동인증 수수료환출을 확인하여 주세요");
+			return;
+		} 
+		
+		var tDate = JUtilDate.getYear() + JUtilDate.getMonth() + JUtilDate.getDay();
+		var fDate = JUtilDate.getAddMonth(-12, tDate).replace(/-/gi,'');
+		fDate = JUtilDate.getAddDays(-1, fDate).replace(/-/gi,'');
+
+		var param = {
+			"UserID":userId,
+			"CancelYubu":"1", // 1.수수료납부내역조회, 2.인증정보 조회
+			"CancelOP":"ADMIN",
+			"UserGubun":"2", // 2:관리자
+			"JuminNo":perNo,
+			"CustGubun":"1",
+			"YoguRecordsu":"15",
+			"FDate":fDate,
+			"TDate":tDate,
+			"PROCESSTP":processStp,
+			"KeyFDate":keyFDate,
+			"KeyTDate":keyTDate,
+			"KeyMSeq":keyMSeq
+		}
+		
+		loadAction(param, dom, "/ibadmin/PMSADMCRT001_103S.act", function(data) {
+			$(dom).find("#ssrInfo_UserID").html(data.UserID);
+			$(dom).find("#ssrInfo_CustName").html(data.DeptPersonName);
+			$(dom).find("#ssrInfo_PerNo").html(bizNoJuminMask(data.JuminNo));
+			$(dom).find("#ssrInfo_SearchDate").html(JUtilFormat.format("date", data.FDate) + " ~ " + JUtilFormat.format("date", data.TDate));
+			$(dom).find("#ssrInfoList").html("");
+			
+			var hostResult = data.TR006Rec;
+			var ssrInfoList = "";
+			$.each(hostResult, function(idx, obj){
+				ssrInfoList += "<tr>"
+				ssrInfoList += '<td rowspan="2">' + JUtilFormat.format("date", obj.ChargeDate) + '</td>'
+				ssrInfoList += '<td rowspan="2">' + obj.ChargeMSeq + '</td>'
+				ssrInfoList += '<td rowspan="2">' + bizNoJuminMask(obj.JuminSaupjaNo) + '</td>'
+				//계좌번호 fotmat을 하기에는 수수료 출금 은행을 알수가 없음..
+				ssrInfoList += '<td rowspan="2">' + obj.ChargeGjno + '</td>'
+				ssrInfoList += '<td colspan="2">' + JUtilFormat.format("money",obj.ChargeFee) + '</td>'
+				ssrInfoList += '<td rowspan="2"><input type="text" id="ChargeGjno" value="' + obj.ChargeGjno + '" style="width:130px"></td>'
+				ssrInfoList += '<td rowspan="2"><input type="text" id="CMS' + idx + '" value="" style="width:90px"></td>'
+				ssrInfoList += '<td rowspan="2">'
+				if(obj.ChargeCustGubun == "1") {
+					ssrInfoList += '[개인]';
+				} else {
+					ssrInfoList += '[기업]';
+				}
+				
+				if(obj.ChargeCustGubun == "0") {
+				} else if(obj.ChargeCustGubun == "1"){
+					ssrInfoList += '[공동]';
+				} else if(obj.ChargeCustGubun == "2"){
+					ssrInfoList += '[범용]';
+				} else if(obj.ChargeCustGubun == "3"){
+					ssrInfoList += '[사설]';
+				} else if(obj.ChargeCustGubun == "6"){
+					ssrInfoList += '[금융]';
+				} else if(obj.ChargeCustGubun == "9"){
+					ssrInfoList += '[타기관(RA틀림)]';
+					
+				}
+				ssrInfoList += '</td>';
+				if(obj.ChargeCYubu == "1") {
+					
+					var cencelParam = {
+						UserID:userId,
+						CancelYubu:'1',
+						CancelOP:'ADMIN',
+						JuminNo:perNo,
+						MDate:obj.ChargeDate,
+						MSeq:obj.ChargeMSeq,
+						SSR:obj.ChargeFee,
+						VAT:obj.ChargeVat,
+						Gjno:obj.ChargeGjno,
+						RAGubun:obj.ChargeRAGubun,
+						CAGubun:obj.ChargeCAGubun,
+						CustGubun:obj.ChargeCustGubun,
+						RegNo:obj.JuminSaupjaNo,
+						JuminSaupjaNo:obj.JuminSaupjaNo
+					}
+					
+					var cencelParamString = JSON.stringify(cencelParam);
+					
+					ssrInfoList += '<td rowspan="2"><button type="button" onClick=\'cancelMoney(' + cencelParamString + ', "CMS' + idx + '")\' class="adm-btn-search">취소</button></td>'
+				} else {
+					ssrInfoList += '<td rowspan="2">취소불가능</td>'	
+				}
+				
+				ssrInfoList += "</tr>"
+				
+				
+				ssrInfoList += "</tr>"
+				ssrInfoList += "<tr>"
+				ssrInfoList += '<td colspan="2" style="border-left:solid 1px #ddd">' + JUtilFormat.format("money", obj.ChargeVat) + '</td>'
+				ssrInfoList += "</tr>"
+			})
+			
+			if(data.header.ScfbHeader.PROCESSTP == "N") {
+				$(dom).find("#ssrNextBtnDiv").html('<button type="button"  id="ssrNextBtn" class="adm-btn-search">다음</button>')
+				$(dom).find("#ssrNextBtn").bind("click", function() {
+					ssrSearch(data.header.ScfbHeader.PROCESSTP, data.KeyFDate, data.KeyTDate, data.KeyMSeq);
+				})
+			} else {
+				$(dom).find("#ssrNextBtnDiv").html('');
+			}
+			
+			$(dom).find("#ssrInfoList").html(ssrInfoList);
+			$(dom).find("#certInfo1").hide();
+			$(dom).find("#certInfo2").hide();
+			$(dom).find("#certInfo3").hide();
+			$(dom).find("#hostInfo").hide();
+			$(dom).find("#ssrInfo").show();
+		}, function(data) {
+			var errorCode = data["error.code"];
+			var errorMsg = data["error.message"];
+			
+			alert(errorCode + "\n" + errorMsg);
+		})
+	}
+	
+	//수수료 취소
+	cancelMoney = function(param, cmsId) {
+		
+		if(!confirm("수수료 납부 취소를 진행 하시겠습니까?", "확인", "취소")){
+			return ;
+		}
+		
+		var paramData = $.extend(param, {"CMSCode":$(dom).find("#" + cmsId).val()})
+		console.log("cancel input : " + JSON.stringify(paramData));
+		
+		loadAction(paramData, dom, "/ibadmin/PMSADMCRT001_105S.act", function(data) {
+			console.log("cancel output : " + JSON.stringify(data));
+			
+			$(dom).find("#ssrCencelResult_cancelDate").html(JUtilFormat.format("date", data.CancelDate) + " " + JUtilFormat.toTime(data.CancelTime, ':'));
+			$(dom).find("#ssrCencelResult_userId").html(data.UserID);
+			$(dom).find("#ssrCencelResult_perNo").html(bizNoJuminMask(data.JuminNo));
+			$(dom).find("#ssrCencelResult_personName").html(data.DeptPersonName);
+			$(dom).find("#ssrCencelResult_cancelSSR").html(JUtilFormat.format("money",data.CancelSSR));
+			$(dom).find("#ssrCencelResult_cancelVAT").html(JUtilFormat.format("money",data.CancelVAT));
+			$(dom).find("#ssrCencelResult_gjno").html(data.CancelGjno);
+			$(dom).find("#ssrCencelResult_cms").html(data.CancelCMS);
+			$(dom).find("#ssrCencelResult_cancelOper").html(data.CancelOper);
+			
+			$(dom).find("#ssrCencelResult").show();
+			$(dom).find("#ssrInfo").hide();
+			
+		}, function(data) {
+			var errorCode = data["error.code"];
+			var errorMsg = data["error.message"];
+			
+			alert(errorCode + "\n" + errorMsg);
+		})
+		
+	}
+	
+	function showDelResult(title, header, result) { 
+		
+		$(dom).find("#deleteTitle").html(title);
+		$(dom).find("#deleteHeader").html(header);
+		$(dom).find("#deleteResultText").html(result);
+		
+		$(dom).find("#certInfo1").hide();
+		$(dom).find("#certInfo2").hide();
+		$(dom).find("#certInfo3").hide();
+		$(dom).find("#hostInfo").hide();
+		$(dom).find("#deleteResult").show();
+	}
+	
+	bizNoJuminMask = function(val) {
+		if(val != "" && val != undefined) {
+			//주민
+			if(val.length == 13) {
+				return JUtilMask.jumin(val);
+			} else {
+				return JUtilFormat.toBizNo(val);
+			}
+		} else {
+			return "";
+		}
+	}
+	
+	
+		
+});
+//]]>
+</script>

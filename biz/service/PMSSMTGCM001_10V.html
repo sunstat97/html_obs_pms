@@ -1,0 +1,233 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 서비스관리 > 선물 코드 관리 * 설 명 : 선물 코드 관리 리스트
+조회 * 작 성 자 : 김준수 * 작 성 일 : 2022 12. 26 * 관련 서비스 : *
+PMSSMTGCM001_101S ( 선물코드 관리 조회) * PMSSMTGCM001_102S ( 선물코드 관리 엑셀
+업로드/다운로드) * * Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2022. 12. 26/김준수)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSMTGCM001_10V">
+  <!-- #content -->
+  <div class="adm-list-top">
+    <span class="total" id="dateTxt">최근 등록일 : 0000년 00월 00일</span>
+    <div class="f-right">
+      <span style="color: red">*복호화 된 파일 업로드가 필요합니다.</span>
+      <button
+        type="button"
+        id="excelUpload"
+        data-name="excelUpload"
+        class="adm-btn-download2"
+      >
+        엑셀등록
+      </button>
+    </div>
+  </div>
+  <form
+    id="excelFrm"
+    name="excelFrm"
+    method="post"
+    enctype="multipart/form-data"
+    onSubmit="return false;"
+  >
+    <input
+      type="file"
+      id="filePath"
+      name="filePath"
+      data-name="filePath"
+      style="display: none"
+    />
+    <input
+      type="hidden"
+      id="gubun"
+      name="gubun"
+      data-name="gubun"
+      value="UP"
+      style="display: none"
+    />
+  </form>
+
+  <form id="frm" name="frm" method="POST">
+    <iframe id="excelIframe" name="excelIframe" width="0" height="0"></iframe>
+    <div class="adm-table-list">
+      <table>
+        <caption>
+          <ma3:message code="PMSSMT071011">상품 코드 관리</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 3%" />
+          <col style="width: 10%" />
+          <col style="width: auto" />
+          <col style="width: auto" />
+          <col style="width: 8%" />
+          <col style="width: 10%" />
+          <col style="width: 40%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">번호</th>
+            <th scope="col">상품번호</th>
+            <th scope="col">브랜드명</th>
+            <th scope="col">상품명</th>
+            <th scope="col">상품가격</th>
+            <th scope="col">유효기간</th>
+            <th scope="col">이미지URL</th>
+          </tr>
+        </thead>
+        <tbody id="listTr"></tbody>
+      </table>
+    </div>
+  </form>
+
+  <div class="adm-list-paging">
+    <div id="pagingDiv"></div>
+    <div class="btn" data-name="BTN_ADD_OPEN">
+      <button type="button" id="excelDownload" class="adm-btn-download2">
+        엑셀저장
+      </button>
+    </div>
+  </div>
+  <!-- // #content -->
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSSMTGCM001_10V", function (dom) {
+    var json = {};
+
+    /* 리스트 생성 */
+    var listTr = $(dom).find("#listTr");
+
+    // 엑셀등록 버튼
+    $(dom)
+      .find("#excelUpload")
+      .bind("click", function () {
+        var excelFile = $(dom).find("#filePath").val();
+
+        // 선택된 파일이 없을경우
+        if (!excelFile) {
+          // alert("파일을 선택해주세요");
+          $(dom).find("#filePath").click();
+          return false;
+        }
+
+        // 엑셀 업로드
+        doFileUpload(
+          $(dom).find("#excelFrm"),
+          "/service/PMSSMTGCM001_102S.act",
+          callbackSuc_fileUpload,
+          callbackFail_fileUpload
+        );
+      });
+
+    $(dom)
+      .find("#filePath")
+      .bind("change", function () {
+        $(dom).find("#excelUpload").click();
+      });
+
+    function callbackSuc_fileUpload(data) {
+      var result = data.result || {};
+      alert("엑셀등록이 완료되었습니다.");
+      console.log("sucCallBack [" + JSON.stringify(result) + "]");
+
+      $(dom).find("#filePath").val(""); // 엑셀 업로드시 파일경로 초기화
+      doList(1); // 재조회
+    }
+    function callbackFail_fileUpload(data) {
+      console.log("failCallBack");
+      $(dom).find("#filePath").val("");
+    }
+
+    /* 엑셀 다운로드 */
+    $(dom)
+      .find("#excelDownload")
+      .bind("click", function () {
+        $("#frm")
+          .attr({
+            target: "excelIframe",
+            action: "/service/PMSSMTGCM001_102S.act?gubun=DOWN",
+          })
+          .submit();
+      });
+
+    /* 선물코드 리스트조회 */
+    function doList(cPage) {
+      //영역 초기화
+      listTr.empty();
+
+      json.paging = cPage || 1;
+      json.pageSize = "10";
+      loadAction(
+        json,
+        dom,
+        "/service/PMSSMTGCM001_101S.act",
+        function (result) {
+          var vHtml = ""; // 조회 결과
+          var goodsList = result.goodsList; // 상품코드 리스트
+          var date = result.date; // 최근 등록일
+          var dateTxt = $(dom).find("#dateTxt");
+
+          if (date == null) {
+            dateTxt.empty().text("최근 등록일 : 0000년 00월 00일");
+          } else {
+            var year = date.substring(0, 4);
+            var month = date.substring(4, 6);
+            var day = date.substring(6, 8);
+            dateTxt
+              .empty()
+              .text(
+                "최근 등록일 : " + year + "년 " + month + "월 " + day + "일"
+              );
+          }
+
+          if (goodsList && goodsList.length > 0) {
+            $.each(goodsList, function (idx, val) {
+              console.log(JSON.stringify(val));
+              var no = val.RNCNT; // 번호
+              var goodsId = val.GOODS_ID; // 상품번호
+              var brandNm = val.BRAND_NM; // 브랜드명
+              var goodsNm = val.GOODS_NM; // 상품명
+              var totalPrice = val.TOTAL_PRICE; // 상품가격
+              var limitDt = val.LIMIT_DT; // 유효기간
+              var imgUrl = val.IMG_URL; // 이미지URL
+
+              vHtml += "<tr>";
+              vHtml += "	<td>" + no + "</td>";
+              vHtml += "	<td>" + goodsId + "</td>";
+              vHtml += "	<td>" + brandNm + "</td>";
+              vHtml += "	<td>" + goodsNm + "</td>";
+              vHtml += "	<td>" + JUtilFormat.formatCommas(totalPrice) + "</td>";
+              vHtml += "	<td>" + limitDt + "</td>";
+              vHtml += "	<td>" + imgUrl + "</td>";
+              vHtml += "</tr>";
+            });
+
+            listTr.empty().append(vHtml);
+          }
+
+          // 페이징 처리
+          ext.paging.create(
+            "#pagingDiv",
+            result.totalCount,
+            10,
+            function (num) {
+              doList(num);
+              paging = num;
+            },
+            false
+          );
+        }
+      );
+    }
+
+    doList(1); // 최초조회
+  });
+  //]]>
+</script>

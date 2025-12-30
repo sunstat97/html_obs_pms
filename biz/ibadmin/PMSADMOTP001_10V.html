@@ -1,0 +1,211 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > IB ADMIN > OTP HOST 상태변경 * 설 명 : * 작 성 자 : 허자영
+(950403) * 작 성 일 : 2023. 02. 21 * 관련 서비스 : * * Copyright ⓒ SC제일은행.
+All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2023. 02. 21/허자영)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSADMOTP001_10V">
+  <div class="adm-table-border">
+    <table>
+      <colgroup>
+        <col style="width: 20%" />
+        <col style="width: *" />
+      </colgroup>
+      <tbody>
+        <tr style="height: 50px">
+          <th scope="row">이용자번호</th>
+          <td style="text-align: left">
+            <input
+              type="text"
+              id="UserID"
+              maxlength="10"
+              style="width: 180px"
+            />
+            &nbsp;&nbsp;* 발급취소는 당일 신규발급분에 한해서 발급취소가 .
+          </td>
+        </tr>
+        <tr style="height: 50px">
+          <th scope="row">주민사업자번호</th>
+          <td style="text-align: left">
+            <input type="text" id="SSN" maxlength="13" style="width: 180px" />
+          </td>
+        </tr>
+        <tr style="height: 50px">
+          <th scope="row">OTP 일련번호</th>
+          <td style="text-align: left">
+            <input
+              type="text"
+              id="OTPSerial"
+              maxlength="13"
+              style="width: 180px"
+            />
+          </td>
+        </tr>
+        <tr style="height: 50px">
+          <th scope="row">OTP 발급기관</th>
+          <td style="text-align: left">
+            <select id="VendorCode">
+              <option value="001">(001)미래테크놀로지</option>
+              <option value="002">(002)RSA</option>
+              <option value="003">(003)인터넷시큐리티</option>
+              <option value="004">(004)바스코</option>
+              <option value="005">(005)인카드</option>
+              <option value="006">(006)시큐어컴퓨팅</option>
+              <option value="007">(007)액티브아이덴티티</option>
+              <option value="008">(008)아이덴티타</option>
+              <option value="009">(009)베스타이이엔티(토판)</option>
+              <option value="010">(010)스마트크리에이티브</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="height: 50px">
+          <th scope="row">거래구분</th>
+          <td style="text-align: left">
+            <select id="GrGubun">
+              <option value="0">(0)정상</option>
+              <option value="1">(1)분실</option>
+              <option value="2">(2)해지</option>
+              <option value="3">(3)재등록</option>
+              <option value="4">(4)불량</option>
+              <option value="5">(5)오류횟수초과</option>
+              <option value="6">(6)발급취소</option>
+              <option value="7">(7)폐기</option>
+              <option value="8">(8)일련번호오류</option>
+              <option value="9">(9)미사용</option>
+              <option value="A">(A)이용해제</option>
+            </select>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="adm-list-paging">
+    <div class="btn">
+      <button type="button" class="adm-btn-search" id="searchBtn">확인</button>
+    </div>
+  </div>
+
+  <div class="adm-table-border top" id="resultDiv" style="display: none">
+    <table>
+      <tbody>
+        <tr style="height: 50px">
+          <th scope="row" style="width: 20%">처리결과</th>
+          <td style="text-align: left">
+            정상적으로 OTP 금보연 정보가 업데이트 됐습니다.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSADMOTP001_10V", function (dom) {
+    $(dom)
+      .find("#searchBtn")
+      .bind("click", function () {
+        $(dom).find("#resultDiv").hide();
+        send();
+      });
+
+    function send() {
+      if (checkValidation() == false) return false;
+
+      var tmpID = $(dom).find("#UserID").val();
+      tmpID = tmpID.toUpperCase();
+      $(dom).find("#UserID").val(tmpID);
+
+      var param = {};
+      param.UserID = $(dom).find("#UserID").val();
+      param.YIJMNO = $(dom).find("#SSN").val();
+      param.YIOTPNO = $(dom).find("#OTPSerial").val();
+      param.YIUPGB = $(dom).find("#VendorCode :selected").val();
+
+      var YIGUBUN = "";
+      var YITYPE = "";
+
+      var GrGubun = $(dom).find("#GrGubun :selected").val();
+      if (GrGubun == "1") {
+        YIGUBUN = "1";
+        YITYPE = "10";
+      } else if (GrGubun == "2") {
+        YIGUBUN = "1";
+        YITYPE = "30";
+      } else if (GrGubun == "3") {
+        YIGUBUN = "2";
+        YITYPE = "10";
+      } else if (GrGubun == "4") {
+        YIGUBUN = "2";
+        YITYPE = "20";
+      }
+      param.YIGUBUN = YIGUBUN;
+      param.YITYPE = YITYPE;
+
+      if (
+        !confirm("OTP 금보연 정보를 강제로 갱신하겠습니까?", "확인", "취소")
+      ) {
+        return;
+      }
+
+      loadAction(
+        param,
+        dom,
+        "/ibadmin/PMSADMOTP001_101S.act",
+        function (data) {
+          $(dom).find("#resultDiv").hide();
+          if (data.hostResult.bodyData) {
+            $(dom).find("#resultDiv").show();
+          }
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    }
+
+    function checkValidation() {
+      var UserID = $(dom).find("#UserID").val();
+      if (UserID == "") {
+        alert("이용자번호를 입력하여 주세요");
+        return false;
+      }
+
+      var SSN = $(dom).find("#SSN").val();
+      var numReg = /[^0-9]/g;
+      if (SSN == "") {
+        alert("주민/사업자번호를 입력하여 주세요");
+        return false;
+      }
+
+      if (numReg.test(SSN)) {
+        alert("주민/사업자번호는 숫자만 입력이 가능합니다.");
+        return false;
+      }
+
+      var OTPSerial = $(dom).find("#OTPSerial").val();
+      if (OTPSerial == "") {
+        alert("OTP 일련번호를 입력하여 주세요");
+        return false;
+      }
+
+      if (numReg.test(OTPSerial)) {
+        alert("OTP 일련번호는 숫자만 입력이 가능합니다.");
+        return false;
+      }
+    }
+  });
+
+  //]]>
+</script>

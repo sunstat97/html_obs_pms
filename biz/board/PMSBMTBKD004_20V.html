@@ -1,0 +1,242 @@
+<!--
+********************************************************************************
+* 업   무   명 : HOME > 게시판관리 > 은행공시 > 상세
+* 설		명 : 게시판 타입(BT1003) - BT10149Frm.xsl
+* 작   성   자 : 허자영 (950403)
+* 작   성   일 : 2023. 03. 13
+* 관련 서비스  : 
+*
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2023. 02. 21/허자영)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id='PMSBMTBKD004_20V'>
+	<div class="adm-table-write">
+		<form id="bulltnForm" method="post">
+			<input type="hidden" id="BULLTN_ID"	value="${ACTION_DATA.BULLTN_ID}"/>	<!-- 게시글 ID -->
+			
+			<table>
+				<colgroup>
+					<col style="width:20%;"/>
+					<col style="width:*;"/>
+				</colgroup>
+				<tbody>
+					<tr style="height:50px">
+						<th scope="row" style="text-align:left">분기 선택</th>
+						<td style="text-align:left">
+							<select id="QUARTER" name="QUARTER">
+								<option value="">선택</option>
+								<option value="1" <c:if test="${ACTION_DATA.ADDTNL_CLMN_01 eq '1'}">selected</c:if>>1분기</option>
+								<option value="2" <c:if test="${ACTION_DATA.ADDTNL_CLMN_01 eq '2'}">selected</c:if>>2분기</option>
+								<option value="3" <c:if test="${ACTION_DATA.ADDTNL_CLMN_01 eq '3'}">selected</c:if>>3분기</option>
+								<option value="4" <c:if test="${ACTION_DATA.ADDTNL_CLMN_01 eq '4'}">selected</c:if>>4분기</option>
+							</select>
+						</td>
+					</tr>
+					<tr style="height:50px">
+						<th style="text-align:left">업체명</th>
+						<td style="text-align:left">
+							<input type="text" id="COMPANYNM" style="width:500px" maxlength="100" value="${ACTION_DATA.BULLTN_SBJCT}"/>
+						</td>
+					</tr>
+					<tr style="height:50px">
+						<th style="text-align:left">대출종류</th>
+						<td style="text-align:left">
+							<input type="text" id="LOANTYPE" style="width:500px" maxlength="100" value="${ACTION_DATA.ADDTNL_CLMN_02}"/>
+						</td>
+					</tr>
+					<tr style="height:50px">
+						<th style="text-align:left">취급금액</th>
+						<td style="text-align:left">
+							<input type="text" id="SUM" style="width:500px" maxlength="100" value="${ACTION_DATA.OPEN_IND}"/>
+						</td>
+					</tr>
+					<tr style="height:50px">
+						<th style="text-align:left">업체 앞 지급수수료</th>
+						<td style="text-align:left">
+							<input type="text" id="COMMISSION" style="width:500px" maxlength="100" value="${ACTION_DATA.ADDTNL_CLMN_04}"/>
+						</td>
+					</tr>
+					<tr style="height:50px">
+						<th style="text-align:left">등록일</th>
+						<td id="tdRegiDate" style="text-align:left">
+							<input type="text" id="ADDTNL_CLMN_05" maxlength="10" value="${ACTION_DATA.ADDTNL_CLMN_05}"/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</form>
+	</div>
+	
+	<div class="adm-list-paging">
+		<div class="f-left">
+			<a href="#none;" class="adm-btn-del" id="btnDel" onclick="deleteBulltn()">삭제</a>
+		</div>
+		<div class="btn">
+			<c:choose>
+				<c:when test="${ACTION_DATA.BULLTN_ID ne ''}">
+					<a href="#none;" class="adm-btn-write" id="btnAdd" onclick="updateBulltn()">수정</a>
+				</c:when>
+				<c:otherwise>
+					<a href="#none;" class="adm-btn-write" id="btnAdd" onclick="saveBulltn()">등록</a>
+				</c:otherwise>
+			</c:choose>
+			<a href="#none;" class="adm-btn-cancle" onclick="getList()">취소</a>
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSBMTBKD004_20V", function(dom){
+	var loginID		= "${L_SESSION.LOGIN_DATA.USER_ID}";			// loginID
+	var remoteIP	= "${ACTION_DATA.remoteIP}";					// client IP
+	var GUBN		= "${ACTION_DATA.GUBN}";						// 서비스 구분값 (I:등록, U:수정)
+	var boardId		= "${ACTION_DATA.boardId}";						// 게시판ID
+	var boardType	= "${ACTION_DATA.boardData.BULLTNBRD_TYPE_CD}";	// 게시판Type
+	var BULLTN_ID	= "${ACTION_DATA.BULLTN_ID}";					// 게시글ID
+	var cateId		= '';
+	var serviceParam = {};
+	
+	// 화면 init
+	init();
+	
+	// 화면초기화 함수
+	function init(){
+		// 등록일 때
+		if(GUBN == 'I'){
+			cateId = '';
+			$('#tdRegiDate').html(JUtilFormat.toDate(JUtilDate.getToday(),'-'));
+			$('#btnDel').hide();
+		
+		// 수정일 때
+		}else if(GUBN == 'U'){
+			cateId = "${ACTION_DATA.CTGRY_ID}";
+			
+			$('#trAttachFile').show();
+			$('#btnDel').show();
+		}
+	}
+	
+	// 유효성체크 및 값세팅 함수
+	chkValid = function(){
+		if($('#QUARTER :selected').val() == ''){
+			alert("분기를 선택해 주세요");
+			return false;
+		}
+
+		if($('#COMPANYNM').val().search(/\S/) < 0){
+			alert("업체명을 입력하세요");
+			$('#COMPANYNM').focus();
+			return false;
+		}
+
+		if($('#LOANTYPE').val().search(/\S/) < 0){
+			alert("대출종류를 입력하세요");
+			$('#LOANTYPE').focus();
+			return false;
+		}
+		
+		if($('#SUM').val().search(/\S/) < 0){
+			alert("취급급액을 입력하세요");
+			$('#SUM').focus();
+			return false;
+		}
+
+		if($('#COMMISSION').val().search(/\S/) < 0){
+			alert("업체 앞 지급수수료를 입력하세요");
+			$('#COMMISSION').focus();
+			return false;
+		}
+		
+		return true;
+	}
+	
+	// 등록 함수
+	saveBulltn = function(){
+		if(!chkValid()){
+			return false;
+		}
+		
+		_setServiceParam();
+		serviceParam.GUBN = 'I';
+
+		loadAction(serviceParam, dom, '/board/PMSBMTBKD004_201S.act', function(data){
+			alert("게시물이 등록되었습니다.");
+			getList();
+			
+		}, function(data){
+			var errorCode = data["error.code"];
+			var errorMsg = data["error.message"];
+			alert(errorCode + "\n" + errorMsg);
+		});
+	}
+	
+	// 수정 함수
+	updateBulltn = function(){
+		if(!chkValid()){
+			return false;
+		}
+		
+		_setServiceParam();
+		serviceParam.GUBN			= 'U';
+		serviceParam.BULLTN_ID		= BULLTN_ID;
+		serviceParam.ADDTNL_CLMN_05	= $('#ADDTNL_CLMN_05').val(); // 등록일
+		
+		loadAction(serviceParam, dom, '/board/PMSBMTBKD004_201S.act', function(data){
+			alert("게시물이 수정되었습니다.");
+			getList();
+			
+		}, function(data){
+			var errorCode = data["error.code"];
+			var errorMsg = data["error.message"];
+			alert(errorCode + "\n" + errorMsg);
+		});
+	}
+	
+	// 서비스 파람세팅 함수
+	_setServiceParam = function(){
+		serviceParam.FRM_ID				= boardId;							// 게시판ID
+		serviceParam.BULLTN_SBJCT		= $('#COMPANYNM').val();			// 업체명
+		serviceParam.ADDTNL_CLMN_01		= $('#QUARTER :selected').val();	// 분기
+		serviceParam.ADDTNL_CLMN_02		= $('#LOANTYPE').val();				// 대출종류
+		serviceParam.ADDTNL_CLMN_03		= $('#SUM').val();					// 취급금액
+		serviceParam.ADDTNL_CLMN_04		= $('#COMMISSION').val();			// 업체 앞 지급수수료
+	}
+	
+	// 목록이동 함수
+	getList = function(){
+		loadView('${ACTION_DATA.URI}', dom, {});
+	}
+	
+	// 게시글 삭제 함수
+	deleteBulltn = function(){
+		if(!confirm("정말로 삭제하시겠습니까?")){
+			return;
+		}
+		
+		var param = {};
+		param.DEL_GUBN		= 'BULTN';
+		param.BULLTN_ID		= BULLTN_ID;
+		param.CHNG_MAN_ID	= loginID;
+		param.CHNG_MAN_IP	= remoteIP;
+		
+		loadAction(param, dom, '/board/PMSBMTBKD001_204S.act', function(data){
+			getList();
+			
+		}, function(data){
+			var errorCode = data["error.code"];
+			var errorMsg = data["error.message"];
+			alert(errorCode + "\n" + errorMsg);
+		});
+	}
+});
+
+//]]>
+</script>

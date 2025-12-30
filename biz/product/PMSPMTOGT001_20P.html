@@ -1,0 +1,356 @@
+<!--
+********************************************************************************
+* 업   무   명 : PMS > 상품정보관리 > 온라인설명의무 등록/변경
+* 설        명 : 온라인설명의무 등록/변경
+* 작   성   자 : 김성민(950459) 
+* 작   성   일 : 2023.09.09
+* 관련 서비스  : 
+       			PMSPMTPTR001_103S  //채널정보조회
+				PMSPMTPTR001_105S  //상품채널카테고리
+				PMSPMTPTR001_205S  //상품속성카테고리
+				PMSPMTPTR001_207S  //약관내역
+				PMSPMTPTR004_208S  //펀드상품상세 정보  팝업에서선택된내역 상세조회 (조회로 리스트에서 화면view에도 조회함!!)
+				PMSPMTPTR004_209S  //펀드상세내역조회 조회후 208S 조회함!
+				PMSPMTPTR001_211S  //펀드코드중복체크조회
+				PMSPMTPTR004_210S  //펀드기초정보조회
+				PMSPMTPTR004_202S  //펀드저장수정
+				PMSPMTPTR004_206S  //펀드클래스조회 상품팝업조회 sql
+				PMSPMTPTR001_206S  //약관내용조회
+				PMSPMTPTR001_208S  //펍업에서 선택한 약관정보조회
+				PMSPMTPTR001_214S  //펀드상품정보조회 
+				PMSPMTPTR001_214S  //구코드상품조회
+				PMSPMTPTR001_219S  //승인상태 체크 (상태에따라 MAIN TABLE OR HIST TABLE )
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2023.09.09/김성민)
+* </pre>
+********************************************************************************
+-->
+
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<link rel="stylesheet" href="../../resource/css/commonui.css">
+<link rel="stylesheet" href="../../resource/css/online.css">
+
+<div id="PMSPMTOGT00120P">
+	<section class="layer-popup active"> <!-- 클래스 'acrive' 추가 시 팝업 노출 -->
+	    <div class="inner">
+	        <div class="header">
+	            <h2>꼭 확인하세요</h2>
+	            <button type="button" class="cmm-btn-close-pop">close</button>
+	        </div>
+	
+	        <!-- .Content -->
+	        <div class="contents">
+	            <div data-ui-name="gb-cmm-duty" class="btn">
+	            	<div class="scrollWrap" id="scrollBody">
+						<!-- ############################## -->
+						<!-- [상단영역] 타이틀 및 STEP -->
+						<!-- ############################## -->
+						<div class="gbtop_brdb_process sticky" data-max-process="${ACTION_DATA.STAP_CNT}" data-now-process="1">
+							<span class="tit"><a href="javascript:fndScroll('1')">중요한 사항</a></span>
+							<!-- <c:if test="${ACTION_DATA.CNT1 > 0}">
+								<span class="tit"><a href="javascript:fndScroll('1')">중요한 사항</a></span>
+							</c:if>
+							<c:if test="${ACTION_DATA.CNT2 > 0}">
+								<span class="tit"><a href="javascript:fndScroll('2')">불이익사항</a></span>
+							</c:if>
+							<c:if test="${ACTION_DATA.CNT3 > 0}">
+								<span class="tit"><a href="javascript:fndScroll('3')">권리사항</a></span>
+							</c:if>
+							<c:if test="${ACTION_DATA.CNT4 > 0}">
+								<span class="tit"><a href="javascript:fndScroll('4')">이체확인</a></span>
+							</c:if> -->
+							<span class="step"><strong>STEP</strong> <strong id="stepNum">1</strong>/${ACTION_DATA.STAP_CNT}</span>
+						</div>
+						
+						<!-- ############################## -->
+						<!-- [온라인설명의무] -->
+						<!-- ############################## -->
+						<c:set var="cnt" value="0"/>
+						<c:set var="CONT_TYPE01" value="N"/>
+						<c:set var="CONT_TYPE02" value="N"/>
+						<c:set var="CONT_TYPE03" value="N"/>
+						<c:set var="CONT_TYPE04" value="N"/>
+						
+						<span class="t-c-blue">아래 사항은 금융소비자보호에 관한 법률 제19조 제1항에서 규정하고 있는 중요한 사항입니다.</span>
+						
+						<c:forEach var="item" items="${ACTION_DATA.FUND_ONLINE_LIST}" varStatus="status">
+							<c:choose>
+								<c:when test="${item.CONT_TYPE eq '01'}">
+									<c:if test="${CONT_TYPE01 eq 'N'}">
+										<div data-now-title="중요한 사항" data-now-process="1" class="p-t2">
+											<div class="cmm-top m-b0">
+												<h2 class="tit" id="tit1">신청 전,<br>중요사항을 충분히 읽어보세요</h2>												
+											</div>
+									</c:if>										
+								</c:when>
+								<c:when test="${item.CONT_TYPE eq '02'}">
+									<c:if test="${CONT_TYPE02 eq 'N'}">
+										<div data-now-title="불이익사항" data-now-process="2" class="p-t5">
+											<div class="cmm-top m-b0">
+												<h2 class="tit" id="tit2">불이익이 발생하지 않도록<br>미리 알아두세요</h2>												
+											</div>
+									</c:if>
+								</c:when>
+								<c:when test="${item.CONT_TYPE eq '03'}">
+									<c:if test="${CONT_TYPE03 eq 'N'}">
+										<div data-now-title="권리사항" data-now-process="3" class="p-t5">
+											<div class="cmm-top m-b0">
+												<h2 class="tit" id="tit3">금융소비자 권리를 숙지하고<br>소중한 자산을 지키세요!</h2>												
+											</div>
+									</c:if>
+								</c:when>
+								<c:when test="${item.CONT_TYPE eq '04'}">
+									<c:if test="${CONT_TYPE04 eq 'N'}">
+										<div data-now-title="이해확인" data-now-process="4" class="p-t5">
+											<div class="cmm-top m-b0">
+												<h2 class="tit" id="tit4">충분한 이해없이 확인했다고 답변할 경우 추후 소송이나 분쟁에서 소비자에게 불리하게 작용할 수 있어요</h2>												
+											</div>
+									</c:if>
+								</c:when>
+							</c:choose>					        			
+						
+							<c:choose>
+								<c:when test="${item.BNN_SUR_FLAG eq 'B'}">
+					        		<div class="article-box">
+										<div class="article-box-tit">
+											<div class="cmm-tit">${item.TITLE}</div>
+											<c:if test="${item.OPT_YN eq 'Y'}">
+												<span class="label-badge-line blue">중요</span>
+											</c:if>
+										</div>
+										
+										<div class="bx_arti">
+											${item.CONTENTS}
+					    				</div>
+									</div>
+								</c:when>
+								<c:when test="${item.BNN_SUR_FLAG eq 'S'}">
+									<div class="article-box quiz" id="divQuiz${status.count}" >
+										<div class="article-box-tit">
+											<c:set var="cnt" value="${cnt+1}"/>
+											<div class="cmm-tit t-c-blue">Q${cnt}</div>
+										</div>
+										<div class="bx_arti">
+						    				${item.ASK_CONT}
+					    				</div>
+					    				<div class="form-radio-swich m-t3">
+							                <div>
+							                	<c:if test="${not empty item.ANS_CONT_Y}">
+							                		<span class="form-radio">
+								                        <input type="radio" name="rdoQ${status.count}" id="rdoQ${status.count}_1" value="1" ANS_REG="${item.ANS_REG}" CNT="${status.count}">
+								                        <label for="rdoQ${status.count}_1">${item.ANS_CONT_Y}</label>
+								                    </span>	
+							                	</c:if>
+							                	<c:if test="${not empty item.ANS_CONT_N}">
+							                		<span class="form-radio">
+								                        <input type="radio" name="rdoQ${status.count}" id="rdoQ${status.count}_2" value="2" ANS_REG="${item.ANS_REG}" CNT="${status.count}">
+								                        <label for="rdoQ${status.count}_2">${item.ANS_CONT_N}</label>
+								                    </span>
+							                	</c:if>
+							                </div>
+							            </div>
+									</div>
+									<em class="alert">${item.ERR_MSG}</em>
+								</c:when>
+								<c:otherwise>
+								
+								</c:otherwise>
+							</c:choose>
+							
+							<c:choose>
+								<c:when test="${item.CONT_TYPE eq '01'}">
+									<c:if test="${CONT_TYPE01 eq 'N'}">
+										</div>
+										<c:set var="CONT_TYPE01" value="Y"/>
+									</c:if>
+								</c:when>
+								<c:when test="${item.CONT_TYPE eq '02'}">
+									<c:if test="${CONT_TYPE02 eq 'N'}">
+										</div>
+										<c:set var="CONT_TYPE02" value="Y"/>
+									</c:if>
+								</c:when>
+								<c:when test="${item.CONT_TYPE eq '03'}">
+									<c:if test="${CONT_TYPE03 eq 'N'}">
+										</div>
+										<c:set var="CONT_TYPE03" value="Y"/>
+									</c:if>
+								</c:when>
+								<c:when test="${item.CONT_TYPE eq '04'}">
+									<c:if test="${CONT_TYPE04 eq 'N'}">
+										</div>
+										<c:set var="CONT_TYPE04" value="Y"/>
+									</c:if>
+								</c:when>
+							</c:choose>
+						</c:forEach>
+						
+						<div id="btmScroll">
+						</div>
+						
+		                <!-- 스크롤 버튼 -->
+		                <div class="cmm-btn-box-fixed2">
+		                    <button type="button" class="cmm-btn-confirm" id="btnScroll"><span class="arr-down">스크롤 해서 끝까지 읽어주세요</span></button>
+		                    <button type="button" class="cmm-btn-confirm" id="btnConfirm" style="display:none;">모두 확인했어요</button>
+		                </div>
+						<!-- //스크롤 버튼 -->
+		            </div>
+	            </div>
+	        </div>
+	        <!-- // .Content -->
+	    </div>
+	</section>
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+	documentReady("#PMSPMTOGT00120P", function(dom){
+		var nextParam = {};
+		var outputJsonData 	= "";
+		var stapPerCt = 0;
+		
+		var stapCnt 			= "${ACTION_DATA.STAP_CNT}";
+		var outputJsonString 	= "${ACTION_DATA.outputJsonString}" || null;
+        
+		outputJsonData = JSON.parse(outputJsonString) || {};
+		
+// 		if(stapCnt == "1"){
+// 			stapPerCt = 100;
+// 		}else if(stapCnt == "2"){
+// 			stapPerCt = 50;
+// 		}else if(stapCnt == "3"){
+// 			stapPerCt = 33;
+// 		}else{
+// 			stapPerCt = 25;
+// 		}
+		
+// 		const initialNum 	= $('.tab-type').attr('data-max-process');
+// 		const initialLeft 	= $('.tab-type').attr('data-now-process');
+		
+// 		$('.progress').css('width', 100 / initialNum + "%");
+// 		$('.progress').css('left', (initialLeft -  1) * stapPerCt + "%");
+
+// 		$('.tab-type').find('.tit a').on('click',function(){
+// 			const thisIdx = $(this).parents('.tit').index();
+			
+// 			$(this).parents('.tab-type').attr('data-now-process', thisIdx + 1);
+			
+// 			$('.progress').css('left', thisIdx * stapPerCt + "%");
+			
+// 			$("#stepNum").text(thisIdx + 1);
+// 		});
+		
+		$('[data-now-title]').each(function(index, item){
+			const txt = $(item).attr('data-now-title') + index;
+			const scr = ($(item).position().top - 82);
+			
+			$(item).attr('data-scroll',scr);
+			
+			$('.scrollWrap').on('scroll',function(){
+				$('.gbtop_brdb_process .progress').css('transition','all ease .5s');
+				
+				const tScr = $(this).scrollTop();
+
+				if(tScr >= $('[data-now-title][data-now-process="1"]').attr('data-scroll') && tScr < $('[data-now-process="2"]').attr('data-scroll')){
+					$('.gbtop_brdb_process .tit').text($('[data-now-title][data-now-process="1"]').attr('data-now-title'));
+					$('.progress').css('width','25%');
+					$('.step strong').eq(1).text('1');
+				}else if(tScr >= $('[data-now-process="2"]').attr('data-scroll') && tScr < $('[data-now-process="3"]').attr('data-scroll')){
+					$('.gbtop_brdb_process .tit').text($('[data-now-process="2"]').attr('data-now-title'));
+					$('.progress').css('width','50%');
+					$('.step strong').eq(1).text('2');
+				}else if(tScr >= $('[data-now-process="3"]').attr('data-scroll') && tScr < $('[data-now-process="4"]').attr('data-scroll')){
+					$('.gbtop_brdb_process .tit').text($('[data-now-process="3"]').attr('data-now-title'));
+					$('.progress').css('width','75%');
+					$('.step strong').eq(1).text('3');
+				}else if(tScr >= $('[data-now-process="4"]').attr('data-scroll')){
+					console.log('test4')
+					$('.gbtop_brdb_process .tit').text($('[data-now-process="4"]').attr('data-now-title'));
+					$('.progress').css('width','100%');
+					$('.step strong').eq(1).text('4');
+				}
+			});
+		});
+
+		// 팝업 닫기
+		$(dom).find(".cmm-btn-close-pop").on("click", function(){
+			nextParam["nextYn"] = "N";
+			
+			closePopup(nextParam);
+		});
+		
+		// 스크롤 변경시
+		$(dom).find("#scrollBody").on("scroll", function(e){
+			var height 		= $(this).scrollTop();
+			var innerHeight = $(this).innerHeight();
+			var allHeight 	= $(this).prop("scrollHeight");
+			
+			if((height + innerHeight) >= (allHeight - 10)){
+				$(dom).find("#btnScroll").hide();
+				$(dom).find("#btnConfirm").show();
+			}else{
+				$(dom).find("#btnScroll").show();
+				$(dom).find("#btnConfirm").hide();
+			}
+		});
+
+		// 스크롤 버튼 클릭시
+		$(dom).find("#btnScroll").on("click", function(){
+			$(dom).find("#btmScroll").moveScroll();	
+			$(dom).find("#btnScroll").hide();
+			$(dom).find("#btnConfirm").show();
+		});
+		
+		// 퀴즈 답변 클릭시
+		$(dom).find("input:radio").on("change", function(){
+			var strAnsReg 	= $(this).attr("ANS_REG");
+			var strCnt		= $(this).attr("CNT");
+			
+			if(strAnsReg == $(this).val()){
+				$(dom).find("#divQuiz" + strCnt).removeClass("error");
+			}else{
+				$(dom).find("#divQuiz" + strCnt).addClass("error");
+			}
+		});
+		
+		// 확인 버튼 클릭시
+		$(dom).find("#btnConfirm").on("click", function(){
+			var FUND_ONLINE_LIST = ""; 
+			
+			for(var i = 0; i < outputJsonData.FUND_ONLINE_LIST.length; i++){
+				FUND_ONLINE_LIST = outputJsonData.FUND_ONLINE_LIST[i];
+				
+				if(FUND_ONLINE_LIST.BNN_SUR_FLAG == "S"){
+					if($(dom).find("input:radio[name='rdoQ" + (i+1) + "']").is(":checked") != true){
+						$(dom).find("#divQuiz" + (i+1)).addClass("error");
+						
+						$(dom).find("input:radio[name='rdoQ" + (i+1) + "']").focus();
+						
+						return false;
+					}
+					
+					if($(dom).find("#divQuiz" + (i+1)).attr("class").indexOf("error") > -1){
+						$(dom).find("#divQuiz" + (i+1)).addClass("error");
+						
+						$(dom).find("input:radio[name='rdoQ" + (i+1) + "']").focus();
+						
+						return false;
+					}
+				}
+			}
+			
+			nextParam["nextYn"] = "Y";
+			
+			closePopup(nextParam);
+		});
+	});
+	
+	function fndScroll(flag){
+		$("#tit" + flag).moveScroll();
+	}
+//]]>
+</script>

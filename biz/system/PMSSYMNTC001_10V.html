@@ -1,0 +1,207 @@
+<!--
+********************************************************************************
+* <pre>
+* 업   무   명 : HOME > F/W 시스템관리 > 긴급공지관리
+* 설        명 : 긴급공지관리 목록 화면
+* 설        명 : 
+* 작   성   자 : 송병상 (925781)
+* 작   성   일 : 2019. 02. 27
+* 관련 서비스  : 
+*				PMSSYMNTC001_101S ( 긴급공지관리 )
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* 최초작성 (1.0/2019. 02. 27/송병상)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSYMNTC001_10V">
+	<form name="schFrm" id="schFrm">
+		<input type="hidden" name="rownum" 		data-name="rownum" 		value="${ACTION_DATA.ROWNUM }"/>
+		<input type="hidden" name="paging" 		data-name="paging" 		value="${ACTION_DATA.PAGING }"/>
+		<input type="hidden" name="prgrssFlg" 	data-name="prgrssFlg" 	value="${ACTION_DATA.PRGRSS_FLG }"/>
+		<input type="hidden" name="useFlg" 		data-name="useFlg" 		value="${ACTION_DATA.USE_FLG }"/>
+		<input type="hidden" name="schTxt" 		data-name="schTxt" 		value="${ACTION_DATA.SCH_TXT }"/>
+		<input type="hidden" name="schFlag" 	data-name="schFlag" 	value="Y"/>
+	</form>
+	
+    <div class="adm-top-search">
+        <div class="inner">
+            <span class="tit"><ma3:message code="PMSSYM001104">진행여부</ma3:message></span>
+            <select title="<ma3:message code="PMSSYM001104">진행여부</ma3:message>" id="prgrssFlg">
+                <option value=""><ma3:message code="PMSCMM001016">전체</ma3:message></option>
+                <option value="Y" ${ACTION_DATA.PRGRSS_FLG eq "Y" ? "selected='selected'" : ""}><ma3:message code="PMSCMM001008">진행</ma3:message></option>
+                <option value="N" ${ACTION_DATA.PRGRSS_FLG eq "N" ? "selected='selected'" : ""}><ma3:message code="PMSCMM001009">중단</ma3:message></option>
+            </select>
+            
+            <span class="tit m-l40"><ma3:message code="PMSSYM001066">사용여부</ma3:message></span>
+            <select title="<ma3:message code="PMSSYM001066">사용여부</ma3:message>" id="useFlg">
+                <option value=""><ma3:message code="PMSCMM001016">전체</ma3:message></option>
+                <option value="Y" ${ACTION_DATA.USE_FLG eq "Y" ? "selected='selected'" : ""}><ma3:message code="PMSCMM001010">사용</ma3:message></option>
+                <option value="N" ${ACTION_DATA.USE_FLG eq "N" ? "selected='selected'" : ""}><ma3:message code="PMSCMM001011">미사용</ma3:message></option>
+            </select>
+            
+            <span class="tit m-l40"><ma3:message code="PMSSYM001115">내용검색</ma3:message></span>
+            <input type="text" title="<ma3:message code="PMSCMM001017">검색어입력</ma3:message>" id="schTxt" value="${ACTION_DATA.SCH_TXT }">
+            <button type="button" class="adm-btn-search" id="doSearch"><ma3:message code="PMSCMM001001">검색</ma3:message></button>
+            <button type="button" class="adm-btn-search" id="doCacheReload">캐시갱신</button>
+        </div>
+    </div>
+    
+    <div class="adm-list-top">
+        <p class="total" id="totalCnt"></p>
+        <select title="<ma3:message code="PMSCMM001018">리스트 출력수</ma3:message>" id="paging">
+            <option value="10" ${ACTION_DATA.PAGING eq "10" ? "selected='selected'" : "" }><ma3:message code="PMSCMM001019">10개</ma3:message></option>
+            <option value="25" ${ACTION_DATA.PAGING eq "25" ? "selected='selected'" : "" }><ma3:message code="PMSCMM001020">25개</ma3:message></option>
+            <option value="50" ${ACTION_DATA.PAGING eq "50" ? "selected='selected'" : "" }><ma3:message code="PMSCMM001021">50개</ma3:message></option>
+            <option value="100" ${ACTION_DATA.PAGING eq "100" ? "selected='selected'" : "" }><ma3:message code="PMSCMM001022">100개</ma3:message></option>
+        </select>
+    </div>
+
+    <div class="adm-table-list">
+        <table>
+            <caption><ma3:message code="PMSSYM001105">긴급공지 목록</ma3:message></caption>
+            <colgroup>
+                <col style="width:6%;">
+                <col style="width:10%;">
+                <col style="width:auto;">
+                <col style="width:12%;">
+                <col style="width:12%;">
+                <col style="width:8%;">
+                <col style="width:8%;">
+            </colgroup>
+            <thead>
+                <tr>
+                    <th scope="col"><ma3:message code="PMSCMM001023">번호</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSSYM001068">승인상태</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSSYM001106">긴급공지내용</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSSYM001072">시작일시</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSSYM001073">종료일시</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSSYM001104">진행여부</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSSYM001066">사용여부</ma3:message></th>
+                </tr>
+            </thead>
+            <tbody id="listTr">
+                <tr>
+                    <td data-name="RN"></td>
+                    <td data-name="APPR_STATUS_NM"></td>
+                    <td><a href="#none" data-name="EMGNCY_OFFCL_ANNUNCMNT_CNTNT_KO"></a></td>
+                    <td data-name="BULLTN_START_TMP_FMT"></td>
+                    <td data-name="BULLTN_END_TMP_FMT"></td>
+                    <td><em class="tag3" data-name="PRGRSS_FLG_FMT"></em></td>
+                    <td><em class="tag3" data-name="USE_FLG_FMT"></em></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="adm-list-paging">
+    	<div id="pagingDiv"></div>
+    	
+    	<!-- 사용자만 등록 가능 -->
+    	<c:if test='${ACTION_DATA.USER_LVL eq "PUL003" }'>
+        	<div class="btn"><a href="#none" class="adm-btn-write" id="doReg"><ma3:message code="PMSCMM001024">등록</ma3:message></a></div>
+        </c:if>
+    </div>
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSSYMNTC001_10V", function(dom){
+	// 검색
+	$(dom).find("#doSearch").bind("click", function(){
+		var schFrm = $(dom).find("#schFrm");
+		schFrm.find("[data-name='paging']"	 ).val($(dom).find("#paging").val());		//리스트 출력수
+		schFrm.find("[data-name='prgrssFlg']").val($(dom).find("#prgrssFlg").val());	//진행여부
+		schFrm.find("[data-name='useFlg']"	 ).val($(dom).find("#useFlg").val());		//사용여부
+		schFrm.find("[data-name='schTxt']"	 ).val($(dom).find("#schTxt").val());		//검색어
+		
+		callList(1);
+	});
+	
+	$(dom).find("#doCacheReload").bind("click", function () {
+		var json = {
+			'type' : 'notice'
+		};
+		showPopup("/system/PMSSYMCMM001_10P.view", json);
+	});
+	
+	// 조회건수 변셩
+	$(dom).find("#paging").bind("change", function(){
+		var schFrm = $(dom).find("#schFrm");
+		schFrm.find("[data-name='paging']").val($(dom).find("#paging").val());	//리스트 출력수	
+		
+		callList(1);
+	});
+	 
+	// 등록
+	$(dom).find("#doReg").bind("click", function(){
+		loadView("/system/PMSSYMNTC001_20V.view", null, {});
+	});
+	
+	//Lister 생성
+	var listTr = $(dom).find('#listTr').lister();
+	listTr.ready().effect('fold', 10);
+	
+	var callList = function(rownum){
+		ext.paging.nowPageNo = rownum;
+		
+		$(dom).find("#schFrm [data-name='rownum']").val(rownum);
+		
+		var json 	= {};
+		$(dom).find('#schFrm').find('[data-name]').inputToJson(json);
+		
+		loadAction(json, dom, "/system/PMSSYMNTC001_101S.act", function(data){
+			
+			//PMSSYM001001	건수 : 총 {0}건
+			$(dom).find("#totalCnt").text(I18N.get("PMSSYM001001", [data.TOTAL_COUNT_FMT]));			
+			
+			// lister 영역 초기화
+			listTr.empty();
+			
+			// 조회 결과 처리
+			var dataList = data.LIST;
+			if ( dataList && dataList.length > 0 ) {
+				$.each(dataList, function(inx, value) {
+					// lister에 추가
+					listTr.add(value, function(row, item){
+						$(row).jsonToInput(item);
+						
+						// 진행여부
+						if ( item.PRGRSS_FLG != "Y" ){
+							$(row).find("[data-name='PRGRSS_FLG_FMT']").removeClass("tag3").addClass("tag2");
+						}
+						
+						// 사용여부
+						if ( item.USE_FLG != "Y" ){
+							$(row).find("[data-name='USE_FLG_FMT']").removeClass("tag3").addClass("tag2");
+						}
+						
+						// 각 Row의 이벤트는 여기서 처리
+						$(row).find("[data-name='EMGNCY_OFFCL_ANNUNCMNT_CNTNT_KO']").bind('click', function() {
+							json['emgncyOffclAnnuncmntId'] = item.EMGNCY_OFFCL_ANNUNCMNT_ID;
+							loadView("/system/PMSSYMNTC001_20V.view", null, json);
+						});
+					});
+				});
+				
+				// 페이징 처리
+				ext.paging.create ("#pagingDiv", data.TOTAL_COUNT, json.paging, function(num){
+					callList(num);
+				}, false);
+			}
+			else {
+				$(dom).find('#listTr').html("<tr><td colspan='7'><ma3:message code="PMSSYM001074">조회결과가 없습니다.</ma3:message></td></tr>");
+			}
+			
+		});
+	}
+	
+	// 페이징 처리
+	callList('${ACTION_DATA.ROWNUM}');
+});
+//]]>
+</script>

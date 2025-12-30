@@ -1,0 +1,625 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 서비스관리 > WM라운지관리 > 자산별 선호 비중 관리 * 설 명 :
+자산별 선호 비중 관리 화면 * 작 성 자 : 김영환 (951049) * 작 성 일 : 2024.11.25
+* 관련 서비스 : PMSWMLAPA001_101S (데이터 조회) PMSWMLAPA001_102S (데이터 수정)
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* [변경내용요약] (1.0/20xx.xx.xx/홍길동)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<!-- <%@include file="/product/smartEditor/SmartEditor2.jsp"%> -->
+
+<div id="PMSWMLAPA001_10V">
+  <!-- #content start-->
+  <form id="frm" name="frm" method="POST">
+    <div class="adm-table-border top">
+      <table>
+        <colgroup>
+          <col style="width: auto" />
+          <col style="width: 0px" />
+          <col style="width: 40%" />
+          <col style="width: 40%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col" colspan="3">항목(고정)</th>
+            <th scope="col">상태 값</th>
+          </tr>
+        </thead>
+        <tbody data-name="ASSET_LIST_TB">
+          <tr>
+            <td rowspan="6">주식</td>
+            <td></td>
+            <td>주식</td>
+            <td>
+              <select data-name="ASST_01">
+                <option value="01">비중확대(상향)</option>
+                <option value="02">비중확대(유지)</option>
+                <option value="03">중립(상향)</option>
+                <option value="04" selected>중립(유지)</option>
+                <option value="05">중립(하향)</option>
+                <option value="06">비중축소(하향)</option>
+                <option value="07">비중축소(유지)</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>미국</td>
+            <td>
+              <select data-name="ASST_02">
+                <option value="01">비중확대(상향)</option>
+                <option value="02">비중확대(유지)</option>
+                <option value="03">중립(상향)</option>
+                <option value="04" selected>중립(유지)</option>
+                <option value="05">중립(하향)</option>
+                <option value="06">비중축소(하향)</option>
+                <option value="07">비중축소(유지)</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>일본</td>
+            <td>
+              <select data-name="ASST_03">
+                <option value="01">비중확대(상향)</option>
+                <option value="02">비중확대(유지)</option>
+                <option value="03">중립(상향)</option>
+                <option value="04" selected>중립(유지)</option>
+                <option value="05">중립(하향)</option>
+                <option value="06">비중축소(하향)</option>
+                <option value="07">비중축소(유지)</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>일본 제외 아시아</td>
+            <td>
+              <select data-name="ASST_04">
+                <option value="01">비중확대(상향)</option>
+                <option value="02">비중확대(유지)</option>
+                <option value="03">중립(상향)</option>
+                <option value="04" selected>중립(유지)</option>
+                <option value="05">중립(하향)</option>
+                <option value="06">비중축소(하향)</option>
+                <option value="07">비중축소(유지)</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>영국</td>
+            <td>
+              <select data-name="ASST_05">
+                <option value="01">비중확대(상향)</option>
+                <option value="02">비중확대(유지)</option>
+                <option value="03">중립(상향)</option>
+                <option value="04" selected>중립(유지)</option>
+                <option value="05">중립(하향)</option>
+                <option value="06">비중축소(하향)</option>
+                <option value="07">비중축소(유지)</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>영국 제외 유럽</td>
+            <td>
+              <select data-name="ASST_06">
+                <option value="01">비중확대(상향)</option>
+                <option value="02">비중확대(유지)</option>
+                <option value="03">중립(상향)</option>
+                <option value="04" selected>중립(유지)</option>
+                <option value="05">중립(하향)</option>
+                <option value="06">비중축소(하향)</option>
+                <option value="07">비중축소(유지)</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td rowspan="3">채권(금리물)</td>
+            <td></td>
+            <td>채권(금리물)</td>
+            <td>
+              <select data-name="ASST_07">
+                <option value="01">비중확대(상향)</option>
+                <option value="02">비중확대(유지)</option>
+                <option value="03">중립(상향)</option>
+                <option value="04" selected>중립(유지)</option>
+                <option value="05">중립(하향)</option>
+                <option value="06">비중축소(하향)</option>
+                <option value="07">비중축소(유지)</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>선진시장 투자등급 국공채</td>
+            <td>
+              <select data-name="ASST_08">
+                <option value="01">비중확대(상향)</option>
+                <option value="02">비중확대(유지)</option>
+                <option value="03">중립(상향)</option>
+                <option value="04" selected>중립(유지)</option>
+                <option value="05">중립(하향)</option>
+                <option value="06">비중축소(하향)</option>
+                <option value="07">비중축소(유지)</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>신흥시장 현지통화 국공채</td>
+            <td>
+              <select data-name="ASST_09">
+                <option value="01">비중확대(상향)</option>
+                <option value="02">비중확대(유지)</option>
+                <option value="03">중립(상향)</option>
+                <option value="04" selected>중립(유지)</option>
+                <option value="05">중립(하향)</option>
+                <option value="06">비중축소(하향)</option>
+                <option value="07">비중축소(유지)</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td rowspan="5">채권(크레딧물)</td>
+            <td></td>
+            <td>채권(크레딧물)</td>
+            <td>
+              <select data-name="ASST_10">
+                <option value="01">비중확대(상향)</option>
+                <option value="02">비중확대(유지)</option>
+                <option value="03">중립(상향)</option>
+                <option value="04" selected>중립(유지)</option>
+                <option value="05">중립(하향)</option>
+                <option value="06">비중축소(하향)</option>
+                <option value="07">비중축소(유지)</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>신흥시장 USD 국공채</td>
+            <td>
+              <select data-name="ASST_11">
+                <option value="01">비중확대(상향)</option>
+                <option value="02">비중확대(유지)</option>
+                <option value="03">중립(상향)</option>
+                <option value="04" selected>중립(유지)</option>
+                <option value="05">중립(하향)</option>
+                <option value="06">비중축소(하향)</option>
+                <option value="07">비중축소(유지)</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>아시아 USD 채권</td>
+            <td>
+              <select data-name="ASST_12">
+                <option value="01">비중확대(상향)</option>
+                <option value="02">비중확대(유지)</option>
+                <option value="03">중립(상향)</option>
+                <option value="04" selected>중립(유지)</option>
+                <option value="05">중립(하향)</option>
+                <option value="06">비중축소(하향)</option>
+                <option value="07">비중축소(유지)</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>선진시장 하이일드 회사채</td>
+            <td>
+              <select data-name="ASST_13">
+                <option value="01">비중확대(상향)</option>
+                <option value="02">비중확대(유지)</option>
+                <option value="03">중립(상향)</option>
+                <option value="04" selected>중립(유지)</option>
+                <option value="05">중립(하향)</option>
+                <option value="06">비중축소(하향)</option>
+                <option value="07">비중축소(유지)</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>선진시장 투자등급 회사채</td>
+            <td>
+              <select data-name="ASST_14">
+                <option value="01">비중확대(상향)</option>
+                <option value="02">비중확대(유지)</option>
+                <option value="03">중립(상향)</option>
+                <option value="04" selected>중립(유지)</option>
+                <option value="05">중립(하향)</option>
+                <option value="06">비중축소(하향)</option>
+                <option value="07">비중축소(유지)</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>현금</td>
+            <td></td>
+            <td></td>
+            <td>
+              <select data-name="ASST_15">
+                <option value="01">비중확대(상향)</option>
+                <option value="02">비중확대(유지)</option>
+                <option value="03">중립(상향)</option>
+                <option value="04" selected>중립(유지)</option>
+                <option value="05">중립(하향)</option>
+                <option value="06">비중축소(하향)</option>
+                <option value="07">비중축소(유지)</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>금</td>
+            <td></td>
+            <td></td>
+            <td>
+              <select data-name="ASST_16">
+                <option value="01">비중확대(상향)</option>
+                <option value="02">비중확대(유지)</option>
+                <option value="03">중립(상향)</option>
+                <option value="04" selected>중립(유지)</option>
+                <option value="05">중립(하향)</option>
+                <option value="06">비중축소(하향)</option>
+                <option value="07">비중축소(유지)</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>대안투자</td>
+            <td></td>
+            <td></td>
+            <td>
+              <select data-name="ASST_17">
+                <option value="01">비중확대(상향)</option>
+                <option value="02">비중확대(유지)</option>
+                <option value="03">중립(상향)</option>
+                <option value="04" selected>중립(유지)</option>
+                <option value="05">중립(하향)</option>
+                <option value="06">비중축소(하향)</option>
+                <option value="07">비중축소(유지)</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>내용</td>
+            <td colspan="3">
+              <textarea
+                cols="100"
+                rows="7"
+                id="ASST_IMPRTNCE_CMMNT"
+                data-name="ASST_IMPRTNCE_CMMNT"
+              ></textarea>
+            </td>
+          </tr>
+          <tr>
+            <td>심의내용</td>
+            <td colspan="3">
+              <textarea
+                cols="100"
+                rows="7"
+                id="DLBRTN_CMMNT"
+                data-name="DLBRTN_CMMNT"
+              ></textarea>
+            </td>
+          </tr>
+          <tr>
+            <td class="t-left">저장일시</td>
+            <td colspan="3"><span data-name="UPD_DT"></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="adm-list-paging" data-name="APPR_REQ">
+      <div class="btn">
+        <input type="hidden" data-name="APP_STATUS" value="" />
+        <button type="button" class="adm-btn-write" data-name="BTN_TMP_SAVE">
+          <ma3:message code="PMSMMT000005">임시저장</ma3:message>
+        </button>
+        <a href="#none;" class="adm-btn-write" data-name="BTN_APPR_REQ_SAVE"
+          ><ma3:message code="PMSMMT000006">승인요청</ma3:message></a
+        >
+        <a href="#none;" class="adm-btn-write" data-name="BTN_APPR_REQ_SAVE_RE"
+          ><ma3:message code="PMSMMT000007">재승인요청</ma3:message></a
+        >
+        <a
+          href="#none;"
+          class="adm-btn-cancel"
+          data-name="BTN_APPR_REQ_SAVE_CANCLE"
+          ><ma3:message code="PMSMMT000008">승인요청 취소</ma3:message></a
+        >
+      </div>
+    </div>
+    <div class="adm-list-paging" data-name="APPR_SIGN">
+      <div class="f-left">
+        <a href="#none;" class="adm-btn-list" data-name="BTN_LIST"
+          ><ma3:message code="PMSMMT000004">목록</ma3:message></a
+        >
+      </div>
+      <div class="btn">
+        <a href="#none;" class="adm-btn-cancel" data-name="BTN_APPR_SIGN_SAVE"
+          ><ma3:message code="PMSMMT000011">승인</ma3:message></a
+        >
+        <a href="#none;" class="adm-btn-cancel" data-name="BTN_APPR_SIGN_RETURN"
+          ><ma3:message code="PMSMMT000012">반려</ma3:message></a
+        >
+      </div>
+    </div>
+  </form>
+  <!-- // #content end-->
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSWMLAPA001_10V", function (dom) {
+    var SEQ_NO = "";
+    var APPR_CD = "${ ACTION_DATA.APPR_CD }";
+    var userId = "${ L_SESSION.LOGIN_DATA.USER_ID   }";
+    var userLvl = "${ L_SESSION.LOGIN_DATA.USER_LVL  }";
+    var msgStat = "";
+    var apprTitle = "";
+
+    function SEND_PROCESS(isModify) {
+      var inputParam = {};
+      $(dom).find("[data-name]").inputToJson(inputParam);
+
+      $(dom)
+        .find(".adm-table-border select[data-name]")
+        .each(function (idx, data) {
+          inputParam[$(this).data("name")] = data.value;
+        });
+      //화면ID
+      inputParam.apprMenuId = "PMSWMLAPA001_10V";
+      inputParam.registId = userId;
+      inputParam.isModify = isModify;
+      inputParam.apprStatus = isModify;
+      inputParam.apprTitle = apprTitle;
+      inputParam.SEQ_NO = SEQ_NO;
+      inputParam.ASST_IMPRTNCE_CMMNT = getTextArea("ASST_IMPRTNCE_CMMNT");
+      inputParam.DLBRTN_CMMNT = encodeURIComponent(getTextArea("DLBRTN_CMMNT"));
+
+      //하단 메시지 처리
+      msgStat = isModify;
+
+      loadAction(
+        inputParam,
+        dom,
+        "/wmlounge/PMSWMLAPA001_102S.act",
+        success_etsData
+      );
+    }
+
+    /* 등록/변경 성공시 */
+    function success_etsData(data) {
+      var menuLink = "/wmlounge/PMSWMLAPA001_10V.view";
+      var jsonData = {};
+      if (msgStat == "INSERT" || msgStat == "PF4002") {
+        alert(
+          "<ma3:message code='PMSMMT003083'>정상적으로 등록 되었습니다.</ma3:message>"
+        );
+        if (data.SEQ_NO) jsonData.SEQ_NO = data.SEQ_NO;
+      } else if (msgStat == "PF4003") {
+        alert(
+          "<ma3:message code='PMSMMT000013'>승인요청 되었습니다.</ma3:message>"
+        );
+      } else if (msgStat == "PF4012") {
+        alert(
+          "<ma3:message code='PMSMMT000014'>승인요청취소되었습니다.</ma3:message>"
+        );
+      } else if (msgStat == "PF4005") {
+        alert(
+          "<ma3:message code='PMSMMT000015'>승인완료되었습니다.</ma3:message>"
+        );
+        menuLink = "/authorization/PMSAMTSAM001_12V.view";
+      } else if (msgStat == "PF4004") {
+        alert("<ma3:message code='PMSMMT000016'>반려되었습니다.</ma3:message>");
+        menuLink = "/authorization/PMSAMTSAM001_12V.view";
+      }
+
+      loadView(menuLink, dom, jsonData);
+    }
+
+    //승인상태에 따른 화면 컨트롤
+    function status_control(APP_STATUS_HIST) {
+      //임시저장후
+      if (APP_STATUS_HIST == "PF4002") {
+        //임시저장버튼
+        $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+        //승인요청버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").show();
+        //재승인요청
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+        //승인요청취소버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+      }
+      //승인요청후
+      else if (APP_STATUS_HIST == "PF4003") {
+        //임시저장버튼
+        $(dom).find("[data-name=BTN_TMP_SAVE]").hide();
+        //승인요청버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+        //재승인요청
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+        //승인요청취소버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").show();
+      }
+      //승인완료
+      else if (APP_STATUS_HIST == "PF4005") {
+        //임시저장버튼
+        $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+        //승인요청버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+        //재승인요청
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+        //승인요청취소버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+      } //승인취소 반려
+      else if (APP_STATUS_HIST == "PF4012" || APP_STATUS_HIST == "PF4004") {
+        //임시저장버튼
+        $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+        //승인요청버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+        //재승인요청
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+        //승인요청취소버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+      } else {
+        //임시저장버튼
+        $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+        //승인요청버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+        //재승인요청
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+        //승인요청취소버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+      }
+
+      //결재자 승인자 버튼 제어
+      if (userLvl == "PUL003") {
+        //승인자 숨기기
+        $(dom).find("[data-name=APPR_SIGN]").hide();
+      } else {
+        $(dom).find("[data-name=APPR_REQ]").hide();
+      }
+      //결재자이나 접근을 리스트에서 했으면 모든버튼 비활성화
+      if (APPR_CD == "" || APPR_CD == null) {
+        //목록
+        $(dom).find("[data-name=BTN_LIST]").hide();
+        $(dom).find("[data-name=BTN_APPR_SIGN_SAVE]").hide();
+        $(dom).find("[data-name=BTN_APPR_SIGN_RETURN]").hide();
+      }
+    }
+
+    /* 목록 */
+    $(dom)
+      .find(".adm-btn-list")
+      .on("click", function () {
+        /* 결제로 들어왔을 경우 */
+        loadView("/authorization/PMSAMTSAM001_11V.view", dom, {});
+      });
+
+    //============승인 관련 컨트롤 start=============================================================================
+    //임시저장{
+    $(dom)
+      .find("[data-name=BTN_TMP_SAVE]")
+      .bind("click", function () {
+        var APP_STATUS = $(dom).find("[data-name=APP_STATUS]").val();
+        apprTitle = "자산별 선호 비중 관리 등록 요청";
+        if (APP_STATUS == "") {
+          SEND_PROCESS("INSERT");
+        } else {
+          SEND_PROCESS(APP_STATUS);
+        }
+      });
+
+    //승인요청
+    $(dom)
+      .find("[data-name=BTN_APPR_REQ_SAVE]")
+      .bind("click", function () {
+        apprTitle = "자산별 선호 비중 관리 승인을 요청합니다.";
+        SEND_PROCESS("PF4003");
+      });
+
+    //재승인요청
+    $(dom)
+      .find("[data-name=BTN_APPR_REQ_SAVE_RE]")
+      .bind("click", function () {
+        apprTitle = "자산별 선호 비중 관리 승인을 요청합니다.";
+        SEND_PROCESS("PF4003");
+      });
+
+    //승인요청취소
+    $(dom)
+      .find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]")
+      .bind("click", function () {
+        apprTitle = "자산별 선호 비중 관리 승인취소를 요청합니다.";
+        SEND_PROCESS("PF4012");
+      });
+
+    //승인
+    $(dom)
+      .find("[data-name=BTN_APPR_SIGN_SAVE]")
+      .bind("click", function () {
+        apprTitle = "자산별 선호 비중 관리 승인완료";
+        SEND_PROCESS("PF4005");
+      });
+
+    //반려
+    $(dom)
+      .find("[data-name=BTN_APPR_SIGN_RETURN]")
+      .bind("click", function () {
+        apprTitle = "자산별 선호 비중 관리 승인반려";
+        SEND_PROCESS("PF4004");
+      });
+    //============승인 관련 컨트롤 end=============================================================================
+
+    function setPage() {
+      var json = { APPR_CD: APPR_CD };
+      var MAIN_APP_STATUS = "";
+      var APP_STATUS = "";
+      loadAction(json, dom, "/wmlounge/PMSWMLAPA001_101S.act", function (data) {
+        var asstList = data.result;
+        var ASST_IMPRTNCE_CMMNT = "";
+        var DLBRTN_CMMNT = "";
+        var APP_STATUS = "";
+        if (asstList != null) {
+          SEQ_NO = asstList.SEQ_NO;
+          $(dom).find("[data-name=ASST_01]").val(asstList.ASST_01.trim());
+          $(dom).find("[data-name=ASST_02]").val(asstList.ASST_02.trim());
+          $(dom).find("[data-name=ASST_03]").val(asstList.ASST_03.trim());
+          $(dom).find("[data-name=ASST_04]").val(asstList.ASST_04.trim());
+          $(dom).find("[data-name=ASST_05]").val(asstList.ASST_05.trim());
+          $(dom).find("[data-name=ASST_06]").val(asstList.ASST_06.trim());
+          $(dom).find("[data-name=ASST_07]").val(asstList.ASST_07.trim());
+          $(dom).find("[data-name=ASST_08]").val(asstList.ASST_08.trim());
+          $(dom).find("[data-name=ASST_09]").val(asstList.ASST_09.trim());
+          $(dom).find("[data-name=ASST_10]").val(asstList.ASST_10.trim());
+          $(dom).find("[data-name=ASST_11]").val(asstList.ASST_11.trim());
+          $(dom).find("[data-name=ASST_12]").val(asstList.ASST_12.trim());
+          $(dom).find("[data-name=ASST_13]").val(asstList.ASST_13.trim());
+          $(dom).find("[data-name=ASST_14]").val(asstList.ASST_14.trim());
+          $(dom).find("[data-name=ASST_15]").val(asstList.ASST_15.trim());
+          $(dom).find("[data-name=ASST_16]").val(asstList.ASST_16.trim());
+          $(dom).find("[data-name=ASST_17]").val(asstList.ASST_17.trim());
+          $(dom).find("[data-name=UPD_DT]").text(asstList.UPD_DT);
+
+          ASST_IMPRTNCE_CMMNT = asstList.ASST_IMPRTNCE_CMMNT;
+          DLBRTN_CMMNT = asstList.DLBRTN_CMMNT;
+          APP_STATUS = asstList.APP_STATUS;
+
+          $(dom).find("[data-name=APP_STATUS]").val(asstList.APP_STATUS);
+        }
+        //에디터 그리기
+        if (ASST_IMPRTNCE_CMMNT == "") {
+          makeEditor("ASST_IMPRTNCE_CMMNT");
+          makeEditor("DLBRTN_CMMNT");
+        } else {
+          makeEditor("ASST_IMPRTNCE_CMMNT", ASST_IMPRTNCE_CMMNT);
+          makeEditor("DLBRTN_CMMNT", decodeURIComponent(DLBRTN_CMMNT));
+        }
+        //승인상태에 따른 화면 visible true false
+        status_control(APP_STATUS);
+      });
+
+      //작성자 버튼
+      $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+      $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+      $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+    }
+
+    setPage();
+  });
+  //]]>
+</script>

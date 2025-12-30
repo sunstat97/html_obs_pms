@@ -1,0 +1,341 @@
+<!--
+********************************************************************************
+* 업   무   명 : PMS > 서비스관리 > 제휴코드 관리
+* 설        명 :  제휴코드 관리 리스트 조회
+* 작   성   자 : 서홍민 (926876)
+* 작   성   일 : 2019. 02. 27
+* 관련 서비스  : 
+*				PMSSMTACM001_101S ( 제휴코드 관리 조회)
+*				PMSSMTACM001_102S ( 제휴코드 관리 삭제)
+*
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2019. 02. 27/서홍민)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+
+<div id="PMSSMTACM001_10V">
+<c:set var="L_SESSION" value="${ L_SESSION.LOGIN_DATA}" />
+
+	<!-- #content -->
+	<form id="frm" name="frm" method="POST">
+	<iframe id="excelIframe" name="excelIframe" width="0" height="0" ></iframe>
+	
+    <div class="adm-top-search">
+        <div class="half">
+            <span class="tit"><ma3:message code="PMSSMT071001">제휴처명</ma3:message></span>
+            <input type="text" id="allincNm" data-name="allincNm" title="<ma3:message code="PMSSMT071001">제휴처명</ma3:message>" />
+        </div>
+        <div class="inner">
+            <span class="tit"><ma3:message code="PMSSMT071002">제휴코드</ma3:message></span>
+            <input type="text" id="allincCode" data-name="allincCode" title="<ma3:message code="PMSSMT071002">제휴코드</ma3:message>" />
+        </div>
+        <div class="inner">
+            <span class="tit"><ma3:message code="PMSSMT071003">제휴코드 사용여부</ma3:message></span>
+            <span class="form-radio">
+                <input type="radio" id="useFlg_1" name="useFlg" data-name="useFlg" value="" checked="checked" />
+                <label for="useFlg_1"><ma3:message code="PMSSMT071004">전체</ma3:message></label>
+            </span>
+            <span class="form-radio">
+                <input type="radio" id="useFlg_2" name="useFlg" data-name="useFlg" value="Y" />
+                <label for="useFlg_2"><ma3:message code="PMSSMT071005">사용</ma3:message></label>
+            </span>
+            <span class="form-radio">
+                <input type="radio" id="useFlg_3" name="useFlg" data-name="useFlg" value="N"/>
+                <label for="useFlg_3"><ma3:message code="PMSSMT071006">미사용</ma3:message></label>
+            </span>
+            <button type="button" id="admBtnSearch" class="adm-btn-search"><ma3:message code="PMSSMT071007">검색</ma3:message></button>
+            <button type="button" id="admBtnDownload" class="adm-btn-download"><ma3:message code="PMSSMT071008">엑셀다운로드</ma3:message></button>
+        </div>
+    </div>
+    </form>
+
+    <div class="adm-list-top">
+        <button type="button" id="admBtnList" class="adm-btn-list"><ma3:message code="PMSSMT071009">전체선택</ma3:message></button>
+        <select title="<ma3:message code="PMSSMT071010">리스트 출력수</ma3:message>" id="listOtCnt" data-name="listOtCnt" class="f-right">
+        	<option value="10">10개</option>
+            <option value="20" selected="selected">20개</option>
+            <option value="30">30개</option>
+        </select>
+    </div>
+
+    <div class="adm-table-list">
+        <table>
+            <caption><ma3:message code="PMSSMT071011">상품목록관리</ma3:message></caption>
+            <colgroup>
+                <col style="width:3%;">
+                <col style="width:5%;">
+                <col style="width:auto;">
+                <col style="width:auto;">
+                <col style="width:8%;">
+                <col style="width:8%;"><!-- 2021.11.17 [연계대출] KHJ / 제휴 신규컬럼 start-->
+                <col style="width:auto;">
+                <col style="width:auto;">
+                <col style="width:auto;"><!-- 2021.11.17 [연계대출] KHJ / 제휴 신규컬럼 end-->
+                <col style="width:8%;">
+                <c:if test="${ L_SESSION.USER_LVL eq 'PUL003'}">
+                <col style="width:8%;">
+                <col style="width:8%;">
+                </c:if>
+            </colgroup>
+            <thead>
+                <tr>
+                    <th scope="col"><ma3:message code="PMSSMT071012">선택</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSSMT071014">제휴코드</ma3:message></th>
+					<th scope="col"><ma3:message code="PMSSMT071030">제휴사 그룹코드</ma3:message></th><!-- 2021.11.17 [연계대출] KHJ / 제휴 신규컬럼 -->
+                    <th scope="col"><ma3:message code="PMSSMT071013">제휴처명</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSSMT071015">URL</ma3:message></th>
+					<th scope="col"><ma3:message code="PMSSMT071016">등록일</ma3:message></th>
+					<th scope="col"><ma3:message code="PMSSMT071031">담당자명</ma3:message></th><!-- 2021.11.17 [연계대출] KHJ / 제휴 신규컬럼 start -->
+					<th scope="col"><ma3:message code="PMSSMT071032">상품</ma3:message></th>
+					<th scope="col"><ma3:message code="PMSSMT071033">진행여부</ma3:message></th>
+					<th scope="col"><ma3:message code="PMSSMT071034">광고형태</ma3:message></th><!-- 2021.11.17 [연계대출] KHJ / 제휴 신규컬럼 end -->
+                    <th scope="col"><ma3:message code="PMSSMT071017">사용여부</ma3:message></th>
+                    <c:if test="${ L_SESSION.USER_LVL eq 'PUL003'}">
+                    <th scope="col"><ma3:message code="PMSSMT071018">수정</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSSMT071019">쿠폰</ma3:message></th>
+                    </c:if>
+                </tr>
+            </thead>
+            <tbody id="listTr">
+            </tbody>
+        </table>
+    </div>
+
+	<!-- paging -->
+    <div class="adm-list-paging">
+    	<div id="pagingDiv" ></div>
+    	<c:if test="${ L_SESSION.USER_LVL eq 'PUL003'}">
+    	<div class="btn">
+			<a href="javascript:void(0);" id="admBtnWrite" class="adm-btn-write"><ma3:message code="PMSSMT071020">등록</ma3:message></a>
+			<a href="javascript:void(0);" id="admBtnCancel" class="adm-btn-cancel"><ma3:message code="PMSSMT071021">삭제</ma3:message></a>
+		</div>
+		</c:if>
+    </div>
+    <!-- //paging -->
+    
+	
+	
+	<!-- // #content -->
+	
+</div>
+
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSSMTACM001_10V", function(dom) {
+	
+	var sessUserLvl = "${ L_SESSION.USER_LVL}" ;
+	
+	var json = {};
+	
+	/* 검색 조건여부 */
+	var doSearch = false;
+	
+	/* 리스트 생성 */
+	var listTr = $(dom).find('#listTr');
+	
+	/* 엑셀 다운로드 */
+	$(dom).find("#admBtnDownload").bind("click", function(){
+		$("#frm").attr( {target:"excelIframe", action:"/service/PMSSMTACM001_104S.act" }).submit();
+	});
+	 
+	/* 페이지 출력 수 컨트롤 */
+	$(dom).find("[data-name=listOtCnt]").change(function (){
+		doSearch == true;
+		doList(1);
+	});
+	
+	/* 검색 */
+	$(dom).find("#admBtnSearch").click(function (){
+		doSearch = true;
+		doList(1);
+	});
+	
+	/* 전체선택 컨트롤 */
+	$(dom).find("#admBtnList").click( function (){
+		if ( $(dom).find(".adm-btn-list").text() == "<ma3:message code='PMSSMT071022'>전체선택</ma3:message>") {
+			$(dom).find(".adm-btn-list").text("<ma3:message code='PMSSMT071023'>전체해제</ma3:message>");
+			$(dom).find("[name=checkbox]").prop("checked", true);
+		} else if ( $(dom).find(".adm-btn-list").text() == "<ma3:message code='PMSSMT071023'>전체해제</ma3:message>") {
+			$(dom).find(".adm-btn-list").text("<ma3:message code='PMSSMT071022'>전체선택</ma3:message>");
+			$(dom).find("[name=checkbox]").prop("checked", false);
+		}
+	});
+	
+	/* 삭제 */
+	$(dom).find("#admBtnCancel").click( function (){
+		
+		json = {};
+		
+		var checkbox = $(dom).find(":checkbox[name=checkbox]");
+		var dataBd = "";
+		$.each(checkbox, function (){
+			if ( this.checked) {
+				if ( dataBd != "") dataBd += ","; 
+				dataBd += $(this).val().split(":")[0];
+			}
+		});
+		
+		if ( dataBd == "") {
+			alert("<ma3:message code='PMSSMT071024'>삭제할 제휴코드를 선택해 주세요.</ma3:message>");
+			checkbox.eq(0).focus();
+			return false;
+		}
+
+		if ( confirm("<ma3:message code='PMSSMT071025'>삭제하시겠습니까?</ma3:message>")) {
+			
+			json.dataBd = dataBd;
+			loadAction(json, dom, "/service/PMSSMTACM001_102S.act", function(data) {
+				alert("<ma3:message code='PMSSMT071026'>삭제 되었습니다.</ma3:message>");
+				json = {};
+				loadView("/service/PMSSMTACM001_10V.view", dom, json);
+			});
+		}
+	});
+	
+	/* 등록 */
+	$(dom).find("#admBtnWrite").click( function (){
+		json = {};
+		loadView("/service/PMSSMTACM001_20V.view", dom, json);
+	});
+	
+	/* 제휴코드 관리 조회 */
+	function doList(cPage) {
+		
+		//영역 초기화
+		listTr.empty();
+		
+		if ( doSearch){
+			//데이터 초기화
+			json = {};
+			
+			json.allincCode = $(dom).find("[data-name=allincCode]").val();
+			json.useFlg = $(dom).find("[name=useFlg]:checked").val();
+			json.allincNm = $(dom).find("[data-name=allincNm]").val();
+			doSearch = false;
+		}
+		
+		json.paging = cPage || 1;
+		json.pageSize = $(dom).find("[data-name=listOtCnt]").val();
+		loadAction(json, dom, "/service/PMSSMTACM001_101S.act", function(data) {
+			
+			// 조회 결과
+			var html = "";
+			var dataList = data.result;
+			if ( dataList && dataList.length > 0 ) {
+				$.each(dataList, function(idx, value) {
+					
+					var allincCode = value.ALLINC_CODE; //제휴코드
+					// 2021.11.17 [연계대출] KHJ / 추가(제휴사그룹코드,담당자명,상품,진행여부,광고형태),하이픈처리(noneToHypen)
+					var allincGrpId = noneToHypen(value.ALLINC_GRP_ID); // 제휴사 그룹코드
+					var allincNm = value.ALLINC_NM; 					//제휴사명
+					var allincUrl = noneToHypen(value.ALLINC_URL); 		//제휴사 URL
+					var registDt = value.REGIST_DT; 					//등록일자
+					var rmk = value.RMK; 								//비고
+					var useFlgNm = value.USE_FLG_NM; 					//사용여부
+					var useFlg = value.USE_FLG; 						//사용여부
+					var mngNm	= noneToHypen(value.MNG_NM);			//담당자명
+					var allincPrd = noneToHypen(value.ALLINC_PRDCT);	//상품
+					allincPrd = (allincPrd == "-" ? allincPrd : (allincPrd.replaceAll("|",", ")));	
+					allincPrd = allincPrd == "전체" ? "전체(입출금,예적금,체크카드,신용카드,신용대출,담보대출,BIL,WM,기타)" : allincPrd;
+					var cntrctPrdSts = (value.CNTRCT_PRD_STS == "Y" ? "진행중" : "종료"); 			// 제휴기간상태
+					var cntrctPrdDate = noneToHypen(value.CNTRCT_PRD_DATE);							// 제휴기간(시작일자~종료일자)
+					cntrctPrdSts = (cntrctPrdDate != "-" ? (cntrctPrdSts + cntrctPrdDate) : "-"); 	// 제휴날짜(있:상태+기간/없:하이픈처리)
+					var allincType = noneToHypen(value.ALLINC_TYPE);	//광고형태
+					
+					var dataBd  = allincCode+":"+allincNm+":"+allincUrl+":"+registDt+":"+rmk+":"+useFlg;
+					
+					html +=
+						"<tr>"+
+						"	<td>"+
+						"		<span class='form-checkbox alone'>"+
+						"			<input type='checkbox' id='checkbox1_"+ idx +"' name='checkbox' value="+ dataBd +">"+
+						"			<label for='checkbox1_"+ idx +"'>선택</label>"+
+						"		</span>"+
+						"	</td>"+
+						"	<td>"+ allincCode +"</td>"+
+						"	<td>"+ allincGrpId +"</td>"+ 	// 2021.11.17 [연계대출] KHJ / 신규 컬럼 제휴사 그룹코드
+						"	<td>"+ allincNm +"</td>"+
+						"	<td>"+ allincUrl +"</td>"+
+						"	<td>"+ registDt +"</td>"+
+						"	<td>"+ mngNm +"</td>"+			// 2021.11.17 [연계대출] KHJ / 제휴 신규 컬럼 start
+						"	<td>"+ allincPrd +"</td>"+
+						"	<td>"+ cntrctPrdSts + "</td>"+
+						"	<td>"+ allincType +"</td>"+		// 2021.11.17 [연계대출] KHJ / 제휴 신규 컬럼 end
+						"	<td><em class="+( useFlg == "Y" ? "tag3" : "tag4")+" >"+useFlgNm+"</em></td>";
+						
+						if ( sessUserLvl == "PUL003") {
+							html +=
+								"	<td>"+
+								"		<div class='btn'>"+
+								"			<button type='button' onclick='doModify(\"" + allincCode + "\");' class='adm-btn-write'><ma3:message code='PMSSMT071029'>수정</ma3:message></button>"+
+								"		</div>"+
+								"	</td>"+
+								"	<td>"+
+								"		<div class='btn'>"+
+								"			<button type='button' onclick='doCpModify(\"" + allincCode + "\");' class='adm-btn-write'><ma3:message code='PMSSMT071029'>수정</ma3:message></button>"+
+								"		</div>"+
+								"	</td>";
+						}
+						html += "</tr>";
+				});
+			} else {
+				html +=
+					"<tr>"+
+					"	<td colspan='8'><ma3:message code='PMSSMT071027'>데이터가 없습니다.</ma3:message></td>"+
+					"</tr>";
+			}
+			listTr.empty().append(html);
+			
+			ext.paging.create ("#pagingDiv", data.totalCount, $(dom).find("[data-name=listOtCnt]").val(), function(num){
+				doList(num);
+			}, false);
+			
+		});
+	} //제휴코드 관리 조회 END
+	
+	// 2021.11.17 [연계대출] KHJ / undefiend, null, '', 0, '0' -> '-' 하이픈 변경 처리
+	function noneToHypen(chkValue){
+		if(chkValue==undefined || chkValue==null || chkValue=="" || chkValue== " ") {
+			return "-";
+		} else{
+			return chkValue;
+		}
+	}
+	
+	/* 수정버튼 클릭 */
+	doModify = function ( allincCode) {
+// 		if ( sessUserLvl != "PUL003") {
+// 			alert("<ma3:message code='PMSSMT071028'>수정 권한이 없습니다.</ma3:message>");
+// 			return false;
+// 		}
+		
+		json = {};
+		json.allincCode = allincCode;
+		loadView("/service/PMSSMTACM001_30V.view", dom, json);
+	}
+	
+	/* 쿠폰 수정버튼 클릭 */
+	doCpModify = function ( allincCode) {
+// 		if ( sessUserLvl != "PUL003") {
+// 			alert("<ma3:message code='PMSSMT071028'>수정 권한이 없습니다.</ma3:message>");
+// 			return false;
+// 		}
+		
+		json = {};
+		json.allincCode = allincCode;
+		loadView("/service/PMSSMTACM001_40V.view", dom, json);
+	}
+
+	/* 최초 조회 */
+	doList(1);
+}); //documentReady
+//]]>
+</script>

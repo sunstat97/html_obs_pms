@@ -1,0 +1,433 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 게시판 관리 > 이벤트 * 설 명 : 이벤트리스트 * 작 성 자 :
+조성준(927074) * 작 성 일 : 2019. 03. 20 * 관련 서비스 : PMSBMTNTC001_206S
+공통코드조회 PMSBMTETS001_102S 이벤트 조회 * Copyright ⓒ SC제일은행. All Right
+Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2019. 03. 20/조성준)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSBMTETS00110V">
+  <div class="adm-top-search">
+    <span class="tit"
+      ><ma3:message code="PMSBMT003002">게시물 검색</ma3:message></span
+    >
+    <select
+      name="D_FLAG"
+      data-name="D_FLAG"
+      title="<ma3:message code='PMSBMT003004'>게시여부</ma3:message>"
+    >
+      <option value="">
+        <ma3:message code="PMSBMT003003">전체</ma3:message>
+      </option>
+      <option value="PF4005">
+        <ma3:message code="PMSBMT003057">승인완료</ma3:message>
+      </option>
+      <option value="PF4004">
+        <ma3:message code="PMSBMT003058">반려</ma3:message>
+      </option>
+      <option value="PF4003">
+        <ma3:message code="PMSBMT003059">결재대기</ma3:message>
+      </option>
+      <option value="PF4012">
+        <ma3:message code="PMSBMT003060">승인요청취소</ma3:message>
+      </option>
+      <option value="PF4002">
+        <ma3:message code="PMSBMT003061">입력</ma3:message>
+      </option>
+    </select>
+    <select
+      name="CTGRY_CD"
+      data-name="CTGRY_CD"
+      title="<ma3:message code='PMSBMT003028'>1차분류</ma3:message>"
+    >
+      <option value="">
+        <ma3:message code="PMSBMT003003">전체</ma3:message>
+      </option>
+    </select>
+    <select
+      name="EVT_FLAG"
+      data-name="EVT_FLAG"
+      title="<ma3:message code='PMSBMT003006'>2차분류</ma3:message>"
+    >
+      <option value="">
+        <ma3:message code="PMSBMT003003">전체</ma3:message>
+      </option>
+      <option value="Y">
+        <ma3:message code="PMSBMT003024">진행중</ma3:message>
+      </option>
+      <option value="N">
+        <ma3:message code="PMSBMT003025">종료</ma3:message>
+      </option>
+    </select>
+    <select
+      name="schFlag"
+      data-name="schFlag"
+      title="<ma3:message code='PMSBMT003007'>3차분류</ma3:message>"
+    >
+      <option value="">
+        <ma3:message code="PMSBMT003003">전체</ma3:message>
+      </option>
+      <option value="T">
+        <ma3:message code="PMSBMT003022">제목</ma3:message>
+      </option>
+      <option value="C">
+        <ma3:message code="PMSBMT003029">내용</ma3:message>
+      </option>
+      <option value="E">
+        <ma3:message code="PMSBMT003062">이벤트ID</ma3:message>
+      </option>
+    </select>
+    <input
+      type="text"
+      title="<ma3:message code='PMSBMT003008'>검색어입력</ma3:message>"
+      name="keyword"
+      data-name="keyword"
+      onkeyup="enterkey();"
+    />
+    <button type="button" class="adm-btn-search">
+      <ma3:message code="PMSBMT003009">검색</ma3:message>
+    </button>
+  </div>
+
+  <div class="adm-list-top">
+    <a href="#" class="adm-btn-list"
+      ><ma3:message code="PMSBMT003013">전체목록</ma3:message></a
+    >
+    <p class="total">
+      <ma3:message code="PMSBMT003014">검색결과 : </ma3:message
+      ><ma3:message code="PMSBMT003015">총 </ma3:message
+      ><span id="totalCnt"></span
+      ><ma3:message code="PMSBMT003016"> 건</ma3:message>
+    </p>
+  </div>
+
+  <div class="adm-table-list">
+    <table>
+      <caption>
+        <ma3:message code="PMSBMT003001">이벤트</ma3:message>
+        <ma3:message code="PMSBMT003017">리스트</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: auto" />
+        <col style="width: 10%" />
+        <col style="width: 10%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">
+            <ma3:message code="PMSBMT003018">번호</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSBMT003063">승인상태</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSBMT003064">분류</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSBMT003062">이벤트ID</ma3:message>
+          </th>
+          <th scope="col">타입</th>
+          <th scope="col">
+            <ma3:message code="PMSBMT003022">제목</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSBMT003038">진행여부</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSBMT003004">게시여부</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSBMT003023">작성일</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSBMT003065">당첨처리</ma3:message>
+          </th>
+        </tr>
+      </thead>
+      <tbody id="boardList">
+        <!-- E11 DB 세팅 키값 -->
+        <td data-name="RN1"></td>
+        <td data-name="APP_STATUS"></td>
+        <td data-name="CTGRY_NM"></td>
+        <td data-name="SEQNO"></td>
+        <td data-name="EVT_KIND"></td>
+        <td><a href="#none;" data-name="TITLE"></a></td>
+        <td data-name="EVT_FLAG"></td>
+        <td><em data-name="D_FLAG"></em></td>
+        <td data-name="W_DATE"></td>
+        <td data-name="WINN_HDL_YN"></td>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="adm-list-paging">
+    <div id="pagingDiv"></div>
+    <div class="btn" data-name="BTN_ADD_OPEN">
+      <a href="#none;" class="adm-btn-write"
+        ><ma3:message code="PMSBMT003030">등록></ma3:message>
+      </a>
+      <!-- <button type="button" id="admBtnEdit" class="adm-btn-edit">등록</button> -->
+    </div>
+  </div>
+</div>
+<!--
+<head>
+  <title>
+    PMS > <ma3:message code='PMSBMT003001'>이벤트</ma3:message> > <ma3:message
+    code='PMSBMT003017'>리스트</ma3:message>
+  </title>
+</head>
+-->
+<script type="text/javascript">
+  //<![CDATA[
+  var codeListTr = null;
+  documentReady("#PMSBMTETS00110V", function (dom) {
+    var SEQNO = "${ ACTION_DATA.SEQDATA }";
+    var userLvl = "${ L_SESSION.LOGIN_DATA.USER_LVL  }";
+    var userId = "${ L_SESSION.LOGIN_DATA.USER_ID   }";
+    var json = {};
+    var paging = "";
+    var isSearch = true;
+    var textJson = {
+      btnConfirm: '<ma3:message code="PMSBMT003030">등록</ma3:message>',
+    };
+
+    if (userId == "834513") {
+      //var jsonTest = {};
+      //json.SEQNO = "2220";
+      //loadView("/board/PMSBMTETS001_30V.view", dom, json);
+    }
+
+    /* List 생성 */
+    codeListTr = $(dom).find("#boardList").lister();
+    codeListTr.ready().effect("fold", 10);
+
+    function setPage() {
+      if (userLvl != "PUL003") {
+        $(dom).find("[data-name=BTN_ADD_OPEN]").hide();
+      }
+
+      paging = "${ACTION_DATA.paging}";
+      var pageSize = "${ACTION_DATA.pageSize}";
+      var D_FLAG = "${ACTION_DATA.D_FLAG}";
+      var keyword = "${ACTION_DATA.keyword}";
+      var schFlag = "${ACTION_DATA.schFlag}";
+      var EVT_FLAG = "${ACTION_DATA.EVT_FLAG}";
+      var CTGRY_CD = "${ACTION_DATA.CTGRY_CD}";
+      var EVT_FLAG = "${ACTION_DATA.EVT_FLAG}";
+
+      $(dom).find("[data-name=D_FLAG]").val(D_FLAG);
+      $(dom).find("[data-name=keyword]").val(keyword);
+      $(dom).find("[data-name=schFlag]").val(schFlag);
+      $(dom).find("[data-name=EVT_FLAG]").val(EVT_FLAG);
+      $(dom).find("[data-name=CTGRY_CD]").val(CTGRY_CD);
+
+      //공통코드 조회해야함!
+      var CMMN_CD = {
+        smKind_CD: "EV0",
+      };
+      loadAction(CMMN_CD, dom, "/board/PMSBMTNTC001_206S.act", function (data) {
+        //================================
+        var tmpList = data.smKind_DATA || {};
+        var CTGRY_CD = "CTGRY_CD";
+
+        var size = parseInt(tmpList.length);
+
+        delSelectAllOptions(CTGRY_CD);
+        addSelectOptions(
+          CTGRY_CD,
+          "<ma3:message code='PMSBMT003003'>전체</ma3:message>",
+          ""
+        );
+
+        if (size > 0) {
+          for (var i = 0; i < size; i++) {
+            var doc = tmpList[i];
+            var strOptionValue = doc.CTGRY_CD;
+            addSelectOptions(CTGRY_CD, doc.CD_NM, strOptionValue);
+          }
+        }
+
+        qryBoardList(1);
+      });
+
+      //qryBoardList(paging);
+    }
+
+    /* 전체목록 */
+    $(dom)
+      .find(".adm-list-top > a")
+      .bind("click", function () {
+        json = {
+          D_FLAG: "",
+          EVT_FLAG: "",
+          keyword: "",
+          schFlag: "",
+          CTGRY_CD: "",
+          WINN_HDL_YN: "",
+        };
+        ext.paging.nowPageNo = 1;
+        qryBoardList(1);
+      });
+    /* 검색버튼 클릭 */
+    $(dom)
+      .find(".adm-btn-search")
+      .bind("click", function () {
+        isSearch = true;
+        ext.paging.nowPageNo = 1;
+        qryBoardList(1);
+      });
+
+    enterkey = function () {
+      if (window.event.keyCode == 13) {
+        isSearch = true;
+        ext.paging.nowPageNo = 1;
+        qryBoardList(1);
+      }
+    };
+
+    /* 페이지 등록 */
+    //$(dom).find('.adm-list-paging').on("click", "div.btn", function(evt) {
+    $(dom)
+      .find(".adm-btn-write")
+      .on("click", function (evt) {
+        //if (userId == "834513" || userId == "831891") {
+        //	loadView("/board/PMSBMTETS001_60V.view", dom, json);
+        //} else {
+        loadView("/board/PMSBMTETS001_70V.view", dom, json);
+        //}
+      });
+    /* 게시판 정보 DB조회 */
+    function qryBoardList(cPage) {
+      if (isSearch == true) {
+        json = {};
+        $(dom).find("[data-name]").inputToJson(json);
+        isSearch = false;
+      }
+      json.paging = cPage || 1;
+      loadAction(json, dom, "/board/PMSBMTETS001_102S.act", function (data) {
+        codeListTr.empty();
+        var dataList = data.CODE_LIST;
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (inx, value) {
+            // lister에 추가
+            codeListTr.add(value, function (row, item) {
+              //진행여부
+              var tmpEvtFlag = item.EVT_FLAG.substring(0, 1);
+              var tmpEvtFlag2 = item.EVT_FLAG.substring(
+                1,
+                item.EVT_FLAG.length
+              );
+              if (tmpEvtFlag == "Y") {
+                item.EVT_FLAG =
+                  '<ma3:message code="PMSBMT003024">진행중</ma3:message>' +
+                  tmpEvtFlag2;
+              } else if (tmpEvtFlag == "N") {
+                item.EVT_FLAG =
+                  '<ma3:message code="PMSBMT003025">종료</ma3:message>' +
+                  tmpEvtFlag2;
+              }
+              //게시여부
+              if (item.D_FLAG == "Z00001") {
+                item.D_FLAG =
+                  '<ma3:message code="PMSBMT003010">게시</ma3:message>';
+                $(row).find("[data-name=D_FLAG]").addClass("tag3");
+              } else if (item.D_FLAG == "Z00002") {
+                item.D_FLAG =
+                  '<ma3:message code="PMSBMT003011">비게시</ma3:message>';
+                $(row).find("[data-name=D_FLAG]").addClass("tag4");
+              }
+
+              //이벤트타입
+              if (item.EVT_KIND == "G") {
+                item.EVT_KIND = "일반형";
+              } else if (item.EVT_KIND == "C") {
+                item.EVT_KIND = "템플릿형";
+              } else if (item.EVT_KIND == "P") {
+                item.EVT_KIND = "팝업형";
+              } else if (item.EVT_KIND == "T") {
+                item.EVT_KIND = "모듈형";
+              }
+
+              //당첨처리여부
+              if (item.WINN_HDL_YN == "Y") {
+                item.WINN_HDL_YN =
+                  '<ma3:message code="PMSBMT003026">처리</ma3:message>완료';
+              } else if (item.WINN_HDL_YN == "N") {
+                item.WINN_HDL_YN =
+                  '<u style=cursor:pointer><ma3:message code="PMSBMT003027">미처리</ma3:message></u>';
+              }
+              if (item.WM_YN == "1") {
+                item.TITLE = "(자산관리상품이벤트)" + item.TITLE;
+              }
+
+              //$(row).jsonToInput(item, "", textJson);/* E11 */
+              $(row).jsonToInput(item, ""); /* E11 */
+
+              //이벤트당첨자관리 화면 오픈
+              $(row)
+                .find("[data-name=WINN_HDL_YN]")
+                .bind("click", function () {
+                  /* if(item.WINN_HDL_YN =="처리"){
+									alert("당첨처리된 이벤트 입니다");
+									return;
+								} */
+
+                  json.SEQNO = item.SEQNO_EVNT;
+                  json.EVNT_ID = item.SEQNO;
+                  json.WINN_HDL_YN = item.WINN_HDL_YN;
+                  loadView("/board/PMSBMTEWM001_20V.view", dom, json);
+                  return;
+                });
+
+              // 각 Row의 이벤트는 여기서 처리
+              $(row).bind("click", function () {
+                json.SEQNO = item.SEQNO;
+
+                if (item.EVT_KIND == "일반형") {
+                  loadView("/board/PMSBMTETS001_20V.view", dom, json);
+                } else if (item.EVT_KIND == "템플릿형") {
+                  loadView("/board/PMSBMTETS001_30V.view", dom, json);
+                } else if (item.EVT_KIND == "팝업형") {
+                  loadView("/board/PMSBMTETS001_60V.view", dom, json);
+                } else if (item.EVT_KIND == "모듈형") {
+                  loadView("/board/PMSBMTETS001_70V.view", dom, json);
+                }
+              });
+            });
+          });
+        }
+        /* 페이지 등록 */
+        ext.paging.create(
+          "#pagingDiv",
+          data.TOTAL_COUNT,
+          20,
+          function (num) {
+            qryBoardList(num);
+            paging = num;
+            //}, false, textJson);
+          },
+          false
+        );
+        $(dom).find("#totalCnt").text(data.TOTAL_COUNT);
+      });
+    }
+    setPage();
+  });
+  //]]>
+</script>

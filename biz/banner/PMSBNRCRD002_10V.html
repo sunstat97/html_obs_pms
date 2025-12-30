@@ -1,0 +1,535 @@
+<!--
+********************************************************************************
+* 업 무 명 : HOME > 배너관리 > 카드몰 관리 > 메인 추천카드(국문) * 설 명 : 메인
+추천카드(국문) * 작 성 자 : 허자영 (950403) * 작 성 일 : 2023. 04. 24 * 관련
+서비스 : * * Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2023. 02. 21/허자영)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSBNRCRD002_10V">
+  <div class="adm-list-top f-right">
+    <input
+      type="hidden"
+      id="TMP_EXPS_ORDR_MK_CD"
+      name="TMP_EXPS_ORDR_MK_CD"
+      value=""
+    />
+    <!-- 배너 구분 CODE -->
+    &nbsp;&nbsp;노출갯수 :&nbsp;&nbsp;
+    <select id="EXPS_CNT" title="노출 갯수" disabled>
+      <option value="4">4</option>
+    </select>
+
+    &nbsp;&nbsp;언어&nbsp;&nbsp;
+    <span class="form-radio">
+      <input
+        type="radio"
+        name="KR_ENG_GB_FG"
+        id="KR_ENG_GB_FG_K"
+        value="K"
+        onclick="doIdChng('54');"
+      />
+      <label for="KR_ENG_GB_FG_K">국문</label>
+    </span>
+    <span class="form-radio">
+      <input
+        type="radio"
+        name="KR_ENG_GB_FG"
+        id="KR_ENG_GB_FG_E"
+        value="E"
+        onclick="doIdChng('55');"
+      />
+      <label for="KR_ENG_GB_FG_E">영문</label>
+    </span>
+  </div>
+
+  <div id="resultDiv">
+    <div class="adm-table-list">
+      <form
+        name="bannerFileFrm"
+        id="bannerFileFrm"
+        method="post"
+        enctype="multipart/form-data"
+      >
+        <input type="hidden" id="dirKey" name="dirKey" value="BANNER" />
+        <!--
+        디렉토리 프로퍼티즈 KEY -->
+        <input type="hidden" id="fieldNm" name="fieldNm" />
+        <!-- 넘길 파일태그
+        필드명 -->
+      </form>
+      <form name="contentFrm" id="contentFrm" method="post">
+        <table>
+          <colgroup>
+            <col style="width: 10%" />
+            <col style="width: *" />
+            <col style="width: 10%" />
+          </colgroup>
+          <tbody id="tbd"></tbody>
+        </table>
+      </form>
+    </div>
+    <br />
+    <ul class="adm-text-dot">
+      <li>리얼적용을 하셔야 서버에 적용이 됩니다.</li>
+    </ul>
+
+    <div class="adm-list-paging">
+      <div class="btn">
+        <button type="button" class="adm-btn-search" onclick="doSave();">
+          저장
+        </button>
+        <button
+          type="button"
+          class="adm-btn-search"
+          onclick="createBannerXml();"
+        >
+          리얼적용
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSBNRCRD002_10V", function (dom) {
+    var bannrId = "54"; // 배너ID
+    var expsNum = 4; // 배너 목록 갯수
+    var fieldNm = ""; // 이미지 업로드 파일 ID
+
+    fnInit();
+
+    function fnInit() {
+      loadAction(
+        { BANNR_ID: bannrId },
+        dom,
+        "/banner/PMSBNRINT001_101S.act",
+        function (data) {
+          $("#TMP_EXPS_ORDR_MK_CD").val(data.EXPS_ORDR_MK_CD);
+          $('[name="KR_ENG_GB_FG"][value="' + data.KR_ENG_GB_FG + '"]').attr(
+            "checked",
+            true
+          );
+          doList();
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    }
+
+    // 국문/영문 변경 함수
+    doIdChng = function (id) {
+      bannrId = id;
+      fnInit();
+    };
+
+    // 메인 추천카드(국문) 배너 목록 조회
+    function doList() {
+      loadAction(
+        { BANNR_ID: bannrId, VNUM: expsNum },
+        dom,
+        "/banner/PMSBNRINT001_102S.act",
+        function (data) {
+          var resultHtml = "";
+          var fileHtml = "";
+          $('input:file[name^="imgFile"]').remove();
+          if (data.result.length > 0) {
+            $.each(data.result, function (idx, obj) {
+              resultHtml += "<tr>";
+              resultHtml += '	<td style="text-align:center">';
+              resultHtml += "		<span>" + obj.EXPS_ODR + "</span>";
+              resultHtml +=
+                '			<input type="hidden" name="BANNR_DTL_ID" data-name="BANNR_DTL_ID" 	value="' +
+                obj.BANNR_DTL_ID +
+                '">';
+              resultHtml +=
+                '			<input type="hidden" name="BANNR_ID"	 data-name="BANNR_ID" 		value="' +
+                obj.BANNR_ID +
+                '">';
+              resultHtml +=
+                '			<input type="hidden" name="EXPS_ODR"	 data-name="EXPS_ODR" 		value="' +
+                obj.EXPS_ODR +
+                '">';
+              resultHtml +=
+                '			<input type="hidden" name="IMG_NM"		 data-name="IMG_NM" 		value="' +
+                obj.IMG_NM +
+                '">';
+              resultHtml +=
+                '			<input type="hidden" name="TMP_LNK_URL"	 data-name="TMP_LNK_URL" 	value="' +
+                obj.LNK_URL +
+                '">';
+              resultHtml += "		</span>";
+              resultHtml += "	</td>";
+              resultHtml += '	<td style="text-align:left">';
+              if (obj.IMG_NM != "") {
+                resultHtml +=
+                  '	<img src="' +
+                  data.ANC_URL +
+                  obj.IMG_PATH +
+                  obj.IMG_NM +
+                  '" alt="배너 이미지" id="oriBnnrImg_' +
+                  obj.EXPS_ODR +
+                  '" name="oriBnnrImg"/><br/><br/>';
+              }
+              resultHtml +=
+                '		이미지 : <input type="text" class="tit" id="imgFile' +
+                obj.EXPS_ODR +
+                'Txt" title="파일경로" style="width:500px" disabled>';
+              resultHtml +=
+                '		<button type="button" class="adm-btn-search" id="search_imgFile' +
+                obj.EXPS_ODR +
+                '">찾아보기</button>';
+              resultHtml +=
+                '		<span style="color:#cccccc;"> (' +
+                obj.IMG_SIZE +
+                ")</span><br/><br/>";
+              resultHtml +=
+                '		연결 URL : https://<input type="text" data-name="LNK_URL" name="LNK_URL" id="LNK_URL_' +
+                obj.EXPS_ODR +
+                '" value="' +
+                obj.LNK_URL.replace("https://", "") +
+                '" style="width:540px;"><br/>';
+              resultHtml +=
+                '		<span style="color:red;">[ 예시 : www.standardchartered.co.kr/bc/CardInfoList?menuid=OBC0101010000000000 ]</span><br/><br/>';
+              resultHtml +=
+                '		Alt 몌시지 : <input type="text" data-name="EVNT_CNTNT" name="EVNT_CNTNT" id="EVNT_CNTNT_' +
+                obj.EXPS_ODR +
+                '" value="' +
+                obj.EVNT_CNTNT +
+                '" style="width:580px;"><br/>';
+              resultHtml += "	</td>";
+              resultHtml += "	<td>";
+              resultHtml +=
+                '		<a href="#none;" class="adm-btn-del" onclick="doDelProc(\'' +
+                obj.BANNR_DTL_ID +
+                "', '" +
+                obj.IMG_NM +
+                '\');" style="width:70px;">삭제</a>';
+              resultHtml += "	</td>";
+              resultHtml += "</tr>";
+
+              fileHtml +=
+                '<input type="file" id="imgFile' +
+                obj.EXPS_ODR +
+                '" name="imgFile' +
+                obj.EXPS_ODR +
+                '" style="display:none;"/>';
+            });
+          }
+          $(dom).find("#tbd").html(resultHtml);
+          $(dom).find("#bannerFileFrm").append(fileHtml);
+
+          // 모달팝업 찾아보기 버튼 클릭 이벤트
+          $('[id^="search_imgFile"]').bind("click", function () {
+            var idx = $(this).attr("id").indexOf("_");
+            var id = $(this)
+              .attr("id")
+              .substring(idx + 1);
+            $("#" + id).click();
+          });
+
+          // 개정전 파일, 개정 후 파일, 개정대비표 찾아보기 버튼 값 change 이벤트
+          $("[id^=imgFile]").bind("change", function (e) {
+            handleFile(e, $(this).attr("id"));
+          });
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    }
+
+    // 첨부파일 핸들러
+    handleFile = function (e, id) {
+      var fileNm = $("#" + id).val();
+      var files = e.target.files;
+      var filesArr = Array.prototype.slice.call(files);
+
+      filesArr.forEach(function (f) {
+        var reader = new FileReader();
+        reader.onload = function (e) {
+          $("#" + id + "Txt").val(fileNm);
+        };
+        reader.readAsDataURL(f);
+      });
+    };
+
+    // 저장 함수
+    doSave = function () {
+      if (!doValidation()) return;
+
+      $("#fieldNm").val(fieldNm); // 필드명
+      doFileUpload(
+        $("[name=bannerFileFrm]"),
+        "/product/PMSPMTANC011_205S.act",
+        doSaveProc
+      );
+    };
+
+    // 유효성 체크
+    function doValidation() {
+      fieldNm = "";
+      for (var i = 0; i < expsNum; i++) {
+        var $fileObj = $("[name=imgFile" + (i + 1) + "]");
+        var fileObjTxtId = $fileObj.attr("id") + "Txt";
+        if (
+          Number($("[name=BANNR_DTL_ID]").eq(i).val()) == 0 &&
+          $fileObj.val() == ""
+        ) {
+          alert("이미지 파일을 선택해 주세요.");
+          $("#" + fileObjTxtId).focus();
+          return false;
+        }
+
+        if ($fileObj.val() != "" && !upFileValidation($fileObj)) {
+          $("#" + fileObjTxtId).focus();
+          return false;
+        }
+
+        if ($("[name=LNK_URL]").eq(i).val().trim() == "") {
+          alert("링크를 입력하세요.");
+          $("[name=LNK_URL]").eq(i).val("");
+          $("[name=LNK_URL]").eq(i).focus();
+          return false;
+        } else {
+          $("[name=LNK_URL]")
+            .eq(i)
+            .val(
+              "https://" +
+                $("[name=LNK_URL]").eq(i).val().replace("https://", "")
+            );
+        }
+
+        if ($("[name=EVNT_CNTNT]").eq(i).val().trim() == "") {
+          alert("Alt 몌시지를 입력하세요.");
+          $("[name=EVNT_CNTNT]").eq(i).val("");
+          $("[name=EVNT_CNTNT]").eq(i).focus();
+          return false;
+        }
+
+        fieldNm += "imgFile" + (i + 1) + ",";
+      }
+
+      return true;
+    }
+
+    // 저장 처리
+    function doSaveProc(result) {
+      for (var i = 0; i < expsNum; i++) {
+        var fileNm = result["imgFile" + (i + 1)];
+        if (fileNm != undefined) {
+          $("[name=IMG_NM]").eq(i).val(fileNm);
+        }
+      }
+
+      var param = {};
+      $("#contentFrm").find("[data-name]").inputToJson(param);
+      param.expsNum = $('[name="IMG_NM"]').not('[value=""]').length;
+
+      loadAction(
+        param,
+        dom,
+        "/banner/PMSBNRCRD002_101S.act",
+        function (data) {
+          doUpdateBaseInfo(data, "저장");
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    }
+
+    // 배너 기본정보수정
+    function doUpdateBaseInfo(data, msg) {
+      loadAction(
+        {
+          BANNR_ID: data.BANNR_ID,
+          EXPS_ORDR_MK_CD: $("#TMP_EXPS_ORDR_MK_CD").val(),
+        },
+        dom,
+        "/banner/PMSBNRINT001_104S.act",
+        function (data) {
+          alert(msg + "되었습니다.");
+          doList();
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    }
+
+    // 삭제 함수
+    doDelProc = function (bannrId, imgNm) {
+      if (imgNm == "" || imgNm == null) {
+        alert("삭제 할 배너가 없습니다.");
+        return;
+      } else if (imgNm != "") {
+        loadAction(
+          { BANNR_ID: bannrId },
+          dom,
+          "/banner/PMSBNRCRD002_102S.act",
+          function (data) {
+            alert("삭제 되었습니다");
+            doList();
+          },
+          function (data) {
+            var errorCode = data["error.code"];
+            var errorMsg = data["error.message"];
+            alert(errorCode + "\n" + errorMsg);
+          }
+        );
+      }
+    };
+
+    // 리얼적용하기 함수
+    createBannerXml = function () {
+      var link = $("[name=LNK_URL]");
+      var odr = $("[name=EXPS_ODR]");
+      for (var i = 0, L = odr.length; i < L; i++) {
+        if (link.eq(i).val() == "") {
+          alert("추천카드 연결 URL의 세팅이 완료되지 않았습니다.");
+          return false;
+        }
+      }
+
+      loadAction(
+        { BANNR_ID: bannrId },
+        dom,
+        "/banner/PMSBNRINT001_105S.act",
+        function (data) {
+          sendBnnrXmlInfo(data);
+          alert("적용되었습니다.");
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    };
+
+    function sendBnnrXmlInfo(data) {
+      var param = "?FILEPATH=/hp/kr/cm/xm/&FILENAME=BN00" + bannrId + ".xml";
+      var sendUrl = data.sendUrl.trim();
+      var ibXmlInfoArr = data.ibxml.split(",");
+      var bcpXmlInfoArr = data.bcpxml.split(",");
+
+      if (ibXmlInfoArr != null && ibXmlInfoArr.length > 0) {
+        for (var i = 0; i < ibXmlInfoArr.length; i++) {
+          if (sendUrl != "" && ibXmlInfoArr[i].trim() != "") {
+            createIfrm("http://" + ibXmlInfoArr[i].trim() + sendUrl + param);
+          }
+        }
+      }
+
+      if (bcpXmlInfoArr != null && bcpXmlInfoArr.length > 0) {
+        for (var i = 0; i < bcpXmlInfoArr.length; i++) {
+          if (sendUrl != "" && bcpXmlInfoArr[i].trim() != "") {
+            createIfrm(
+              "http://211.219.96.212/btadmin/NoticeSync.jsp?SYNCFILE=/EXTERNAL_DATA/BN00" +
+                bannrId +
+                ".xml&broadcast=true"
+            );
+          }
+        }
+      }
+    }
+
+    function createIfrm(srcStr) {
+      var tmpId = "ifrm_" + new Date().getTime().toString();
+      var newIfrm = document.createElement("iframe");
+      newIfrm.id = tmpId;
+      newIfrm.name = tmpId;
+      newIfrm.src = srcStr;
+      newIfrm.width = "0";
+      newIfrm.height = "0";
+      newIfrm.frameborder = "0";
+      document.body.appendChild(newIfrm);
+    }
+
+    // 업로드 파일 확장자 유효성 체크
+    function upFileValidation($obj, str) {
+      str =
+        str != null && typeof str != "undefined" && str != ""
+          ? str.toLowerCase()
+          : "";
+      var re = /[\\]/g;
+      var fileFullNm = $obj.val().replace(re, "/").trim();
+      var fileNm = fileFullNm.slice(fileFullNm.lastIndexOf("/") + 1);
+      var fileExt = fileFullNm
+        .slice(fileFullNm.lastIndexOf(".") + 1)
+        .toLowerCase();
+
+      if (fileNm != "") {
+        var extChk = -1;
+        var machedStr = fileNm.match(
+          /[abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890 -_.]+/
+        );
+        var AbleFileExt = [
+          "jpg",
+          "jpeg",
+          "bmp",
+          "gif",
+          "png",
+          "wmv",
+          "swf",
+          "flv",
+          "txt",
+          "doc",
+          "docx",
+          "xls",
+          "xlsx",
+          "ppt",
+          "pptx",
+          "hwp",
+          "gul",
+          "zip",
+          "rar",
+          "tar",
+          "pdf",
+        ];
+        if (AbleFileExt != null && AbleFileExt.length > 0) {
+          for (var i = 0; i < AbleFileExt.length; i++) {
+            if (AbleFileExt[i] == fileExt) {
+              extChk = 1;
+              break;
+            }
+          }
+
+          if (str != "" && str == fileExt) {
+            extChk = 1;
+          }
+        }
+
+        if (machedStr != fileNm) {
+          alert("파일명이 영문과 숫자로 조합된 파일만 업로드 가능합니다.");
+          return false;
+        }
+
+        if (extChk < 1) {
+          alert("업로드 불가능한 파일형식입니다.");
+          return false;
+        }
+      }
+      return true;
+    }
+  });
+
+  //]]>
+</script>

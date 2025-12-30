@@ -1,0 +1,321 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > HOME > 오픈뱅킹 * 설 명 : 오픈뱅킹 이체 거래 * 작 성 자 :
+김유민 * 작 성 일 : 2020.01.21 * 관련 서비스 : PMSOMTAPI001_101S (API 조회) *
+Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* [변경내용요약] (1.0/20xx.xx.xx/홍길동)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSOMTREP001_10V">
+  <!-- #content start-->
+  <form id="frm" name="frm" method="POST">
+    <iframe id="excelIframe" name="excelIframe" width="0" height="0"></iframe>
+    <div class="adm-top-search">
+      <div class="inner">
+        <span class="tit">검색일</span>
+        <input
+          type="date"
+          name="tranDate"
+          data-name="tranDate"
+          value=""
+          title="검색일"
+        />
+      </div>
+    </div>
+    <div class="adm-list-paging">
+      <div class="btn">
+        <button type="button" id="admBtnSearch" class="adm-btn-search">
+          <ma3:message code="PMSSDT001008">검색</ma3:message>
+        </button>
+      </div>
+    </div>
+  </form>
+  <dl class="adm-text-dot">
+    <dt>검색기간 :</dt>
+    <dd><p id="schDate" class="schDate"></p></dd>
+  </dl>
+
+  <div class="adm-table-list">
+    <table>
+      <caption>
+        오픈뱅킹 재처리 조회
+      </caption>
+      <colgroup>
+        <col style="width: auto" />
+        <col style="width: auto" />
+        <col style="width: auto" />
+        <col style="width: auto" />
+        <col style="width: auto" />
+        <col style="width: auto" />
+        <col style="width: auto" />
+        <col style="width: auto" />
+        <col style="width: auto" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">거래일시</th>
+          <th scope="col">이용자 ID</th>
+          <th scope="col">사용자일련번호</th>
+          <th scope="col">거래번호</th>
+          <th scope="col">채널구분</th>
+          <th scope="col">거래구분</th>
+          <th scope="col">거래고유번호</th>
+          <th scope="col">금액</th>
+          <th scope="col">등록일시</th>
+          <th scope="col">상태</th>
+        </tr>
+      </thead>
+      <tbody id="bodyTr">
+        <tr>
+          <td data-name="TRAD_DATE"></td>
+          <!--거래일시-->
+          <td data-name="USER_ID"></td>
+          <!--ID-->
+          <td data-name="USER_CIF_NO"></td>
+          <!--사용자일련번호-->
+          <td>
+            <a
+              style="text-align: center"
+              href="javascript:void(0);"
+              data-name="TRAD_SEQ"
+            ></a>
+          </td>
+          <!--거래번호-->
+          <td data-name="CHNL_GB"></td>
+          <!--채널구분-->
+          <td data-name="TRAD_GB"></td>
+          <!--거래구분-->
+          <td data-name="BANK_TRAD_ID"></td>
+          <!--API거래고유번호-->
+          <td data-name="TRAN_AMT"></td>
+          <!--금액-->
+          <td data-name="REGISTTIME"></td>
+          <!--등록일시-->
+          <td>
+            <a
+              style="text-align: center"
+              href="javascript:void(0);"
+              data-name="STATUS"
+            ></a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="adm-list-paging">
+    <!-- 페이징 -->
+    <div id="pagingDiv"></div>
+  </div>
+
+  <div class="pop-content" id="modal_1" title="TRAD_DATA 상세">
+    <textarea
+      cols="100"
+      rows="5"
+      id="popContent"
+      style="height: 100%"
+      spellcheck="false"
+      readonly
+    ></textarea>
+  </div>
+
+  <!-- // #content end-->
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSOMTREP001_10V", function (dom) {
+    var pageSize = "20";
+    var bodyList = $(dom).find("#bodyTr").lister();
+    var popContent = $(dom).find("#popContent");
+    var trDataMap = {};
+
+    /* 현재날짜 구하기 */
+    function nowDate() {
+      var StringDate =
+        JUtilDate.getYear() +
+        "-" +
+        JUtilDate.getMonth() +
+        "-" +
+        JUtilDate.getDay();
+      return StringDate;
+    }
+
+    $(dom).find("[data-name=tranDate]").val(nowDate());
+
+    /* 검색버튼 클릭 */
+    $(dom)
+      .find("#admBtnSearch")
+      .click(function () {
+        var searchDate = $(dom).find("[data-name=tranDate]").val(); // 검색일
+
+        searchDate = searchDate.replace(/-/gi, "");
+
+        if (searchDate == "" || searchDate == null) {
+          alert("검색일을 입력해 주세요");
+          return false;
+        }
+
+        doSearch = true;
+        doList("1");
+      });
+
+    /* DB 조회 */
+    function doList(cPage) {
+      var tranNo = $(dom).find("[data-name=tranNo]").val(); // 거래번호
+      var json = {};
+
+      //영역 초기화
+      bodyList.empty();
+
+      if (doSearch) {
+        json.tranDate = $(dom)
+          .find("[data-name=tranDate]")
+          .val()
+          .replace(/-/gi, ""); // 검색일
+        json.paging = cPage || 1;
+
+        $(dom).find("#schDate").text($(dom).find("[data-name=tranDate]").val());
+
+        doSearch = false;
+      }
+
+      loadAction(json, dom, "/open/PMSOMTREP001_101S.act", function (data) {
+        var html = "";
+        // 조회 결과 처리
+        var dataList = data.OBS_DATA_LIST;
+
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (inx, value) {
+            // lister에 추가
+            bodyList.add(value, function (row, item) {
+              var TRAD_GB = item.TRAD_GB;
+              var TRAD_DATE = item.TRAD_DATE;
+              var TRAD_DATA = item.TRAD_DATA;
+
+              item.TRAN_AMT = JUtilFormat.toMoney(item.TRAN_AMT);
+              item.TRAD_DATE = JUtilFormat.toDate(TRAD_DATE, "-");
+              if (TRAD_GB == "W") {
+                item.TRAD_GB = "출금";
+              } else if (TRAD_GB == "D") {
+                item.TRAD_GB = "입금";
+              } else if (TRAD_GB == "R") {
+                item.TRAD_GB = "재입금";
+              }
+              if (TRAD_DATE.substr(0, 4) != "1999") {
+                item.STATUS = '<em class="tag3">삭제</em>';
+              }
+
+              $(row).jsonToInput(item);
+              $(row)
+                .find("[data-name=TRAD_SEQ]")
+                .click(function () {
+                  var seq = $(row).find(this).html();
+                  if (trDataMap[seq] != "" && trDataMap[seq] != null) {
+                    popContent.text(JSON.stringify(trDataMap[seq], null, 4));
+                    console.log(popContent.text());
+                    $("#modal_1").dialog("open");
+                  } else {
+                    alert("오픈뱅킹 이체거래에서 확인해주세요.");
+                  }
+                });
+
+              $(row)
+                .find("[data-name=STATUS]")
+                .click(function () {
+                  if ($(row).find(this).html() != "") {
+                    var userId = $(row).find("[data-name=USER_ID]").html();
+                    var tradSeq = $(row).find("[data-name=TRAD_SEQ]").html();
+                    var tradDate = $(row)
+                      .find("[data-name=TRAD_DATE]")
+                      .html()
+                      .replace(/-/gi, "");
+
+                    MessageDialog.confirm(
+                      "Confirm",
+                      "삭제하시겠습니까?",
+                      function (answer) {
+                        if (answer) {
+                          delObsRepData(userId, tradDate, tradSeq);
+                        }
+                      }
+                    );
+                  }
+                });
+              if (TRAD_DATA != "" && TRAD_DATA != null) {
+                trDataMap[item.TRAD_SEQ] = JSON.parse(item.TRAD_DATA);
+              }
+            });
+          });
+        } else {
+          $(dom)
+            .find("#bodyTr")
+            .html(
+              "<tr><td colspan='9'>" +
+                "<ma3:message code='PMSSDT001017'>데이터가 없습니다.</ma3:message>" +
+                "</td></tr>"
+            );
+        }
+
+        /* 페이지 등록 */
+        ext.paging.create(
+          "#pagingDiv",
+          data.TOTAL_COUNT,
+          pageSize,
+          function (num) {
+            doSearch = true;
+            doList(num);
+            paging = num;
+          },
+          false
+        );
+      });
+    }
+
+    $("#modal_1").dialog({
+      autoOpen: false,
+      modal: true,
+      resizable: false,
+      height: 550,
+      width: 800,
+      buttons: {
+        확인: function () {
+          $(this).dialog("close");
+        },
+      },
+      open: function () {
+        $("html").css({ "overflow-y": "hidden" });
+      },
+      close: function () {
+        $("html").css({ "overflow-y": "auto" });
+      },
+    });
+
+    function delObsRepData(userId, tradDate, tradSeq) {
+      var param = {
+        userId: userId,
+        tranNo: tradSeq,
+        tranDate: tradDate,
+      };
+
+      loadAction(param, dom, "/open/PMSOMTREP001_102S.act", function (data) {
+        var result = data.result;
+        var msg = "";
+        if (result > 0) {
+          msg = "삭제 되었습니다.";
+        } else {
+          msg = "삭제를 실패하였습니다.";
+        }
+
+        alert(msg);
+        doSearch = true;
+        doList(1);
+      });
+    }
+  });
+  //]]>
+</script>

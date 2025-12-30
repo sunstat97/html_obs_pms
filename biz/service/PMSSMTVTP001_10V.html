@@ -1,0 +1,140 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 서비스 관리 > 영상통화 * 설 명 : 영상통화 정보를
+노출시킵니다. * 작 성 자 : 박명훈 (926639) * 작 성 일 : 2020. 03. 12 * 관련
+서비스 : DB조회거래 * NF_TRADINFO_MGT - 상품 거래 정보 조회 * NF_CUST_MGT -
+고객정보조회 * Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2020.03.12/박명훈)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSSMTVTP00110V" data-page-first="Y">
+  <div class="adm-top-search">
+    <div class="inner">
+      <span class="tit">주민번호</span>
+      <input type="text" data-name="keyword" title="<ma3:message
+        code="PMSSMT000018"
+        >검색어입력</ma3:message
+      >">
+      <button type="button" class="adm-btn-search">
+        <ma3:message code="PMSSMT000019">검색</ma3:message>
+      </button>
+    </div>
+  </div>
+
+  <div class="adm-table-list">
+    <table>
+      <caption>
+        거래정보조회
+      </caption>
+      <colgroup>
+        <col style="width: auto" />
+        <col style="width: auto" />
+        <col style="width: auto" />
+        <col style="width: auto" />
+        <col style="width: auto" />
+        <col style="width: auto" />
+        <col style="width: auto" />
+        <col style="width: auto" />
+        <col style="width: auto" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">날짜</th>
+          <th scope="col">고객번호</th>
+          <th scope="col">거래번호</th>
+          <th scope="col">상품종류</th>
+          <th scope="col">상품ID</th>
+          <th scope="col">상품명</th>
+          <th scope="col">진행상태</th>
+          <th scope="col">영상통화 상태</th>
+          <th scope="col">영상통화 상태 변경</th>
+        </tr>
+      </thead>
+      <tbody id="boardList">
+        <td data-name="INIT_REGIST_DT"></td>
+        <td data-name="CUST_NO"></td>
+        <td data-name="TRAD_NO"></td>
+        <td data-name="BIZ_TYPE"></td>
+        <td data-name="PRDCT_ID"></td>
+        <td data-name="PRDCT_NM"></td>
+        <td data-name="CALL_CNTR_STS_CD"></td>
+        <td data-name="AUTHNT_IND_CD"></td>
+        <td>
+          <button type="button" data-name="AUTHNT_CHANGE" class="adm-btn-apply">
+            변경
+          </button>
+        </td>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  var codeListTr = null;
+  documentReady("#PMSSMTVTP00110V", function (dom) {
+    codeListTr = $(dom).find("#boardList").lister();
+    codeListTr.ready().effect("fold", 10);
+
+    /* 페이지 시작 */
+    function setPage() {}
+
+    /* 검색버튼 클릭 */
+    $(dom)
+      .find(".adm-btn-search")
+      .bind("click", function () {
+        var key = $(dom).find("[data-name=keyword]").val();
+        if (key == null || key == "" || key.length != 13) {
+          alert("주민번호를 입력해 주세요.");
+          return;
+        }
+        qryBoardList();
+      });
+
+    /* 게시판 정보 DB조회 */
+    function qryBoardList() {
+      var json = {};
+      $(dom).find("[data-name]").inputToJson(json);
+      loadAction(json, dom, "/service/PMSSMTVTP001_102S.act", function (data) {
+        codeListTr.empty();
+        var dataList = data.DATA_LIST;
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (inx, value) {
+            // lister에 추가
+            value.AUTHNT_IND_CD = value.AUTHNT_IND_CD || "";
+            codeListTr.add(value, function (row, item) {
+              var custNo = item.CUST_NO;
+              var tradNo = item.TRAD_NO;
+              var authntIndCd = item.AUTHNT_IND_CD == "Y" ? "N" : "Y";
+              $(row).jsonToInput(item, "");
+              // 각 Row의 이벤트는 여기서 처리
+              $(row)
+                .find("[data-name=AUTHNT_CHANGE]")
+                .bind("click", function () {
+                  var jsonData = {};
+                  jsonData.custNo = custNo;
+                  jsonData.tradNo = tradNo;
+                  jsonData.authntIndCd = authntIndCd;
+                  loadAction(
+                    jsonData,
+                    dom,
+                    "/service/PMSSMTVTP001_103S.act",
+                    function (data) {
+                      qryBoardList();
+                    }
+                  );
+                });
+            });
+          });
+        }
+      });
+    }
+  });
+  //]]>
+</script>

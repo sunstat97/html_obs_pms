@@ -1,0 +1,360 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 상품정보관리 > 회원가입 입출금상품관리 * 설 명 : 회원가입
+입출금상품관리를 조회한다. * 작 성 자 : 서홍민 (926876) * 작 성 일 : 2019. 02.
+27 * 관련 서비스 : * PMSPMTRPS001_101S ( 회원가입 입출금상품관리 조회 ) *
+PMSPMTRPS001_102S ( 회원가입 입출금상품관리 노출순서 업데이트 ) * * Copyright ⓒ
+SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2019. 02. 27/서홍민)
+* </pre
+>
+********************************************************************************
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSPMTRPS001_10V">
+  <!-- #content -->
+  <div class="adm-top-search">
+    <div class="inner">
+      <span class="tit"
+        ><ma3:message code="PMSPMT01302">상품검색</ma3:message></span
+      >
+      <select id="prdKey" name="prdKey" data-name="prdKey" title="검색구분">
+        <option value="">선택</option>
+        <option value="prdNm">상품명</option>
+        <option value="prdCd">상품코드</option>
+        <option value="registCd">지정코드</option>
+        <option value="sbjctCd">종별코드</option>
+      </select>
+      <input
+        type="text"
+        id="keyword"
+        data-name="keyword"
+        title="검색어입력"
+        onkeyup="enterkey();"
+      />
+      <button type="button" id="admBtnSearch" class="adm-btn-search">
+        <ma3:message code="PMSPMT01303">검색</ma3:message>
+      </button>
+    </div>
+  </div>
+
+  <div class="adm-list-top">
+    <span class="total"
+      ><ma3:message code="PMSPMT01304">상품건수</ma3:message> :
+      <ma3:message code="PMSPMT01305">총</ma3:message>
+      <span id="totalCnt"></span>
+      <ma3:message code="PMSPMT01306">건</ma3:message></span
+    >
+    <select
+      id="choiceListCnt"
+      name="choiceListCnt"
+      data-name="choiceListCnt"
+      title="리스트 출력수"
+    >
+      <option value="10">10개</option>
+      <option value="20">20개</option>
+      <option value="30">30개</option>
+    </select>
+  </div>
+
+  <div class="adm-table-list">
+    <table>
+      <caption>
+        <ma3:message code="PMSPMT01307">공지사항 리스트</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 4%" />
+        <col style="width: 5%" />
+        <col style="width: 8%" />
+        <col style="width: 8%" />
+        <col style="width: 29%" />
+        <col style="width: 10%" />
+        <col style="width: 8%" />
+        <col style="width: 8%" />
+        <col style="width: 8%" />
+        <col style="width: 6%" />
+        <col style="width: 6%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">
+            <ma3:message code="PMSSMT000031">선택</ma3:message>
+          </th>
+          <th scope="col"><ma3:message code="PMSPMT01308">No</ma3:message></th>
+          <th scope="col">
+            <ma3:message code="PMSPMT01309">승인상태</ma3:message>
+          </th>
+          <th scope="col">지정코드</th>
+          <th scope="col">상품명</th>
+          <th scope="col">상품코드</th>
+          <th scope="col">종별코드</th>
+          <th scope="col">판매여부</th>
+          <th scope="col">등록/수정일자</th>
+          <th scope="col">URL복사</th>
+          <th scope="col">
+            <ma3:message code="PMSPMT01314">게시여부</ma3:message>
+          </th>
+        </tr>
+      </thead>
+      <tbody id="listTr">
+        <tr>
+          <td>
+            <span class="form-checkbox alone">
+              <input type="checkbox" id="checkBox" />
+            </span>
+          </td>
+          <td data-name="RCNT">10</td>
+          <td data-name="APP_STATUS_NM"></td>
+          <td data-name="REGIST_CD"></td>
+          <td data-name="PRDCT_NM" style="text-align: left"></td>
+          <td data-name="PRDCT_CD"></td>
+          <td data-name="SBJCT_CD"></td>
+          <td data-name="SALE_FLG_NM"></td>
+          <td data-name="REGIST_DT"></td>
+          <td><em data-name="URL_COPY"></em></td>
+          <td><em data-name="D_FLAG"></em></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 페이징 -->
+  <div class="adm-list-paging">
+    <div id="pagingDiv"></div>
+    <c:if test="${ L_SESSION.LOGIN_DATA.USER_LVL eq 'PUL003'}">
+      <div class="btn">
+        <a href="javascript:void(0);" id="deleteBt" class="adm-btn-write"
+          ><ma3:message code="PMSSMT000055">삭제</ma3:message></a
+        >
+        <a href="javascript:void(0);" id="admBtnWrite" class="adm-btn-write"
+          ><ma3:message code="PMSPMT01317">신규상품등록</ma3:message></a
+        >
+      </div>
+    </c:if>
+  </div>
+  <!-- 페이징 -->
+
+  <!-- // #content -->
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  var listTr = null;
+  documentReady("#PMSPMTRPS001_10V", function (dom) {
+    var json = {};
+
+    var isSearch = false;
+
+    var isSortOrd = false;
+
+    /* 페이징처리 & 리스트 */
+    listTr = $(dom).find("#listTr").lister();
+    listTr.ready().effect("fold", 10);
+
+    /* 검색 */
+    $(dom)
+      .find("#admBtnSearch")
+      .click(function () {
+        isSearch = true;
+        doList(1);
+      });
+
+    /* 출력수 */
+    $(dom)
+      .find("#choiceListCnt")
+      .change(function () {
+        doList(1);
+      });
+
+    /* 약관 선택삭제 */
+    $(dom)
+      .find("#deleteBt")
+      .on("click", function (evt) {
+        ///service/PMSSMTTCM001_104S.act
+        var checkList = $($(dom).find("#listTr")).find(
+          "td > span > input[type=checkBox]"
+        );
+        var checkLength = 0;
+        var checkArray = [];
+        var checkType = [];
+        for (var i = 0; i < checkList.length; i++) {
+          if (checkList[i].checked == true) {
+            checkArray.push(checkList[i].value);
+            checkType.push(checkList[i].id);
+            checkLength++;
+          }
+        }
+
+        /* 선택약관 1건이상일시 */
+        if (!checkLength > 0) {
+          alert(
+            "<ma3:message code='PMSSMT000057'>1건 이상 선택해 주세요.</ma3:message>"
+          );
+          return;
+        }
+
+        /* 선택약관 ArrayList */
+        var deleteJson = {
+          checkArray: checkArray,
+          checkType: checkType,
+          checkLength: checkLength,
+        };
+
+        MessageDialog.confirm(
+          "Alert",
+          "<ma3:message code='PMSSMT000058'>약관을 삭제하시겠습니까?</ma3:message>",
+          function (result) {
+            /* 선택약관삭제 */
+            //loadAction(deleteJson, dom, "/product/PMSSMTTCM001_104S.act", function(data) {
+            loadAction(
+              deleteJson,
+              dom,
+              "/product/PMSPMTRPS001_104S.act",
+              function (data) {
+                alert(
+                  "<ma3:message code='PMSSMT000059'>삭제되었습니다.</ma3:message>"
+                );
+                paging = 1;
+                doList(1);
+              }
+            );
+          }
+        );
+      });
+
+    /* 등록 */
+    $(dom)
+      .find("#admBtnWrite")
+      .click(function () {
+        json = {};
+        loadView("/product/PMSPMTRPS001_20V.view", dom, json);
+      });
+
+    enterkey = function () {
+      if (window.event.keyCode == 13) {
+        isSearch = true;
+        doList(1);
+      }
+    };
+
+    /* DB조회 */
+    function doList(cPage) {
+      // lister 영역 초기화
+      listTr.empty();
+
+      if (isSearch) {
+        json = {};
+
+        json.prdKey = $(dom).find("select[name=prdKey]").val();
+        json.keyword = $(dom).find("[data-name=keyword]").val();
+        isSearch = false;
+      }
+
+      json.paging = cPage || 1;
+      json.pageSize = $(dom).find("#choiceListCnt").val();
+      //서비스호출
+      loadAction(json, dom, "/product/PMSPMTRPS001_101S.act", function (data) {
+        listTr.empty();
+
+        var dataList = data.result;
+        var isCheck;
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (inx, value) {
+            // lister에 추가
+            listTr.add(value, function (row, item) {
+              // 각 Row의 이벤트는 여기서 처리
+
+              row.jsonToInput(item, "");
+              $(row).find("input[type=checkBox]").val(item.SEQNO);
+              $(row).find("input[type=checkBox]").attr("id", item.SEQNO);
+              $(row)
+                .find("input[type=checkBox]")
+                .on("click", function () {
+                  isCheck = true;
+                  return;
+                });
+
+              $(row)
+                .find("[data-name=URL_COPY]")
+                .on("click", function () {
+                  isCheck = true;
+                  return;
+                });
+
+              //게시여부
+              if (item.D_FLAG == "Z00001") {
+                item.D_FLAG = "게시";
+                $(row).find("[data-name=D_FLAG]").addClass("tag3");
+              } else if (item.D_FLAG == "Z00002") {
+                item.D_FLAG = "비게시";
+                $(row).find("[data-name=D_FLAG]").addClass("tag4");
+              }
+
+              item.URL_COPY = "URL복사";
+              $(row).find("[data-name=URL_COPY]").addClass("tag2");
+
+              $(row).jsonToInput(item);
+
+              $(row)
+                .find("[data-name=URL_COPY]")
+                .on("click", function () {
+                  var copyData = "";
+                  var textarea = document.createElement("textarea");
+                  document.body.appendChild(textarea);
+                  copyData =
+                    SERVER_URL.replace("/mpms_RESOURCE", "") +
+                    "/product/common/MA3PRDIBR003.mnu?REGIST_CD=" +
+                    item.REGIST_CD;
+                  textarea.value = copyData;
+                  textarea.select();
+
+                  document.execCommand("copy");
+                  document.body.removeChild(textarea);
+                  alert("URL이 복사되었습니다.");
+
+                  return;
+                });
+
+              /* 수정 */
+              $(row)
+                .bind("click", function () {
+                  if (isCheck) {
+                    isCheck = false;
+                    return;
+                  }
+                  json = {};
+                  json.type = "doModify";
+                  json.seqno = item.SEQNO;
+                  loadView("/product/PMSPMTRPS001_30V.view", dom, json);
+                })
+                .find("[data-name=SORT_ORD]")
+                .bind("click", function () {
+                  isSortOrd = true;
+                });
+            });
+          });
+        }
+
+        ext.paging.create(
+          "#pagingDiv",
+          data.totalCount,
+          $(dom).find("#choiceListCnt").val(),
+          function (num) {
+            doList(num);
+          },
+          false
+        );
+
+        $(dom).find("#totalCnt").text(data.totalCount);
+      });
+    }
+
+    doList();
+  });
+  //]]>
+</script>

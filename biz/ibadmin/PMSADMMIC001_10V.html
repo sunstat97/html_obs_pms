@@ -1,0 +1,119 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > IB ADMIN > 월보자료 조회 공인인증 누계 * 설 명 : * 작 성 자 :
+신정선 (920120) * 작 성 일 : 2023. 03. 03 * 관련 서비스 : * Copyright ⓒ
+SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2023. 03. 03/신정선)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSADMMIC001_10V">
+  <div class="adm-top-search">
+    <div class="inner">
+      <span class="tit">조회날짜입력</span>
+      <input type="text" name="expireDate" id="expireDate" maxlength="6" />
+    </div>
+    <div class="inner">
+      <span class="tit"
+        >* 조회할 날짜를 입력하시기 바랍니다. 년,월(OOOOXX)</span
+      >
+    </div>
+  </div>
+  <div class="adm-list-paging">
+    <div class="btn">
+      <button type="button" id="search" class="adm-btn-search">조회</button>
+    </div>
+  </div>
+
+  <div id="result" style="display: none">
+    <h2 class="adm-tit">OUTPUT1</h2>
+    <div class="adm-table-border top">
+      <table id="resultTable"></table>
+    </div>
+  </div>
+  <br />
+
+  <div id="result2" style="display: none">
+    <h2 class="adm-tit">OUTPUT2</h2>
+    <div class="adm-table-border top">
+      <table id="resultTable2">
+        <tr>
+          <th id="org"></th>
+          <td id="count"></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSADMMIC001_10V", function (dom) {
+    $(dom)
+      .find("#search")
+      .bind("click", function () {
+        var expireDate = $(dom).find("#expireDate").val();
+        if (expireDate.length < 6) {
+          alert("날짜를 정확히 입력하신 후 다시 실행하여 주십시요.");
+          return;
+        }
+
+        var year = expireDate.substring(0, 4);
+        var month = expireDate.substring(4, 6);
+
+        expireDate = year + "-" + month + "-01 00:00:00";
+        var param = {
+          step: "1",
+          expireDate: expireDate,
+        };
+
+        loadAction(
+          param,
+          dom,
+          "/ibadmin/PMSADMMIC001_101S.act",
+          function (data) {
+            $(dom).find("#resultHtml").html("");
+            var result = data.result;
+            var resultHtml = "<tbody>";
+            $.each(result, function (k, v) {
+              resultHtml += "<tr>";
+              resultHtml += "<th>" + v.ORG + "</th>";
+              resultHtml += "<td>" + v.SCFB_GUNSU + "</td>";
+              resultHtml += "</tr>";
+            });
+            resultHtml += "</tbody>";
+
+            $(dom).find("#resultTable").html(resultHtml);
+            $(dom).find("#result").show();
+
+            param["step"] = "2";
+            loadAction(
+              param,
+              dom,
+              "/ibadmin/PMSADMMIC001_101S.act",
+              function (data2) {
+                var result2 = data2.result;
+                var resultHtml2 = "<tbody>";
+                $.each(result2, function (k, v) {
+                  resultHtml2 += "<tr>";
+                  resultHtml2 += "<th>" + v.ORG + "</th>";
+                  resultHtml2 += "<td>" + v.COUNT + "</td>";
+                  resultHtml2 += "</tr>";
+                });
+                resultHtml2 += "</tbody>";
+
+                $(dom).find("#resultTable2").html(resultHtml2);
+                $(dom).find("#result2").show();
+              }
+            );
+          }
+        );
+      });
+  });
+  //]]>
+</script>

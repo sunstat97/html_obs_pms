@@ -1,0 +1,293 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > IB ADMIN > 고객원장보정 * 설 명 : * 작 성 자 : 신정선
+(920120) * 작 성 일 : 2023. 02. 17 * 관련 서비스 : * Copyright ⓒ SC제일은행. All
+Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2023. 02. 17/신정선)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSADMCIC001_10V">
+  <h2 class="adm-tit">보정값입력</h2>
+  <div class="adm-table-border">
+    <table>
+      <tbody>
+        <tr style="height: 50px">
+          <th scope="row" style="width: 200px">거래구분</th>
+          <td style="text-align: left">
+            <select data-name="ServiceCode">
+              <option value="98F">고객원장 삭제보정</option>
+              <option value="98G">보안카드 오류보정</option>
+              <option value="98H">이체비번 오류보정</option>
+              <option value="98I">주민번호 해쉬보정</option>
+              <option value="98J">거래자구분 보정</option>
+              <option value="98N">VM뱅킹 해지보정</option>
+              <option value="98M">이체서비스 사용</option>
+              <option value="98O">이체서비스 미사용</option>
+              <option value="98P">로그인 비번 사용</option>
+              <option value="98Q">로그인 비번 미사용</option>
+              <option value="98R">로그인 상태 초기화</option>
+              <option value="98S">요구불출금계좌오류보정</option>
+              <option value="98U">텔레뱅킹정보보정</option>
+              <option value="98W">Sweep2Bank정보보정</option>
+              <option value="916">포털회원가입D916</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="height: 50px">
+          <th scope="row" style="width: 200px">등록/해지구분</th>
+          <td style="text-align: left" class="form">
+            <select data-name="grGubun">
+              <option value="2">등록</option>
+              <option value="3">해지</option>
+            </select>
+          </td>
+        </tr>
+        <tr style="height: 50px">
+          <th scope="row" style="width: 200px">이용자번호</th>
+          <td style="text-align: left" class="form">
+            <input type="text" data-name="UserID" maxlength="10" />
+          </td>
+        </tr>
+        <tr style="height: 50px">
+          <th scope="row" style="width: 200px">주민사업자번호</th>
+          <td style="text-align: left" class="form">
+            <input type="text" data-name="SSN" maxlength="13" />
+          </td>
+        </tr>
+        <tr style="height: 50px">
+          <th scope="row" style="width: 200px">개인/사업자구분</th>
+          <td style="text-align: left" class="form">
+            <select data-name="ServiceGubun">
+              <option value="98J">개인</option>
+              <option value="98K">개인사업자</option>
+              <option value="98L">법인</option>
+            </select>
+          </td>
+        </tr>
+
+        <tr style="height: 50px">
+          <th scope="row" style="width: 200px">계좌번호</th>
+          <td style="text-align: left" class="form">
+            <input type="text" data-name="GJNO" maxlength="11" />
+          </td>
+        </tr>
+        <tr style="height: 50px">
+          <th scope="row" style="width: 200px">보안카드번호</th>
+          <td style="text-align: left" class="form">
+            <input type="text" data-name="SCNO" maxlength="11" />
+          </td>
+        </tr>
+        <tr style="height: 50px">
+          <th scope="row" style="width: 200px">휴대폰번호</th>
+          <td style="text-align: left" class="form">
+            <input type="text" data-name="PHONENO" maxlength="11" />
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="adm-list-paging">
+    <div class="btn">
+      <button type="button" id="tranBtn" class="adm-btn-search">확인</button>
+    </div>
+  </div>
+
+  <div class="adm-table-border top" style="display: none" id="result">
+    <table>
+      <tbody>
+        <tr style="height: 80px">
+          <th scope="row" style="width: 200px">처리결과</th>
+          <td id="" style="text-align: left">
+            정상적으로 고객보정 작업을 종료하였습니다.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSADMCIC001_10V", function (dom) {
+    init();
+
+    function init() {
+      selectAction(0);
+    }
+
+    $(dom)
+      .find("#tranBtn")
+      .bind("click", function () {
+        $(dom).find("#result").hide();
+        var inputData = {};
+        $(dom).find("[data-name]").inputToJson(inputData);
+
+        //98J일때만 세팅
+        if (inputData["ServiceCode"] == "98J") {
+          inputData["ServiceCode"] = inputData["ServiceGubun"];
+        }
+
+        if (
+          inputData["ServiceCode"] == "98F" ||
+          inputData["ServiceCode"] == "98H" ||
+          inputData["ServiceCode"] == "98M" ||
+          inputData["ServiceCode"] == "98O" ||
+          inputData["ServiceCode"] == "98P" ||
+          inputData["ServiceCode"] == "98Q" ||
+          inputData["ServiceCode"] == "98R" ||
+          inputData["ServiceCode"] == "98U"
+        ) {
+          if (inputData["UserID"] == "") {
+            alert("이용자번호를 입력하여 주세요");
+            return;
+          }
+
+          inputData["UserID"] = inputData["UserID"].toUpperCase();
+        } else if (inputData["ServiceCode"] == "98G") {
+          if (inputData["SCNO"] == "") {
+            alert("보안카드번호를 입력하여 주세요");
+            return;
+          }
+
+          inputData["YIEXNO"] = inputData["SCNO"];
+        } else if (
+          inputData["ServiceCode"] == "98I" ||
+          inputData["ServiceCode"] == "98J" ||
+          inputData["ServiceCode"] == "98K" ||
+          inputData["ServiceCode"] == "98L"
+        ) {
+          if (inputData["SSN"] == "") {
+            alert("주민/사업자번호를 입력하여 주세요");
+            return;
+          }
+
+          inputData["YIEXNO"] = inputData["SSN"];
+        } else if (inputData["ServiceCode"] == "98N") {
+          if (inputData["PHONENO"] == "") {
+            alert("휴대폰번호를 입력하여 주세요.");
+            return;
+          }
+
+          inputData["YIEXNO"] = inputData["PHONENO"];
+        } else if (inputData["ServiceCode"] == "98S") {
+          if (inputData["GJNO"] == "") {
+            alert("계좌번호를 입력하여 주세요.");
+            return;
+          }
+
+          inputData["AcctNo"] = inputData["GJNO"];
+        } else if (inputData["ServiceCode"] == "98W") {
+          if (inputData["UserID"] == "") {
+            alert("이용자번호를 입력하여 주세요");
+            return;
+          }
+
+          if (inputData["SSN"] == "") {
+            alert("주민/사업자번호를 입력하여 주세요");
+            return;
+          }
+
+          if (inputData["grGubun"] != "2" && inputData["grGubun"] != "2") {
+            alert("등록/해지구분을 선택하여 주세요");
+            return;
+          }
+
+          inputData["Gubun"] = inputData["grGubun"];
+          inputData["UserID"] = inputData["UserID"].toUpperCase();
+          inputData["YIEXNO"] = inputData["SSN"];
+        } else if (inputData["ServiceCode"] == "916") {
+          // 포털회원가입인데 ASIS 소스 전문거래가 완전 하드코딩 상태라 일단 구현 X
+        }
+
+        if (inputData["UserID"] == "") {
+          inputData["UserID"] = "FIRST999";
+        }
+
+        loadAction(
+          inputData,
+          dom,
+          "/ibadmin/PMSADMCIC001_101S.act",
+          function (data) {
+            $(dom).find("#result").show();
+          },
+          function (data) {
+            var errorCode = data["error.code"];
+            var errorMsg = data["error.message"];
+            var errModule = data["error.module"];
+
+            alert(errorCode + " - " + errModule + "\n" + errorMsg);
+          }
+        );
+      });
+
+    function disableInput() {
+      $(dom).find("input").val("");
+      $(dom).find("[data-name='grGubun'] option:eq(0)").prop("selected", true);
+      $(dom)
+        .find("[data-name='ServiceGubun'] option:eq(0)")
+        .prop("selected", true);
+
+      $(dom).find("input").prop("disabled", "disabled");
+      $(dom).find("[data-name='grGubun']").prop("disabled", "disabled");
+      $(dom).find("[data-name='ServiceGubun']").prop("disabled", "disabled");
+    }
+
+    $(dom)
+      .find("[data-name='ServiceCode']")
+      .bind("change", function (obj) {
+        selectAction(
+          $(dom)
+            .find("[data-name='ServiceCode'] option")
+            .index($(dom).find("[data-name='ServiceCode'] option:selected"))
+        );
+      });
+
+    function selectAction(tempServiceCodeIndex) {
+      console.log("tempServiceCodeIndex : " + tempServiceCodeIndex);
+      disableInput();
+
+      //이용자번호 요구
+      if (
+        tempServiceCodeIndex == 0 ||
+        tempServiceCodeIndex == 2 ||
+        tempServiceCodeIndex == 6 ||
+        tempServiceCodeIndex == 7 ||
+        tempServiceCodeIndex == 8 ||
+        tempServiceCodeIndex == 9 ||
+        tempServiceCodeIndex == 10 ||
+        tempServiceCodeIndex == 12 ||
+        tempServiceCodeIndex == 14
+      ) {
+        $(dom).find("[data-name='UserID']").prop("disabled", "");
+      } else if (tempServiceCodeIndex == 1) {
+        //보안카드번호 요구
+        $(dom).find("[data-name='SCNO']").prop("disabled", "");
+      } else if (tempServiceCodeIndex == 3) {
+        //주민사업자번호 요구
+        $(dom).find("[data-name='SSN']").prop("disabled", "");
+      } else if (tempServiceCodeIndex == 4) {
+        //주번사업자번호/거래자구분 요구
+        $(dom).find("[data-name='SSN']").prop("disabled", "");
+        $(dom).find("[data-name='ServiceGubun']").prop("disabled", "");
+      } else if (tempServiceCodeIndex == 5) {
+        //휴대폰번호 요구
+        $(dom).find("[data-name='PHONENO']").prop("disabled", "");
+      } else if (tempServiceCodeIndex == 11) {
+        //계좌번호 요구
+        $(dom).find("[data-name='GJNO']").prop("disabled", "");
+      } else if (tempServiceCodeIndex == 13) {
+        //이용자번호/주민사업자번호 요구
+        $(dom).find("[data-name='UserID']").prop("disabled", "");
+        $(dom).find("[data-name='SSN']").prop("disabled", "");
+        $(dom).find("[data-name='grGubun']").prop("disabled", "");
+      }
+    }
+  });
+  //]]>
+</script>

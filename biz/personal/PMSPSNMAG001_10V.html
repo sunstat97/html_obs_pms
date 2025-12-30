@@ -1,0 +1,354 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 개인화매거진 > PSB 매거진 등록 * 설 명 : PSB 매거진 리스트
+조회 * 작 성 자 : 최정수(834645) * 작 성 일 : 2022. 09. 01 * 관련 서비스 :
+PMSPSNMAG001_102S 매거진 조회 PMSPSNMAG001_103S 매거진 삭제 * Copyright ⓒ
+SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2022. 09. 01/최정수)
+* </pre
+>
+********************************************************************************
+********************************************************************************
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<c:set var="L_SESSION" value="${ L_SESSION.LOGIN_DATA}" />
+
+<div id="PMSPSNMAG00110V">
+  <div class="adm-top-search">
+    <div class="inner">
+      <span class="tit"
+        ><ma3:message code="PMSBMT005002">검색기간</ma3:message></span
+      >
+      <input
+        type="date"
+        name="S_DATE"
+        data-name="S_DATE"
+        title="<ma3:message code='PMSBMT005003'>시작일</ma3:message>"
+      />
+      ~
+      <input
+        type="date"
+        name="E_DATE"
+        data-name="E_DATE"
+        title="<ma3:message code='PMSBMT005004'>종료일</ma3:message>"
+      />
+    </div>
+    <div class="inner">
+      <span class="tit"
+        ><ma3:message code="PMSBMT005006">검색조건</ma3:message></span
+      >
+      <select name="schFlag" data-name="schFlag" title="구분">
+        <option value="">전체</option>
+        <option value="T">제목</option>
+        <option value="C">셀프웹페이지ID</option>
+        <option value="D">셀프웹페이지CD</option>
+        <option value="B">담당부서</option>
+        <option value="A">담당자명</option>
+      </select>
+      <input
+        type="text"
+        title="<ma3:message code='PMSMMT003008'>검색어입력</ma3:message>"
+        name="keyword"
+        data-name="keyword"
+        onkeyup="enterkey();"
+      />
+      <button type="button" class="adm-btn-search">
+        <ma3:message code="PMSMMT003009">검색</ma3:message>
+      </button>
+      <input
+        type="hidden"
+        name="userId"
+        data-name="userId"
+        value="${ L_SESSION.USER_ID}"
+      />
+    </div>
+  </div>
+
+  <div class="adm-list-top">
+    <a href="#" class="adm-btn-list"
+      ><ma3:message code="PMSMMT003013">전체목록</ma3:message></a
+    >
+    <p class="total">
+      <ma3:message code="PMSMMT003014">검색결과 : </ma3:message
+      ><ma3:message code="PMSMMT003015">총 </ma3:message
+      ><span id="totalCnt"></span
+      ><ma3:message code="PMSMMT003016"> 건</ma3:message>
+    </p>
+  </div>
+
+  <div class="adm-table-list">
+    <table>
+      <caption>
+        <ma3:message code="PMSMMT003001">아이템</ma3:message>
+        <ma3:message code="PMSMMT003017">리스트</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 5%" />
+        <col style="width: 6%" />
+        <col style="width: 8%" />
+        <col style="width: 8%" />
+        <col style="width: 8%" />
+        <col style="width: 20%" />
+        <col style="width: auto" />
+        <col style="width: 15%" />
+        <col style="width: 8%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">선택</th>
+          <th scope="col">번호</th>
+          <th scope="col">승인상태</th>
+          <th scope="col">채널</th>
+          <th scope="col">셀프웹페이지CD</th>
+          <th scope="col">제목</th>
+          <th scope="col">설명</th>
+          <th scope="col">담당자명</th>
+          <th scope="col">작성일</th>
+        </tr>
+      </thead>
+      <tbody id="boardList">
+        <!-- E11 DB 세팅 키값 -->
+        <td>
+          <span class="form-checkbox alone">
+            <input type="checkbox" id="checkBox" />
+          </span>
+        </td>
+        <td data-name="SEQNO"></td>
+        <td data-name="APP_STATUS"></td>
+        <td data-name="MAG_CHN_NM"></td>
+        <td data-name="MAG_CD"></td>
+        <td><a href="#none;" data-name="TITLE"></a></td>
+        <td><a href="#none;" data-name="CONTENTS"></a></td>
+        <td data-name="EMPLY_NM"></td>
+        <td data-name="REGIST_DT"></td>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="adm-list-paging">
+    <div id="pagingDiv"></div>
+    <div class="btn" data-name="BTN_ADD_OPEN">
+      <a href="javascript:void(0);" id="deleteBt" class="adm-btn-write"
+        ><ma3:message code="PMSMMT001072">삭제</ma3:message></a
+      >
+      <a href="#none;" class="adm-btn-write"
+        ><ma3:message code="PMSMMT003030">등록></ma3:message>
+      </a>
+      <!-- <button type="button" id="admBtnEdit" class="adm-btn-edit">등록</button> -->
+    </div>
+  </div>
+</div>
+<!--
+<head>
+  <title>
+    PMS > <ma3:message code='PMSMMT003001'>이벤트</ma3:message> > <ma3:message
+    code='PMSMMT003017'>리스트</ma3:message>
+  </title>
+</head>
+-->
+<meta http-equiv="cache-control" content="no-cache" />
+<meta http-equiv="expires" content="0" />
+<meta http-equiv="pragma" content="no-cache" />
+
+<script type="text/javascript">
+  //<![CDATA[
+  var codeListTr = null;
+  documentReady("#PMSPSNMAG00110V", function (dom) {
+    var SEQNO = "${ ACTION_DATA.SEQDATA }";
+    var userLvl = "${ L_SESSION.USER_LVL  }";
+    var userId = "${ L_SESSION.USER_ID}"; //로그인 사용자 ID
+
+    var json = {};
+    var paging = "";
+    var isSearch = true;
+    var textJson = {
+      btnConfirm: '<ma3:message code="PMSMMT003030">등록</ma3:message>',
+    };
+    /* List 생성 */
+    codeListTr = $(dom).find("#boardList").lister();
+    codeListTr.ready().effect("fold", 10);
+
+    function setPage() {
+      if (userLvl != "PUL003") {
+        $(dom).find("[data-name=BTN_ADD_OPEN]").hide();
+      }
+
+      paging = "${ACTION_DATA.paging}";
+      var pageSize = "${ACTION_DATA.pageSize}";
+      var D_FLAG = "${ACTION_DATA.D_FLAG}";
+      var keyword = "${ACTION_DATA.keyword}";
+      var schFlag = "${ACTION_DATA.schFlag}";
+      var ITEM_FLAG = "${ACTION_DATA.ITEM_FLAG}";
+      var COMP_CD = "${ACTION_DATA.COMP_CD}";
+      var ITEM_FLAG = "${ACTION_DATA.ITEM_FLAG}";
+
+      $(dom).find("[data-name=D_FLAG]").val(D_FLAG);
+      $(dom).find("[data-name=keyword]").val(keyword);
+      $(dom).find("[data-name=schFlag]").val(schFlag);
+      $(dom).find("[data-name=ITEM_FLAG]").val(ITEM_FLAG);
+      $(dom).find("[data-name=COMP_CD]").val(COMP_CD);
+      $(dom).find("[data-name=userId]").val(userId);
+
+      qryBoardList(1);
+    }
+
+    /* 전체목록 */
+
+    $(dom)
+      .find(".adm-list-top > a")
+      .bind("click", function () {
+        json = {
+          D_FLAG: "",
+          ITEM_FLAG: "",
+          keyword: "",
+          schFlag: "",
+          COMP_CD: "",
+        };
+        ext.paging.nowPageNo = 1;
+        qryBoardList(1);
+      });
+
+    /* 검색버튼 클릭 */
+    $(dom)
+      .find(".adm-btn-search")
+      .bind("click", function () {
+        isSearch = true;
+        ext.paging.nowPageNo = 1;
+        qryBoardList(1);
+      });
+
+    /* 약관 선택삭제 */
+    $(dom)
+      .find("#deleteBt")
+      .on("click", function (evt) {
+        var checkList = $($(dom).find("#boardList")).find(
+          "td > span > input[type=checkBox]"
+        );
+        var checkLength = 0;
+        var checkArray = [];
+        var checkType = [];
+        for (var i = 0; i < checkList.length; i++) {
+          if (checkList[i].checked == true) {
+            checkArray.push(checkList[i].value);
+            checkType.push(checkList[i].id);
+            checkLength++;
+          }
+        }
+
+        /* 선택 1건이상일시 */
+        if (!checkLength > 0) {
+          alert(
+            "<ma3:message code='PMSMMT000019'>1건 이상 선택해 주세요.</ma3:message>"
+          );
+          return;
+        }
+
+        /* 선택 ArrayList */
+        var deleteJson = {
+          checkArray: checkArray,
+          checkType: checkType,
+          checkLength: checkLength,
+        };
+        MessageDialog.confirm(
+          "Alert",
+          "<ma3:message code='PMSMMT000020'>아이템을 삭제하시겠습니까?</ma3:message>",
+          function (result) {
+            /* 선택 아이템 삭제 */
+            loadAction(
+              deleteJson,
+              dom,
+              "/personal/PMSPSNMAG001_103S.act",
+              function (data) {
+                alert(
+                  "<ma3:message code='PMSMMT000021'>삭제되었습니다.</ma3:message>"
+                );
+                paging = 1;
+                ext.paging.nowPageNo = 1;
+                qryBoardList(1);
+              }
+            );
+          }
+        );
+      });
+
+    /* 페이지 등록 */
+    $(dom)
+      .find(".adm-btn-write")
+      .on("click", function (evt) {
+        loadView("/personal/PMSPSNMAG001_20V.view", dom, json);
+      });
+    /* 게시판 정보 DB조회 */
+    function qryBoardList(cPage) {
+      if (isSearch == true) {
+        json = {};
+        $(dom).find("[data-name]").inputToJson(json);
+        isSearch = false;
+      }
+      json.paging = cPage || 1;
+      loadAction(json, dom, "/personal/PMSPSNMAG001_102S.act", function (data) {
+        codeListTr.empty();
+        var dataList = data.CODE_LIST;
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (inx, value) {
+            // lister에 추가
+            codeListTr.add(value, function (row, item) {
+              $(row).jsonToInput(item, ""); /* E11 */
+
+              $(row).find("input[type=checkBox]").val(item.MAG_ID);
+              $(row).find("input[type=checkBox]").attr("id", item.MAG_ID);
+              $(row)
+                .find("input[type=checkBox]")
+                .on("click", function () {
+                  isCheck = true;
+                  return;
+                });
+
+              // 각 Row의 이벤트는 여기서 처리
+              $(row)
+                .find("[data-name=TITLE]")
+                .bind("click", function () {
+                  json.SEQNO = item.SEQNO;
+                  loadView("/personal/PMSPSNMAG001_20V.view", dom, json);
+                });
+
+              $(row)
+                .find("[data-name=CONTENTS]")
+                .bind("click", function () {
+                  json.SEQNO = item.SEQNO;
+                  loadView("/personal/PMSPSNMAG001_20V.view", dom, json);
+                });
+            });
+          });
+        }
+        /* 페이지 등록 */
+        ext.paging.create(
+          "#pagingDiv",
+          data.TOTAL_COUNT,
+          20,
+          function (num) {
+            qryBoardList(num);
+            paging = num;
+          },
+          false
+        );
+        $(dom).find("#totalCnt").text(data.TOTAL_COUNT);
+      });
+    }
+
+    enterkey = function () {
+      if (window.event.keyCode == 13) {
+        isSearch = true;
+        ext.paging.nowPageNo = 1;
+        qryBoardList(1);
+      }
+    };
+
+    setPage();
+  });
+  //]]>
+</script>

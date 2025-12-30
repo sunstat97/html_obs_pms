@@ -1,0 +1,180 @@
+<!--
+********************************************************************************
+* 업 무 명 : HOME > 배너관리 > SELF ATM 관리 > 배경 이미지 * 설 명 : 배경 이미지
+* 작 성 자 : 허자영 (950403) * 작 성 일 : 2023. 03. 13 * 관련 서비스 : * *
+Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2023. 02. 21/허자영)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSBNRATM002_10V">
+  <div class="adm-top-search">
+    <div class="inner">
+      <span class="tit">제목 검색</span>
+      <input
+        type="text"
+        id="TITLE_SEARCH"
+        name="TITLE_SEARCH"
+        style="width: 250px"
+        title="제목 검색어 입력"
+        onkeydown="javascript:if(event.keyCode == 13) goSearch();"
+      />
+      <button
+        type="button"
+        class="adm-btn-search"
+        id="searchBtn"
+        onclick="goSearch();"
+      >
+        검색
+      </button>
+    </div>
+  </div>
+
+  <div id="resultDiv" style="display: none">
+    <div class="adm-table-border top">
+      <table>
+        <colgroup>
+          <col style="width: *" />
+          <col style="width: 8%" />
+          <col style="width: 15%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">제목</th>
+            <th scope="col">게시여부</th>
+            <th scope="col">등록일</th>
+          </tr>
+        </thead>
+        <tbody id="result"></tbody>
+      </table>
+    </div>
+
+    <div class="adm-list-paging">
+      <div class="btn">
+        <button
+          type="button"
+          class="adm-btn-search"
+          onclick="goPageRegister();"
+        >
+          등록
+        </button>
+      </div>
+    </div>
+
+    <div class="adm-list-paging">
+      <!-- 페이징 -->
+      <div id="pagingDiv"></div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSBNRATM002_10V", function (dom) {
+    var MRKTNG_MK = "${ACTION_DATA.MRKTNG_MK}"; // 이미지관리 구분(A: 메인인트로, B:메인배너, C:바로가기배너)
+    var expsCount = ""; // 노출 카운트
+
+    // 페이지 init
+    initiate();
+
+    // 셀프ATM 마케팅 게시건 카운트 함수
+    function initiate() {
+      var param = {};
+      param.MRKTNG_MK = MRKTNG_MK;
+      param.searchParam = $("#TITLE_SEARCH").val();
+
+      loadAction(
+        param,
+        dom,
+        "/banner/PMSBNRATM001_102S.act",
+        function (data) {
+          expsCount = data.expsCount;
+          goSearch();
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    }
+
+    // ATM 게시물 목록조회 함수
+    goSearch = function (num) {
+      var param = {};
+      param.MRKTNG_MK = MRKTNG_MK;
+      param.searchParam = $("#TITLE_SEARCH").val();
+      param.PAGING = num || 1;
+
+      loadAction(
+        param,
+        dom,
+        "/banner/PMSBNRATM001_103S.act",
+        function (data) {
+          var resultHtml =
+            '<tr><td colspan="3">등록 내용이 없습니다.</td></tr>';
+          if (data.result.length > 0) {
+            resultHtml = "";
+            $.each(data.result, function (idx, obj) {
+              var expsFlg = "비게시";
+              if (obj.EXPS_FLG == "1") {
+                expsFlg = "게시";
+              }
+
+              resultHtml += "<tr>";
+              resultHtml +=
+                '	<td style="text-align:center"><a href="#;" onClick="goPageUpdate(\'' +
+                obj.MRKTNG_ID +
+                "');\">" +
+                obj.MRKTNG_TITLE +
+                "</a></td>";
+              resultHtml +=
+                '	<td style="text-align:center">' + expsFlg + "</td>";
+              resultHtml +=
+                '	<td style="text-align:center">' +
+                obj.REGIST_DT.substring(0, 10) +
+                "</td>";
+              resultHtml += "</tr>";
+            });
+          }
+          $(dom).find("#result").html(resultHtml);
+          $(dom).find("#resultDiv").show();
+
+          // 페이징
+          ext.paging.create(
+            "#pagingDiv",
+            data.totCnt,
+            10,
+            function (num) {
+              goSearch(num);
+            },
+            false
+          );
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    };
+
+    goPageUpdate = function (num) {
+      loadView("/banner/PMSBNRATM002_20V.view", dom, {
+        MRKTNG_ID: num,
+        expsCount: expsCount,
+      });
+    };
+
+    goPageRegister = function () {
+      loadView("/banner/PMSBNRATM002_20V.view", dom, {});
+    };
+  });
+
+  //]]>
+</script>

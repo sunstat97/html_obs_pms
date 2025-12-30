@@ -1,0 +1,70 @@
+<!-- 퍼블확인용(개발쪽에서 사용하시면 안되요)// -->
+<script src="../../resource/js/jquery/jquery-3.3.1.min.js"></script>
+<script src="../../resource/js/jquery/jquery-ui.min.js"></script>
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<!-- //퍼블확인용(개발쪽에서 사용하시면 안되요) -->
+
+<div id="PMSREDITG010_10P">
+  <!-- #content -->
+  <!-- // #content -->
+
+  <!-- modal pop-->
+  <div
+    class="pop-content"
+    id="modal_1"
+    title="쿼리 보기
+"
+  >
+    <ul class="adm-text-dot">
+      <li>
+        이전 등록일시 <strong>2025.09.25 10:25</strong>&nbsp;&nbsp;&nbsp; 등록자
+        <strong>814545</strong>
+      </li>
+    </ul>
+
+    <div
+      style="
+        padding: 10px;
+        height: 280px;
+        border: solid 1px #ddd;
+        overflow-y: auto;
+      "
+    >
+      <pre>
+        <code>
+        SELECT PRDCT_CD AS ID,
+               PRDCT_NM AS TITLE,
+               PRDCT_CD AS ITEM
+        FROM MA30_FNANCL_PRDCT_CMMN
+        </code>
+      </pre>
+    </div>
+  </div>
+  <!-- //modal pop-->
+</div>
+
+<!-- 퍼블확인용(개발쪽에서 사용하시면 안되요)// -->
+<script type="text/javascript">
+  $(document).ready(function () {
+    var $modal = $("#modal_1");
+
+    $modal.dialog({
+      autoOpen: true,
+      modal: true,
+      resizable: false,
+      width: 600,
+      height: 500,
+      buttons: [
+        {
+          text: "확인",
+          class: "",
+          click: function () {
+            $(this).dialog("close");
+          },
+        },
+      ],
+      open: function (event, ui) {},
+    });
+  });
+</script>
+<!-- //퍼블확인용(개발쪽에서 사용하시면 안되요) -->

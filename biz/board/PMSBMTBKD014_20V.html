@@ -1,0 +1,183 @@
+<!--
+********************************************************************************
+* 업   무   명 : HOME > 게시판관리 > 은행공시 > 상세
+* 설		명 : 게시판 타입(BT1001) - BT10151Frm.xsl
+* 작   성   자 : 허자영 (950403)
+* 작   성   일 : 2023. 03. 13
+* 관련 서비스  : 
+*
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2023. 02. 21/허자영)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<!-- <%@include file="/product/smartEditor/SmartEditor2.jsp"%> -->
+<div id='PMSBMTBKD014_20V'>
+	<div class="adm-table-write">
+		<table>
+			<colgroup>
+				<col style="width:20%;"/>
+				<col style="width:*;"/>
+				<col style="width:20%;"/>
+				<col style="width:*;"/>
+			</colgroup>
+			<tbody>
+				<tr style="height:50px">
+					<th scope="row" style="text-align:left">고객명</th>
+					<td colspan="3" style="text-align:left">${ACTION_DATA.CUST_NAME}</td>
+				</tr>
+				<tr style="height:50px">
+					<th scope="row" style="text-align:left">분류</th>
+					<td style="text-align:left">${ACTION_DATA.CD_NM}</td>
+					<th scope="row" style="text-align:left">이메일</th>
+					<td style="text-align:left">${ACTION_DATA.CUST_EMAIL}</td>
+				</tr>
+				<tr style="height:50px">
+					<th scope="row" style="text-align:left">신청일자</th>
+					<td style="text-align:left">${ACTION_DATA.W_DATE}</td>
+					<th scope="row" style="text-align:left">답변일자</th>
+					<td style="text-align:left">${ACTION_DATA.U_DATE}</td>
+				</tr>
+				<tr style="height:50px">
+					<th scope="row" style="text-align:left">연락처</th>
+					<td colspan="3" style="text-align:left">${ACTION_DATA.CUST_TEL}</td>
+				</tr>
+				<tr style="height:50px">
+					<th scope="row" style="text-align:left">제목</th>
+					<td colspan="3" style="text-align:left">${ACTION_DATA.TITLE}</td>
+				</tr>
+				<tr style="height:50px">
+					<th scope="row" style="text-align:left">내용</th>
+					<td colspan="3" id="editorContent" style="text-align:left">${ACTION_DATA.SUMMERY}</td>
+				</tr>
+				<tr style="height:50px">
+					<th scope="row" style="text-align:left">답변제목</th>
+					<td colspan="3" style="text-align:left">
+						<input type="text" id="RE_TITLE" value="${ACTION_DATA.RE_TITLE}" maxlength="50" style="width:400px;"/>
+					</td>
+				</tr>
+				<tr style="height:50px">
+					<th scope="row" style="text-align:left">수정일자</th>
+					<td colspan="3" style="text-align:left">${ACTION_DATA.U_DATE}</td>
+				</tr>
+				<tr id="trBULLTN_PRD_IND" style="height:50px">
+					<th style="text-align:left">답변여부</th>
+					<td colspan="3" style="text-align:left">
+						<span class="form-radio">
+							<input type="radio" name="aFlag" id="aFlag_Y" value="Y" <c:if test="${ACTION_DATA.A_FLAG eq 'Y'}">checked</c:if>/>
+							<label for="aFlag_Y">완료</label>
+						</span>
+						<span class="form-radio">
+							<input type="radio" name="aFlag" id="aFlag_N" value="N" <c:if test="${ACTION_DATA.A_FLAG eq 'N'}">checked</c:if>/>
+							<label for="aFlag_N">준비중</label>
+						</span>
+					</td>
+				</tr>
+				<tr id="trBULLTN_PRD_IND" style="height:50px">
+					<th style="text-align:left">게시여부</th>
+					<td colspan="3" style="text-align:left">
+						<span class="form-radio">
+							<input type="radio" name="oFlag" id="oFlag_Y" value="Y" <c:if test="${ACTION_DATA.O_FLAG eq 'Y'}">checked</c:if>/>
+							<label for="oFlag_Y">게시</label>
+						</span>
+						<span class="form-radio">
+							<input type="radio" name="oFlag" id="oFlag_N" value="N" <c:if test="${ACTION_DATA.O_FLAG eq 'N'}">checked</c:if>/>
+							<label for="oFlag_N">비게시</label>
+						</span>
+					</td>
+				</tr>
+				<tr style="height:50px">
+					<th style="text-align:left">내용</th>
+					<td colspan="3" style="text-align:left">
+						<textarea id="txtContent" rows="10" cols="100" style="width:100%; height:412px; display:none;"></textarea>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	
+	<div class="adm-list-paging">
+		<div class="f-left">
+			<a href="#none;" class="adm-btn-list" onclick="doList()">목록보기</a>
+		</div>
+		<div class="btn">
+			<a href="#none;" class="adm-btn-upd" onclick="doFrmProc('${ACTION_DATA.SEQNO}')">수정</a>
+			<a href="#none;" class="adm-btn-del" onclick="doDelProc('${ACTION_DATA.SEQNO}')">삭제</a>
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSBMTBKD014_20V", function(dom){
+	// 내용 세팅
+	var transContent = '${ACTION_DATA.ANSWER}';
+	transContent = transContent.replace(/(?:&amp;lt;P&gt;)/gi,"");
+	transContent = transContent.replace(/(?:&amp;lt;[./]p&gt;)/gi,"<Br>");
+	transContent = transContent.replace(/(&amp;amp;)/gi,"&");
+	makeEditor('txtContent', transContent);
+	
+	// 수정 함수
+	doFrmProc = function(id){
+		if(typeof(id) == 'undefined' || id == ''){
+			alert("잘못된 접근입니다.");
+			return false;
+		}
+		
+		var param = {};
+		param.SEQNO = id;
+		param.GUBN = 'U';
+		param.RE_TITLE = $('#RE_TITLE').val();
+		param.ANSWER = getTextArea("txtContent");
+		param.A_FLAG = $('[name="aFlag"]:checked').val();
+		param.O_FLAG = $('[name="oFlag"]:checked').val();
+		
+		loadAction(param, dom, '/board/PMSBMTBKD014_202S.act', function(data){
+			alert('답변이 등록되었습니다.');
+			doList();
+			
+		}, function(data){
+			var errorCode = data["error.code"];
+			var errorMsg = data["error.message"];
+			alert(errorCode + "\n" + errorMsg);
+		});
+	}
+
+	// 삭제 함수
+	doDelProc = function(id){
+		if(typeof(id) == 'undefined' || id == ''){
+			alert("잘못된 접근입니다.");
+			return false;
+		}
+		
+		if(confirm('IR문의를 삭제하시겠습니까?')){
+			var param = {};
+			param.SEQNO = id;
+			param.GUBN = 'D';
+			
+			loadAction(param, dom, '/board/PMSBMTBKD014_202S.act', function(data){
+				alert('삭제되었습니다.');
+				doList();
+				
+			}, function(data){
+				var errorCode = data["error.code"];
+				var errorMsg = data["error.message"];
+				alert(errorCode + "\n" + errorMsg);
+			});
+		}
+	}
+	
+	
+	// 목록이동 함수
+	doList = function(){
+		loadView('/board/PMSBMTBKD014_10V.view', dom, {});
+	}
+});
+
+//]]>
+</script>

@@ -1,0 +1,730 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 서비스관리 > LPC문서전송관리 * 설 명 : LPC문서전송관리 리스트
+조회 * 작 성 자 : 박명훈 (930776) * 작 성 일 : 2020. 04. 27 * 관련 서비스 : *
+PMSSMTEML001_101S (페이지) * PMSSMTEML001_102S (LPC 전송 상태 조회) *
+PMSSMTEML001_103S (전자문서 목록 조회) * PMSSMTEML001_104S (전자문서 다운로드) *
+PMSSMTEML001_104S (전자문서 재전송 복구) * Copyright ⓒ SC제일은행. All Right
+Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2019. 04. 27/박명훈)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSMTEML001_10V" data-page-first="Y">
+  <div class="adm-top-search">
+    <div class="inner">
+      <span class="tit"
+        ><ma3:message code="PMSBMT005002">검색기간</ma3:message></span
+      >
+      <input
+        type="date"
+        name="S_DATE"
+        data-name="S_DATE"
+        title="<ma3:message code='PMSBMT005003'>시작일</ma3:message>"
+      />
+      ~
+      <input
+        type="date"
+        name="E_DATE"
+        data-name="E_DATE"
+        title="<ma3:message code='PMSBMT005004'>종료일</ma3:message>"
+      />
+    </div>
+
+    <div class="inner">
+      <span class="tit">검색상품</span>
+      <span class="form-radio">
+        <input
+          type="radio"
+          data-name="prdctMkCd"
+          id="prdctMkCd_1"
+          name="prdctMkCd"
+          value="LOAN"
+          checked
+        />
+        <label for="prdctMkCd_1">대출</label>
+      </span>
+      <span class="form-radio">
+        <input
+          type="radio"
+          data-name="prdctMkCd"
+          id="prdctMkCd_2"
+          name="prdctMkCd"
+          value="CASA"
+        />
+        <label for="prdctMkCd_2">입출금</label>
+      </span>
+      <span class="form-radio">
+        <input
+          type="radio"
+          data-name="prdctMkCd"
+          id="prdctMkCd_3"
+          name="prdctMkCd"
+          value="FCSA"
+        />
+        <label for="prdctMkCd_3">외환</label>
+      </span>
+      <span class="form-radio">
+        <input
+          type="radio"
+          data-name="prdctMkCd"
+          id="prdctMkCd_4"
+          name="prdctMkCd"
+          value="TDSB"
+        />
+        <label for="prdctMkCd_4">예금</label>
+      </span>
+      <span class="form-radio">
+        <input
+          type="radio"
+          data-name="prdctMkCd"
+          id="prdctMkCd_5"
+          name="prdctMkCd"
+          value="TDSV"
+        />
+        <label for="prdctMkCd_5">적금</label>
+      </span>
+    </div>
+
+    <div class="inner">
+      <span class="tit">검색조건</span>
+      <select data-name="schFlag" name="schFlag">
+        <option value="">
+          <ma3:message code="PMSPMT001007">전체</ma3:message>
+        </option>
+        <option value="PRDNM">
+          <ma3:message code="PMSPMT001011">상품명</ma3:message>
+        </option>
+        <option value="CUSTNM">이름</option>
+        <option value="APPLYNUM">신청번호</option>
+        <option value="CUSTJM">주민번호</option>
+        <option value="CUSTNO">고객번호</option>
+        <option value="TRADNUM">거래번호</option>
+      </select>
+      <select data-name="PRGRSS_STS_CD" name="PRGRSS_STS_CD">
+        <option value="DONE">완료</option>
+        <option value="PRGS">진행중</option>
+        <option value="RECT">거절</option>
+        <option value="CNCL">취소</option>
+        <option value="">전체</option>
+      </select>
+      <input
+        type="text"
+        name="keyword"
+        data-name="keyword"
+        title="<ma3:message code='PMSPMT001013'>검색어입력</ma3:message>"
+      />
+      <button type="button" id="searchBt" class="adm-btn-search">
+        <ma3:message code="PMSPMT001014">검색</ma3:message>
+      </button>
+    </div>
+  </div>
+  <!-- 
+	    <div class="adm-list-top">
+	    	<span class="total">
+	    		* 전송시간이 5분 이상 소요되므로 이후에 확인하시기 바랍니다.<br/>
+	    	</span>
+	    </div> 
+    -->
+  <div class="adm-table-list">
+    <table>
+      <caption>
+        Email 전송관리
+      </caption>
+      <colgroup>
+        <col style="width: 5%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: 10%" />
+        <col style="width: 5%" />
+        <col style="width: 10%" />
+        <col style="width: 5%" />
+        <col style="width: 7%" />
+        <col style="width: 5%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">No</th>
+          <th scope="col">상품명</th>
+          <th scope="col">신청일</th>
+          <th scope="col">진행상태</th>
+          <th scope="col">이름</th>
+          <th scope="col">주민번호</th>
+          <th scope="col">신청번호</th>
+          <th scope="col">TRAD_NO</th>
+          <th scope="col">고객번호</th>
+          <th scope="col">ERR코드</th>
+          <th scope="col">최근발송날짜</th>
+          <th scope="col">이메일전송</th>
+        </tr>
+      </thead>
+      <tbody id="boardList">
+        <td data-name="RNCNT"></td>
+        <td data-name="PRDCT_NM"></td>
+        <td data-name="INIT_REGIST_DT"></td>
+        <td data-name="PRGRSS_STS_CD"></td>
+        <td data-name="USER_NM"></td>
+        <td data-name="SSN"></td>
+        <td data-name="LOAN_REQ_NO"></td>
+        <td data-name="TRAD_NO"></td>
+        <td data-name="CUST_NO"></td>
+        <td data-name="ERR"></td>
+        <td data-name="SEND_DT"></td>
+        <td>
+          <button type="button" data-name="SEND_MAIL" class="adm-btn-apply">
+            전송
+          </button>
+        </td>
+      </tbody>
+    </table>
+  </div>
+  <div class="adm-list-paging">
+    <div id="pagingDiv"></div>
+  </div>
+
+  <!-- dialog -->
+  <div class="pop-content" id="modal_1" title="메일전송">
+    <div class="adm-table-list">
+      <div>
+        <table>
+          <colgroup>
+            <col style="width: 25%" />
+            <col style="width: 25%" />
+            <col style="width: 25%" />
+            <col style="width: 25%" />
+          </colgroup>
+          <tbody data-name="EML_CUST"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="adm-table-list">
+      <table>
+        <caption>
+          <ma3:message code="PMSPMT001149">메일전송</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 30%" />
+          <col style="width: 20%" />
+          <col style="width: 10%" />
+          <col style="width: 10%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <td>문서명</td>
+            <td>문서코드</td>
+            <td>다운로드</td>
+            <td>선택</td>
+          </tr>
+        </thead>
+        <tbody data-name="EML_LIST"></tbody>
+      </table>
+      <table>
+        <caption>
+          메일전송 정보
+        </caption>
+        <thead>
+          <tr>
+            <td>SEQ</td>
+            <td>고객번호</td>
+            <td>거래번호</td>
+            <td>이메일탬플릿종류</td>
+            <td>샘플아이디</td>
+            <td>상품명</td>
+            <td>이메일주소</td>
+            <td>발송문서</td>
+            <td>발송날짜</td>
+            <td>발송상태</td>
+            <td>발송상태</td>
+            <td>비고</td>
+          </tr>
+        </thead>
+        <tbody data-name="EML_TRAN_LIST"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  var codeListTr = null;
+  documentReady("#PMSSMTEML001_10V", function (dom) {
+    var json = {};
+    var isSearch = true;
+    var pageSize = "10";
+    var paging = 1;
+
+    /* List 생성 */
+    codeListTr = $(dom).find("#boardList").lister();
+    codeListTr.ready().effect("fold", 10);
+
+    /* 페이지 생성 */
+    function setPage() {
+      qryBoardList(1);
+    }
+
+    //달력일자 컨트롤
+    function nowDate() {
+      var StringDate =
+        JUtilDate.getYear() +
+        "" +
+        JUtilDate.getMonth() +
+        "" +
+        JUtilDate.getDay();
+      return StringDate;
+    }
+
+    function getDate(strDate) {
+      var StringDate = "";
+
+      var year = Number(strDate.substring(0, 4));
+      var mon = Number(strDate.substring(4, 6));
+      var date = Number(strDate.substring(6, 8)) + 45;
+
+      var result = new Date(year, mon, date);
+
+      year = result.getFullYear();
+      mon = result.getMonth();
+      date = result.getDate();
+
+      StringDate =
+        year +
+        "" +
+        (mon < 10 ? "0" + mon : mon) +
+        (date < 10 ? "0" + date : date);
+      return StringDate;
+    }
+
+    /* 검색상품 RADIO버튼 클릭 */
+    $(dom)
+      .find('input[name="prdctMkCd"]')
+      .bind("click", function () {
+        var prdctMkCd = $(this).val();
+        if (prdctMkCd == "LOAN") {
+          //대출일경우 기존 선택 조건 모두 가능
+          $(dom).find("select[name='PRGRSS_STS_CD']").prop("disabled", false);
+        } else {
+          //대출일경우 기존 선택 조건 모두 가능
+          $(dom).find("select[name='PRGRSS_STS_CD']").prop("disabled", true);
+          $(dom).find("select[name='PRGRSS_STS_CD']").val("DONE");
+        }
+      });
+
+    /* 검색버튼 클릭 */
+    $(dom)
+      .find("#searchBt")
+      .bind("click", function () {
+        isSearch = true;
+        paging = 1;
+        ext.paging.nowPageNo = 1;
+        qryBoardList(1);
+      });
+
+    /* 팝업 */
+    var EML_CUST = $(dom).find("[data-name=EML_CUST]");
+    var EML_LIST = $(dom).find("[data-name=EML_LIST]");
+    var EML_TRAN_LIST = $(dom).find("[data-name=EML_TRAN_LIST]");
+
+    /* 게시판 정보 DB조회 */
+    function qryBoardList(cPage) {
+      var prdctMkCdVal = $(dom).find('input[name="prdctMkCd"]').val();
+      if (prdctMkCdVal != "loan") {
+        var schFlagVal = $(dom).find('select[name="schFlag"]').val();
+        if (schFlagVal == "APPLYNUM") {
+          //신청번호로 조회 불가
+          alert("신청번호 검색조건은 대출상품만 조회 가능합니다.");
+          return;
+        }
+      }
+
+      if (isSearch == true) {
+        json = {};
+        $(dom).find("[data-name]").inputToJson(json);
+        isSearch = false;
+      }
+      json.paging = cPage || 1;
+
+      loadAction(json, dom, "/service/PMSSMTEML001_102S.act", function (data) {
+        codeListTr.empty();
+        var dataList = data.CODE_LIST;
+        var LOAN_ADD_LPC_TRAN = data.LOAN_ADD_LPC_TRAN;
+        var now = nowDate();
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (inx, value) {
+            // lister에 추가
+            codeListTr.add(value, function (row, item) {
+              var PRGRSS_STS_CD = item.PRGRSS_STS_CD;
+              if (PRGRSS_STS_CD == "PRGS") {
+                item.PRGRSS_STS_CD = "진행중";
+              } else if (PRGRSS_STS_CD == "DONE") {
+                item.PRGRSS_STS_CD = "완료";
+              } else if (PRGRSS_STS_CD == "CNCL") {
+                item.PRGRSS_STS_CD = "취소";
+              } else if (PRGRSS_STS_CD == "RECT") {
+                item.PRGRSS_STS_CD = "거절";
+              } else if (PRGRSS_STS_CD == "" || PRGRSS_STS_CD == null) {
+                item.PRGRSS_STS_CD = "-";
+              }
+
+              var ERR_CD = item.ERR_CD || "";
+              if (ERR_CD == "250") {
+                item.ERR = "정상";
+              } else {
+                item.ERR = "에러";
+              }
+
+              /* 이메일 전송 상세 조회 팝업 */
+              $(row)
+                .find("[data-name=SEND_MAIL]")
+                .on("click", function () {
+                  var mailJson = {};
+                  /* 데이터 세팅 */
+                  mailJson.CUST_NO = item.CUST_NO; //고객번호
+                  mailJson.TRAD_NO = item.TRAD_NO; //거래번호
+                  mailJson.EMAIL_ADDR = item.EMAIL_ADDR || ""; //이메일 주소
+                  mailJson.BIZ_TYPE = item.BIZ_TYPE; //상품타입
+                  mailJson.PRDCT_ID = item.PRDCT_ID; //상품ID
+                  emailList(mailJson);
+                });
+
+              //메일DB에 INSERT가 되어있지 않을 경우
+              if (item.EMAIL_ADDR == null || item.EMAIL_ADDR == "") {
+                $(row).find("[data-name=SEND_REMAIL]").remove();
+              }
+
+              //화면 테이블 반영
+              $(row).jsonToInput(item, "");
+            });
+          });
+        }
+        /* 목록, 취소 페이징 처리 */
+        ext.paging.nowPageNo = paging || 1;
+        /* 페이지 등록 */
+        ext.paging.create(
+          "#pagingDiv",
+          data.TOTAL_COUNT,
+          pageSize,
+          function (num) {
+            qryBoardList(num);
+            paging = num;
+          },
+          false
+        );
+        $(dom).find("#totalCnt").text(data.TOTAL_COUNT);
+      });
+    }
+
+    function emailList(mailJson) {
+      var custHtml = "";
+      custHtml += "<tr>";
+      custHtml += "<td>전송 이메일 주소 : </td>";
+      custHtml += "<td><input type='text' data-name='TXT_MAIL'></input></td>";
+      custHtml +=
+        "<td><button class='adm-btn-search' data-name='SEND_SEMAIL'>선택전송</button></td>";
+      custHtml +=
+        "<td><button class='adm-btn-search' data-name='SEND_ALLMAIL'>전체전송</td>";
+      custHtml += "</tr>";
+      $(EML_LIST).empty();
+      $(EML_TRAN_LIST).empty();
+      $(EML_CUST).empty().append(custHtml);
+      $(EML_CUST).find("[data-name=TXT_MAIL]").val(mailJson.EMAIL_ADDR);
+      /* email 전체전송 */
+      $(EML_CUST)
+        .find("[data-name=SEND_ALLMAIL]")
+        .bind("click", function () {
+          var mailAllData = {};
+          /* 데이터 세팅 */
+          mailAllData.CUST_NO = mailJson.CUST_NO; //고객번호
+          mailAllData.TRAD_NO = mailJson.TRAD_NO; //거래번호
+          mailAllData.EMAIL_ADDR = $(EML_CUST)
+            .find("[data-name=TXT_MAIL]")
+            .val(); //이메일 주소
+          mailAllData.BIZ_TYPE = mailJson.BIZ_TYPE; //상품타입
+          mailAllData.PRDCT_ID = mailJson.PRDCT_ID; //상품ID
+
+          MessageDialog.confirm(
+            "Alert",
+            "전체 메일을 다시 전송하시겠습니까?",
+            function (checkResult) {
+              if (checkResult) {
+                loadAction(
+                  mailAllData,
+                  dom,
+                  "/service/PMSSMTEML001_103S.act",
+                  success_sendEmail
+                );
+              } else {
+                alert("메일전송을 취소하였습니다.");
+              }
+            }
+          );
+        });
+
+      loadAction(
+        mailJson,
+        dom,
+        "/service/PMSSMTEML001_104S.act",
+        function (resultData) {
+          var mailDocList = resultData.mailDocList || "";
+          var seqList = resultData.seqEmail || {};
+          var docStr = "";
+          if (
+            mailDocList != null &&
+            mailDocList != "" &&
+            mailDocList.length > 0
+          ) {
+            for (var i = 0; i < mailDocList.length; i++) {
+              docStr += "<tr>";
+              //파일명
+              docStr += "<td>";
+              docStr += mailDocList[i].EDOC_NM;
+              docStr += "</td>";
+              //문서코드
+              docStr += "<td>";
+              docStr += mailDocList[i].EDOC_CD;
+              docStr += "</td>";
+              //다운로드 버튼
+              docStr += "<td>";
+              if (
+                mailDocList[i].ELEMENT_ORG_KEY != null &&
+                mailDocList[i].ELEMENT_ORG_KEY != ""
+              ) {
+                docStr +=
+                  "<button type='button' data-name='" +
+                  mailDocList[i].DOC_FILE_NM +
+                  "' class='adm-btn-search'>다운로드</button>";
+              }
+              docStr += "</td>";
+              //체크박스
+              docStr += "<td>";
+              docStr += "<span class='form-checkbox alone'>";
+              docStr +=
+                '<input type="checkbox" data-name="checkDocCode" id="doc_' +
+                i +
+                '" value="' +
+                mailDocList[i].EDOC_CD.trim() +
+                '">';
+              docStr += "</span>";
+              docStr += "</td>";
+              docStr += "</tr>";
+            }
+          } else {
+            docStr = "<tr>";
+            docStr = "<td colspan='3'>조회된 내용이 없습니다.</td>";
+            docStr += "</tr>";
+            $(EML_CUST).find("[data-name=SEND_SEMAIL]").remove();
+          }
+
+          $(EML_LIST).empty().append(docStr);
+
+          //이메일 다운로드 기능 추가
+          $.each(mailDocList, function (inx, value) {
+            $(EML_LIST)
+              .find('[data-name="' + value.DOC_FILE_NM + '"]')
+              .on("click", function () {
+                if (!IS_CROME) {
+                  alert(
+                    "크롬에서 다운로드가 가능합니다.. 크롬에서 진행해 주세요."
+                  );
+                  return;
+                }
+                var downJson = {};
+                if (value.DOC_FILE_NM.indexOf("_enc.pdf") > -1) {
+                  downJson.DOC_FILE_NM = value.DOC_FILE_NM;
+                } else {
+                  downJson.DOC_FILE_NM = value.DOC_FILE_NM.replace(
+                    ".tif",
+                    ".pdf"
+                  ).replace(".pdf", "_enc.pdf");
+                }
+                downJson.ELEMENT_ORG_KEY = value.ELEMENT_ORG_KEY;
+                var pdfFileName = value.DOC_FILE_NM.replace(
+                  ".tif",
+                  ".pdf"
+                ).replace("_enc.pdf", ".pdf");
+                loadAction(
+                  downJson,
+                  dom,
+                  "/service/PMSSMTLPC001_104S.act",
+                  function (resultData) {
+                    //paramType = Base64String -> decode 후 Blob으로 URL 생성 다운로드 실행
+                    var base64String = resultData.pdfBase64;
+                    var binary = atob(base64String.replace(/\s/g, ""));
+                    var len = binary.length;
+                    var buffer = new ArrayBuffer(len);
+                    var view = new Uint8Array(buffer);
+
+                    for (var i = 0; i < len; i++) {
+                      view[i] = binary.charCodeAt(i);
+                    }
+
+                    var blob = new Blob([view], { type: "application/pdf" });
+                    var urllink = window.URL.createObjectURL(blob);
+                    var link = document.createElement("a");
+                    //window.open(urllink); WEB pdf뷰어로 오픈
+                    link.href = urllink;
+                    link.download = pdfFileName;
+                    link.click();
+                  }
+                );
+              });
+          });
+
+          var seqStr = "";
+          if (seqList != null && seqList != "" && seqList.length > 0) {
+            for (var i = 0; i < seqList.length; i++) {
+              seqStr += "<tr>";
+              //SEQ
+              seqStr += "<td>";
+              seqStr += seqList[i].SEQ;
+              seqStr += "</td>";
+              //CUST_NO
+              seqStr += "<td>";
+              seqStr += seqList[i].CUST_NO;
+              seqStr += "</td>";
+              //TRAD_NO
+              seqStr += "<td>";
+              seqStr += seqList[i].TRAD_NO;
+              seqStr += "</td>";
+              //EMAIL_ID
+              seqStr += "<td>";
+              seqStr += seqList[i].EMAIL_ID;
+              seqStr += "</td>";
+              //PRODUCT_ID
+              seqStr += "<td>";
+              seqStr += seqList[i].PRODUCT_ID;
+              seqStr += "</td>";
+              //BIZ_TYPE
+              seqStr += "<td>";
+              seqStr += seqList[i].BIZ_TYPE;
+              seqStr += "</td>";
+              //EMAIL_ADDR
+              seqStr += "<td>";
+              seqStr += seqList[i].EMAIL_ADDR;
+              seqStr += "</td>";
+              //PRMTR_01
+              seqStr += "<td>";
+              seqStr += seqList[i].PRMTR_01;
+              seqStr += "</td>";
+              //PRMTR_02
+              seqStr += "<td>";
+              seqStr += seqList[i].PRMTR_02;
+              seqStr += "</td>";
+              // 						//REMARK
+              // 						seqStr += "<td>";
+              // 						seqStr += seqList[i].REMARK;
+              // 						seqStr += "</td>";
+              //SEND_STS
+              seqStr += "<td>";
+              seqStr += seqList[i].SEND_STS;
+              seqStr += "</td>";
+              //ERR_CD
+              seqStr += "<td>";
+              seqStr += seqList[i].ERR_CD;
+              seqStr += "</td>";
+              //ERR_MSG
+              seqStr += "<td>";
+              seqStr += seqList[i].ERR_MSG;
+              seqStr += "</td>";
+              seqStr += "</tr>";
+            }
+          } else {
+            seqStr = "<tr>";
+            seqStr = "<td colspan='13'>조회된 내용이 없습니다.</td>";
+            seqStr += "</tr>";
+          }
+          $(EML_TRAN_LIST).empty().append(seqStr);
+
+          //$(EML_LIST)
+          $(EML_CUST)
+            .find("[data-name=SEND_SEMAIL]")
+            .bind("click", function () {
+              var docCheck = $(EML_LIST).find(
+                "[data-name=checkDocCode]:checked"
+              );
+              var docList = [];
+              if (docCheck != null && docCheck != "" && docCheck.length > 0) {
+                for (var j = 0; j < docCheck.length; j++) {
+                  docList.push(docCheck[j].value);
+                }
+              } else {
+                alert("문서를 선택하고 눌러주세요.");
+                return;
+              }
+              var mailSelectedData = {};
+              /* 데이터 세팅 */
+              mailSelectedData.CUST_NO = mailJson.CUST_NO; //고객번호
+              mailSelectedData.TRAD_NO = mailJson.TRAD_NO; //거래번호
+              mailSelectedData.EMAIL_ADDR = $(EML_CUST)
+                .find("[data-name=TXT_MAIL]")
+                .val()
+                .trim(); //이메일 주소
+              mailSelectedData.BIZ_TYPE = mailJson.BIZ_TYPE; //상품타입
+              mailSelectedData.PRDCT_ID = mailJson.PRDCT_ID; //상품ID
+              mailSelectedData.docListLength = docCheck.length;
+              mailSelectedData.edocList = docList;
+
+              MessageDialog.confirm(
+                "Alert",
+                "선택된 메일을 다시 전송하시겠습니까?",
+                function (checkResult) {
+                  if (checkResult) {
+                    loadAction(
+                      mailSelectedData,
+                      dom,
+                      "/service/PMSSMTEML001_103S.act",
+                      success_sendEmail
+                    );
+                  } else {
+                    alert("메일전송을 취소하였습니다.");
+                  }
+                }
+              );
+            });
+          $("#modal_1").dialog("open");
+        }
+      );
+    }
+
+    function success_sendEmail(resultSuccess) {
+      var resultData = resultSuccess.RESULT;
+      var successYN = resultData.successYN;
+      var errorMsg = resultData.errorMsg;
+
+      if (successYN != "Y") {
+        alert("실패 = " + errorMsg);
+      } else {
+        alert("전송등록성공");
+      }
+    }
+
+    /* 신청서류 다운로드 */
+    $("#modal_1").dialog({
+      autoOpen: false,
+      modal: true,
+      resizable: false,
+      height: 550,
+      width: 1300,
+      buttons: {
+        확인: function () {
+          $(this).dialog("close");
+        },
+      },
+      open: function () {
+        $("html").css({ "overflow-y": "hidden" });
+      },
+      close: function () {
+        $("html").css({ "overflow-y": "auto" });
+      },
+    });
+  }); //documentReady
+  //]]>
+</script>

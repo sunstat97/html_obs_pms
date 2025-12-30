@@ -1,0 +1,346 @@
+<!--
+********************************************************************************
+* 업   무   명 : HOME > 공시관리 > 상품공시
+* 설		명 : 상품공시 목록 공통 페이지(예금(A), 대출(B), 복합금융상품(C), 외환(D), 카드(E), 보험(F), 펀드(G), 신탁(H), 전자금융(I), 카드론(J))
+* 작   성   자 : 허자영 (950403)
+* 작   성   일 : 2023. 03. 13
+* 관련 서비스  : 
+*
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2023. 02. 21/허자영)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id='PMSPMTANC001_10V'>
+	<div class="adm-top-search">
+		<c:choose>
+			<c:when test="${ACTION_DATA.subMenuId eq 'A' or ACTION_DATA.subMenuId eq 'B' or ACTION_DATA.subMenuId eq 'D' or ACTION_DATA.subMenuId eq 'E' or ACTION_DATA.subMenuId eq 'G' or ACTION_DATA.subMenuId eq 'H' or ACTION_DATA.subMenuId eq 'J' or ACTION_DATA.subMenuId eq 'C' or ACTION_DATA.subMenuId eq 'I'}">
+				<div class="inner">
+					<span class="tit">유형</span>
+					<select id="PUB_NTC_PRDCT_TYPE_CD" name="PUB_NTC_PRDCT_TYPE_CD">
+						<option value="0000">전체</option>
+						<c:forEach items="${ACTION_DATA.subCdList}" var="subCdList">
+							<c:if test="${fn:substring(subCdList.SUB_CD, 0, 1) eq ACTION_DATA.subMenuId}">
+								<option value="${fn:trim(subCdList.SUB_CD)}">${subCdList.CD_NM}</option>
+							</c:if>
+						</c:forEach>
+					</select> 
+					<span class="tit">상품ID</span>
+					<input type="text" id="PRDCT_ID" name="PRDCT_ID" value="" style="width:300px;" title="상품ID 입력"/>
+				</div>
+				<div class="inner">
+					<span class="tit">등록상태</span>
+					<select id="APP_STATUS" name="APP_STATUS">
+						<option value="">전체</option>
+						<option value="PF4002">입력중</option>
+						<option value="PF4003">결재대기중</option>
+						<option value="PF4004">반려</option>
+						<option value="PF4005">승인완료</option>
+						<option value="PF4012">승인요청취소</option>
+					</select>
+					<span class="tit">게시여부</span>
+					<select id="BULLTN_FLG" name="BULLTN_FLG">
+						<option value="">전체</option>
+						<option value="0">비게시</option>
+						<option value="1">게시</option>
+					</select>
+					<input type="text" id="KEYWORD" name="KEYWORD" value="" style="width:300px;" title="검색어 입력"/>
+					<input type="hidden" id="cateId" value="${ACTION_DATA.subMenuId}"/>
+					<button type="button" class="adm-btn-search" id="searchBtn">검색</button>
+				</div>
+			</c:when>
+			<c:otherwise>
+				<div class="inner">
+					<span class="tit">유형</span>
+					<select id="PUB_NTC_PRDCT_TYPE_CD" name="PUB_NTC_PRDCT_TYPE_CD">
+						<option value="0000">전체</option>
+					</select> 
+					<span class="tit">게시여부</span>
+					<select id="BULLTN_FLG" name="BULLTN_FLG">
+						<option value="">전체</option>
+						<option value="0">비게시</option>
+						<option value="1">게시</option>
+					</select>
+					<input type="text" id="KEYWORD" name="KEYWORD" value="" style="width:300px;" title="검색어 입력"/>
+					<input type="hidden" id="cateId" value="${ACTION_DATA.subMenuId}"/>
+					<button type="button" class="adm-btn-search" id="searchBtn">검색</button>
+				</div>
+			</c:otherwise>
+		</c:choose>
+	</div>
+
+	<div id="resultDiv" style="display:none;">
+		<input type="hidden" id="writer" value="${ACTION_DATA.loginID}" />
+		<h2 class="adm-tit">검색결과</h2>
+		<div class="adm-table-border top">
+			<table>
+				<colgroup>
+					<c:choose>
+						<c:when test="${ACTION_DATA.subMenuId eq 'A' or ACTION_DATA.subMenuId eq 'B' or ACTION_DATA.subMenuId eq 'D' or ACTION_DATA.subMenuId eq 'E' or ACTION_DATA.subMenuId eq 'G' or ACTION_DATA.subMenuId eq 'H' or ACTION_DATA.subMenuId eq 'J' or ACTION_DATA.subMenuId eq 'C' or ACTION_DATA.subMenuId eq 'I'}">
+							<col style="width:8%;">
+							<col style="width:15%;">
+							<col style="width:*;">
+							<col style="width:10%;">
+							<col style="width:10%;">
+						</c:when>
+						<c:otherwise>
+							<col style="width:6%;">
+							<col style="width:6%;">
+							<col style="width:15%;">
+							<col style="width:*;">
+							<col style="width:12%;">
+						</c:otherwise>
+					</c:choose>
+				</colgroup>
+				<thead>
+					<tr>
+						<c:choose>
+							<c:when test="${ACTION_DATA.subMenuId eq 'A' or ACTION_DATA.subMenuId eq 'B' or ACTION_DATA.subMenuId eq 'D' or ACTION_DATA.subMenuId eq 'E' or ACTION_DATA.subMenuId eq 'G' or ACTION_DATA.subMenuId eq 'H' or ACTION_DATA.subMenuId eq 'J' or ACTION_DATA.subMenuId eq 'C' or ACTION_DATA.subMenuId eq 'I'}">
+								<th scope="col">번호</th>
+								<th scope="col">최종변경일</th>
+								<th scope="col">상품명</th>
+								<th scope="col">게시여부</th>
+								<th scope="col">등록상태</th>
+							</c:when>
+							<c:otherwise>
+								<th scope="col">선택 </th>
+								<th scope="col">번호</th>
+								<th scope="col">최종변경일</th>
+								<th scope="col">상품명</th>
+								<th scope="col">게시여부</th>
+							</c:otherwise>
+						</c:choose>
+					</tr>
+				</thead>
+				<tbody id="result">
+				</tbody>
+			</table>
+		</div>
+		
+		<div class="adm-list-paging">
+			<div class="btn">
+				<c:if test="${ACTION_DATA.subMenuId ne 'A' and ACTION_DATA.subMenuId ne 'B' and ACTION_DATA.subMenuId ne 'D' and ACTION_DATA.subMenuId ne 'E' and ACTION_DATA.subMenuId ne 'G' and ACTION_DATA.subMenuId ne 'H' and ACTION_DATA.subMenuId ne 'J' and ACTION_DATA.subMenuId ne 'C' and ACTION_DATA.subMenuId ne 'I'}">
+					<button type="button" class="adm-btn-search" onclick="delForm();">삭제</button>
+				</c:if>
+				<c:if test="${L_SESSION.LOGIN_DATA.USER_LVL eq 'PUL003' or ACTION_DATA.subMenuId ne 'F'}">
+					<button type="button" class="adm-btn-search" onclick="loadForm();">등록</button>
+				</c:if>
+			</div>
+		</div>
+		
+		<!-- 페이징 -->
+		<div class="adm-list-paging">
+			<div id="pagingDiv"></div>
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSPMTANC001_10V", function(dom){
+	// 페이지 init
+	var userLvl		= "${L_SESSION.LOGIN_DATA.USER_LVL}";	// 사용자등급(PUL001:관리자, PUL002:결재자, PUL003:사용자)
+	var subMenuId	= '${ACTION_DATA.subMenuId}';			// 서브메뉴ID
+	
+	// 진입 uri
+	var URI = '${ACTION_DATA.uri}';
+	var uriIdx = URI.indexOf('_');
+	URI = URI.substring(0, uriIdx);
+	
+	// 목록 조회
+	fnSearch();
+	
+	// 검색버튼 클릭 이벤트
+	$(dom).find('#searchBtn').bind('click', function(){
+		fnSearch();
+	});
+	
+	// 목록 조회 함수
+	function fnSearch(){
+		// 예금(A), 대출(B), 복합금융상품(C), 외환(D), 카드(E), 펀드(G), 신탁(H), 전자금융(I), 카드론(J)
+		if(subMenuId == "A" || subMenuId == "B" || subMenuId == "C" || subMenuId == "D" || subMenuId == "E" || subMenuId == "G" || subMenuId == "H" || subMenuId == "I" || subMenuId == "J" ){
+			search1();
+			
+		// 보험(F)
+		}else{
+			search();
+		}
+	}
+	
+	// 공시상품 유형코드별 목록 조회 함수
+	function search1(num){
+		var param = {};
+		param.cateId				= subMenuId;									// 서브메뉴ID
+		param.PUB_NTC_PRDCT_TYPE_CD	= $(dom).find('#PUB_NTC_PRDCT_TYPE_CD').val();	// 유형
+		param.PRDCT_ID				= $(dom).find('#PRDCT_ID').val().trim();		// 상품ID
+		param.APP_STATUS			= $(dom).find('#APP_STATUS').val();				// 결재상태코드
+		param.BULLTN_FLG			= $(dom).find('#BULLTN_FLG').val();				// 게시여부
+		param.KEYWORD				= $(dom).find('#KEYWORD').val();				// 검색어
+		param.PAGING				= num || 1;										// 페이징번호
+		
+		loadAction(param, dom, "/product/PMSPMTANC001_102S.act", function(data){
+			var resultHtml = '<tr><td colspan="5">검색 결과가 없습니다.</td></tr>';
+			if(data.result.length > 0){
+				resultHtml = '';
+				$.each(data.result, function(idx, obj){
+					var bulltn = '';
+					if(obj.BULLTN_FLG == '0'){
+						bulltn = '비게시';
+					}else if(obj.BULLTN_FLG == '1'){
+						bulltn = '게시';
+					}
+					
+					var registSts = '';
+					if(obj.APP_STATUS == 'PF4002'){
+						registSts = '<span style="color:red;">입력중</span>';
+					}else if(obj.APP_STATUS == 'PF4003'){
+						registSts = '<span style="color:red">결재대기중</span>';
+					}else if(obj.APP_STATUS == 'PF4004'){
+						registSts = '<span style="color:blue">반려</span>';
+					}else if(obj.APP_STATUS == 'PF4005'){
+						registSts = '<span style="color:blue">승인완료</span>';
+					}else if(obj.APP_STATUS == 'PF4012'){
+						registSts = '<span style="color:red">승인요청취소</span>';
+					}
+					
+					resultHtml += '<tr>';
+					resultHtml += '	<td style="text-align:center">'+obj.RN+'</td>';
+					resultHtml += '	<td style="text-align:center">'+obj.ENFRCMNT_DT2+'</td>';
+					resultHtml += '	<td style="text-align:left">'+obj.PRDCT_NM+'</td>';
+					resultHtml += '	<td style="text-align:center">'+bulltn+'</td>';
+					resultHtml += '	<td style="text-align:center"><a href="#;" onclick="getDetail(\''+obj.PRDCT_ID.trim()+'\',\''+obj.PUB_NTC_PRDCT_TYPE_CD.trim()+'\');"><u>['+registSts+']</u></a></td>';
+					resultHtml += '</tr>';
+				});
+				
+			}
+			$(dom).find("#result").html(resultHtml);
+			$(dom).find("#resultDiv").show();
+			
+			// 페이징
+			ext.paging.create("#pagingDiv", data.totCnt, 20, function(num){
+				search1(num)
+			}, false);
+			
+		}, function(data){
+			var errorCode = data["error.code"];
+			var errorMsg = data["error.message"];
+			alert(errorCode + "\n" + errorMsg);
+		});
+	}
+	
+	// 공시상품 유형코드별 목록 조회 함수
+	function search(num){
+		var param = {};
+		param.cateId				= subMenuId;									// 서브메뉴ID
+		param.PUB_NTC_PRDCT_TYPE_CD	= $(dom).find('#PUB_NTC_PRDCT_TYPE_CD').val();	// 유형
+		param.BULLTN_FLG			= $(dom).find('#BULLTN_FLG').val();				// 게시여부
+		param.KEYWORD				= $(dom).find('#KEYWORD').val();				// 검색어
+		param.PAGING				= num || 1;										// 페이징 번호
+		
+		loadAction(param, dom, "/product/PMSPMTANC001_103S.act", function(data){
+			var resultHtml = '<tr><td colspan="5">검색 결과가 없습니다.</td></tr>';
+			if(data.result.length > 0){
+				resultHtml = '';
+				$.each(data.result, function(idx, obj){
+					var bulltn = '';
+					if(obj.BULLTN_FLG == '0'){
+						bulltn = '비게시';
+					}else if(obj.BULLTN_FLG == '1'){
+						bulltn = '게시';
+					}
+					
+					resultHtml += '<tr>';
+					resultHtml += '	<td style="text-align:center">';
+					resultHtml += '		<span class="form-checkbox alone">';
+					resultHtml += '			<input type="hidden" id="pubNtcPrdctTypeCd" value="'+obj.PUB_NTC_PRDCT_TYPE_CD.trim()+'">';
+					resultHtml += '			<input type="checkbox" name="checkProcess" id="checkProcess'+idx+'" value="'+obj.PRDCT_ID.trim()+'">';
+					resultHtml += '		</span>';
+					resultHtml += '	</td>';
+					resultHtml += '	<td style="text-align:center">'+obj.RN+'</td>';
+					resultHtml += '	<td style="text-align:center">'+obj.ENFRCMNT_DT2+'</td>';
+					resultHtml += '	<td style="text-align:left"><a href="#;" onclick="getSelect(\''+obj.PRDCT_ID.trim()+'\',\''+obj.PUB_NTC_PRDCT_TYPE_CD.trim()+'\');">'+obj.PRDCT_NM+'</a></td>';
+					resultHtml += '	<td style="text-align:center">'+bulltn+'</td>';
+					resultHtml += '</tr>';
+				})
+				
+				
+			}
+			$(dom).find("#result").html(resultHtml);
+			$(dom).find("#resultDiv").show();
+			
+			ext.paging.create("#pagingDiv", data.totCnt, 20, function(num){
+				search(num)
+			}, false);
+			
+		}, function(data){
+			var errorCode = data["error.code"];
+			var errorMsg = data["error.message"];
+			alert(errorCode + "\n" + errorMsg);
+		});
+	}
+	
+	// 등록화면 이동
+	loadForm = function(){
+		//  예금(A), 대출(B), 복합금융상품(C), 외환(D), 카드(E), 펀드(G), 신탁(H), 전자금융(I), 카드론(J)
+		if(subMenuId == "A" || subMenuId == "B" || subMenuId == "C" || subMenuId == "D" || subMenuId == "E" || subMenuId == "G" || subMenuId == "H" || subMenuId == "I" || subMenuId == "J" ){
+			loadView(URI+"_11V.view", dom, {});
+		
+		// 보험(F)
+		}else{
+			loadView(URI+"_12V.view", dom, {});
+		}
+	}
+	
+	// 수정화면 이동(예금(A), 대출(B), 복합금융상품(C), 외환(D), 카드(E), 펀드(G), 신탁(H), 전자금융(I), 카드론(J))
+	getDetail = function(prdCd, prdTypeCd){
+		var param = {
+				prdCd		: prdCd
+				, prdTypeCd	: prdTypeCd
+		};
+		loadView(URI+"_11V.view", dom, param);
+	}
+	
+	// 수정화면 이동(보험(F))
+	getSelect = function(prdCd, pubNtcPrdctTypeCd){
+		var param = {
+				prdCd				: prdCd
+				, pubNtcPrdctTypeCd	: pubNtcPrdctTypeCd
+		};
+		loadView(URI+"_12V.view", dom, param);
+	}
+	
+	// 삭제 함수
+	delForm = function(prdctId, pubNtcPrdctTypeCd){
+		if(confirm("정말 삭제하시겠습니까?")){
+			var countProcess = $('[name="checkProcess"]:checked').length;
+			if(countProcess == 0){
+				alert('삭제할 상품을 선택하여 주십시오.');
+				return false;
+			}
+			
+			var prdctIdArray = new Array;
+			$('[name="checkProcess"]:checked').each(function(){
+				prdctIdArray.push($(this).val());
+			});
+			
+			// 상품별 공시삭제 AJAX
+			loadAction({PRDCT_ID:prdctIdArray}, dom, "/product/PMSPMTANC001_124S.act", function(data){
+				alert('삭제되었습니다');
+				search();
+				
+			}, function(data){
+				var errorCode = data["error.code"];
+				var errorMsg = data["error.message"];
+				alert(errorCode + "\n" + errorMsg);
+			});
+		}
+	}
+});
+
+//]]>
+</script>

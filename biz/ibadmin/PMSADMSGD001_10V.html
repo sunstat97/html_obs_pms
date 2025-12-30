@@ -1,0 +1,130 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > IB ADMIN > 한국정보인증 삭제 * 설 명 : * 작 성 자 : 신정선
+(920120) * 작 성 일 : 2023. 02. 24 * 관련 서비스 : * Copyright ⓒ SC제일은행. All
+Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2023. 02. 24/신정선)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSADMSGD001_10V">
+  <h2 class="adm-tit">검색조건</h2>
+
+  <div class="adm-top-search">
+    <div class="inner">
+      <span class="tit">이용자번호</span>
+      <input type="text" name="challenge" data-name="challenge" value="" />
+    </div>
+
+    <div class="inner">* 이용자번호를 입력하시기 바랍니다.</div>
+  </div>
+
+  <div class="adm-list-paging">
+    <div class="btn">
+      <button type="button" id="search" class="adm-btn-search">조회</button>
+    </div>
+  </div>
+
+  <div id="resultDiv" style="display: none">
+    <h2 class="adm-tit">검색결과</h2>
+    <div class="adm-table-border top">
+      <table>
+        <thead>
+          <tr>
+            <th>CHALLENGE</th>
+            <th>REG_DTM</th>
+            <th>NAME</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td id="CHALLENGE"></td>
+            <td id="REG_DTM"></td>
+            <td id="NAME"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="adm-list-paging">
+      <div class="btn">
+        <button
+          type="button"
+          id="delete"
+          data-challenge=""
+          class="adm-btn-search"
+        >
+          삭제
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSADMSGD001_10V", function (dom) {
+    $(dom)
+      .find("#search")
+      .bind("click", function () {
+        var param = {};
+        $(dom).find("[data-name]").inputToJson(param);
+
+        if (param["challenge"] == "") {
+          alert("이용자번호를 입력해주세요.");
+          return;
+        }
+
+        $(dom).find("#REG_DTM").html("");
+        $(dom).find("#CHALLENGE").html("");
+        $(dom).find("#NAME").html("");
+
+        loadAction(
+          param,
+          dom,
+          "/ibadmin/PMSADMSGD001_101S.act",
+          function (data) {
+            $.each(data.result, function (k, v) {
+              $(dom)
+                .find("#REG_DTM")
+                .html(JUtilFormat.toDateTime(v.REG_DTM, "-"));
+              $(dom).find("#CHALLENGE").html(v.CHALLENGE);
+              $(dom).find("#NAME").html(v.NAME);
+
+              $(dom).find("#delete").data("challenge", v.CHALLENGE);
+            });
+
+            $(dom).find("#resultDiv").show();
+          }
+        );
+      });
+
+    $(dom)
+      .find("#delete")
+      .bind("click", function () {
+        var challenge = $(dom).find("#delete").data("challenge");
+        var param = {
+          challenge: challenge,
+        };
+
+        loadAction(
+          param,
+          dom,
+          "/ibadmin/PMSADMSGD001_102S.act",
+          function (data) {
+            if (data.result > 0) {
+              alert("정상 처리 되었습니다.");
+            } else {
+              alert("삭제 실패하였습니다.");
+            }
+          }
+        );
+      });
+  });
+  //]]>
+</script>

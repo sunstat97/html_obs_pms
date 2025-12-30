@@ -1,0 +1,232 @@
+<!--
+********************************************************************************
+* <pre>
+* 업   무   명 : HOME > F/W 시스템관리 > 메뉴 관리
+* 서브  업무명 : 메뉴관리 목록 화면
+* 설        명 : 
+* 작   성   자 : 송병상 (925781)
+* 작   성   일 : 2019. 02. 27
+* 관련 서비스  : 
+*				PMSSYMMNU001_101S ( 사이트 목록 조회 )
+*				PMSSYMMNU001_102S ( 메뉴 목록 조회 )
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* 최초작성 (1.0/2019. 02. 27/송병상)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<style type="text/css">
+.moreIcon {background: rgba(0,0,0,0) url(/resource/images/cmm/common.png) no-repeat -174px 6px;background-size: 350px auto;width: 20px;height: 30px;display: inline-block;}
+.nomoreIcon {width: 20px;height: 30px;display: inline-block;}
+</style>
+<div id="PMSSYMMNU001_10V">
+	<ul class="adm-text-dot">
+        <li><ma3:message code="PMSSYM001045">메뉴ID를 클릭하시면 메뉴상세정보를 확인하실 수 있습니다.</ma3:message></li>
+        <li><ma3:message code="PMSSYM001046">메뉴정보를 변경 후 [메뉴XML생성]버튼을 클릭하셔야 menu-config 파일이 생성 됩니다.</ma3:message></li>
+    </ul>
+    
+    <div class="adm-top-search">
+        <div class="inner">
+            <span class="tit"><ma3:message code="PMSSYM001015">사이트</ma3:message></span>
+            <select id="siteId" title="<ma3:message code="PMSSYM001015">사이트</ma3:message>">
+				<c:choose>
+					<c:when test="${ACTION_DATA.SITE_LIST != null && fn:length(ACTION_DATA.SITE_LIST) > 0 }">
+						<c:forEach var="list" items="${ACTION_DATA.SITE_LIST }">
+							<option value="${list.key }" ${list.key eq ACTION_DATA.SITE_ID ? "selected" : "" }>${list.value }</option>
+						</c:forEach>
+					</c:when>
+					<c:otherwise>
+						<option value=""><ma3:message code="PMSSYM001016">등록된 사이트가 없습니다.</ma3:message></option>
+					</c:otherwise>
+				</c:choose>
+            </select>
+        </div>
+    </div>
+    
+	<div class="adm-list-top">
+        <span class="total" id="totalCnt"></span>
+        <div class="f-right">
+            <button type="button" class="adm-btn-search" id="doXmlCreate"><ma3:message code="PMSSYM001042">메뉴XML생성</ma3:message></button>
+        </div>
+    </div>
+
+    <div class="adm-table-list">
+        <table id="menuList">
+            <caption><ma3:message code="PMSSYM001018">메뉴 목록</ma3:message></caption>
+            <colgroup>
+                <col style="width:18%;">
+                <col style="width:auto;">
+                <col style="width:14%;">
+                <col style="width:14%;">
+            </colgroup>
+            <thead>
+                <tr>
+                    <th scope="col"><ma3:message code="PMSSYM001019">메뉴ID</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSSYM001020">메뉴경로</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSSYM001021">화면표시여부</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSSYM001039">운영적용여부</ma3:message></th>
+                </tr>
+            </thead>
+            <tbody id="menuListTr">
+                <tr>
+                    <td><a href="#none" data-name="MENU_ID"></a></td>
+                    <td class="t-left menuNameTd" data-name="MENU_NAME"></td>
+                    <td><em data-name="DISPLAY_YN_FMT"></em></td>
+                    <td><em data-name="STATUS_FMT"></em></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="adm-list-paging">
+        <div class="btn">
+            <a href="#none" class="adm-btn-new" id="regBtn"><ma3:message code="PMSSYM001022">메뉴등록</ma3:message></a>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSSYMMNU001_10V", function(dom){
+	//Lister 생성
+	var menuListTr = $(dom).find('#menuListTr').lister();
+	menuListTr.ready().effect('normal', 10);
+	
+	// 사이트 변경
+	$(dom).find("#siteId").bind("change", function(){
+		// lister 영역 초기화
+		menuListTr.empty();
+		
+		var json 		= {};
+		json["siteId"] 	= $(this).val();
+		
+		loadAction(json, null, "/system/PMSSYMMNU001_102S.act", function(data){
+			//PMSSYM001001	건수 : 총 {0}건
+			$(dom).find("#totalCnt").text(I18N.get("PMSSYM001001", [JUtilFormat.toMoney(data.MENU_LIST_CNT)]));
+			
+			// 조회 결과 처리
+			var dataList = data.MENU_LIST;
+			if ( dataList && dataList.length > 0 ) {
+				$.each(dataList, function(inx, value) {
+					// lister에 추가
+					menuListTr.add(value, function(row, item){
+						$(row).jsonToInput(item);
+						
+						// Path Title 추가
+						$(row).find("[data-name='MENU_NAME']").attr("title", item.MENU_PATH);
+						if ( item.HAS_CHILD == "Y" ){
+							$(row).find("[data-name='MENU_NAME']").prepend("<span class='moreIcon'></span>");
+						}
+						else {
+							$(row).find("[data-name='MENU_NAME']").prepend("<span class='nomoreIcon'></span>");
+						}
+						
+						// 표시 & 미표시 class추가
+						if ( item.DISPLAY_YN == "Y" ){
+							$(row).find("[data-name='DISPLAY_YN_FMT']").addClass("tag3").text("<ma3:message code="PMSSYM001034">표시</ma3:message>");
+						}
+						else {
+							$(row).find("[data-name='DISPLAY_YN_FMT']").addClass("tag4").text("<ma3:message code="PMSSYM001035">미표시</ma3:message>");
+						}
+						
+						// 적용 & 미적용 class추가
+						if ( item.STATUS == "001" ){
+							$(row).find("[data-name='STATUS_FMT']").addClass("tag2").text("<ma3:message code="PMSSYM001040">적용</ma3:message>");
+						}
+						else {
+							$(row).find("[data-name='STATUS_FMT']").addClass("tag1").text("<ma3:message code="PMSSYM001041">미적용</ma3:message>");
+						}
+						
+						// depth 처리
+						$(row).find(".menuNameTd").css("padding-left", ((item.DEPTH - 1) * 30) + "px" );
+						
+						// 각 Row의 이벤트는 여기서 처리
+						$(row).find("a").bind('click', function() {
+							var json = {};
+							json["siteId"] = $(dom).find("#siteId").val();
+							json["menuId"] = item.MENU_ID;
+							
+							loadView("/system/PMSSYMMNU001_20V.view", null, json);
+						});
+						
+						// 데이터 셋팅
+						$(row).attr("data-menuid",	item.MENU_ID);
+						$(row).attr("data-prntid", 	item.PRNT_ID);
+						$(row).attr("data-path", 	item.MENU_PATH);
+						
+						if ( item.DEPTH > 1 ){
+							$(row).hide();
+						}
+					});
+				});
+				
+				// 첫 메뉴 펼치기
+				$(dom).find("td.menuNameTd").eq(0).click();
+			}
+			else {
+				//PMSSYM001023	등록된 메뉴가 없습니다.
+				$(dom).find("#menuListTr").append("<tr><td colspan='5'><ma3:message code="PMSSYM001023">등록된 메뉴가 없습니다.</ma3:message></td></tr>");
+			}
+		});
+	});
+	
+	// 펼치기 & 접기
+	$(dom).on("click", "td.menuNameTd", function(){
+		var trObj	= $(this).closest("tr");
+		var menuid 	= $(trObj).data("menuid");
+		var path	= $(trObj).data("path") + " > ";
+		
+		if ( $(dom).find("#menuListTr tr[data-prntid='"+menuid+"']").length > 0 ){
+			if ( $(dom).find("#menuListTr tr[data-prntid='"+menuid+"']").eq(0).is(":visible") ){
+				// 닫을땐 하위 경로 전체를 다 닫는다.
+				$(dom).find("#menuListTr tr[data-path^='"+path+"']").hide();
+			}
+			else {
+				$(dom).find("#menuListTr tr[data-prntid='"+menuid+"']").show();
+			}
+		}
+	});
+	
+	// 사이트 관리
+	$(dom).find("#siteMgtBtn").bind("click", function(event){
+		//메인 > 권한 및 사용자관리 > 사이트관리
+		loadMenu("PMSSYMSIT001");
+	});
+	
+	// XML배포
+	$(dom).find("#doXmlCreate").bind("click", function(event){
+		var selectSite	= $(dom).find("#siteId").val();
+		
+		if ( selectSite == "" ){
+			MessageDialog.alert("Alert", "<ma3:message code="PMSSYM001024">사이트를 선택해 주세요.</ma3:message>");
+			return;
+		}
+		
+		MessageDialog.confirm("confirm", "<ma3:message code="PMSSYM001025">메뉴정보를 배포하시겠습니까?</ma3:message>", function(rst){
+			if ( rst ) {
+				var json = {};
+				json["siteId"] 	= selectSite;
+				
+				loadAction(json, $(dom), "/system/PMSSYMMNU001_103S.act", function(data){
+					MessageDialog.alert("Alert", "<ma3:message code="PMSSYM001026">배포되었습니다.</ma3:message>");
+				});
+			}
+		});
+	});
+	
+	// 메뉴 등록
+	$(dom).find("#regBtn").bind("click", function(event){
+		var json = {};
+		json["siteId"] = $(dom).find("#siteId").val();
+		
+		loadView("/system/PMSSYMMNU001_20V.view", null, json);
+	});
+	
+	// 최초 조회
+	$(dom).find("#siteId").trigger("change");
+});
+//]]>
+</script>

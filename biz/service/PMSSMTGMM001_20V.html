@@ -1,0 +1,1091 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 서비스관리 > 선물 모델 등록 > 상세확인 * 설 명 : 선물 모델
+등록 > 상세확인 * 작 성 자 : 김준수 * 작 성 일 : 2022. 12. 26 * 관련 서비스 : *
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2022. 12. 26/김준수)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" /> <%@ page
+import="com.danbmne.scfb.pms.certi.common.CertiObject" %>
+
+<div id="PMSSMTGMM001_20V">
+  <form onSubmit="return false;">
+    <div class="adm-table-write">
+      <table>
+        <caption>
+          선물 모델 등록
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">ID</th>
+            <td colspan="3">
+              <label id="gift_model_ID"></label>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">이벤트명</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="TITLE"
+                data-disabled="Y"
+                data-filter=":len[1,100]"
+                title="제목"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">진행여부</th>
+            <td colspan="3">
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio1"
+                  id="radio1_1"
+                  data-name="D_FLAG"
+                  data-disabled="Y"
+                  checked="checked"
+                  value="Z00001"
+                />
+                <label for="radio1_1">게시</label>
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio1"
+                  id="radio1_2"
+                  data-name="D_FLAG"
+                  data-disabled="Y"
+                  value="Z00002"
+                />
+                <label for="radio1_2">비게시</label>
+              </span>
+              <span class="form-wrap">
+                <input
+                  type="date"
+                  name="S_DATE"
+                  data-name="S_DATE"
+                  data-disabled="Y"
+                  title="게시기간 시작일"
+                />
+                <select
+                  name="S_TIME"
+                  data-name="S_TIME"
+                  data-disabled="Y"
+                  title="시작시간"
+                ></select>
+                <input
+                  type="date"
+                  name="E_DATE"
+                  data-name="E_DATE"
+                  data-disabled="Y"
+                  title="게시기간 종료일"
+                />
+                <select
+                  name="E_TIME"
+                  data-name="E_TIME"
+                  data-disabled="Y"
+                  title="종료시간"
+                ></select>
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">쿠폰 지급 장 수</th>
+            <td colspan="3">
+              <select
+                name="CYCLE"
+                data-name="CYCLE"
+                data-disabled="Y"
+                title="쿠폰 지급 주기"
+              >
+                <option value="">주기 선택</option>
+                <option value="1">일</option>
+                <option value="2">주</option>
+                <option value="3">월</option>
+                <option value="4">이벤트 기간 내 (미입력시 무제한 발송)</option>
+              </select>
+              <input
+                type="text"
+                class="tit"
+                data-name="TOTAL_COUPON_CNT"
+                data-disabled="Y"
+                data-filter=":num"
+                title="쿠폰 지급 장 수"
+                style="width: 47%"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">쿠폰 선택</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="GOODS_ID"
+                data-disabled="Y"
+                title="쿠폰 선택"
+                readonly="readonly"
+              />
+              <a
+                href="javascript:void(0);"
+                class="adm-btn"
+                data-name="GOODS_CODE_BTN"
+                >조회</a
+              >
+              <input type="hidden" data-name="GOODS_SEQNO" value="" />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">LMS 발송 구분</th>
+            <td colspan="3">
+              <select
+                name="NO_SEND_FLAG"
+                data-name="NO_SEND_FLAG"
+                data-disabled="Y"
+                title="LMS 발송 구분"
+              >
+                <option value="N">발송</option>
+                <option value="Y">미발송</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">LMS 제목 (20 byte)</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="MMS_TITLE"
+                data-disabled="Y"
+                maxlength="20"
+                title="LMS 제목"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">LMS 전송 메세지 (200 byte)</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="MMS_SEND_MSG"
+                data-disabled="Y"
+                maxlength="200"
+                title="LMS 전송 메세지"
+              />
+              <p class="t-c-red">
+                ※ LMS에 고객명을 넣고 싶은 경우 $고객명$ 으로 입력 (ex.
+                $고객명$고객님 > 홍길동고객님)
+              </p>
+              <p class="t-c-red">
+                ※ LMS에 상품명을 넣고 싶은 경우 $상품명$ 으로 입력 (ex.
+                $상품명$에 당첨 > 아이스아메리카노에 당첨)
+              </p>
+              <p class="t-c-red">
+                ※ 선물함 진입 URL: https://www.sc.co.kr/mb/gift
+              </p>
+              <p class="t-c-red">
+                ※ 고객명 / 상품명을 직접 입력하면 안됩니다. 동일한 치환값을 두번
+                사용하면 안됩니다.
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">문자 발송 번호</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="CALLBACK"
+                data-disabled="Y"
+                title="문자 발송 번호"
+                value="15881599"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">담당자명</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="BUSINESS_NM"
+                data-disabled="Y"
+                data-filter=":len[1,10]:kor"
+                title="담당자명"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">담당자 연락처 (내선번호 4자리)</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="BUSINESS_NO"
+                data-disabled="Y"
+                data-filter=":len[4,4]:num"
+                title="담당자 연락처 (내선번호 4자리)"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">동일인 중복발급 여부</th>
+            <td colspan="3">
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="overlapYN"
+                  id="overlapYN_1"
+                  data-name="OVERLAP_YN"
+                  data-disabled="Y"
+                  value="Y"
+                />
+                <label for="overlapYN_1">중복 허용</label>
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="overlapYN"
+                  id="overlapYN_2"
+                  data-name="OVERLAP_YN"
+                  data-disabled="Y"
+                  value="N"
+                  checked="checked"
+                />
+                <label for="overlapYN_2">중복 불가</label>
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">임직원 지급 여부</th>
+            <td colspan="3">
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="employYN"
+                  id="employYN_1"
+                  data-name="EMPLOY_YN"
+                  data-disabled="Y"
+                  value="Y"
+                />
+                <label for="employYN_1">지급 허용</label>
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="employYN"
+                  id="employYN_2"
+                  data-name="EMPLOY_YN"
+                  data-disabled="Y"
+                  value="N"
+                  checked="checked"
+                />
+                <label for="employYN_2">지급 불가</label>
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 승인요청 S -->
+    <div class="adm-table-write" data-name="APPR_REQ">
+      <jsp:include page="/WEB-INF/views/pms/biz/common/PMSCMMSAM001_10V.jsp" />
+      <table>
+        <caption>
+          승인요청내용 입력
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">승인요청내용</th>
+            <td colspan="3">
+              <textarea
+                cols="100"
+                rows="5"
+                title="승인요청내용 입력"
+                data-name="APPR_REQ_TXT"
+              ></textarea>
+              <p class="info">승인 요청사항을 등록합니다.</p>
+              <input type="hidden" data-name="APP_STATUS" />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- 승인요청 E -->
+
+    <div class="adm-list-paging" data-name="APPR_REQ1">
+      <div class="f-left">
+        <a href="#none;" class="adm-btn-list">목록</a>
+      </div>
+      <div class="btn">
+        <button type="button" class="adm-btn-write" data-name="BTN_TMP_SAVE">
+          임시저장
+        </button>
+        <a href="#none;" class="adm-btn-write" data-name="BTN_APPR_REQ_SAVE"
+          >승인요청</a
+        >
+        <a href="#none;" class="adm-btn-write" data-name="BTN_APPR_REQ_SAVE_RE"
+          >재승인요청</a
+        >
+        <a
+          href="#none;"
+          class="adm-btn-cancel"
+          data-name="BTN_APPR_REQ_SAVE_CANCLE"
+          >승인요청 취소</a
+        >
+      </div>
+    </div>
+
+    <!-- 결제 S -->
+    <div class="adm-table-write" data-name="APPR_SIGN1">
+      <table>
+        <caption>
+          결재내용입력
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">결재내용입력</th>
+            <td colspan="3">
+              <textarea
+                cols="100"
+                rows="5"
+                title="결재내용입력"
+                data-name="APPR_SIGN_TXT"
+              ></textarea>
+              <p class="info">결재 내용을 등록합니다.</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="adm-list-paging" data-name="APPR_SIGN">
+      <div class="f-left">
+        <a href="#none;" class="adm-btn-list" data-name="BTN_LIST">목록</a>
+      </div>
+      <div class="btn">
+        <a href="#none;" class="adm-btn-cancel" data-name="BTN_APPR_SIGN_SAVE"
+          >승인</a
+        >
+        <a href="#none;" class="adm-btn-cancel" data-name="BTN_APPR_SIGN_RETURN"
+          >반려</a
+        >
+      </div>
+    </div>
+    <!-- 결제 E -->
+    <!--  쿠폰 선택 팝업 S -->
+    <div class="pop-content" id="modal_1" title="쿠폰 검색">
+      <div class="adm-table-list">
+        <table>
+          <caption>
+            쿠폰 리스트
+          </caption>
+          <colgroup>
+            <col style="width: 5%" />
+            <col style="width: auto" />
+            <col style="width: auto" />
+            <col style="width: auto" />
+            <col style="width: 15%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">번호</th>
+              <th scope="col">상품번호</th>
+              <th scope="col">브랜드명</th>
+              <th scope="col">상품명</th>
+              <th scope="col">상품가격</th>
+            </tr>
+          </thead>
+          <tbody data-name="GOODS_LIST"></tbody>
+        </table>
+      </div>
+    </div>
+    <!--  상품코드 팝업 E -->
+  </form>
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSSMTGMM001_20V", function (dom) {
+    var GIFT_MDL_ID = "${ ACTION_DATA.GIFT_MDL_ID}";
+    var APPR_CD = "${ ACTION_DATA.APPR_CD}";
+
+    var userId = "${ L_SESSION.LOGIN_DATA.USER_ID}";
+    var userLvl = "${ L_SESSION.LOGIN_DATA.USER_LVL}";
+
+    var msgStat = "";
+
+    $(dom).find("#gift_model_ID").text(GIFT_MDL_ID);
+
+    // 목록
+    $(dom)
+      .find(".adm-btn-list")
+      .on("click", function () {
+        if (!APPR_CD) {
+          /* 결제로 들어오지 않았을 경우 */
+          // 서비스 관리 > 선물모델 관리 화면에서 진입
+          loadView("/service/PMSSMTGMM001_10V.view", "", "");
+        } else {
+          // 결재관리 > 서비스 승인/미승인 화면에서 진입
+          loadView("/authorization/PMSAMTSAM001_11V.view", dom, {});
+        }
+      });
+
+    /* ========================= 상품 팝업 S ========================= */
+    // 쿠폰 선택 조회버튼
+    var goodsList = $(dom).find("[data-name=GOODS_LIST]");
+    $(dom)
+      .find("[data-name=GOODS_CODE_BTN]")
+      .bind("click", function () {
+        loadAction({}, dom, "/service/PMSSMTGGM001_204S.act", function (data) {
+          goodsList.empty();
+          var list = data.result || {};
+          var vHtml = "";
+
+          if (list.length > 0) {
+            $.each(list, function (idx, val) {
+              vHtml += "<tr id='" + val.GOODS_ID + "|" + val.GOODS_SEQNO + "'>";
+              vHtml += "	<td>" + val.RN + "</td>"; // 번호
+              vHtml += "	<td>" + val.GOODS_ID + "</td>"; // 상품번호
+              vHtml += "	<td>" + val.BRAND_NM + "</td>"; // 브랜드명
+              vHtml += "	<td>" + val.GOODS_NM + "</td>"; // 상품명
+              vHtml +=
+                "	<td>" + JUtilFormat.formatCommas(val.TOTAL_PRICE) + "</td>"; // 상품가격
+              vHtml += "</tr>";
+            });
+          }
+          goodsList.append(vHtml);
+          $("#modal_1").dialog("open");
+        });
+      });
+
+    // 상품아이디 선택
+    $(goodsList).on("click", "tr", function () {
+      var goods = $(this).attr("id");
+      var goodsVal = goods.split("|");
+      $(dom).find("[data-name=GOODS_ID]").val(goodsVal[0]); // 상품아이디
+      $(dom).find("[data-name=GOODS_SEQNO]").val(goodsVal[1]); // 상품코드 일련번호
+
+      goodsList.empty();
+      $("#modal_1").dialog("close");
+    });
+    /* ========================= 상품 팝업 E ========================= */
+
+    // byte 초과 메세지
+    function textByteMsg(dataNm) {
+      $(dom)
+        .find("[data-name=" + dataNm + "]")
+        .keyup(function () {
+          var title = $(this).attr("title");
+          var textLen = fncGetTextLength($(this).val());
+          var titleMaxLen = $(this).attr("maxlength");
+
+          if (textLen > titleMaxLen) {
+            alert(
+              JUtilFormat.un(title) +
+                " " +
+                titleMaxLen +
+                "byte를 초과할 수 없습니다."
+            );
+            $(this).val(JUtilInput.getInputBite($(this).val(), titleMaxLen));
+            return;
+          }
+        });
+    }
+
+    textByteMsg("MMS_TITLE");
+    textByteMsg("MMS_SEND_MSG");
+
+    function SEND_PROCESS(isModify) {
+      var param = {};
+      $(dom).find("[data-name]").inputToJson(param);
+
+      var title = param.TITLE;
+      var startDate = param.S_DATE;
+      var endDate = param.E_DATE;
+      var startTime = JUtilFormat.toNumber(
+        param.S_DATE.toString() + param.S_TIME.toString()
+      );
+      var endTime = JUtilFormat.toNumber(
+        param.E_DATE.toString() + param.E_TIME.toString()
+      );
+      var cycle = param.CYCLE;
+      var totalCouponCnt = param.TOTAL_COUPON_CNT;
+      var goodsSeqno = param.GOODS_SEQNO;
+      var noSendFlag = param.NO_SEND_FLAG;
+      var lmsTitle = param.MMS_TITLE;
+      var lmsSendMsg = param.MMS_SEND_MSG;
+      var callback = param.CALLBACK;
+      var businessNm = param.BUSINESS_NM;
+      var businessNo = param.BUSINESS_NO;
+
+      // 제목
+      if (title == null || title == "") {
+        alert("제목을 입력해주세요.");
+        return;
+      }
+
+      //게시일때 체크
+      if (startDate == null || startDate == "") {
+        alert("게시시작일자를 입력해주세요.");
+        return;
+      }
+
+      if (endDate == null || endDate == "") {
+        alert("게시종료일자를 입력해주세요.");
+        return;
+      }
+
+      if (startTime > endTime) {
+        alert("게시일자를 다시 선택해 주세요.");
+        return;
+      }
+
+      // 쿠폰 지급 주기 (1.일 /  2.주 /  3.월 /  4.이벤트 기간 내 (미입력시 무제한 발송))
+      if (cycle == null || cycle == "") {
+        alert("쿠폰 지급 주기를 선택해주세요.");
+        return;
+      }
+
+      // 쿠폰 지급 장 수 제한이 없는 경우 빈칸
+      // 쿠폰 지급 주기(4.없음)을 제외한 나머지 입력값 체크
+      if (cycle != "4") {
+        if (totalCouponCnt == "") {
+          alert("쿠폰 지급 장 수를 입력해주세요.");
+          return;
+        }
+      }
+
+      // 쿠폰 선택
+      if (goodsSeqno == null || goodsSeqno == "") {
+        alert("쿠폰을 선택해주세요.");
+        return;
+      }
+
+      // LMS 발송 구분
+      if (noSendFlag == null || noSendFlag == "") {
+        alert("LMS 발송 구분를 입력해주세요.");
+        return;
+      } else {
+        if (noSendFlag == "Y") {
+          // 미발송(Y)
+          param.MMS_TITLE = "-";
+          param.MMS_SEND_MSG = "-";
+        } else {
+          // 발송(N)
+          // LMS 제목
+          if (lmsTitle == null || lmsTitle == "") {
+            alert("LMS 제목를 입력해주세요.");
+            return;
+          }
+
+          // LMS 전송 메세지
+          if (lmsSendMsg == null || lmsSendMsg == "") {
+            alert("LMS 전송 메세지를 입력해주세요.");
+            return;
+          }
+        }
+      }
+
+      // 문자 발송 번호
+      if (callback == null || callback == "") {
+        alert("문자 발송 번호를 입력해주세요.");
+        return;
+      }
+
+      // 담당자명
+      if (businessNm == null || businessNm == "") {
+        alert("담당자명을 입력해주세요.");
+        return;
+      }
+
+      // 담당자 연락처 (내선번호 4자리)
+      if (businessNo == null || businessNo == "" || businessNo.length < 4) {
+        alert("담당자 연락처 (내선번호 4자리)를 입력해주세요.");
+        return;
+      }
+
+      param.REGIST_ID = userId;
+      //화면ID
+      param.apprMenuId = "PMSSMTGMM001_20V";
+      param.isModify = isModify;
+      param.apprStatus = isModify;
+
+      //하단 메시지 처리
+      msgStat = isModify;
+
+      /*
+				선물모델 ID (GIFT_MDL_ID)
+					미존재	-> 등록 프로세스
+					존재		-> 변경 프로세스
+			*/
+      param.GIFT_MDL_ID = GIFT_MDL_ID;
+      loadAction(
+        param,
+        dom,
+        "/service/PMSSMTGMM001_202S.act",
+        success_gifModelData
+      );
+    }
+
+    /* 등록/변경 성공시 */
+    function success_gifModelData(data) {
+      var menuLink = "/service/PMSSMTGMM001_10V.view";
+      var jsonData = {};
+
+      if (msgStat == "INSERT") {
+        alert("정상적으로 등록 되었습니다.");
+        menuLink = "/service/PMSSMTGMM001_20V.view";
+        if (data.GIFT_MDL_ID) {
+          jsonData.GIFT_MDL_ID = data.GIFT_MDL_ID;
+        }
+      } else if (msgStat == "PF4003") {
+        alert("승인요청 되었습니다.");
+      } else if (msgStat == "PF4012") {
+        alert("승인요청취소되었습니다.");
+      } else if (msgStat == "PF4005") {
+        alert("승인완료되었습니다.");
+        menuLink = "/authorization/PMSAMTSAM001_12V.view";
+      } else if (msgStat == "PF4004") {
+        alert("반려되었습니다.");
+        menuLink = "/authorization/PMSAMTSAM001_12V.view";
+      }
+
+      loadView(menuLink, dom, jsonData);
+    }
+
+    /* ========================= 승인관련 컨트롤 S ========================= */
+    // 임시저장
+    $(dom)
+      .find("[data-name=BTN_TMP_SAVE]")
+      .bind("click", function () {
+        SEND_PROCESS("INSERT");
+      });
+
+    // 승인요청
+    $(dom)
+      .find("[data-name=BTN_APPR_REQ_SAVE]")
+      .bind("click", function () {
+        var apprReqTxt = $(dom).find("[data-name=APPR_REQ_TXT]").val();
+        if (apprReqTxt == "" || apprReqTxt == null) {
+          alert("승인요청내용을 입력하여 주십시요.");
+          $(dom).find("[data-name=APPR_REQ_TXT]").focus();
+          return;
+        }
+
+        SEND_PROCESS("PF4003");
+      });
+
+    // 재승인요청
+    $(dom)
+      .find("[data-name=BTN_APPR_REQ_SAVE_RE]")
+      .bind("click", function () {
+        var apprReqTxt = $(dom).find("[data-name=APPR_REQ_TXT]").val();
+        if (apprReqTxt == "" || apprReqTxt == null) {
+          alert("승인요청내용을 입력하여 주십시요.");
+          $(dom).find("[data-name=APPR_REQ_TXT]").focus();
+          return;
+        }
+
+        SEND_PROCESS("PF4003");
+      });
+
+    // 승인요청취소
+    $(dom)
+      .find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]")
+      .bind("click", function () {
+        var apprReqTxt = $(dom).find("[data-name=APPR_REQ_TXT]").val();
+        if (apprReqTxt == "" || apprReqTxt == null) {
+          alert("승인요청취소내용을 입력하여 주십시요.");
+          $(dom).find("[data-name=APPR_REQ_TXT]").focus();
+          return;
+        }
+
+        SEND_PROCESS("PF4012");
+      });
+
+    // 승인
+    $(dom)
+      .find("[data-name=BTN_APPR_SIGN_SAVE]")
+      .bind("click", function () {
+        SEND_PROCESS("PF4005");
+      });
+
+    // 반려
+    $(dom)
+      .find("[data-name=BTN_APPR_SIGN_RETURN]")
+      .bind("click", function () {
+        SEND_PROCESS("PF4004");
+      });
+    /* ========================= 승인관련 컨트롤 E ========================= */
+
+    /* 선물 모델 등록 상세 화면 open, DB 조회 */
+    function setPage() {
+      //승인요청내용
+      $(dom).find("[data-name=APPR_REQ]").hide();
+      $(dom).find("[data-name=APPR_REQ1]").hide();
+      $(dom).find("[data-name=APPR_SIGN1]").hide();
+
+      if (userLvl == "PUL003") {
+        //작성자 버튼
+        $(dom).find("[data-name=APPR_REQ1]").show();
+        //임시저장버튼
+        $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+        //결재자 숨김
+        $(dom).find("[data-name=APPR_SIGN]").hide();
+        $(dom).find("[data-name=APPR_SIGN1]").hide();
+      } else {
+        //결재자 숨김
+        //$(dom).find("[data-name=APPR_SIGN]").hide();
+        //목록
+        $(dom).find("[data-name=BTN_LIST]").show();
+        $(dom).find("[data-name=BTN_APPR_SIGN_SAVE]").hide();
+        $(dom).find("[data-name=BTN_APPR_SIGN_RETURN]").hide();
+      }
+
+      //작성자 버튼
+      $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+      $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+      $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+
+      //게시 기간설정 시간 옵션 추가
+      delSelectAllOptions("S_TIME");
+      delSelectAllOptions("E_TIME");
+      for (var timeCnt = 0; timeCnt < 24; timeCnt++) {
+        if (timeCnt < 10) {
+          timeCnt = "0" + timeCnt;
+        }
+        addSelectOptions("S_TIME", timeCnt + "시", timeCnt);
+        addSelectOptions("E_TIME", timeCnt + "시", timeCnt);
+        addSelectOptions("EVT_S_TIME", timeCnt + "시", timeCnt);
+        addSelectOptions("EVT_E_TIME", timeCnt + "시", timeCnt);
+      }
+
+      // LMS 발송구분에 따른  LMS 제목, LMS 전송메세지 disabled 처리
+      $(dom)
+        .find("[data-name='NO_SEND_FLAG']")
+        .change(function () {
+          if ($(this).val() == "Y") {
+            $(dom).find("[data-name='MMS_TITLE']").val("-");
+            $(dom).find("[data-name='MMS_TITLE']").prop("disabled", true);
+            $(dom).find("[data-name='MMS_SEND_MSG']").val("-");
+            $(dom).find("[data-name='MMS_SEND_MSG']").prop("disabled", true);
+          } else {
+            $(dom).find("[data-name='MMS_TITLE']").val("");
+            $(dom).find("[data-name='MMS_TITLE']").prop("disabled", false);
+            $(dom).find("[data-name='MMS_SEND_MSG']").val("");
+            $(dom).find("[data-name='MMS_SEND_MSG']").prop("disabled", false);
+          }
+        });
+
+      /* 등록버튼으로 진입시 */
+      if (GIFT_MDL_ID == null || GIFT_MDL_ID == "") {
+        return;
+      }
+
+      /* 상세조회로 진입시 */
+      var param = {};
+      param["GIFT_MDL_ID"] = GIFT_MDL_ID;
+      param["APPR_CD"] = APPR_CD;
+      loadAction(
+        param,
+        dom,
+        "/service/PMSSMTGMM001_204S.act",
+        success_modelInfo
+      );
+    }
+
+    function success_modelInfo(resultData) {
+      var resultJson = resultData.result || {};
+
+      /* 결재자 조회 */
+      checkerCheck(resultJson.APP_STATUS, resultJson.APP_STATUS_HIST);
+
+      /* ========================= 데이터 세팅 S ========================= */
+      $(dom).find("[data-name='TITLE']").val(resultJson.TITLE); // 제목
+
+      // 게시여부
+      var DFLAG = $(dom).find("[data-name='D_FLAG']");
+      for (var i = 0; i < DFLAG.length; i++) {
+        if (DFLAG[i].value == resultJson.D_FLAG) {
+          DFLAG[i].checked = true;
+        }
+      }
+
+      $(dom).find("[data-name='S_DATE']").val(resultJson.S_DATE); // 게시시작시작일
+      $(dom).find("[data-name='S_TIME']").val(resultJson.S_TIME); // 게시시작시간
+      $(dom).find("[data-name='E_DATE']").val(resultJson.E_DATE); // 게시종료일
+      $(dom).find("[data-name='E_TIME']").val(resultJson.E_TIME); // 게시종료시간
+      $(dom).find("[data-name='CYCLE']").val(resultJson.CYCLE); // 쿠폰 지급 장 수 (주기)
+      $(dom)
+        .find("[data-name='TOTAL_COUPON_CNT']")
+        .val(resultJson.TOTAL_COUPON_CNT); // 쿠폰 지급 장 수
+      $(dom).find("[data-name='GOODS_ID']").val(resultJson.GOODS_ID); // 상품 아이디
+      $(dom).find("[data-name='GOODS_SEQNO']").val(resultJson.GOODS_SEQNO); // 상품코드 일련번호
+      $(dom).find("[data-name='NO_SEND_FLAG']").val(resultJson.NO_SEND_FLAG); // LMS 발송 구분
+      $(dom).find("[data-name='MMS_TITLE']").val(resultJson.MMS_TITLE); // LMS 제목
+      $(dom).find("[data-name='MMS_SEND_MSG']").val(resultJson.MMS_SEND_MSG); // LMS 전송 메세지
+      $(dom).find("[data-name='CALLBACK']").val(resultJson.CALLBACK); // 문자 발송 번호
+      $(dom).find("[data-name='BUSINESS_NM']").val(resultJson.BUSINESS_NM); // 담당자명
+      $(dom).find("[data-name='BUSINESS_NO']").val(resultJson.BUSINESS_NO); // 담당자 연락처 (내선번호 4자리)
+
+      // 게시여부
+      var OVERLAP_YN = $(dom).find("[data-name='OVERLAP_YN']");
+      for (var i = 0; i < OVERLAP_YN.length; i++) {
+        if (OVERLAP_YN[i].value == resultJson.OVERLAP_YN) {
+          OVERLAP_YN[i].checked = true;
+        }
+      }
+
+      var EMPLOY_YN = $(dom).find("[data-name='EMPLOY_YN']");
+      for (var i = 0; i < EMPLOY_YN.length; i++) {
+        if (EMPLOY_YN[i].value == resultJson.EMPLOY_YN) {
+          EMPLOY_YN[i].checked = true;
+        }
+      }
+
+      $(dom).find("[data-name='APP_STATUS']").val(resultJson.APP_STATUS); // 승인상태
+      /* ========================= 데이터 세팅 E ========================= */
+
+      // LMS 발송구분에 따른 disabled 처리
+      if (resultJson.NO_SEND_FLAG == "Y") {
+        // 미발송
+        $(dom).find("[data-name='MMS_TITLE']").prop("disabled", true);
+        $(dom).find("[data-name='MMS_SEND_MSG']").prop("disabled", true);
+      } else {
+        // 발송
+        $(dom).find("[data-name='MMS_TITLE']").prop("disabled", false);
+        $(dom).find("[data-name='MMS_SEND_MSG']").prop("disabled", false);
+      }
+
+      if (userLvl == "PUL003") {
+        // 사용자
+        //승인자 숨기기
+        $(dom).find("[data-name=APPR_SIGN]").hide();
+
+        //승인상태에 따른 화면 visible true false
+        status_control(resultJson.APP_STATUS, resultJson.APP_STATUS_HIST);
+      } else if (userLvl == "PUL002") {
+        // 결재자
+        //작성자 승인요청내역
+        $(dom).find("[data-name=APPR_REQ]").hide();
+        //작성자 버튼
+        $(dom).find("[data-name=APPR_REQ1]").hide();
+
+        //결재자
+        $(dom).find("[data-disabled=Y]").prop("disabled", true); // 결재자 진입시 입력항목 disabled
+        $(dom).find("[data-name=GOODS_CODE_BTN]").hide(); // 결재자 진입시 상품조회버튼 hide
+
+        $(dom).find("[data-name=APPR_SIGN]").show();
+        $(dom).find("[data-name=APPR_SIGN1]").show();
+        $(dom).find("[data-name=BTN_APPR_SIGN_SAVE]").show();
+        $(dom).find("[data-name=BTN_APPR_SIGN_RETURN]").show();
+
+        // 승인완료건일 경우
+        if (
+          (resultJson.APP_STATUS == "PF4005") &
+          (resultJson.APP_STATUS_HIST == "PF4005")
+        ) {
+          //작성자 승인요청내역
+          $(dom).find("[data-name=APPR_REQ]").hide();
+          //작성자 버튼
+          $(dom).find("[data-name=APPR_REQ1]").hide();
+          //결재자
+          //$(dom).find("[data-name=APPR_SIGN]").hide();
+          $(dom).find("[data-name=APPR_SIGN1]").hide();
+
+          //목록
+          $(dom).find("[data-name=BTN_LIST]").show();
+          $(dom).find("[data-name=BTN_APPR_SIGN_SAVE]").hide();
+          $(dom).find("[data-name=BTN_APPR_SIGN_RETURN]").hide();
+        }
+
+        //결재자이나 접근을 리스트에서 했으면 모든버튼 비활성화
+        if (APPR_CD == "" || APPR_CD == null) {
+          //작성자 승인요청내역
+          $(dom).find("[data-name=APPR_REQ]").hide();
+          //작성자 버튼
+          $(dom).find("[data-name=APPR_REQ1]").hide();
+
+          //결재자
+          //$(dom).find("[data-name=APPR_SIGN]").hide();
+          $(dom).find("[data-name=APPR_SIGN1]").hide();
+
+          //목록
+          $(dom).find("[data-name=BTN_LIST]").show();
+          $(dom).find("[data-name=BTN_APPR_SIGN_SAVE]").hide();
+          $(dom).find("[data-name=BTN_APPR_SIGN_RETURN]").hide();
+        }
+      }
+    }
+
+    /* 결재자 조회 */
+    var checkerCheck = function (APP_STATUS, APP_STATUS_HIST) {
+      var showChecker = "N";
+
+      if (APP_STATUS == "PF4001" || APP_STATUS == "PF4002") {
+        showChecker = "Y";
+      } else if (APP_STATUS == "PF4005") {
+        if (APP_STATUS_HIST == "PF4002") {
+          showChecker = "Y";
+        }
+      }
+      if ((showChecker = "Y")) {
+        loadAction({}, {}, "/my/PMSMYPMYM001_101S.act", function (data) {
+          var vResult = data.vResult || "";
+          if (vResult) {
+            $("#aVoterUserId").val(vResult.USER_ID);
+            $("#aVoterUserNm").val(vResult.USER_NM);
+            $("#aVoterUserPst").val(vResult.USER_PST);
+            $("#aVoterUserDept").val(vResult.USER_DEPT);
+          }
+        });
+      }
+    };
+
+    //승인상태에 따른 화면 컨트롤
+    function status_control(APP_STATUS, APP_STATUS_HIST) {
+      if (APP_STATUS == "PF4001" || APP_STATUS == "PF4002") {
+        //PF4001 임시저장상태
+        $(dom).find("[data-name=BTN_TMP_SAVE]").show(); //임시저장버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").show(); //승인요청버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide(); //재승인요청
+        $(dom).find("[data-name=APPR_REQ]").show(); //승인요청내용입력
+        $(dom).find("[data-name=APPR_REQ_TXT]").show(); //승인요청내용입력
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide(); //승인요청취소버튼
+      } else if (APP_STATUS == "PF4003") {
+        //승인요청이후 취소버튼활성화
+        $(dom).find("[data-name=BTN_TMP_SAVE]").hide(); //임시저장버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide(); //승인요청버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide(); //재승인요청
+        $(dom).find("[data-name=APPR_REQ]").show(); //승인요청내용입력
+        $(dom).find("[data-name=APPR_REQ_TXT]").show(); //승인요청내용입력
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").show(); //승인요청취소버튼
+        $(dom).find("#PMSCMMSAM00110V").hide();
+      } else if (APP_STATUS == "PF4005") {
+        //승인완료
+        //APP_STATUS_HIST PF4005 가 아니면 완료건을 수정했다고 판단됨!!
+        if (APP_STATUS_HIST == "PF4002") {
+          //임시저장후
+          $(dom).find("[data-name=BTN_TMP_SAVE]").show(); //임시저장버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").show(); //승인요청버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide(); //재승인요청
+          $(dom).find("[data-name=APPR_REQ]").show(); //승인요청내용입력
+          $(dom).find("[data-name=APPR_REQ_TXT]").show(); //승인요청내용입력
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide(); //승인요청취소버튼
+        } else if (APP_STATUS_HIST == "PF4003") {
+          //승인요청후
+          $(dom).find("[data-name=BTN_TMP_SAVE]").hide(); //임시저장버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide(); //승인요청버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide(); //재승인요청
+          $(dom).find("[data-name=APPR_REQ]").show(); //승인요청내용입력
+          $(dom).find("[data-name=APPR_REQ_TXT]").show(); //승인요청내용입력
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").show(); //승인요청취소버튼
+          $(dom).find("#PMSCMMSAM00110V").hide();
+        } else if (APP_STATUS_HIST == "PF4005") {
+          //승인완료
+          $(dom).find("[data-name=BTN_TMP_SAVE]").show(); //임시저장버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide(); //승인요청버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide(); //재승인요청
+          $(dom).find("[data-name=APPR_REQ]").hide(); //승인요청내용입력
+          $(dom).find("[data-name=APPR_REQ_TXT]").hide(); //승인요청내용입력
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide(); //승인요청취소버튼
+        } else if (APP_STATUS_HIST == "PF4012" || APP_STATUS_HIST == "PF4004") {
+          //승인취소 반려
+          $(dom).find("[data-name=BTN_TMP_SAVE]").show(); //임시저장버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide(); //승인요청버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide(); //재승인요청
+          $(dom).find("[data-name=APPR_REQ]").hide(); //승인요청내용입력
+          $(dom).find("[data-name=APPR_REQ_TXT]").hide(); //승인요청내용입력
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide(); //승인요청취소버튼
+        } else {
+          $(dom).find("[data-name=BTN_TMP_SAVE]").show(); //임시저장버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide(); //승인요청버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide(); //재승인요청
+          $(dom).find("[data-name=APPR_REQ]").hide(); //승인요청내용입력
+          $(dom).find("[data-name=APPR_REQ_TXT]").hide(); //승인요청내용입력
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide(); //승인요청취소버튼
+        }
+
+        //승인취소
+      } else if (APP_STATUS == "PF4012" || APP_STATUS == "PF4004") {
+        $(dom).find("[data-name=BTN_TMP_SAVE]").show(); //임시저장버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide(); //승인요청버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide(); //재승인요청
+        $(dom).find("[data-name=APPR_REQ]").hide(); //승인요청내용입력
+        $(dom).find("[data-name=APPR_REQ_TXT]").hide(); //승인요청내용입력
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide(); //승인요청취소버튼
+
+        //반려
+      } else if (APP_STATUS == "PF4004") {
+        $(dom).find("[data-name=BTN_TMP_SAVE]").hide(); //임시저장버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide(); //승인요청버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").show(); //재승인요청
+        $(dom).find("[data-name=APPR_REQ]").hide(); //승인요청내용입력
+        $(dom).find("[data-name=APPR_REQ_TXT]").hide(); //승인요청내용입력
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").show(); //승인요청취소버튼
+      } else {
+        $(dom).find("[data-name=BTN_TMP_SAVE]").show(); //임시저장버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide(); //승인요청버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide(); //재승인요청
+        $(dom).find("[data-name=APPR_REQ]").hide(); //승인요청내용입력
+        $(dom).find("[data-name=APPR_REQ_TXT]").hide(); //승인요청내용입력
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide(); //승인요청취소버튼
+      }
+    }
+
+    /* 상품코드 모달1 */
+    $("#modal_1").dialog({
+      autoOpen: false,
+      modal: true,
+      resizable: false,
+      height: 550,
+      width: 800,
+      buttons: {
+        /* '삭제': function(){
+	                $(this).dialog('close');
+	            }, */
+        close: function () {
+          $(this).dialog("close");
+        },
+      },
+      open: function () {
+        $("html").css({ "overflow-y": "hidden" });
+      },
+      close: function () {
+        $("html").css({ "overflow-y": "auto" });
+      },
+    });
+
+    // 최초조회
+    setPage();
+  });
+  //]]>
+</script>

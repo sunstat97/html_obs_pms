@@ -1,0 +1,643 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > IB ADMIN > HOST 처리 * 설 명 : * 작 성 자 : 신정선 (920120) *
+작 성 일 : 2023. 02. 24 * 관련 서비스 : * Copyright ⓒ SC제일은행. All Right
+Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2023. 02. 24/신정선)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSADMETC001_10V">
+  <div class="adm-table-write">
+    <table width="819" class="sch">
+      <col width="130" />
+      <col width="*" />
+      <col width="130" />
+      <col width="*" />
+      <tr>
+        <th>거래구분</th>
+        <td>
+          <select id="YIGRGB" data-name="YIGRGB">
+            <option value="Q">원장조회</option>
+            <option value="R">원장갱신</option>
+            <option value="I">원장삽입</option>
+            <option value="D">원장삭제</option>
+          </select>
+        </td>
+        <th>DB</th>
+        <td>
+          <input
+            type="text"
+            data-name="YODB"
+            id="YODB"
+            size="25"
+            maxlength="30"
+            style="width: 300px"
+          />
+        </td>
+      </tr>
+
+      <tr>
+        <th>목적DB</th>
+        <td>
+          <select id="YIDB" data-name="YIDB">
+            <option value="STPCRUT1">DBTPC(STPCRUT1)</option>
+            <option value="STPCSVC1">DBTPC(STPCSVC1)</option>
+            <option value="STPCGGJ1">DBTPC(STPCGGJ1)</option>
+            <option value="STPCIPG1">DBTPC(STPCIPG1)</option>
+            <option value="STPCNAT1">DBTJX(STPCNAT1)</option>
+            <option value="STJXRUT1">DBTJX(STJXRUT1)</option>
+            <option value="STJXSEG1">DBTJX(STJXSEG1)</option>
+            <option value="STJXBUS1">DBTJX(STJXBUS1)</option>
+            <option value="STSCRUT1">DBTSC(STSCRUT1)</option>
+            <option value="STSGRUT1">DBTSG(STSGRUT1)</option>
+            <option value="STTIRUT1">DBTTI(STTIRUT1)</option>
+            <option value="STTIMYS1">DBTTI(STTIMYS1)</option>
+            <option value="STTYRUT1">DBTTY(STTYRUT1)</option>
+            <option value="STTYRUT3">DBTTY(STTYRUT3)</option>
+            <option value="STTYRUT5">DBTTY(STTYRUT5)</option>
+            <option value="STTDRUT1">DBTTD(STTDRUT1)</option>
+            <option value="STTDIND1">DBTTD(STTDIND1)</option>
+            <option value="STTDYID1">DBTTD(STTDYID1)</option>
+            <option value="710">로그인(STPCPAS1)</option>
+            <option value="731">이체(STPCPAS1)</option>
+            <option value="KWN">관리번호(STPCPAS1)</option>
+            <option value="801">SMART-PIN(STPCPAS1)</option>
+            <option value="732">732SVC(STPCSPS1)</option>
+            <option value="733">733SVC(STPCSPS1)</option>
+            <option value="734">734SVC(STPCSPS1)</option>
+            <option value="741">741SVC(STPCSPS1)</option>
+            <option value="744">744SVC(STPCSPS1)</option>
+            <option value="763">763SVC(STPCSPS1)</option>
+            <option value="865">영업점일회용(STPCSPS1)</option>
+            <option value="GGJ">스마트출금(STPCGGS1)</option>
+            <option value="TSC">보안카드(STSCPAS1)</option>
+            <option value="TVM">VM(STVMPAS1)</option>
+          </select>
+        </td>
+        <th>조회필드</th>
+        <td>
+          <input
+            type="text"
+            data-name="YOTARGET"
+            id="YOTARGET"
+            size="25"
+            maxlength="30"
+            style="width: 300px"
+          />
+        </td>
+      </tr>
+
+      <tr>
+        <th>정당성체크</th>
+        <td class="form">
+          <input
+            type="text"
+            data-name="CHECKKEY"
+            id="CHECKKEY"
+            size="25"
+            maxlength="25"
+            style="width: 300px"
+          />
+        </td>
+        <th>변경전(CHAR)</th>
+        <td>
+          <input
+            type="text"
+            data-name="YODATAC"
+            id="YODATAC"
+            size="25"
+            maxlength="40"
+            style="width: 300px"
+          />
+        </td>
+      </tr>
+
+      <tr>
+        <th>KEY-1(CHAR)</th>
+        <td class="form">
+          <input
+            type="text"
+            data-name="YIKEYC1"
+            id="YIKEYC1"
+            size="25"
+            maxlength="25"
+            style="width: 300px"
+          />
+        </td>
+        <th>변경전(PIC)</th>
+        <td>
+          <input
+            type="text"
+            data-name="YODATAP"
+            id="YODATAP"
+            size="25"
+            maxlength="30"
+            style="width: 300px"
+          />
+        </td>
+      </tr>
+
+      <tr>
+        <th>KEY-2(CHAR)</th>
+        <td class="form">
+          <input
+            type="text"
+            data-name="YIKEYC2"
+            id="YIKEYC2"
+            size="25"
+            maxlength="25"
+            style="width: 300px"
+          />
+        </td>
+        <th>변경후(CHAR)</th>
+        <td>
+          <input
+            type="text"
+            data-name="YODATAC1"
+            id="YODATAC1"
+            size="25"
+            maxlength="40"
+            style="width: 300px"
+          />
+        </td>
+      </tr>
+
+      <tr>
+        <th>KEY-3(CHAR)</th>
+        <td class="form">
+          <input
+            type="text"
+            data-name="YIKEYC3"
+            id="YIKEYC3"
+            size="25"
+            maxlength="25"
+            style="width: 300px"
+          />
+        </td>
+        <th>변경후(PIC)</th>
+        <td>
+          <input
+            type="text"
+            data-name="YODATAP1"
+            id="YODATAP1"
+            size="25"
+            maxlength="30"
+            style="width: 300px"
+          />
+        </td>
+      </tr>
+
+      <tr>
+        <th>KEY-4(CHAR)</th>
+        <td class="form">
+          <input
+            type="text"
+            data-name="YIKEYC4"
+            id="YIKEYC4"
+            size="25"
+            maxlength="25"
+            style="width: 300px"
+          />
+        </td>
+      </tr>
+
+      <tr>
+        <th>KEY-1(PIC)</th>
+        <td class="form">
+          <input
+            type="text"
+            data-name="YIKEYP1"
+            id="YIKEYP1"
+            size="25"
+            maxlength="25"
+            style="width: 300px"
+          />
+        </td>
+      </tr>
+
+      <tr>
+        <th>KEY-2(PIC)</th>
+        <td class="form">
+          <input
+            type="text"
+            data-name="YIKEYP2"
+            id="YIKEYP2"
+            size="25"
+            maxlength="25"
+            style="width: 300px"
+          />
+        </td>
+      </tr>
+
+      <tr>
+        <th>KEY-3(PIC)</th>
+        <td class="form">
+          <input
+            type="text"
+            data-name="YIKEYP3"
+            id="YIKEYP3"
+            size="25"
+            maxlength="25"
+            style="width: 300px"
+          />
+        </td>
+      </tr>
+
+      <tr>
+        <th>SEGKEY-1(CHAR)</th>
+        <td class="form">
+          <input
+            type="text"
+            data-name="YISEGKEYC1"
+            id="YISEGKEYC1"
+            size="25"
+            maxlength="25"
+            style="width: 300px"
+          />
+        </td>
+      </tr>
+
+      <tr>
+        <th>SEGKEY-2(CHAR)</th>
+        <td class="form">
+          <input
+            type="text"
+            data-name="YISEGKEYC2"
+            id="YISEGKEYC2"
+            size="25"
+            maxlength="25"
+            style="width: 300px"
+          />
+        </td>
+      </tr>
+
+      <tr>
+        <th>SEGKEY-3(CHAR)</th>
+        <td class="form">
+          <input
+            type="text"
+            data-name="YISEGKEYC3"
+            id="YISEGKEYC3"
+            size="25"
+            maxlength="25"
+            style="width: 300px"
+          />
+        </td>
+      </tr>
+
+      <tr>
+        <th>SEGKEY-4(CHAR)</th>
+        <td class="form">
+          <input
+            type="text"
+            data-name="YISEGKEYC4"
+            id="YISEGKEYC4"
+            size="25"
+            maxlength="25"
+            style="width: 300px"
+          />
+        </td>
+      </tr>
+
+      <tr>
+        <th>SEGKEY-1(PIC)</th>
+        <td class="form">
+          <input
+            type="text"
+            data-name="YISEGKEYP1"
+            id="YISEGKEYP1"
+            size="25"
+            maxlength="25"
+            style="width: 300px"
+          />
+        </td>
+      </tr>
+
+      <tr>
+        <th>SEGKEY-2(PIC)</th>
+        <td class="form">
+          <input
+            type="text"
+            data-name="YISEGKEYP2"
+            id="YISEGKEYP2"
+            size="25"
+            maxlength="25"
+            style="width: 300px"
+          />
+        </td>
+      </tr>
+
+      <tr>
+        <th>SEGKEY-3(PIC)</th>
+        <td class="form">
+          <input
+            type="text"
+            data-name="YISEGKEYP3"
+            id="YISEGKEYP3"
+            size="25"
+            maxlength="25"
+            style="width: 300px"
+          />
+        </td>
+      </tr>
+
+      <tr>
+        <th>BUSKEY-1(CHAR)</th>
+        <td class="form">
+          <input
+            type="text"
+            data-name="YIBUSKEYC1"
+            id="YIBUSKEYC1"
+            size="25"
+            maxlength="25"
+            style="width: 300px"
+          />
+        </td>
+      </tr>
+
+      <tr>
+        <th>BUSKEY-2(CHAR)</th>
+        <td class="form">
+          <input
+            type="text"
+            data-name="YIBUSKEYC2"
+            id="YIBUSKEYC2"
+            size="25"
+            maxlength="25"
+            style="width: 300px"
+          />
+        </td>
+      </tr>
+
+      <tr>
+        <th>BUSKEY-1(PIC)</th>
+        <td class="form">
+          <input
+            type="text"
+            data-name="YIBUSKEYP1"
+            id="YIBUSKEYP1"
+            size="25"
+            maxlength="25"
+            style="width: 300px"
+          />
+        </td>
+      </tr>
+
+      <tr>
+        <th>BUSKEY-2(PIC)</th>
+        <td class="form">
+          <input
+            type="text"
+            data-name="YIBUSKEYP2"
+            id="YIBUSKEYP2"
+            size="25"
+            maxlength="25"
+            style="width: 300px"
+          />
+        </td>
+      </tr>
+
+      <tr>
+        <th>조회필드</th>
+        <td class="form">
+          <input
+            type="text"
+            data-name="YITARGET"
+            id="YITARGET"
+            size="10"
+            maxlength="10"
+            style="width: 300px"
+          />
+        </td>
+      </tr>
+
+      <tr>
+        <th>IN-DATA(CHAR)</th>
+        <td class="form">
+          <input
+            type="text"
+            data-name="YIDATAC"
+            id="YIDATAC"
+            size="25"
+            maxlength="30"
+            style="width: 300px"
+          />
+        </td>
+      </tr>
+
+      <tr>
+        <th>IN-DATA(PIC)</th>
+        <td class="form">
+          <input
+            type="text"
+            data-name="YIDATAP"
+            id="YIDATAP"
+            size="25"
+            maxlength="30"
+            style="width: 300px"
+          />
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="adm-list-paging">
+    <div class="btn">
+      <button type="button" id="send" class="adm-btn-search">확인</button>
+    </div>
+  </div>
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSADMETC001_10V", function (dom) {
+    setInputStatus();
+
+    function inputClear() {
+      $(dom)
+        .find("input")
+        .each(function () {
+          $(this).val("");
+          $(this).prop("disabled", "disabled");
+        });
+    }
+
+    $(dom)
+      .find("#YIDB")
+      .bind("change", function () {
+        setInputStatus();
+      });
+
+    function setInputStatus() {
+      inputClear();
+
+      var dbName = $(dom).find("#YIDB").val();
+      var targetInput = [
+        "YIGRGB",
+        "CHECKKEY",
+        "YITARGET",
+        "YIDATAC",
+        "YIDATAP",
+      ];
+
+      switch (dbName) {
+        case "STPCRUT1":
+          targetInput.push("YIKEYC1");
+          break;
+        case "STPCSVC1":
+          targetInput.push("YIKEYC1");
+          targetInput.push("YISEGKEYC1");
+          break;
+        case "STPCNAT1":
+          targetInput.push("YIKEYC1");
+          targetInput.push("YISEGKEYC1");
+          targetInput.push("YISEGKEYC2");
+          break;
+        case "STJXRUT1":
+          targetInput.push("YIKEYP1");
+          break;
+        case "STJXSEG1":
+          targetInput.push("YIKEYP1");
+          targetInput.push("YISEGKEYC1");
+          targetInput.push("YISEGKEYC2");
+          break;
+        case "STJXBUS1":
+          targetInput.push("YIKEYP1");
+          targetInput.push("YISEGKEYC1");
+          targetInput.push("YISEGKEYC2");
+          targetInput.push("YIBUSKEYC1");
+          targetInput.push("YIBUSKEYC2");
+          break;
+        case "STPCGGJ1":
+          targetInput.push("YIKEYC1");
+          targetInput.push("YISEGKEYC1");
+          targetInput.push("YISEGKEYC2");
+          targetInput.push("YISEGKEYC3");
+          targetInput.push("YISEGKEYC4");
+          break;
+        case "STPCIPG1":
+          targetInput.push("YIKEYC1");
+          targetInput.push("YISEGKEYC1");
+          targetInput.push("YISEGKEYC2");
+          targetInput.push("YISEGKEYC3");
+          targetInput.push("YISEGKEYC4");
+          targetInput.push("YIBUSKEYC1");
+          targetInput.push("YIBUSKEYC2");
+          break;
+        case "STSCRUT1":
+          targetInput.push("YIKEYP1");
+          break;
+        case "STSGRUT1":
+          targetInput.push("YIKEYC1");
+          targetInput.push("YIKEYC2");
+          break;
+        case "STTIRUT1":
+          targetInput.push("YIKEYC1");
+          targetInput.push("YIKEYC2");
+          targetInput.push("YIKEYP1");
+          break;
+        case "STTIMYS1":
+          targetInput.push("YIKEYC1");
+          targetInput.push("YIKEYC2");
+          targetInput.push("YIKEYP1");
+          targetInput.push("YISEGKEYP1");
+
+          break;
+        case "STTYRUT1":
+          targetInput.push("YIKEYP1");
+          break;
+        case "STTYRUT3":
+          targetInput.push("YIKEYP1");
+          targetInput.push("YIKEYP2");
+          break;
+        case "STTYRUT5":
+          targetInput.push("YIKEYP1");
+          targetInput.push("YIKEYP2");
+          targetInput.push("YIKEYP3");
+          break;
+        case "TSC":
+          targetInput.push("YIKEYC1");
+          targetInput.push("YIKEYP1");
+          targetInput.push("YIKEYP2");
+          break;
+        case "STTDRUT1":
+          targetInput.push("YIKEYC1");
+          targetInput.push("YIKEYC2");
+          break;
+        case "STTDIND1":
+          targetInput.push("YISEGKEYP1");
+          targetInput.push("YIBUSKEYP1");
+          targetInput.push("YIBUSKEYP2");
+          break;
+        case "STTDYID1":
+          targetInput.push("YIKEYC1");
+          targetInput.push("YIKEYC2");
+          targetInput.push("YISEGKEYP1");
+          targetInput.push("YIBUSKEYP1");
+          targetInput.push("YIBUSKEYP2");
+          break;
+      }
+
+      if (
+        dbName == "710" ||
+        dbName == "731" ||
+        dbName == "KWN" ||
+        dbName == "732" ||
+        dbName == "733" ||
+        dbName == "734" ||
+        dbName == "741" ||
+        dbName == "744" ||
+        dbName == "763" ||
+        dbName == "865"
+      ) {
+        targetInput.push("YIKEYC1");
+      } else if (dbName == "GGJ" || dbName == "TVM") {
+        targetInput.push("YIKEYC1");
+        targetInput.push("YIKEYC2");
+      }
+
+      $.each(targetInput, function (k, v) {
+        $(dom)
+          .find("#" + v)
+          .prop("disabled", "");
+      });
+    }
+
+    $(dom)
+      .find("#send")
+      .bind("click", function () {
+        var param = {};
+        $(dom).find("[data-name]").inputToJson(param);
+
+        loadAction(
+          param,
+          dom,
+          "/ibadmin/PMSADMETC001_101S.act",
+          function (data) {
+            alert("정상 처리 되었습니다.");
+            $(dom).find("#YODB").val(data.YODB);
+            $(dom).find("#YOTARGET").val(data.YOTARGET);
+            $(dom).find("#YODATAC").val(data.YODATAC);
+            $(dom).find("#YODATAP").val(data.YODATAP);
+            $(dom).find("#YODATAC1").val(data.YODATAC1);
+            $(dom).find("#YODATAP1").val(data.YODATAP1);
+          },
+          function (data) {
+            console.log(JSON.stringify(data));
+            var errorCode = data["error.code"];
+            var errorMsg = data["error.message"];
+            var errorModule = data["error.module"];
+
+            alert(errorCode + " - " + errorModule + "\n" + errorMsg);
+          }
+        );
+      });
+  });
+  //]]>
+</script>

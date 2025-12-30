@@ -1,0 +1,371 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 서비스관리 > 실시간 선물 지급 > 상세확인 * 설 명 : 실시간
+선물 지급 리스트 조회 > 상세확인 * 작 성 자 : 김준수 * 작 성 일 : 2022. 12. 26 *
+관련 서비스 : * * Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2022. 12. 26/김준수)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" /> <%@ page
+import="com.danbmne.scfb.pms.certi.common.CertiObject" %>
+
+<div id="PMSSMTGLM001_20V">
+  <form onSubmit="return false;">
+    <div class="adm-table-write">
+      <table>
+        <caption>
+          실시간 선물지급 요청 (응답정보)
+        </caption>
+        <colgroup>
+          <col style="width: 12%" />
+          <col style="width: auto" />
+          <col style="width: 12%" />
+          <col style="width: auto" />
+          <col style="width: 12%" />
+          <col style="width: auto" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">이벤트명</th>
+            <td colspan="2">
+              <input
+                type="text"
+                class="tit"
+                id="EVENT_TITLE"
+                data-disabled="Y"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">상품</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="title"
+                id="GOODS_ID"
+                data-disabled="Y"
+              />
+              <input
+                type="text"
+                class="title"
+                id="GOODS_NM"
+                data-disabled="Y"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">고객명</th>
+            <td>
+              <input type="text" class="title" id="CUST_NM" data-disabled="Y" />
+            </td>
+            <th scope="row">CIF</th>
+            <td>
+              <input
+                type="text"
+                class="title"
+                id="USER_CIF_NO"
+                data-disabled="Y"
+              />
+            </td>
+            <th scope="row">고객 전화번호</th>
+            <td>
+              <input
+                type="text"
+                class="title"
+                id="PHONE_NO"
+                data-disabled="Y"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">발송일시</th>
+            <td>
+              <input type="text" class="title" id="SEND_DT" data-disabled="Y" />
+            </td>
+            <th scope="row">거래번호(tr_id)</th>
+            <td>
+              <input type="text" class="title" id="TR_ID" data-disabled="Y" />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">담당자명</th>
+            <td>
+              <input
+                type="text"
+                class="title"
+                id="BUSINESS_NM"
+                data-disabled="Y"
+              />
+            </td>
+            <th scope="row">담당자연락처</th>
+            <td>
+              <input
+                type="text"
+                class="title"
+                id="BUSINESS_NO"
+                data-disabled="Y"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">성공여부</th>
+            <td>
+              <input type="text" class="title" id="RES_CD" data-disabled="Y" />
+            </td>
+            <th scope="row">실패사유</th>
+            <td>
+              <input type="text" class="title" id="ERR_MSG" data-disabled="Y" />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">쿠폰번호</th>
+            <td>
+              <input type="text" class="title" id="PIN_NO" data-disabled="Y" />
+            </td>
+            <th scope="row">쿠폰인증번호</th>
+            <td>
+              <input
+                type="text"
+                class="title"
+                id="PIN_AUTH_NO"
+                data-disabled="Y"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">유효기간</th>
+            <td colspan="2">
+              <input type="date" id="LIMIT_START_DT" data-disabled="Y" />
+              ~
+              <input type="date" id="LIMIT_END_DT" data-disabled="Y" />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="adm-list-paging">
+        <div class="f-left">
+          <a href="#none;" class="adm-btn-list" data-name="BTN_LIST">목록</a>
+        </div>
+        <div class="f-right">
+          <button type="button" id="statusBtn" class="adm-btn-write">
+            상태확인
+          </button>
+        </div>
+      </div>
+
+      <br /><br />
+
+      <table data-status="statusConfirm" style="display: none">
+        <caption>
+          실시간 선물지급 요청 (상태확인)
+        </caption>
+        <colgroup>
+          <col style="width: 12%" />
+          <col style="width: auto" />
+          <col style="width: 12%" />
+          <col style="width: auto" />
+          <col style="width: 12%" />
+          <col style="width: auto" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">취소가능 여부</th>
+            <td>
+              <input
+                type="text"
+                class="title"
+                id="STATUS_CANCEL_FLAG"
+                data-disabled="Y"
+              />
+            </td>
+            <th scope="row">불가능 사유</th>
+            <td>
+              <input
+                type="text"
+                class="title"
+                id="STATUS_FAIL_RESON"
+                data-disabled="Y"
+              />
+            </td>
+            <th scope="row">쿠폰번호</th>
+            <td>
+              <input
+                type="text"
+                class="title"
+                id="STATUS_PIN_NO"
+                data-disabled="Y"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">고객 전화번호</th>
+            <td>
+              <input
+                type="text"
+                id="modifyPhoneNo"
+                data-filter=":len[1,11]:num"
+                class="title"
+              />
+            </td>
+            <td colspan="4">
+              <p class="t-c-red">
+                ※ 쿠폰 재전송인 경우에만 입력이 필요합니다.<br />
+                ※ LMS 문구는 기존과 동일하게 발송됩니다.
+              </p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div
+        class="adm-list-paging"
+        data-status="statusConfirm"
+        style="display: none"
+      >
+        <div class="btn">
+          <button type="button" id="cancelBtn" class="adm-btn-write">
+            쿠폰 취소
+          </button>
+          <button type="button" id="reSendBtn" class="adm-btn-write">
+            쿠폰 재전송
+          </button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSSMTGLM001_20V", function (dom) {
+    var TR_ID = "${ACTION_DATA.TR_ID}"; // 거래번호
+    var code = "";
+    var reason = "";
+    var json = {};
+
+    // 목록
+    $(dom)
+      .find(".adm-btn-list")
+      .on("click", function () {
+        loadView("/service/PMSSMTGLM001_10V.view", "", "");
+      });
+
+    $(dom)
+      .find("#statusBtn")
+      .on("click", function () {
+        apiCall("2");
+      });
+    $(dom)
+      .find("#reSendBtn")
+      .on("click", function () {
+        apiCall("3");
+      });
+    $(dom)
+      .find("#cancelBtn")
+      .on("click", function () {
+        apiCall("4");
+      });
+
+    /*
+			API 요청
+				2. 상품권 상태확인
+				3. 재전송
+				4. 상품권 취소
+		*/
+    function apiCall(apiGubun) {
+      json = {};
+      json["apiGubun"] = apiGubun;
+      json["TR_ID"] = TR_ID;
+
+      // 재전송 API 요청
+      if (apiGubun == "3") {
+        json["modifyPhoneNo"] = $(dom).find("#modifyPhoneNo").val(); // 변경할 전화번호
+      }
+
+      loadAction(
+        json,
+        $(dom),
+        "/service/PMSSMTGIF001_101S.act",
+        function (data) {
+          var isErr = data.isErr;
+
+          if (isErr == "Y") {
+            alert(
+              "API가 호출에 실패 하였습니다. \n[" +
+                data.code +
+                "] " +
+                data.reason
+            );
+
+            if (apiGubun == "2") {
+              $(dom).find("[data-status=statusConfirm]").hide(); // 상태확인 영역 hide
+            }
+
+            return;
+          } else {
+            alert("API가 정상적으로 호출 되었습니다.");
+
+            if (apiGubun == "2") {
+              $(dom).find("[data-status=statusConfirm]").show(); // 상태확인 영역 show
+
+              if (data.code == "0") {
+                code = "가능";
+                reason = "-";
+              } else {
+                code = "불가";
+                reason = data.reason;
+              }
+
+              $(dom).find("#STATUS_CANCEL_FLAG").val(code); // 취소가능 여부
+              $(dom).find("#STATUS_FAIL_RESON").val(reason); // 불가능 사유
+              $(dom).find("#STATUS_PIN_NO").val(data.pinNo); // 쿠폰번호
+            }
+          }
+        }
+      );
+    }
+
+    // 최초 조회
+    function setPage() {
+      $(dom).find("[data-disabled=Y]").prop("disabled", true); // 입력불가
+      json["TR_ID"] = TR_ID;
+
+      loadAction(json, dom, "/service/PMSSMTGLM001_202S.act", function (data) {
+        var data = data.result;
+
+        // 데이터 세팅
+        $(dom).find("#EVENT_TITLE").val(data.EVENT_TITLE); // 이벤트명
+        $(dom).find("#GOODS_ID").val(data.GOODS_ID); // 상품 아이디
+        $(dom).find("#GOODS_NM").val(data.GOODS_NM); // 상품명
+        $(dom).find("#CUST_NM").val(data.CUST_NM); // 고객명
+        $(dom).find("#USER_CIF_NO").val(data.USER_CIF_NO); // CIF
+        $(dom)
+          .find("#PHONE_NO")
+          .val(JUtilFormat.format("phone", data.PHONE_NO, "-")); // 고객 전화번호
+        $(dom).find("#SEND_DT").val(data.SEND_DT); // 발송일시
+        $(dom).find("#TR_ID").val(data.TR_ID); // 거래번호(tr_id)
+        $(dom).find("#BUSINESS_NM").val(data.BUSINESS_NM); // 담당자명
+        $(dom)
+          .find("#BUSINESS_NO")
+          .val(JUtilFormat.format("phone", data.BUSINESS_NO, "-")); // 담당자연락처
+        $(dom).find("#RES_CD").val(data.RES_CD); // 성공여부
+        $(dom).find("#ERR_MSG").val(data.ERR_MSG); // 실패사유
+        $(dom).find("#PIN_NO").val(data.PIN_NO); // 쿠폰번호
+        $(dom).find("#PIN_AUTH_NO").val(data.PIN_AUTH_NO); // 쿠폰인증번호
+        $(dom)
+          .find("#LIMIT_START_DT")
+          .val(JUtilFormat.format("date", data.LIMIT_START_DT, "-")); // 유효기간 시작일
+        $(dom)
+          .find("#LIMIT_END_DT")
+          .val(JUtilFormat.format("date", data.LIMIT_END_DT, "-")); // 유효기간 종료일
+      });
+    }
+
+    // 최초 조회
+    setPage();
+  });
+  //]]>
+</script>

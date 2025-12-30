@@ -1,0 +1,540 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 서비스관리 > 시장정보관리(펀드/외환) * 설 명 : PMS
+시장정보관리(펀드/외환) 등록 * 작 성 자 : 서홍민 (926876) * 작 성 일 : 2019. 02.
+27 * 관련 서비스 : * PMSSMTIMM001_102S ( 서비스 등록 ) * PMSSMTMKM001_103S (
+파일업로드 등록 ) * * Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2019. 02. 27/서홍민)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSMTMKM001_20V">
+  <!-- #content -->
+
+  <form
+    id="frm"
+    name="frm"
+    method="post"
+    enctype="multipart/form-data"
+    onSubmit="return false;"
+  >
+    <div class="adm-table-write">
+      <table>
+        <caption>
+          <ma3:message code="PMSSMT022001">시장정보관리</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSSMT022002">제목</ma3:message>
+            </th>
+            <td colspan="3">
+              <input
+                type="text"
+                id="title"
+                data-name="title"
+                class="full"
+                title="<ma3:message code='PMSSMT022002'>제목</ma3:message>"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSSMT022003">분류</ma3:message>
+            </th>
+            <td colspan="3">
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="marketKind"
+                  data-name="marketKind"
+                  id="marketKind_1"
+                  value="1"
+                />
+                <label for="marketKind_1"
+                  ><ma3:message code="PMSSMT022004"
+                    >일일 시장정보</ma3:message
+                  ></label
+                >
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="marketKind"
+                  data-name="marketKind"
+                  id="marketKind_2"
+                  value="2"
+                />
+                <label for="marketKind_2"
+                  ><ma3:message code="PMSSMT022005"
+                    >주간 마켓 뷰</ma3:message
+                  ></label
+                >
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="marketKind"
+                  data-name="marketKind"
+                  id="marketKind_3"
+                  value="3"
+                />
+                <label for="marketKind_3"
+                  ><ma3:message code="PMSSMT022006"
+                    >월간GMO(Global Market Outlook)</ma3:message
+                  ></label
+                >
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="marketKind"
+                  data-name="marketKind"
+                  id="marketKind_4"
+                  value="4"
+                />
+                <label for="marketKind_4"
+                  ><ma3:message code="PMSSMT022007"
+                    >이슈 자료(Market Watch)</ma3:message
+                  ></label
+                >
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSSMT022009">게시여부</ma3:message>
+            </th>
+            <td colspan="2">
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  id="dFlagY"
+                  name="dFlag"
+                  data-name="dFlag"
+                  value="Z00001"
+                />
+                <label for="dFlagY"
+                  ><ma3:message code="PMSSMT022010">게시</ma3:message></label
+                >
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  id="dFlagD"
+                  name="dFlag"
+                  data-name="dFlag"
+                  value="Z00002"
+                />
+                <label for="dFlagD"
+                  ><ma3:message code="PMSSMT022011">비게시</ma3:message></label
+                >
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSSMT022012">게시기간</ma3:message>
+            </th>
+            <td colspan="3">
+              <input
+                type="date"
+                id="sDate"
+                data-name="sDate"
+                title="<ma3:message code='PMSSMT022013'>게시기간 시작일</ma3:message>"
+              />
+              <select
+                data-name="sTime"
+                name="sTime"
+                title="<ma3:message code='PMSSMT022014'>시작시간</ma3:message>"
+              ></select>
+              ~
+              <input
+                type="date"
+                id="eDate"
+                data-name="eDate"
+                title="<ma3:message code='PMSSMT022015'>게시기간 종료일</ma3:message>"
+              />
+              <select
+                data-name="eTime"
+                name="sTime"
+                title="<ma3:message code='PMSSMT022016'>종료시간</ma3:message>"
+              ></select>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSSMT022017">미리보기 내용</ma3:message>
+            </th>
+            <td colspan="3">
+              <textarea
+                cols="100"
+                rows="5"
+                id="previewCont"
+                data-name="previewCont"
+                title="<ma3:message code='PMSSMT022017'>미리보기 내용</ma3:message>"
+              ></textarea>
+              <!--                         <p class="info"><span id="previewContByte">0</span><span> / byte</span></p> -->
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSSMT022018">미리보기 이미지</ma3:message>
+            </th>
+            <td colspan="3">
+              <span class="thum">
+                <em class="img"><img id="imgUrlTxt" /></em>
+                <button type="button" id="imgDel" class="delete">Delete</button>
+              </span>
+              <span class="form-file">
+                <input
+                  type="file"
+                  id="imgFile"
+                  name="imgFile"
+                  title="<ma3:message code='PMSSMT022018'>미리보기 이미지</ma3:message>"
+                />
+                <em class="txt" id="imgFileNmTxt"
+                  ><ma3:message code="PMSSMT022019"
+                    >파일을 선택해 주세요.</ma3:message
+                  ></em
+                >
+                <em class="btn" id="fileSerach1"
+                  ><ma3:message code="PMSSMT022020">찾아보기</ma3:message></em
+                >
+              </span>
+              <input type="hidden" id="previewImgNm" data-name="previewImgNm" />
+              <input
+                type="hidden"
+                id="previewImgUrl"
+                data-name="previewImgUrl"
+              />
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSSMT022021">PDF 첨부</ma3:message>
+            </th>
+            <td colspan="3">
+              <span id="pdfNmTxt"></span>
+              <span class="form-file">
+                <input
+                  type="file"
+                  id="pdfFile"
+                  name="pdfFile"
+                  title="<ma3:message code='PMSSMT022021'>PDF 첨부</ma3:message>"
+                />
+                <em class="txt"
+                  ><ma3:message code="PMSSMT022022"
+                    >파일을 선택해 주세요.</ma3:message
+                  ></em
+                >
+                <!-- // 파일 선택 시 파일명으로 교체 -->
+                <em class="btn" id="fileSearch2"
+                  ><ma3:message code="PMSSMT022023">찾아보기</ma3:message></em
+                >
+              </span>
+              <input type="hidden" id="marketPdfNm" data-name="marketPdfNm" />
+              <input type="hidden" id="marketPdfUrl" data-name="marketPdfUrl" />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="adm-list-paging" data-name="APPR_REQ1">
+      <div class="f-left">
+        <a href="javascript:void(0);" id="admBtnList" class="adm-btn-list"
+          ><ma3:message code="PMSSMT022040">목록</ma3:message></a
+        >
+      </div>
+      <div class="btn">
+        <button
+          type="button"
+          id="btnTmpSave"
+          class="adm-btn-write"
+          data-name="btnTmpSave"
+        >
+          <ma3:message code="PMSSMT022041">임시저장</ma3:message>
+        </button>
+      </div>
+    </div>
+
+    <!-- // #content -->
+  </form>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  var sel_file;
+  documentReady("#PMSSMTMKM001_20V", function (dom) {
+    var json = {};
+
+    /* 체목 특수문자 체크 */
+    // 	$(dom).find("#title").keyup( function (){
+    // 		speHandler(this, 80);
+    // 	});
+
+    /* 바이트 체크 */
+    // 	$(dom).find("#previewCont").keyup( function (){
+    // 		byteHandler(dom, this, "previewContByte");
+    // 	});
+
+    /* 목록 */
+    $(dom)
+      .find("#admBtnList")
+      .bind("click", function () {
+        json = {};
+        loadView("/service/PMSSMTMKM001_10V.view", dom, json);
+      });
+
+    /* 취소 */
+    $(dom)
+      .find("#admBtnCancel")
+      .bind("click", function () {
+        json = {};
+        loadView("/service/PMSSMTMKM001_10V.view", dom, json);
+      });
+
+    /* 이미지 찾기 */
+    $(dom)
+      .find("#fileSerach1")
+      .bind("click", function () {
+        $(dom).find("#imgFile").click();
+      });
+
+    $(dom)
+      .find("#imgFile")
+      .on("change", function (e) {
+        handleImgFile(e);
+      });
+
+    /* 이미지 핸들러 */
+    function handleImgFile(e) {
+      var fileNm = $(dom).find("#imgFile").val();
+      var files = e.target.files;
+      var filesArr = Array.prototype.slice.call(files);
+
+      filesArr.forEach(function (f) {
+        if (!f.type.match("image.*")) {
+          alert(
+            "<ma3:message code='PMSSMT022027'>확장자는 이미지만 가능 합니다.</ma3:message>"
+          );
+          return false;
+        }
+
+        sel_file = f;
+
+        var reader = new FileReader();
+        reader.onload = function (e) {
+          $(dom).find("#imgFileNmTxt").text(fileNm);
+          $(dom).find("#imgUrlTxt").attr("src", e.target.result);
+
+          /* 파일업로드 */
+          doFileUpload(
+            $(dom).find("[name=frm]"),
+            "/service/PMSSMTMKM001_201S.act",
+            imgCallbackSuc
+          );
+        };
+        reader.readAsDataURL(f);
+      });
+    }
+
+    /* 이미지 삭제 */
+    $(dom)
+      .find("#imgDel")
+      .click(function () {
+        if ($(dom).find("#imgFile").val() != "") {
+          if (
+            confirm(
+              "<ma3:message code='PMSUMT005021'>등록 하시겠습니까?</ma3:message>"
+            )
+          ) {
+            var file = $(dom).find("#imgFile");
+            file.replaceWith((file = file.clone(true)));
+            file.val("");
+            $(dom).find("#imgFileNmTxt").text("");
+            $(dom).find("#imgUrlTxt").attr("src", "");
+          }
+        }
+      });
+
+    /* PDF 찾기 */
+    $(dom)
+      .find("#fileSearch2")
+      .bind("click", function () {
+        $(dom).find("#pdfFile").click();
+      });
+
+    $(dom)
+      .find("#pdfFile")
+      .on("change", function (e) {
+        handlePdfFile(e);
+      });
+
+    /* PDF 핸들러 */
+    function handlePdfFile(e) {
+      var pdfFIleNm = $(dom).find("#pdfFile").val();
+      var ext = pdfFIleNm.split(".").pop().toLowerCase();
+      if ($.inArray(ext, ["pdf"])) {
+        alert(
+          "<ma3:message code='PMSSMT022029'>확장자는 PDF만 가능 합니다.</ma3:message>"
+        );
+        return false;
+      }
+
+      $(dom).find("#pdfNmTxt").text(pdfFIleNm);
+      /* 파일업로드 */
+      doFileUpload(
+        $(dom).find("[name=frm]"),
+        "/service/PMSSMTMKM001_202S.act",
+        pdfCallbackSuc
+      );
+    }
+
+    /* 임시저장 */
+    $(dom)
+      .find("#btnTmpSave")
+      .click(function () {
+        sendProcess("INSERT");
+      });
+
+    /* 등록 */
+    function sendProcess(isModify) {
+      var sDate = JUtilDate.toDateString(
+        $(dom).find("[data-name=sDate]").val()
+      );
+      var eDate = JUtilDate.toDateString(
+        $(dom).find("[data-name=eDate]").val()
+      );
+
+      if ($.trim($(dom).find("[data-name=title]").val()) == "") {
+        alert(
+          "<ma3:message code='PMSSMT022030'>제목을 입력해 주세요.</ma3:message>"
+        );
+        $(dom).find("[data-name=title]").focus();
+        return false;
+      }
+
+      if ($(dom).find("[name=marketKind]:checked").val() == undefined) {
+        alert(
+          "<ma3:message code='PMSSMT022031'>분류를 선택해 주세요.</ma3:message>"
+        );
+        $(dom).find("#marketKind_1").focus();
+        return false;
+      }
+
+      if ($(dom).find("[name=dFlag]:checked").val() == undefined) {
+        alert(
+          "<ma3:message code='PMSSMT022033'>게시여부를 선택해 주세요.</ma3:message>"
+        );
+        $(dom).find("#dFlagY").focus();
+        return false;
+      }
+
+      if (sDate == "") {
+        alert(
+          "<ma3:message code='PMSSMT022034'>게시기간 시작일을 입력해 주세요.</ma3:message>"
+        );
+        $(dom).find("[data-name=sDate]").focus();
+        return false;
+      }
+
+      if (eDate == "") {
+        alert(
+          "<ma3:message code='PMSSMT022035'>게시기간 종료일을 입력해 주세요.</ma3:message>"
+        );
+        $(dom).find("[data-name=eDate]").focus();
+        return false;
+      }
+
+      if (JUtilDate.getDaysBetween(sDate, eDate) < 0) {
+        alert(
+          "<ma3:message code='PMSSMT022042'>시작일이 종료일보다 작을 수 없습니다.</ma3:message>"
+        );
+        return false;
+      }
+
+      if ($.trim($(dom).find("#previewCont").val()) == "") {
+        alert(
+          "<ma3:message code='PMSSMT022036'>내용을 입력해 주세요.</ma3:message>"
+        );
+        $(dom).find("#previewCont").focus();
+        return false;
+      }
+
+      if ($.trim($(dom).find("#imgFile").val()) == "") {
+        alert(
+          "<ma3:message code='PMSSMT022037'>미리보기 내용이 등록되지 않아 게시글 등록이 불가합니다.</ma3:message>"
+        );
+        $(dom).find("#imgFile").focus();
+        return false;
+      }
+      /* 
+		if ( $.trim($(dom).find("#pdfFile").val()) == ""){
+			alert("<ma3:message code='PMSSMT022038'>PDF 파일을 등록해 주세요.</ma3:message>");
+			$(dom).find("#pdfFile").focus();
+			return false;
+		}
+		 */
+
+      if (
+        confirm(
+          "<ma3:message code='PMSSMT022043'>등록 하시겠습니까?</ma3:message>"
+        )
+      ) {
+        json = {};
+        json.isType = "doSave";
+
+        //화면ID
+        json.apprMenuId = "PMSSMTMKM001_30V";
+        json.isModify = isModify;
+        json.apprStatus = isModify;
+
+        $(dom).find("[data-name]").inputToJson(json);
+
+        loadAction(
+          json,
+          $(dom),
+          "/service/PMSSMTMKM001_102S.act",
+          function (data) {
+            alert(
+              "<ma3:message code='PMSSMT022039'>정상적으로 등록되었습니다.</ma3:message>"
+            );
+            json = {};
+            if (data.result) {
+              json.seqno = data.result;
+            }
+            loadView("/service/PMSSMTMKM001_30V.view", dom, json);
+          }
+        );
+      }
+    }
+
+    function imgCallbackSuc(data) {
+      $(dom).find("#previewImgNm").val(data.imgFileName);
+      $(dom).find("#previewImgUrl").val(data.imgFileUrl);
+    }
+    function pdfCallbackSuc(data) {
+      $(dom).find("#marketPdfNm").val(data.pdfFileName);
+      $(dom).find("#marketPdfUrl").val(data.pdfFileUrl);
+    }
+
+    /* option 24시간 설정  */
+    fncGetTime("sTime", " eTime");
+  });
+  //]]>
+</script>

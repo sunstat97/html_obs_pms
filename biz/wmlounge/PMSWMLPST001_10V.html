@@ -1,0 +1,232 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 서비스관리 > WM Lounge > PUSH 통계 * 설 명 : PUSH 통계 * 작
+성 자 : 박명훈 (926639) * 작 성 일 : 2021.04.21 * 관련 서비스 :
+PMSWMLPST001_101S (PUSH 통계 리스트 화면 진입) PMSWMLPST001_102S (데이터 조회) *
+Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* [변경내용요약] (1.0/20xx.xx.xx/홍길동)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSWMLPST001_10V">
+  <!-- #content start-->
+  <form id="frm" name="frm" method="POST">
+    <iframe id="excelIframe" name="excelIframe" width="0" height="0"></iframe>
+
+    <div class="adm-top-search">
+      <div class="inner">
+        <span class="form-radio">
+          <input
+            type="radio"
+            name="WL1_CD"
+            id="WL1_CD"
+            data-name="WL1_LIST"
+            value=""
+            checked
+          />
+          <label for="">전체</label>
+        </span>
+        <span class="form-radio">
+          <input
+            type="radio"
+            name="WL1_CD"
+            id="WL1001"
+            data-name="WL1_LIST"
+            value="03"
+          />
+          <label for="WL1001">금융시장정보</label>
+        </span>
+        <span class="form-radio">
+          <input
+            type="radio"
+            name="WL1_CD"
+            id="WL1005"
+            data-name="WL1_LIST"
+            value="13"
+          />
+          <label for="WL1005">웰쓰케어 웹 세미나</label>
+        </span>
+      </div>
+      <div class="inner">
+        <span class="tit">검색기간</span>
+        <input type="date" name="S_DATE" data-name="S_DATE" title="시작일" />
+        ~
+        <input type="date" name="E_DATE" data-name="E_DATE" title="종료일" />
+        <button type="button" id="btnSearch" class="adm-btn-search">
+          검색
+        </button>
+      </div>
+    </div>
+    <div class="adm-table-list">
+      <table>
+        <caption>
+          PUSH 통계
+        </caption>
+        <colgroup>
+          <col style="width: 20%" />
+          <col style="width: 20%" />
+          <col style="width: 10%" />
+          <col style="width: 10%" />
+          <col style="width: 10%" />
+          <col style="width: 15%" />
+          <col style="width: 15%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">발송일자</th>
+            <th scope="col">메시지유형</th>
+            <th scope="col">총발송건수</th>
+            <th scope="col">성공율</th>
+            <th scope="col">실패율</th>
+            <th scope="col">iOS성공건수</th>
+            <th scope="col">Android성공건수</th>
+          </tr>
+        </thead>
+        <tbody id="boardList">
+          <tr>
+            <td data-name="S_DT"></td>
+            <td data-name="M_TYPE"></td>
+            <td data-name="T_CNT"></td>
+            <td data-name="S_PST"></td>
+            <td data-name="F_PST"></td>
+            <td data-name="IOS_S_CNT"></td>
+            <td data-name="And_S_CNT"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="adm-list-paging">
+      <div id="pagingDiv"></div>
+    </div>
+  </form>
+  <!-- // #content end-->
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  var codeListTr = null;
+  documentReady("#PMSWMLPST001_10V", function (dom) {
+    var json = {};
+    /* 검색유무 */
+    var isSearch = true;
+    var paging = "1";
+    var pageSize = "10"; /* 페이지 사이즈 */
+
+    /* Table List 생성 */
+    codeListTr = $(dom).find("#boardList").lister();
+    codeListTr.ready().effect("fold", 10);
+
+    /* 페이지 생성 */
+    function setPage() {
+      paging = "${ACTION_DATA.paging}";
+      pageSize = "${ACTION_DATA.pageSize}";
+      schFlag = "${ACTION_DATA.schFlag}";
+
+      //작성일 당일자 셋팅
+      $(dom).find("[data-name=S_DATE]").val(nowDate());
+      $(dom).find("[data-name=E_DATE]").val(nowDate());
+
+      /* 리스트 화면으로 이동 */
+      $(dom).find("[data-name=schFlag]").val(schFlag);
+      qryBoardList(paging);
+    }
+
+    /* 게시판 정보 DB조회 */
+    function qryBoardList(cPage) {
+      if (isSearch == true) {
+        json = {};
+        $(dom).find("[data-name]").inputToJson(json);
+        isSearch = false;
+      }
+      json.WL1_CD = WL1_CD;
+      json.paging = cPage || 1;
+
+      loadAction(json, dom, "/wmlounge/PMSWMLPST001_102S.act", function (data) {
+        codeListTr.empty();
+        var dataList = data.CODE_LIST;
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (inx, value) {
+            // lister에 추가
+            codeListTr.add(value, function (row, item) {
+              //item.WL2_CD_NM = secCateList[i].CD_NM;
+              if (
+                item.IOS_S_CNT == null ||
+                item.IOS_S_CNT == "" ||
+                item.IOS_S_CNT == "null"
+              ) {
+                item.IOS_S_CNT = "0";
+              }
+
+              if (
+                item.And_S_CNT == null ||
+                item.And_S_CNT == "" ||
+                item.And_S_CNT == "null"
+              ) {
+                item.And_S_CNT = "0";
+              }
+
+              item.T_CNT += "건";
+              item.S_PST += "%";
+              item.F_PST += "%";
+              item.IOS_S_CNT += "건";
+              item.And_S_CNT += "건";
+
+              $(row).jsonToInput(item, "");
+            });
+          });
+        }
+
+        /* 목록, 취소 페이징 처리 */
+        ext.paging.nowPageNo = paging || 1;
+
+        /* 페이지 등록 */
+        ext.paging.create(
+          "#pagingDiv",
+          data.TOTAL_COUNT,
+          pageSize,
+          function (num) {
+            qryBoardList(num);
+            paging = num;
+          },
+          false
+        );
+      });
+    }
+
+    //달력일자 컨트롤
+    function nowDate() {
+      var StringDate =
+        JUtilDate.getYear() +
+        "-" +
+        JUtilDate.getMonth() +
+        "-" +
+        JUtilDate.getDay();
+      return StringDate;
+    }
+
+    /* 검색 */
+    $(dom)
+      .find("#btnSearch")
+      .bind("click", function () {
+        isSearch = true;
+        ext.paging.nowPageNo = 1;
+        qryBoardList(1);
+
+        var sDate = $(dom).find("[data-name=S_DATE]").val();
+        var eDate = $(dom).find("[data-name=E_DATE]").val();
+
+        if (sDate == null || sDate == "" || eDate == null || eDate == "") {
+          alert("날짜를 선택해 주세요.");
+        }
+        return;
+      });
+
+    setPage();
+  });
+  //]]>
+</script>

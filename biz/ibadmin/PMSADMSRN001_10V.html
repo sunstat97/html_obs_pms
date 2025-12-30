@@ -1,0 +1,192 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > IB ADMIN > SSO 사용자 신규등록 * 설 명 : * 작 성 자 : 허자영
+(950403) * 작 성 일 : 2023. 02. 27 * 관련 서비스 : * * Copyright ⓒ SC제일은행.
+All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2023. 02. 21/허자영)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSADMSRN001_10V">
+  <div class="adm-table-border">
+    <table>
+      <colgroup>
+        <col style="width: 25%" />
+        <col style="width: *" />
+      </colgroup>
+      <tbody>
+        <tr style="height: 50px">
+          <th scope="row">이용자번호</th>
+          <td style="text-align: left">
+            <input type="text" id="UserID" style="width: 180px" />
+          </td>
+        </tr>
+        <tr style="height: 50px">
+          <th scope="row">패스워드</th>
+          <td style="text-align: left">
+            <input type="password" id="PASS" style="width: 180px" />
+          </td>
+        </tr>
+        <tr style="height: 50px">
+          <th scope="row">주민/사업자번호</th>
+          <td style="text-align: left">
+            <input type="text" id="CivilNumber" style="width: 180px" />
+          </td>
+        </tr>
+        <tr style="height: 50px">
+          <th scope="row">사용자유형</th>
+          <td style="text-align: left">
+            <span class="form-radio">
+              <input type="radio" name="UserType" id="UserTypeP" value="P" />
+              <label for="UserTypeP">개인</label>
+            </span>
+            <span class="form-radio">
+              <input type="radio" name="UserType" id="UserTypePC" value="PC" />
+              <label for="UserTypePC">개인사업자</label>
+            </span>
+            <span class="form-radio">
+              <input type="radio" name="UserType" id="UserTypeC" value="C" />
+              <label for="UserTypeC">법인</label>
+            </span>
+          </td>
+        </tr>
+        <tr style="height: 50px">
+          <th scope="row">권한정보</th>
+          <td style="text-align: left">
+            <span class="form-radio">
+              <input
+                type="radio"
+                name="AuthType"
+                id="AuthTypeP"
+                value="PORTAL"
+              />
+              <label for="AuthTypeP">개인포탈 사용자</label>
+            </span>
+            <span class="form-radio">
+              <input type="radio" name="AuthType" id="AuthTypeI" value="IB" />
+              <label for="AuthTypeI">개인뱅킹 사용자</label>
+            </span>
+            <span class="form-radio">
+              <input type="radio" name="AuthType" id="AuthTypeC" value="CIB" />
+              <label for="AuthTypeC">기업뱅킹 사용자</label>
+            </span>
+          </td>
+        </tr>
+        <tr style="height: 50px">
+          <th scope="row">외환포탈 사용여부</th>
+          <td style="text-align: left">
+            <input type="hidden" id="FXPORTAL" />
+            <span class="form-checkbox">
+              <input type="checkbox" name="USEYN" id="USEYN" />
+              <label for="USEYN">외환포탈 사용</label>
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="adm-list-paging">
+    <div class="btn">
+      <button type="button" class="adm-btn-search" id="sendBtn">등록</button>
+    </div>
+  </div>
+
+  <div id="resultDiv" style="display: none">
+    <ul class="adm-text-dot">
+      <li id="resultMsg"></li>
+    </ul>
+  </div>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSADMSRN001_10V", function (dom) {
+    $(dom)
+      .find("#sendBtn")
+      .bind("click", function () {
+        $(dom).find("#resultDiv").hide();
+        $(dom).find("#resultMsg").empty();
+        send();
+      });
+
+    function send() {
+      if (checkValidation() == false) return false;
+
+      var param = {};
+      param.UserID = $(dom).find("#UserID").val();
+      param.PASS = $(dom).find("#PASS").val();
+      param.CivilNumber = $(dom).find("#CivilNumber").val();
+      param.UserType = $(dom).find('[name="UserType"]:checked').val();
+      param.AuthType = $(dom).find('[name="AuthType"]:checked').val();
+      param.FXPORTAL = $(dom).find("#FXPORTAL").val();
+
+      loadAction(
+        param,
+        dom,
+        "/ibadmin/PMSADMSRN001_101S.act",
+        function (data) {
+          var msg = "사용자 등록 시 오류가 발생했습니다.";
+          if (data.result == "true") {
+            msg = "정상적으로 등록 되었습니다.";
+          }
+
+          $(dom).find("#resultMsg").html(msg);
+          $(dom).find("#resultDiv").show();
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    }
+
+    function checkValidation() {
+      if ($(dom).find("#UserID").val().length == 0) {
+        alert("이용자번호 입력해 주세요!!");
+        $(dom).find("#UserID").focus();
+        return false;
+      }
+
+      if ($(dom).find("#CivilNumber").val().length == 0) {
+        alert("이용자번호 또는 주민/사업자번호를 입력해 주세요!!");
+        $(dom).find("#CivilNumber").focus();
+        return false;
+      }
+
+      if (!Rdo_check($(dom).find('[name="UserType"]'))) {
+        alert("사용자 유형 항목을 선택하세요");
+        return false;
+      }
+
+      if (!Rdo_check($(dom).find('[name="AuthType"]'))) {
+        alert("권한정보 항목을 선택하세요");
+        return false;
+      }
+
+      if ($(dom).find("#USEYN").is(":checked")) {
+        $(dom).find("#FXPORTAL").val("Y");
+      }
+
+      return true;
+    }
+
+    function Rdo_check(obj) {
+      for (i = 0; i < obj.length; i++) {
+        if (obj[i].checked == true) {
+          return true;
+        }
+      }
+
+      return false;
+    }
+  });
+
+  //]]>
+</script>

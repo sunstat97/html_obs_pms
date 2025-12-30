@@ -1,0 +1,138 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > IB ADMIN > 셀프ATM 단말기 관리 > 단말기 등록 * 설 명 : * 작
+성 자 : 신정선 (920120) * 작 성 일 : 2023. 03. 06 * 관련 서비스 : * Copyright ⓒ
+SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2023. 03. 06/신정선)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSADMATM001_20V">
+  <form
+    id="excelFrm"
+    name="excelFrm"
+    method="post"
+    enctype="multipart/form-data"
+    onSubmit="return false;"
+  >
+    <div class="adm-top-search">
+      <div class="inner">
+        <span class="tit">파일첨부</span>
+        <input
+          type="file"
+          id="excelFile"
+          name="excelFile"
+          value="/APP/ihtest/upload/test.xlsx"
+        />
+        <input
+          type="button"
+          style="min-width: 0px"
+          class="adm-btn-search"
+          id="registDevice"
+          value="등록"
+        />
+        <input
+          type="button"
+          style="min-width: 0px"
+          class="adm-btn-search goBack"
+          value="취소"
+        />
+      </div>
+
+      <div class="inner">
+        * .xlsx 파일만 등록 가능합니다. ('.xls' 파일일 경우 필히 다른이름으로
+        저장해 주시기 바랍니다.)
+      </div>
+    </div>
+  </form>
+
+  <div id="result" style="display: none">
+    <div class="adm-table-border top">
+      <table>
+        <thead>
+          <tr>
+            <th>단말기번호</th>
+            <th>등록현황</th>
+          </tr>
+        </thead>
+        <tbody id="resultBody"></tbody>
+      </table>
+    </div>
+    <div class="adm-list-paging">
+      <div class="btn">
+        <button type="button" class="adm-btn-search goBack">확인</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSADMATM001_20V", function (dom) {
+    $(dom)
+      .find("#registDevice")
+      .bind("click", function () {
+        var file = $(dom).find("#excelFile").val();
+        if (file == "") {
+          alert("파일을 업로드해주십시오.");
+          return;
+        }
+
+        var fnLength = file.length;
+        if (file.substring(fnLength - 5) != ".xlsx") {
+          alert(".xlsx 파일만 업로드 가능합니다.");
+          return;
+        }
+
+        doFileUpload(
+          $(dom).find("#excelFrm"),
+          "/ibadmin/PMSADMATM001_103S.act",
+          function (data) {
+            $(dom).find("#resultBody").html("");
+
+            var successCnt = data.successCnt;
+            var failCnt = data.failCnt;
+            var totalCnt = data.totalCnt;
+            var bodyHtml = "";
+
+            $.each(data.result, function (k, v) {
+              bodyHtml += "<tr>";
+              bodyHtml += "<td>" + v.READER_NO + "</td>";
+              if (v.flagYN == "Y") {
+                bodyHtml += "<td>성공</td>";
+              } else {
+                bodyHtml += "<td>실패</td>";
+              }
+
+              bodyHtml += "</tr>";
+            });
+
+            bodyHtml +=
+              '<tr><td colspan="2">' +
+              " 총 건수 : " +
+              totalCnt +
+              " 건 / 성공 : " +
+              successCnt +
+              " 건 / 실패 : " +
+              failCnt +
+              " 건</td></tr>";
+            $(dom).find("#resultBody").html(bodyHtml);
+            $(dom).find("#result").show();
+          },
+          null
+        );
+      });
+
+    $(dom)
+      .find(".goBack")
+      .bind("click", function () {
+        loadView("/ibadmin/PMSADMATM001_10V.view", dom, {});
+      });
+  });
+  //]]>
+</script>

@@ -1,0 +1,203 @@
+
+<%@ taglib prefix="ma3" uri="/WEB-INF/tld/scbank_mo3_tag.tld" %>
+
+<%@page import="java.util.HashMap"%>
+<%@page import="java.util.Calendar"%>
+<%@page import="java.util.List"%>
+<%@page import="java.net.URLEncoder"%>
+
+<%@page import="com.fasterxml.jackson.databind.ObjectMapper"%>
+
+<%@page import="com.scbank.ma30.common.context.Ma30Context"%>
+<%@page import="com.scbank.ma30.common.context.Ma30ContextHolder"%>
+<%@page import="com.scbank.ma30.common.model.menu.MenuKey"%>
+<%@page import="com.scbank.ma30.common.model.menu.MenuBean"%>
+<%@page import="com.scbank.ma30.common.utils.SystemUtils"%>
+<%@page import="com.scbank.ma30.common.enums.RunningMode"%>
+
+<%@page import="com.scbank.cmm.commons.utils.DateUtils"%>
+<%@page import="com.scbank.cmm.commons.utils.StringUtils"%>
+<%@page import="com.scbank.cmm.commons.utils.PropertiesUtil"%>
+<%@page import="com.scbank.cmm.extension.menu.SCBKMenuManager"%>
+<%@page import="com.scbank.cmm.extension.session.SessionManager"%>
+
+<%
+	//S-리소스 버전관리
+	String RESOURCE_DATE_VERSION = DateUtils.getCurrentDate("yyyyMMdd");
+	//로컬,개발은 리소스 초기화를 자주 하도록 합니다.
+	if(RunningMode.LOCAL.equals(SystemUtils.getRunningMode()) || RunningMode.DEVELOPE.equals(SystemUtils.getRunningMode())){
+		Calendar calendar = Calendar.getInstance();
+        calendar.set(Calendar.MINUTE, calendar.get(Calendar.MINUTE) % 30);
+        calendar.set(Calendar.SECOND, 0);
+        calendar.set(Calendar.MILLISECOND, 0);
+        RESOURCE_DATE_VERSION = calendar.getTimeInMillis()+"";
+	}
+	String cacheDate = "v="+RESOURCE_DATE_VERSION;
+	String MA30_ITGT_EDOC_CREATE_JS = PropertiesUtil.getString("MA30_ITGT_EDOC_CREATE_JS"); //통합상담용 JS
+	String MA30_OLD_EDOC_CREATE_JS  = PropertiesUtil.getString("MA30_OLD_EDOC_CREATE_JS");  //구 신용대출 JS
+	String MA30_EDOC_LOAN_JS  = PropertiesUtil.getString("MA30_EDOC_LOAN_JS");  //MA30 신용대출 공통JS
+	//E-리소스 버전관리
+	
+%>
+<!-- Javascript Library -->
+<script type="text/javascript" src="/resource/js/jquery/jquery-3.3.1.min.js?<%=cacheDate%>"></script>
+<script type="text/javascript" src="/resource/js/jquery/jquery.base64.js?<%=cacheDate%>"></script>
+<script type="text/javascript" src="/resource/js/jquery/jquery.cookie.js?<%=cacheDate%>"></script>
+<script type="text/javascript" src="/resource/js/jquery/jquery.form.js?<%=cacheDate%>"></script>
+<script type="text/javascript" src="/resource/js/jquery/jquery.formatCurrency-1.4.0.js?<%=cacheDate%>"></script>
+<script type="text/javascript" src="/resource/js/jquery/jquery.url.min.js?<%=cacheDate%>"></script>
+<script type="text/javascript" src="/resource/js/jquery/jquery.urldecoder.min.js?<%=cacheDate%>"></script>
+
+<script type="text/javascript" src="/resource/js/cmm/base/package.js?<%=cacheDate%>"></script>
+<script type="text/javascript" src="/resource/js/cmm/base/global.js?<%=cacheDate%>"></script>
+
+<script type="text/javascript" src="/resource/js/lib/json2.js?<%=cacheDate%>"></script>
+<script type="text/javascript" src="/resource/js/lib/cropper.js?<%=cacheDate%>"></script>
+
+<script type="text/javascript" src="/resource/js/cmm/util/utils.js?<%=cacheDate%>"></script>
+
+<script type="text/javascript" src="/resource/js/cmm/jquery.ext/ext.function.js?<%=cacheDate%>"></script>
+<script type="text/javascript" src="/resource/js/cmm/jquery.ext/ext.code.js?<%=cacheDate%>"></script>
+<script type="text/javascript" src="/resource/js/cmm/jquery.ext/ext.block.js?<%=cacheDate%>"></script>
+<script type="text/javascript" src="/resource/js/cmm/jquery.ext/ext.calendar.js?<%=cacheDate%>"></script>
+<script type="text/javascript" src="/resource/js/cmm/jquery.ext/ext.validation.js?<%=cacheDate%>"></script>
+<script type="text/javascript" src="/resource/js/cmm/jquery.ext/ext.keypad.js?<%=cacheDate%>"></script>
+<script type="text/javascript" src="/resource/js/cmm/jquery.ext/ext.scroll.js?<%=cacheDate%>"></script>
+<script type="text/javascript" src="/resource/js/cmm/jquery.ext/ext.i18n.js?<%=cacheDate%>"></script>
+<script type="text/javascript" src="/resource/js/cmm/jquery.ext/ext.cert.js?<%=cacheDate%>"></script>
+<script type="text/javascript" src="/resource/js/cmm/jquery.ext/ext.msg.js?<%=cacheDate%>"></script>
+<script type="text/javascript" src="/resource/js/cmm/jquery.ext/ext.logout.timer.js?<%=cacheDate%>"></script>
+<script type="text/javascript" src="/resource/js/cmm/jquery.ext/ext.lister.js?<%=cacheDate%>"></script>
+<script type="text/javascript" src="/resource/js/cmm/jquery.ext/ext.effect.js?<%=cacheDate%>"></script>
+<script type="text/javascript" src="/resource/js/cmm/jquery.ext/ext.paging.js?<%=cacheDate%>"></script>
+
+<script type="text/javascript" src="/resource/js/cmm/common/com.session.js?<%=cacheDate%>"></script>
+<script type="text/javascript" src="/resource/js/cmm/common/com.ajax.js?<%=cacheDate%>"></script>
+<script type="text/javascript" src="/resource/js/cmm/common/com.page.js?<%=cacheDate%>"></script>
+<script type="text/javascript" src="/resource/js/cmm/common/com.pop.js?<%=cacheDate%>"></script>
+<script type="text/javascript" src="/resource/js/cmm/common/com.js?<%=cacheDate%>"></script>
+<script type="text/javascript" src="/resource/js/cmm/commonui.js?<%=cacheDate%>"></script>
+
+<script type="text/javascript" src="/resource/js/pms/pms_cmm.js?<%=cacheDate%>"></script>
+<script type="text/javascript" src="/resource/js/pms/pms_menu.js?<%=cacheDate%>"></script>
+
+<script type="text/javascript" src="/resource/js/biz/edoc_recovery.js?<%=cacheDate%>"></script>
+<script type="text/javascript" src="/resource/js/biz/edoc_util.js?<%=cacheDate%>"></script>
+
+<script type="text/javascript" src="<%=MA30_ITGT_EDOC_CREATE_JS%>?<%=cacheDate%>"></script>
+<script type="text/javascript" src="<%=MA30_OLD_EDOC_CREATE_JS%>?<%=cacheDate%>"></script>
+<script type="text/javascript" src="<%=MA30_EDOC_LOAN_JS%>?<%=cacheDate%>"></script>
+
+<link rel="stylesheet" href="/resource/css/admin.css?<%=cacheDate%>" />
+
+<!-- sctiption 다국어 선언 -->
+<script type="text/javascript">
+var I18N = new ext.i18n();
+I18N.init({
+	locale : '<%=SessionManager.getLang()%>',
+	data : <ma3:i18n-data groupCode="javascript" />
+})
+</script>
+
+<%
+	String MENU_ID = "";
+	try {
+		Ma30Context ctx = Ma30ContextHolder.getMa30Context();
+		MenuBean mBean 	= ctx.getMenuBean();
+		MENU_ID			= mBean.getMenuId();
+	} catch(Exception e){
+		e.printStackTrace();
+	}
+	
+	//S-메뉴정보 가져오기
+	String menuAllMapJson = SessionManager.getGlobalValue("menuAllMapJson");
+	try{
+		if(menuAllMapJson == null){
+			HashMap<String, Object> menuAllMap = new HashMap<String, Object>();
+			SCBKMenuManager menuManager = new SCBKMenuManager();
+			MenuBean menuBean = menuManager.getMenu("PMS000000001");
+			ObjectMapper om = new ObjectMapper();
+			getMenuBeanToMap(menuAllMap, menuBean, null);
+			menuAllMapJson = URLEncoder.encode(om.writeValueAsString(menuAllMap), "UTF-8");
+			SessionManager.setGlobalValue("menuAllMapJson", menuAllMapJson);
+		}
+	}catch(Exception e){e.printStackTrace();}
+	//E-메뉴정보 가져오기
+
+	String sessionTime = request.getSession().getMaxInactiveInterval() + "";
+	
+	String _USER_ID			= "";
+	String _CUSTNAME 		= "";
+	String _CONNECT_TYPE 	= "";
+	String _SMARTOTP 		= "";
+	String _LANG 			= StringUtils.nvl(SessionManager.getLang());
+	
+	if ( SessionManager.isLogined() ) {
+		_USER_ID 		= SessionManager.getLoginValue("UserID");
+		_CUSTNAME		= SessionManager.getLoginValue("CustName");
+		_CONNECT_TYPE 	= SessionManager.getLoginValue("ConnectType");
+		_SMARTOTP 		= SessionManager.getLoginValue("SmartOTP");
+	}
+	
+	//S - userAgent
+	String _MA30_AGENT = SessionManager.setMA30Agent(request);
+	//E - userAgent
+	String SERVER_URL = PropertiesUtil.getString("SERVER_URL");
+%>
+
+<script type="text/javascript">
+//<![CDATA[
+$(document).ready(function() {
+	try{
+		menuAllMapJson = $.parseJSON($.url.decode("<%=menuAllMapJson%>"));
+	}catch(e){
+	}
+	
+});
+//]]>
+</script>
+
+<script type="text/javascript">
+	CONTEXT_ROOT 		= '';
+	DATA_TYPE 			= 'json';
+	ROOT_MENU_ID 		= 'PMS000000001';
+
+	SITE_CODE 			= 'PMS';
+	RENDER_MODE 		= 'S';
+	SYSTEM_TIME 		= '1543385130366';
+	
+	LOCALE 				= 'ko';//언어코드 설정
+	nFilter_PublicKey 	= "";
+	
+	CURRENT_MENU_ID		= '<%=MENU_ID %>';
+	var SERVER_URL = '<%=SERVER_URL%>';
+</script>
+
+<%!
+private static void getMenuBeanToMap(HashMap menuAllMap, MenuBean menuBean, MenuBean parentBean){
+	try{
+		if(menuBean != null){
+			HashMap<String, Object> menuInfo = new HashMap<String, Object>();
+			menuInfo.put("menuId", 		menuBean.getMenuId());
+			menuInfo.put("menuName", 	menuBean.getMenuName());
+			menuInfo.put("displayYn", 	menuBean.isDisplayYn()?"Y":"N");
+			menuInfo.put("url", 		menuBean.getUrl());
+			
+			if(parentBean != null){
+				menuInfo.put("parentMenuId", 	parentBean.getMenuId());
+				menuInfo.put("parentDisplayYn", parentBean.isDisplayYn()?"Y":"N");
+			}
+			menuAllMap.put(menuBean.getMenuId(), menuInfo);
+			
+			List<MenuBean> childrenList = menuBean.getChildren();
+			if(childrenList != null && childrenList.size() > 0){
+				for(MenuBean mb : childrenList){
+					getMenuBeanToMap(menuAllMap, mb, menuBean);
+				}
+			}
+		}
+	}catch(Exception e ){
+		e.printStackTrace();
+	}
+}
+%>

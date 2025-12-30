@@ -1,0 +1,241 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 결재관리 > 서비스 승인/미승인 관리 > 서비스 승인 상세정보 *
+설 명 : 서비스 승인 상세정보 내역 을 조회한다 * 작 성 자 : 서홍민 (926876) * 작
+성 일 : 2019. 02. 27 * 관련 서비스 : * PMSAMTSAM001_201S ( 서비스 승인 상세정보
+) * Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2019. 02. 27/서홍민)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSAMTSAM001_20V">
+  <!-- #content -->
+
+  <c:set
+    var="appMgmResult"
+    value="${ ACTION_DATA.appMgmResult}"
+  /><!-- 승인관리 정보 -->
+  <c:set
+    var="userResult"
+    value="${ ACTION_DATA.userResult}"
+  /><!-- 사용자 정보 -->
+  <c:set
+    var="aVoterResult"
+    value="${ ACTION_DATA.aVoterResult}"
+  /><!-- 결재자 정보 -->
+  <c:set var="L_SESSION" value="${ L_SESSION.LOGIN_DATA}" />
+
+  <!-- 사용자 정보 -->
+  <h2 class="adm-tit">
+    <ma3:message code="PMSAMT003001">기안자 정보</ma3:message>
+  </h2>
+  <div class="adm-table-write">
+    <table>
+      <caption>
+        <ma3:message code="PMSAMT003001">기안자 정보</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 15%" />
+        <col style="width: 35%" />
+        <col style="width: 15%" />
+        <col style="width: 35%" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSAMT003002">승인요청자ID</ma3:message>
+          </th>
+          <td>${userResult.USER_ID }</td>
+          <th scope="row">
+            <ma3:message code="PMSAMT003003">승인요청자명</ma3:message>
+          </th>
+          <td>${userResult.USER_NM }</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSAMT003004">부서</ma3:message>
+          </th>
+          <td>${userResult.USER_DEPT }</td>
+          <th scope="row">
+            <ma3:message code="PMSAMT003005">직책</ma3:message>
+          </th>
+          <td>${userResult.USER_PST }</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- //사용자 정보 -->
+
+  <!-- 결재자 정보 -->
+  <h2 class="adm-tit">
+    <ma3:message code="PMSAMT003006">승인자 정보</ma3:message>
+  </h2>
+  <div class="adm-table-write">
+    <table>
+      <caption>
+        <ma3:message code="PMSAMT003006">승인자 정보</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 15%" />
+        <col style="width: 35%" />
+        <col style="width: 15%" />
+        <col style="width: 35%" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSAMT003007">승인자ID</ma3:message>
+          </th>
+          <td>${ aVoterResult.USER_ID}</td>
+          <th scope="row">
+            <ma3:message code="PMSAMT003008">승인자명</ma3:message>
+          </th>
+          <td>${ aVoterResult.USER_NM}</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSAMT003009">부서</ma3:message>
+          </th>
+          <td>${aVoterResult.USER_DEPT }</td>
+          <th scope="row">직책</th>
+          <td>${aVoterResult.USER_PST }</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- //결재자 정보 -->
+
+  <!-- 사용자 결재정보 -->
+  <h2 class="adm-tit">
+    <ma3:message code="PMSAMT003011">결재 정보</ma3:message>
+  </h2>
+  <div class="adm-table-write">
+    <table>
+      <caption>
+        <ma3:message code="PMSAMT003011">결재 정보</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 15%" />
+        <col style="width: 35%" />
+        <col style="width: 15%" />
+        <col style="width: 35%" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSAMT003012">기안일</ma3:message>
+          </th>
+          <td colspan="3">${ appMgmResult.APPR_REQ_DT}</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSAMT003013">카테고리</ma3:message>
+          </th>
+          <td colspan="3">
+            ${ appMgmResult.SVC_NM} > ${ appMgmResult.MENU_NM}
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSAMT003014">제목</ma3:message>
+          </th>
+          <td colspan="3">${ appMgmResult.APPR_TITLE}</td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSAMT003015">기안내용</ma3:message>
+          </th>
+          <td colspan="3">${ appMgmResult.APPR_REQ_TXT}</td>
+        </tr>
+
+        <!--
+        <c:if test="${ userResult.APPR_STATUS eq 'PUS003'}">
+          -->
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSAMT003016">승인상태</ma3:message>
+          </th>
+          <td>${ appMgmResult.APPR_STATUS_NM}</td>
+          <th scope="row">
+            <ma3:message code="PMSAMT003017">승인(반려)일</ma3:message>
+          </th>
+          <td>${ appMgmResult.APPR_SIGN_DT}</td>
+        </tr>
+        <!--
+        </c:if>
+        -->
+      </tbody>
+    </table>
+  </div>
+  <!-- //사용자 결재정보 -->
+
+  <div class="adm-list-paging">
+    <div class="btn">
+      <div class="f-left">
+        <a href="javascript:void(0);" id="admBtnList" class="adm-btn-list"
+          ><ma3:message code="PMSAMT002015">목록</ma3:message></a
+        >
+      </div>
+      <c:if test="${ L_SESSION.USER_LVL eq 'PUL003'}">
+        <!-- 	            	<button type="button" id="admBtnDetail" class="adm-btn-go">상세정보 바로가기</button> -->
+      </c:if>
+      <c:if test="${ L_SESSION.USER_LVL eq 'PUL002'}">
+        <button type="button" id="admBtnApproval" class="adm-btn-go">
+          <ma3:message code="PMSAMT002016">결재 바로가기</ma3:message>
+        </button>
+      </c:if>
+    </div>
+  </div>
+
+  <!-- // #content -->
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSAMTSAM001_20V", function (dom) {
+    var json = {};
+
+    /* 목록 */
+    $(dom)
+      .find("#admBtnList")
+      .click(function () {
+        json = {};
+        loadView("/authorization/PMSAMTSAM001_11V.view", dom, json);
+      });
+
+    /* 상세정보 바로가기 */
+    $(dom)
+      .find("#admBtnDetail")
+      .bind("click", function () {
+        var apprMenuId = "${ appMgmResult.APPR_MENU_ID}";
+        var subMenu = fncMenuOption(apprMenuId);
+        json = {};
+        json.apprCd = "${ appMgmResult.APPR_CD}";
+        json.APPR_CD = "${ appMgmResult.APPR_CD}";
+        json.seqno = "${ appMgmResult.SEQNO}";
+
+        loadView("/" + subMenu + "/" + apprMenuId + ".view", dom, json);
+      });
+
+    /* 결재 바로가기 */
+    $(dom)
+      .find("#admBtnApproval")
+      .bind("click", function () {
+        var apprMenuId = "${ appMgmResult.APPR_MENU_ID}";
+        var subMenu = fncMenuOption(apprMenuId);
+        json = {};
+        json.apprCd = "${ appMgmResult.APPR_CD}";
+        json.APPR_CD = "${ appMgmResult.APPR_CD}";
+        json.seqno = "${ appMgmResult.SEQNO}";
+
+        loadView("/" + subMenu + "/" + apprMenuId + ".view", dom, json);
+      });
+  }); //documentReady
+  //]]>
+</script>

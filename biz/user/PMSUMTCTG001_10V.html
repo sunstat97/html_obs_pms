@@ -1,0 +1,178 @@
+<!--
+********************************************************************************
+* 업 무 명 : HOME > 권한 및 사용자관리 > 카테고리 메뉴관리(PMS) * 설 명 :
+카테고리 메뉴관리(PMS) 리스트를 조회한다. * 작 성 자 : 서홍민 (926876) * 작 성
+일 : 2019. 02. 27 * 관련 서비스 : * PMSUMTCTG001_101S ( PMS 메뉴 카테고리 관리
+화면 조회 ) * * Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2019. 02. 27/서홍민)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSUMTCTG001_10V">
+  <!-- #content -->
+
+  <div class="adm-list-top">
+    <h2 class="adm-tit total">
+      <ma3:message code="PMSUMT004001">리스트</ma3:message>
+    </h2>
+    <select
+      id="menuLvl"
+      name="menuLvl"
+      data-name="menuLvl"
+      title="<ma3:message code='PMSUMT004001'>리스트</ma3:message>"
+    >
+      <option value="">++전체선택++</option>
+      <option value="1">1 DEPTH</option>
+      <option value="2">2 DEPTH</option>
+      <option value="3">3 DEPTH</option>
+    </select>
+  </div>
+
+  <div class="adm-table-list">
+    <table>
+      <caption>
+        <ma3:message code="PMSUMT004002">메뉴관리(PMS)</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 5%" />
+        <col style="width: 10%" />
+        <col style="width: 20%" />
+        <col style="width: auto" />
+        <col style="width: 10%" />
+        <col style="width: 10%" />
+        <col style="width: 10%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col"><ma3:message code="PMSUMT004003">NO</ma3:message></th>
+          <th scope="col">
+            <ma3:message code="PMSUMT004005">DEPTH</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSUMT004004">카테고리ID</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSUMT004006">카테고리 명</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSUMT004011">진열순서</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSUMT004012">등록일</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSUMT004007">사용여부</ma3:message>
+          </th>
+        </tr>
+      </thead>
+      <tbody id="bodyTr"></tbody>
+    </table>
+  </div>
+
+  <div class="adm-list-paging">
+    <div class="btn">
+      <a href="javascript:void(0);" id="admBtnWrite" class="adm-btn-write"
+        ><ma3:message code="PMSUMT004010">등록</ma3:message></a
+      >
+    </div>
+  </div>
+
+  <!-- // #content -->
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+
+  documentReady("#PMSUMTCTG001_10V", function (dom) {
+    //Lister 생성
+    var bodyList = $(dom).find("#bodyTr");
+
+    var json = {};
+
+    /* 등록 */
+    $(dom)
+      .find("#admBtnWrite")
+      .click(function () {
+        json = {};
+        loadView("/user/PMSUMTCTG001_20V.view", null, json);
+      });
+
+    /* 조회조건 */
+    $(dom)
+      .find("#menuLvl")
+      .change(function () {
+        doList();
+      });
+
+    /* DB조회 */
+    function doList() {
+      json = {};
+
+      // lister 영역 초기화
+      bodyList.empty();
+
+      json = {};
+      json.menuLvl = $(dom).find("[data-name=menuLvl]").val();
+      loadAction(json, dom, "/user/PMSUMTCTG001_101S.act", function (data) {
+        var html = "";
+        // 조회 결과 처리
+        var dataList = data.result;
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (i, v) {
+            html +=
+              "<tr>" +
+              "	<td>" +
+              v.RN +
+              "</td>" +
+              "	<td>" +
+              v.MENU_LVL_NM +
+              "</td>" +
+              "	<td><a href='javascript:void(0);' onclick='doModify(\"" +
+              v.CAT_CD +
+              "\");'>" +
+              v.CAT_CD +
+              "</a></td>" +
+              "	<td>" +
+              v.CAT_NM +
+              "</td>" +
+              "	<td>" +
+              v.SORT_ORD +
+              "</td>" +
+              "	<td>" +
+              v.REGIST_DT +
+              "</td>" +
+              "	<td><em class='" +
+              (v.USE_YN == "Y" ? "tag3" : "tag4") +
+              "'>" +
+              v.USE_YN_NM +
+              "</td>" +
+              "</tr>";
+          });
+          bodyList.empty().append(html);
+        } else {
+          bodyList
+            .empty()
+            .append(
+              "<tr><td colspan='5'><ma3:message code='PMSUMT004009'>데이터가 없습니다.</ma3:message><td></tr>"
+            );
+        }
+      });
+    }
+
+    /* 수정버튼 클릭 */
+    doModify = function (catCd) {
+      json = {};
+      json.catCd = catCd;
+      loadView("/user/PMSUMTCTG001_30V.view", dom, json);
+    };
+
+    doList();
+  });
+  //]]>
+</script>

@@ -1,0 +1,583 @@
+<!--
+********************************************************************************
+* 업   무   명 : PMS > 서비스관리 > 마이데이터 기관 관리
+* 설        명 : 마이데이터 기관 관리 수정
+* 작   성   자 : 김승우 (920063)
+* 작   성   일 : 2021. 12. 13
+* 관련 서비스  : 
+*				PMSSMTMYG001_301S ( 마이데이터 기관 관리 수정)
+*
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2021. 12. 13/김승우)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSMTMYG001_30V">
+	<!-- #content -->
+	
+	<c:set var="result" value="${ACTION_DATA.result}" /><!-- 마이데이터 가관 -->
+	
+	<div class="adm-table-write">
+		<table>
+			<caption>마이데이터 기관 등록/관리</caption>
+			<colgroup>
+				<col style="width:15%;">
+				<col style="width:35%;">
+				<col style="width:15%;">
+				<col style="width:35%;">
+			</colgroup>
+			<tbody>
+				<tr>
+                    <th scope="row">업권</th>
+                    <td colspan="3">
+                    	<span class="form-radio">
+                    		<input type="radio" name="ORG_MK_CD" id="radio1_1" data-name="ORG_MK_CD" value="bank" <c:if test="${ result.ORG_MK_CD eq 'bank' }"> checked="checked" </c:if> <c:if test="${ result.ORG_MK_CD ne 'bank' }"> disabled="true" </c:if> />
+                    		<label for="radio1_1">은행</label>
+                    	</span>
+                    	<span class="form-radio">
+                    		<input type="radio" name="ORG_MK_CD" id="radio1_2" data-name="ORG_MK_CD" value="card" <c:if test="${ result.ORG_MK_CD eq 'card' }"> checked="checked" </c:if> <c:if test="${ result.ORG_MK_CD ne 'card' }"> disabled="true" </c:if> />
+                    		<label for="radio1_2">카드</label>
+                    	</span>
+                    	<span class="form-radio">
+                    		<input type="radio" name="ORG_MK_CD" id="radio1_3" data-name="ORG_MK_CD" value="invest" <c:if test="${ result.ORG_MK_CD eq 'invest' }"> checked="checked" </c:if> <c:if test="${ result.ORG_MK_CD ne 'invest' }"> disabled="true" </c:if> />
+                    		<label for="radio1_3">증권</label>
+                    	</span>
+                    	<span class="form-radio">
+                    		<input type="radio" name="ORG_MK_CD" id="radio1_4" data-name="ORG_MK_CD" value="insu" <c:if test="${ result.ORG_MK_CD eq 'insu' }"> checked="checked" </c:if> <c:if test="${ result.ORG_MK_CD ne 'insu' }"> disabled="true" </c:if> />
+                    		<label for="radio1_4">보험</label>
+                    	</span>
+                    	<span class="form-radio">
+                    		<input type="radio" name="ORG_MK_CD" id="radio1_5" data-name="ORG_MK_CD" value="efin" <c:if test="${ result.ORG_MK_CD eq 'efin' }"> checked="checked" </c:if> <c:if test="${ result.ORG_MK_CD ne 'efin' }"> disabled="true" </c:if> />
+                    		<label for="radio1_5">전금</label>
+                    	</span>
+                    	<span class="form-radio">
+                    		<input type="radio" name="ORG_MK_CD" id="radio1_6" data-name="ORG_MK_CD" value="capital" <c:if test="${ result.ORG_MK_CD eq 'capital' }"> checked="checked" </c:if> <c:if test="${ result.ORG_MK_CD ne 'capital' }"> disabled="true" </c:if> />
+                    		<label for="radio1_6">할부금융</label>
+                    	</span>
+                    	<span class="form-radio">
+                    		<input type="radio" name="ORG_MK_CD" id="radio1_7" data-name="ORG_MK_CD" value="telecom" <c:if test="${ result.ORG_MK_CD eq 'telecom' }"> checked="checked" </c:if> <c:if test="${ result.ORG_MK_CD ne 'telecom' }"> disabled="true" </c:if> />
+                    		<label for="radio1_7">통신</label>
+                    	</span>
+                    </td>
+                </tr>
+                <tr>
+					<th scope="row">기관코드</th>
+					<td colspan="3">
+						<input type="text" data-name="ORG_CD" title="기관코드" value="${result.ORG_CD}" maxlength="10" placeholder="기관코드를 입력하세요">
+					</td>
+				</tr>
+				<tr>
+					<th scope="row">마이데이터 기관명</th>
+					<td colspan="3">
+						<input type="text" data-name="ORG_NAME" title="기관명" value="${result.ORG_NAME}" maxlength="50" placeholder="노출할 기관명을 입력하세요.">
+					</td>
+				</tr>
+            	<tr>
+					<th scope="row">개인모바일뱅킹 공통사용</th>
+					<td colspan="3"><span class="form-checkbox alone">
+               				<input type="checkbox" data-name="MOBILE_BNK_FLAG" id="MOBILE_BNK_FLAG" name="MOBILE_BNK_FLAG" value="Y" <c:if test="${ result.MOBILE_BNK_FLAG eq 'Y' }"> checked="checked" </c:if>>
+            				<label for="MOBILE_BNK_FLAG">선택</label>
+      				</span></td>
+				</tr>
+            	<tr>
+					<th scope="row">오픈뱅킹 가능 여부</th>
+					<td colspan="3">
+						<span class="form-radio">
+                            <input type="radio" id="OPEN_BNK_FLAG_Y" name="OPEN_BNK_FLAG" data-name="OPEN_BNK_FLAG" value="Y" <c:if test="${ result.OPEN_BNK_FLAG eq 'Y' }"> checked="checked" </c:if> />
+                            <label for="OPEN_BNK_FLAG_Y"><ma3:message code="PMSSMT072006">예</ma3:message></label>
+                        </span>
+                        <span class="form-radio">
+                            <input type="radio" id="OPEN_BNK_FLAG_N" name="OPEN_BNK_FLAG" data-name="OPEN_BNK_FLAG" value="N" <c:if test="${ result.OPEN_BNK_FLAG eq 'N' }"> checked="checked" </c:if> />
+                            <label for="OPEN_BNK_FLAG_N"><ma3:message code="PMSSMT072007">아니오</ma3:message></label>
+                        </span>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row">오픈뱅킹 코드</th>
+					<td colspan="3">
+						<input type="text" data-name="OPEN_BNK_CD" title="오픈뱅킹 코드" value="${result.OPEN_BNK_CD}" maxlength="10" placeholder="오픈뱅킹 코드를 입력하세요.">
+					</td>
+				</tr>
+				<tr>
+					<th scope="row">게시 여부</th>
+					<td colspan="3">
+						<span class="form-radio">
+                            <input type="radio" id="ORG_FLAG_Y" name="ORG_FLAG" data-name="ORG_FLAG" value="Y" <c:if test="${ result.ORG_FLAG eq 'Y' }"> checked="checked" </c:if> />
+                            <label for="ORG_FLAG_Y"><ma3:message code="PMSSMT072006">예</ma3:message></label>
+                        </span>
+                        <span class="form-radio">
+                            <input type="radio" id="ORG_FLAG_N" name="ORG_FLAG" data-name="ORG_FLAG" value="N" <c:if test="${ result.ORG_FLAG eq 'N' }"> checked="checked" </c:if> />
+                            <label for="ORG_FLAG_N"><ma3:message code="PMSSMT072007">아니오</ma3:message></label>
+                        </span>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row">게시 순서</th>
+					<td colspan="3">
+						<input type="text" data-name="ORG_ORDER" title="게시 순서" value="${result.ORG_ORDER}" maxlength="4" placeholder="노출 순서를 입력하세요."><button type="button" id="order_Pop" data-name="order_Pop" class="adm-btn-search">게시순서확인</button>
+					</td>
+				</tr>
+            	<tr>
+					<th scope="row">선택기관 고정 여부</th>
+					<td colspan="3">
+						<span class="form-radio">
+                            <input type="radio" id="MOBILE_CHK_FLAG_Y" name="MOBILE_CHK_FLAG" data-name="MOBILE_CHK_FLAG" value="Y" <c:if test="${ result.MOBILE_CHK_FLAG eq 'Y' }"> checked="checked" </c:if> />
+                            <label for="MOBILE_CHK_FLAG_Y">고정</label>
+                        </span>
+                        <span class="form-radio">
+                            <input type="radio" id="MOBILE_CHK_FLAG_N" name="MOBILE_CHK_FLAG" data-name="MOBILE_CHK_FLAG" value="N" <c:if test="${ result.MOBILE_CHK_FLAG eq 'N' }"> checked="checked" </c:if> />
+                            <label for="MOBILE_CHK_FLAG_N">고정아님</label>
+                        </span>
+					</td>
+				</tr>
+				<tr id="ORG_CERT_FLAG_TR" <c:if test="${ result.ORG_FLAG eq 'N' }">  style="display: none;" </c:if> >
+					<th scope="row">인증방식</th>
+					<td colspan="3">
+                        <span class="form-radio">
+                            <input type="radio" id="ORG_CERT_FLAG_Y" name="ORG_CERT_FLAG" data-name="ORG_CERT_FLAG" value="Y" <c:if test="${ result.ORG_CERT_FLAG eq 'Y' }"> checked="checked" </c:if> />
+                            <label for="ORG_CERT_FLAG_Y">통합 + 개별</label>
+                        </span>
+						<span class="form-radio">
+                            <input type="radio" id="ORG_CERT_FLAG_N" name="ORG_CERT_FLAG" data-name="ORG_CERT_FLAG" value="N" <c:if test="${ result.ORG_CERT_FLAG eq 'N' }"> checked="checked" </c:if> />
+                            <label for="ORG_CERT_FLAG_N">통합</label>
+                        </span>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row">등록일</th>
+					<td colspan="3">
+						<input type="text" data-name="REGIST_TM" title="등록일" value="${result.REGIST_TM}" readonly>
+					</td>
+				</tr>
+				<tr>
+                    <th scope="row">CI 이미지</th>
+	                <td colspan="3">
+                        <div class="adm-form-img">
+                            <div class="adm-notice" id="imgShowDt">
+                                <em data-name="imgFileName"></em>
+                                <button type="button" data-name="imgView" class="adm-btn-preview">미리보기</button>
+                                <button type="button" data-name="imgDel" class="adm-btn-delete">삭제</button>
+                            </div>
+                            <input type="text" data-name="imgFileNmTxt" title="파일경로" class="tit" disabled="true">
+                            <button type="button" data-name="fileSerach1" class="adm-btn-search3">찾아보기</button>
+                            <button type="button" id="imgApply" class="adm-btn-regist">등록</button>
+                            <p class="info">상품이미지는 (W)232 x (H)195로 jpg, png, gif만 등록하셔야 최적화 된 이미지를 노출하실 수 있습니다.</p>
+                            <!-- 파일 업로드 (이미지) -->
+                            <form id="frm" name="frm" method="post" enctype="multipart/form-data" onSubmit="return false;">
+                            	<input type="file" id="imgFile" name="imgFile" data-name="fileSearach2" style="display:none;">
+                            	<input type="hidden" data-name="ORG_IMG_NAME" value="${result.ORG_IMG_NAME}">
+                            	<input type="hidden" data-name="ORG_IMG" value="${result.ORG_IMG}">
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+			</tbody>
+		</table>
+	</div>
+
+    <div class="adm-list-paging">
+        <div class="btn">
+            <a href="#" id="admBtnWrite" class="adm-btn-write"><ma3:message code="PMSSMT073009">수정</ma3:message></a>
+            <a href="#" id="admBtnCancel" class="adm-btn-cancel"><ma3:message code="PMSSMT073010">취소</ma3:message></a>
+        </div>
+    </div>
+    
+        <!-- 이미지 미리보기 팝업-->
+	<div class="pop-content" id="modal_1" title="이미지 미리보기">
+  		<div class="adm-image-preview"><img src="" id="imgViewer"/></div>
+	</div>
+	<!-- 이미지 미리보기 팝업 -->
+	<!-- 게시순서 -->
+	<div class="pop-content" id="modal_2" title="게시순서 팝업">
+		<div class="adm-table-list">
+			<table>
+				<caption>마이데이터 기관 게시 순서</caption>
+					<colgroup>
+						<col style="width:10%;">
+						<col style="width:15%;">
+						<col style="width:10%;">
+						<col style="width:30%">
+						<col style="width:10%">
+						<col style="width:10%">
+						<col style="width:15%;">
+		            </colgroup>
+					<thead>
+						<tr>
+							<th scope="col">업종</th>
+							<th scope="col">기관코드</th>
+							<th scope="col">기관명</th>
+							<th scope="col">경로</th>
+							<th scope="col">게시순서</th>
+							<th scope="col">게시여부</th>
+							<th scope="col">인증방식</th>
+						</tr>
+					</thead>
+					<tbody data-name="ORDER_LIST">
+		            </tbody>
+			</table>
+		</div>
+	</div>
+	<!-- 게시순서 -->
+	<!-- // #content -->
+</div>
+
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSSMTMYG001_30V", function(dom) {
+	var imgViewer = $(dom).find("#modal_1");	// 이미지 뷰어 팝업 객체
+	var ORDER_LIST = $(dom).find("[data-name=ORDER_LIST]");//게시 리스트
+	var changeOr = $(dom).find("[data-name=ORG_ORDER]");
+
+	setPage();
+	function setPage(){
+		var ORG_IMG_NAME = "${result.ORG_IMG_NAME}";
+		var ORG_IMG = "${result.ORG_IMG}";
+		if(ORG_IMG != undefined && ORG_IMG != null && ORG_IMG != ""){
+			$(dom).find("[data-name=imgFileName]").text(ORG_IMG + ORG_IMG_NAME);
+			$(imgViewer).find("#imgViewer").attr("src", SERVER_URL + ORG_IMG + ORG_IMG_NAME);
+		} else {
+			$(dom).find("#imgShowDt").hide(); // 이미지-미리보기/삭제 버튼 hide
+		}
+		$(dom).find("[data-name=ORG_CD]").attr("readonly", true);
+	}
+	
+	/* 게시순서 팝업버튼  */
+	$(dom).find("[data-name=order_Pop]").bind("click", function() {
+		$('#modal_2').dialog('open');
+		orderSelecter();
+	});
+
+	/* 게시여부에 따른 인증방식 표시 */
+	$(dom).find("[data-name=ORG_FLAG]").bind("click", function() {
+		if($(dom).find("[data-name=ORG_FLAG]:checked").val() == 'Y'){
+			$(dom).find("#ORG_CERT_FLAG_TR").attr('style', '');
+			$(dom).find("#ORG_CERT_FLAG_Y").prop('checked', true);
+		}else{
+			$(dom).find("#ORG_CERT_FLAG_TR").attr('style', 'display:none;');
+			$(dom).find("#ORG_CERT_FLAG_Y").prop('checked', true);
+		}
+	});
+	
+	var orderSelecter = function() {
+		var ORG_MK = $(dom).find("[data-name=ORG_MK_CD]");
+		var ORG_MK_CD = "";
+		for(var i=0;i<ORG_MK.length;i++) {
+			if ( ORG_MK[i].checked == true) {
+				ORG_MK_CD = ORG_MK[i].value;
+			}
+		}
+		var orgListParam = {};
+		orgListParam.ORG_MK_CD = ORG_MK_CD;
+		$(ORDER_LIST).empty().append("");
+		loadAction(orgListParam, dom, "/service/PMSSMTMYG001_401S.act" , function(resultCheck) {
+			var orderList = resultCheck.CODE_LIST || {};
+			var stringHtml = "";
+			var returnOrderCd = "";
+			var orgCertFlag = "";
+			if ( orderList.length > 0 ) {
+				var checkCode = $(dom).find("[data-name=ORG_CD]").val();				
+				$.each( orderList , function(idx, value) {
+					switch( value.ORG_MK_CD ) {
+					case"bank": value.ORG_MK_CD = "은행";
+						break;
+					case"card": value.ORG_MK_CD = "카드";
+						break;
+					case"invest": value.ORG_MK_CD = "증권";
+						break;
+					case"insu": value.ORG_MK_CD = "보험";
+						break;
+					case"efin": value.ORG_MK_CD = "전금";
+						break;
+					case"capital": value.ORG_MK_CD = "할부금융";
+						break;
+					case"telecom": value.ORG_MK_CD = "통신";
+						break;
+					default : value.ORG_MK_CD = "";
+						break;
+					}
+					
+					if(value.ORG_CERT_FLAG == "Y"){
+						orgCertFlag = "통합"; 
+					}else if(value.ORG_CERT_FLAG == "N"){
+						orgCertFlag = "통합+개별";
+					}else{
+						orgCertFlag = "";
+					}
+					
+					stringHtml += "<tr>";
+					stringHtml += "<td>" + value.ORG_MK_CD + "<input type='hidden' value='" + value.ORG_CD + "' data-name='ORG_CD_LIST'></td>";
+					stringHtml += "<td>" + value.ORG_CD + "</td>";
+					stringHtml += "<td>" + value.ORG_NAME + "</td>";
+					stringHtml += "<td>" + value.ORG_IMG + value.ORG_IMG_NAME + "</td>";
+					stringHtml += "<td><input class='short' type='text' maxlength='4' value='" + value.ORG_ORDER + "' data-name='ORG_ORDER_LIST' /></td>";
+					stringHtml += "<td>" + value.ORG_FLAG + "</td>";
+					stringHtml += "<td>" + orgCertFlag + "</td>";
+					stringHtml += "</tr>";
+					if ( checkCode == value.ORG_CD ) {
+						returnOrderCd = value.ORG_ORDER;
+					}
+				});
+				$(ORDER_LIST).empty().append(stringHtml);
+				changeOr.val(returnOrderCd);
+			} else {
+				stringHtml += "<tr>";
+				stringHtml += "<td colspan='6'>검색된 내용이 없습니다.</td>";
+				stringHtml += "</tr>";
+				$(ORDER_LIST).empty().append(stringHtml);
+			}
+		});
+	}
+	
+	/* 이미지파일찾기 */
+	$(dom).find("[data-name=fileSerach1]").bind("click", function() {
+		$(dom).find("[data-name=fileSearach2]").click();
+	});
+	/* 이미지파일찾기 */
+	$(dom).find("[data-name=fileSearach2]").bind("change", function(e){
+		handleImgFile(e);
+	});
+	/* 이미지 미리보기 */
+	$(dom).find("[data-name=imgView]").bind("click", function() {
+		$('#modal_1').dialog('open');
+	});
+	/* 이미지 삭제 */ 
+	$(dom).find('[data-name=imgDel]').bind("click", function() {
+		//fileSearach2
+		MessageDialog.confirm("'Alert", "등록된 이미지를 삭제 하시겠습니까?", function(result) {
+			if ( result ) {
+				var file = $(dom).find("[data-name=fileSearach2]");
+				file.replaceWith( file= file.clone(true));
+				file.val("");
+				$(dom).find("[data-name=imgFileNmTxt]").val("");	// 파일경로
+				$(dom).find("#imgShowDt").hide();					// 미리보기, 삭제 버튼
+				$(dom).find("[data-name=ORG_IMG_NAME]").val("");	// 이미지 이름
+				$(dom).find("[data-name=ORG_IMG]").val("");	// 이미지 경로
+				/* 미리보기 view 노출 */
+				$(imgViewer).find("#imgViewer").attr("src", "");	// 미리보기 뷰어 src
+			}
+		});
+	});
+	
+	/* 이미지 등록버튼 */
+	$(dom).find("#imgApply").bind("click", function() {
+		var imgValue = $(dom).find("[data-name=imgFileNmTxt]").val();
+		if ( !imgValue ) {
+			alert("이미지를 선택해 주세요.");
+			return;
+		}
+		/* 파일업로드 */
+		doFileUpload($(dom).find('[name=frm]'), '/service/PMSSMTMYG001_202S.act', imgCallbackSuc);	// **** TODO
+	});
+	/* 이미지 업로드 성공시 */
+	var imgCallbackSuc = function (data) {
+		$(dom).find("[data-name=ORG_IMG_NAME]").val(data.imgFileName);
+		$(dom).find("[data-name=ORG_IMG]").val(data.imgFileUrl);
+		alert("이미지 등록 성공.");
+	}
+	/* 이미지 핸들러 */
+	function handleImgFile(e) {
+		var fileNm = $(dom).find("[data-name=fileSearach2]").val();
+		var files = e.target.files;
+		var filesArr = Array.prototype.slice.call(files);
+		
+		filesArr.forEach(function(f){
+			if (!f.type.match("image.*")) {
+				alert("확장자는 이미지만 가능 합니다.");
+				return false;
+			}
+			sel_file = f;
+			
+			var reader = new FileReader();
+			reader.onload = function (e){
+				$(dom).find("[data-name=imgFileNmTxt]").val(fileNm);				// 파일명 input text
+				$(dom).find("[data-name=imgFileName]").text("업로드 : " + fileNm);	// 파일명 text
+				$(dom).find("#imgShowDt").show();									// 미리보기 버튼
+				$(imgViewer).find("#imgViewer").attr("src", e.target.result);		// 이미지뷰어 src
+			}
+			reader.readAsDataURL(f);
+		});
+	}
+	/* 이미지 미리보기 */
+	$('#modal_1').dialog({
+        autoOpen: false,
+        modal: true,
+        resizable: false,
+        height: 550,
+        width: 800,
+        buttons: {
+            '닫기': function(){
+                $(this).dialog('close');
+            },
+        },
+        open: function() {
+            $('html').css({'overflow-y':'hidden'});
+        },
+        close: function() {
+            $('html').css({'overflow-y':'auto'});
+        }
+    });
+	// 이미지 제어 끝 ===========================
+	
+	/* 현재 상품 게시순서 확인 */
+	$('#modal_2').dialog({
+        autoOpen: false,
+        modal: true,
+        resizable: false,
+        height: 550,
+        width: 800,
+        buttons: {
+        	'수정':function() {
+        		modifyOrder();
+				$(this).dialog('close');
+        	}
+        	,
+            '닫기': function(){
+                $(this).dialog('close');
+            },
+        },
+        open: function() {
+            $('html').css({'overflow-y':'hidden'});
+        },
+        close: function() {
+            $('html').css({'overflow-y':'auto'});
+        }
+    });
+	/* 현재 상품 게시순서 확인 */
+	
+	var modifyOrder = function() {
+		var ORG_CD_LIST = $(ORDER_LIST).find("[data-name=ORG_CD_LIST]");
+		var ORG_ORDER_LIST = $(ORDER_LIST).find("[data-name=ORG_ORDER_LIST]");
+		var changePara = {};
+		var codeList = [];
+		var orderList = [];
+		
+		for(var  i = 0 ; i<ORG_CD_LIST.length;i++) {
+			codeList.push(ORG_CD_LIST[i].value);
+		}
+		
+		for(var i = 0 ; i<ORG_ORDER_LIST.length;i++) {
+			orderList.push(ORG_ORDER_LIST[i].value);
+			var check_num = ORG_ORDER_LIST[i].value;
+			if ( !$.isNumeric(check_num) ) {
+				alert("숫자를 입력해 주세요.");
+				return;
+			}
+		}
+		
+		if ( ORG_CD_LIST.length != ORG_ORDER_LIST.length ) {
+			alert("재진입 후 확인해 주세요.");
+			return false;
+		}
+		
+		if ( ORG_CD_LIST.length == 0 || ORG_CD_LIST.length == null || ORG_CD_LIST.length == '' ) {
+			alert("");
+			return;
+		}
+		
+		changePara.CODE_LENGTH = ORG_CD_LIST.length; 
+		changePara.orderList = orderList;
+		changePara.codeList = codeList;
+		loadAction(changePara, dom, "/service/PMSSMTMYG001_302S.act", function(data) {
+			var dataResult = data.result || "";
+			if( dataResult == "success") {
+				alert("게시순서가 변경되었습니다.");
+				orderSelecter();
+			} else {
+				alert("재진입 후 확인해 주세요.");
+				return false;
+			}
+		});
+	}
+	
+	/* 취소 */
+	$(dom).find("#admBtnCancel").click( function (){
+		loadListBackPage();
+	});
+	
+	/* 수정 */
+	$(dom).find("#admBtnWrite").click( function (){
+
+		var cateList = $(dom).find('[data-name=MOBILE_BNK_FLAG]');
+		if ( cateList[0].checked == true ) {
+			$(dom).find('[data-name=MOBILE_BNK_FLAG]').val("Y");
+		} else {
+			$(dom).find('[data-name=MOBILE_BNK_FLAG]').val("N");
+		}
+
+		if ( $.trim($(dom).find("[data-name=ORG_CD]").val()) == "") {
+			alert("기관코드를 입력해 주세요.");
+			$(dom).find("[data-name=ORG_CD]").focus();
+			return false;
+		}
+		
+		if ( $.trim($(dom).find("[data-name=ORG_NAME]").val()) == "") {
+			alert("기관이름을 입력해 주세요.");
+			$(dom).find("[data-name=ORG_NAME]").focus();
+			return false;
+		}
+		
+		/*if ( $.trim($(dom).find("[data-name=OPEN_BNK_CD]").val()) == "") {
+			alert("오픈뱅킹 코드를 입력해 주세요.");
+			$(dom).find("[data-name=OPEN_BNK_CD]").focus();
+			return false;
+		}*/
+		
+		if ( $.trim($(dom).find("[data-name=ORG_ORDER]").val()) == "") {
+			alert("게시순서를 입력해 주세요.");
+			$(dom).find("[data-name=ORG_ORDER]").focus();
+			return false;
+		}
+		
+		if ( $.trim($(dom).find("[data-name=ORG_CD]").val()) == "") {
+			alert("기관코드를 입력해 주세요.");
+			$(dom).find("[data-name=ORG_CD]").focus();
+			return false;
+		}		
+		
+		if ( $.trim($(dom).find("[data-name=imgFileName]").text()) == "") {
+			alert("이미지를 등록해 주세요.");
+			$(dom).find("[data-name=imgFileName]").focus();
+			return false;
+		}
+		
+		if ( confirm("<ma3:message code='PMSUMT005021'>수정 하시겠습니까?</ma3:message>")) {
+			var json = {};
+			json.type = "modify";
+			json.nowOrgCd = "${result.ORG_CD}";
+			$(dom).find('[data-name]').inputToJson(json);
+				
+			loadAction(json, dom, "/service/PMSSMTMYG001_301S.act", function(data) {
+				alert("<ma3:message code='PMSSMT073015'>정상적으로 수정 되었습니다.</ma3:message>");
+				json = {};
+				loadView("/service/PMSSMTMYG001_10V.view", dom, json);
+			});
+		}
+	});
+	
+	// 게시 순서 정규식처리
+	$(dom).find('[data-name=ORG_ORDER]').change(function() {
+		var $this = $(this);
+		$this.val($this.val().replaceAll(/\D/g, ''));
+	});
+	
+	// 데이터 가지고 이전 목록 페이지로 돌아가기
+	function loadListBackPage(){
+		var pageJson = {};
+		pageJson.paging = "${ACTION_DATA.paging}";
+		pageJson.orgMkCd = "${ACTION_DATA.orgMkCd}";
+		pageJson.openBnkFlag = "${ACTION_DATA.openBnkFlag}";
+		pageJson.orgFlag = "${ACTION_DATA.orgFlag}";
+		pageJson.schKword = "${ACTION_DATA.schKword}";
+		
+		loadView("/service/PMSSMTMYG001_10V.view", dom , pageJson);
+	}
+}); //documentReady
+//]]>
+</script>

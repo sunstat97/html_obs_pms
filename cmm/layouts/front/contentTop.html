@@ -1,0 +1,62 @@
+
+<%@page import="java.util.List"%>
+
+<%@page import="com.scbank.ma30.common.model.menu.MenuKey"%>
+<%@page import="com.scbank.ma30.common.model.menu.MenuBean"%>
+<%@page import="com.scbank.ma30.common.model.menu.MenuField"%>
+<%@page import="com.scbank.ma30.common.model.menu.MenuParameter"%>
+<%@page import="com.scbank.ma30.common.context.Ma30ContextHolder"%>
+<%@page import="com.scbank.ma30.common.context.Ma30Context"%>
+
+<%@page import="com.scbank.cmm.commons.utils.StringUtils"%>
+<%@page import="com.scbank.cmm.extension.log.SCBKLogger"%>
+<%@page import="com.scbank.cmm.extension.menu.SCBKMenuManager"%>
+<%
+	Ma30Context ctx 	= Ma30ContextHolder.getMa30Context();
+	MenuBean menuBean 	= ctx.getMenuBean();
+	
+	String menuId		= "";
+	String menuName		= "";
+	
+	if ( menuBean != null ){
+		menuId		= menuBean.getMenuId();
+		menuName 	= menuBean.getMenuName();
+	}
+%>
+
+<div class="adm-top">
+	<h1><%=menuName %></h1>
+	<p class="adm-location">
+	<%
+		String returnStr 	= "";
+		if ( menuId != null && !"".equals(menuId) ){
+			String tmpMenuId = menuId;
+			while ( tmpMenuId != null ) {
+				SCBKMenuManager menuManager = new SCBKMenuManager();
+				MenuBean bean 				= menuManager.getMenu(tmpMenuId);
+				
+				if ( bean != null ){
+					if ( !"".equals(bean.getUrl()) && !"/".equals(bean.getUrl()) ){
+						returnStr = "<a href=\"javascript:loadMenu('"+bean.getMenuId()+"');\">"+bean.getMenuName()+"</a>" + returnStr;
+					}
+					else {
+						if ( "PMS000000001".equals(bean.getMenuId()) ){
+							returnStr = "<a href=\"#none\">홈</a>" + returnStr;
+						}
+						else {
+							returnStr = "<a href=\"#none\">"+bean.getMenuName()+"</a>" + returnStr;
+						}
+					}
+				}
+				
+				tmpMenuId = bean.getParentId();
+				if ( tmpMenuId != null && !"".equals(tmpMenuId) ) {
+					returnStr = " > " + returnStr;
+				}
+			}
+		}
+		
+		out.println(returnStr);
+	%>
+	</p>
+</div>

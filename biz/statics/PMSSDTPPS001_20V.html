@@ -1,0 +1,201 @@
+<!--
+********************************************************************************
+* 업   무   명 : PMS > 통계 > 상품별 TAT 통계 > 상품별 상세
+* 설        명 : 상품별 TAT 통계 리스트 조회(상품별)
+* 작   성   자 : 손상수 (925420)
+* 작   성   일 : 2019.05.10
+* 관련 서비스  : 
+				PMSSDTPPS001_201S (상품별 조회)
+				PMSSDTPPS001_101S (BIZ TYPE별 조회)
+
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* [변경내용요약] (1.0/20xx.xx.xx/홍길동)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSDTPPS001_20V">
+<!-- #content start-->
+	<form id="frm" name="frm" method="POST">
+	<iframe id="excelIframe" name="excelIframe" width="0" height="0" ></iframe>
+	
+	    <dl class="adm-text-dot">
+	        <dt><ma3:message code='PMSSDT002002'>검색기간 : </ma3:message></dt>
+	        <dd><p id="schDate" class="schDate">${ACTION_DATA.tatResult.sDate} ~ ${ACTION_DATA.tatResult.eDate}</p></dd>
+	        <dt><ma3:message code='PMSSDT002003'>조회구분 : </ma3:message></dt>
+	        <dd><p id="schBizType" class="schBizType">${ACTION_DATA.tatResult.schBizType}</p></dd>
+	    </dl>
+
+	    <div class="adm-list-top">
+	        <div class="f-right">
+	            <button type="button"  id="admBtnDownload" class="adm-btn-search"><ma3:message code='PMSSDT001011'>엑셀저장</ma3:message></button>
+                <input type="hidden" id="sDate" data-name="sDate" value="${ACTION_DATA.tatResult.sDate}" >
+                <input type="hidden" id="eDate" data-name="eDate" value="${ACTION_DATA.tatResult.eDate}" >
+                <input type="hidden" id="bizType" data-name="bizType" value="${ACTION_DATA.tatResult.bizType}" >
+                <input type="hidden" id="prdctCd" data-name="prdctCd" value="${ACTION_DATA.tatResult.prdctCd}" >
+	        </div>
+	    </div>
+	
+	    <div class="adm-table-list">
+	        <table>
+	            <caption>상품별 TAT</caption>
+	            <thead>
+	                <tr>
+	                    <th scope="col"><ma3:message code='PMSSDT002105'>상품구분</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSSDT002115'>완료일시</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSSDT002125'>처리시간<br>(TAT)</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSSDT002135'>상품상세</ma3:message></th>
+                   	<c:if test="${ ACTION_DATA.tatResult.bizType eq 'CASA1' }"> 
+	                    <th scope="col"><ma3:message code='PMSSDT002145'>고객정보<br>등록/확인</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSSDT002155'>신분증촬영</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSSDT002165'>약관및동의</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSSDT002175'>거래목적<br>확인</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSSDT002185'>추가인증<br>선택</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSSDT002195'>타행계좌<br>입력</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSSDT002205'>인증코드<br>입력</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSSDT002235'>계좌비밀번호<br>입력</ma3:message></th>
+                    </c:if>
+                   	<c:if test="${ ACTION_DATA.tatResult.bizType eq 'CASA2' }"> 
+	                    <th scope="col"><ma3:message code='PMSSDT002145'>고객정보<br>등록/확인</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSSDT002155'>신분증촬영</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSSDT002165'>약관및동의</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSSDT002175'>거래목적<br>확인</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSSDT002185'>추가인증<br>선택</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSSDT002215'>영상통화<br>인증</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSSDT002225'>영상통화<br>완료</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSSDT002235'>계좌비밀번호<br>입력</ma3:message></th>
+                    </c:if>
+                   	<c:if test="${ ACTION_DATA.tatResult.bizType ne 'CASA1' and ACTION_DATA.tatResult.bizType ne 'CASA2' }"> 
+	                    <th scope="col"><ma3:message code='PMSSDT002255'>개인(신용)정보<br>조회 동의서</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSSDT002265'>대출<br>상담신청</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSSDT002275'>대출<br>상담결과</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSSDT002285'>약관 및 동의</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSSDT002295'>고객정보확인</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSSDT002155'>신분증촬영</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSSDT002305'>대출신청<br>정보등록</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSSDT002315'>신청서류<br>등록</ma3:message></th>
+                    </c:if>
+	                    <th scope="col"><ma3:message code='PMSSDT002245'>신청완료</ma3:message></th>
+	                </tr>
+	            </thead>
+	            <tbody id="bodyTr">
+	            </tbody>
+	        </table>
+	    </div>
+
+	    <div class="adm-list-paging">
+	        <div class="f-right">
+	            <button type="button" class="adm-btn-list"><ma3:message code='PMSSDT002006'>목록</ma3:message></button>
+	        </div>
+	    </div>
+</form>
+<!-- // #content end-->
+</div>
+<script type="text/javascript">
+//<![CDATA[
+
+	documentReady("#PMSSDTPPS001_20V", function(dom) {
+
+		//tr 생성
+		var bodyList = $(dom).find('#bodyTr');
+
+		doSearch = true;
+		doList();			
+		
+		/* 통계 상품별 상세 정보 DB조회 */
+		function doList () {
+			
+			json = {};
+			
+			//영역 초기화
+			bodyList.empty();
+			
+			/* 엑셀 다운로드 */
+			$(dom).find("#admBtnDownload").bind("click", function(){
+				var sDate	 = $(dom).find("[data-name=sDate]").val();
+				var eDate	 = $(dom).find("[data-name=eDate]").val();			
+				var bizType = $(dom).find("[data-name=bizType]").val();
+				var prdctCd = $(dom).find("[data-name=prdctCd]").val();
+
+				$("#frm").attr( {target:"excelIframe", action:"/statics/PMSSDTPPS001_202S.act?sDate="+sDate+"&eDate="+eDate+"&bizType="+bizType+"&prdctCd="+prdctCd }).submit();
+			});
+
+			/* 목록 클릭 */
+			$(dom).find('.adm-btn-list').bind("click", function(){
+
+				json.sDate	 = $(dom).find("[data-name=sDate]").val();
+				json.eDate	 = $(dom).find("[data-name=eDate]").val();			
+				json.bizType = $(dom).find("[data-name=bizType]").val();			
+				
+				loadView("/statics/PMSSDTPPS001_10V.view", null, json);
+			});
+			
+			if ( doSearch) {
+
+				json.sDate	 = $(dom).find("[data-name=sDate]").val();
+				json.eDate	 = $(dom).find("[data-name=eDate]").val();			
+				json.bizType = $(dom).find("[data-name=bizType]").val();
+				json.prdctCd = $(dom).find("[data-name=prdctCd]").val();
+
+				doSearch = false;
+			}
+			
+			loadAction(json, dom, "/statics/PMSSDTPPS001_201S.act", function(data) {
+
+				var html = "";
+				// 조회 결과 처리
+				var dataList = data.result;
+				
+				if ( dataList && dataList.length > 0 ) {
+					
+					$.each(dataList, function(idx, value) {
+						var schStaticFlagVal = "";
+						var prdctCd	= value.PRDCT_CD ;
+						var prdctNm	= value.PRDCT_NM ;
+						var endTms	= value.END_TMS;
+						var tatTms		= value.TAT_TM_MS;
+						var step0Tms	= value.STEP_0_PRCSS_TM_MS;
+						var step1Tms = value.STEP_1_PRCSS_TM_MS;
+						var step2Tms = value.STEP_2_PRCSS_TM_MS;
+						var step3Tms = value.STEP_3_PRCSS_TM_MS;
+						var step4Tms = value.STEP_4_PRCSS_TM_MS;
+						var step5Tms = value.STEP_5_PRCSS_TM_MS;
+						var step6Tms = value.STEP_6_PRCSS_TM_MS;
+						var step7Tms = value.STEP_7_PRCSS_TM_MS;
+						var step8Tms = value.STEP_8_PRCSS_TM_MS;
+						var step9Tms = value.STEP_9_PRCSS_TM_MS;
+	                    
+						html +=
+							"<tr>"+
+							"	<td>"+prdctNm+"</td>"+
+							"	<td>"+endTms+"</td>"+
+							"	<td>"+tatTms+"</td>"+
+							"	<td>"+step0Tms+"</td>"+
+							"	<td>"+step1Tms+"</td>"+
+							"	<td>"+step2Tms+"</td>"+
+							"	<td>"+step3Tms+"</td>"+
+							"	<td>"+step4Tms+"</td>"+
+							"	<td>"+step5Tms+"</td>"+
+							"	<td>"+step6Tms+"</td>"+
+							"	<td>"+step7Tms+"</td>"+
+							"	<td>"+step8Tms+"</td>"+
+							"	<td>"+step9Tms+"</td>"+
+							"</tr>";
+					});
+					bodyList.empty().append(html);
+					
+				} else {
+					bodyList.empty().append("<tr><td colspan='12'>"+ "<ma3:message code='PMSSDT002007'>데이터가 없습니다</ma3:message>" +"<td></tr>");
+				}
+			});
+		}				
+		
+});		
+//]]>
+</script>
+

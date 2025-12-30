@@ -1,0 +1,554 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 상품정보관리 > 상품관리 > 아이콘 관리 > 등록&수정 * 설 명 :
+아이콘 관리 상세페이지를 조회합니다. * 작 성 자 : 박명훈 (926639) * 작 성 일 :
+2019. 04. 01 * 관련 서비스 : PMSPMTICM001_201S (화면) PMSPMTICM001_202S (아이콘
+단건조회) PMSPMTICM001_203S (속성코드(속성명) 조회) PMSPMTICM001_204S (아이콘
+관리 등록&수정) PMSPMTICM001_205S (아이콘 관리 등록) PMSPMTICM001_206S (아이콘
+관리 수정) * Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최처작상저 (1.0/2019.04.01/박명훈)
+* [변경내용요약] (1.0/2018. 12.11/홍길동)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSPMTICM00120V">
+  <h2 class="adm-tit">
+    <ma3:message code="PMSPMT011031">아이콘 등록/수정</ma3:message>
+  </h2>
+
+  <div class="adm-table-write">
+    <table>
+      <caption>
+        <ma3:message code="PMSPMT011031">아이콘 등록/수정</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 15%" />
+        <col style="width: 85%" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSPMT011032">적용채널</ma3:message>
+          </th>
+          <td>
+            <select
+              name="chnnlMkCd"
+              id="chnnlMkCd"
+              data-name="chnnlMkCd"
+              title="<ma3:message code='PMSPMT011032'>적용채널</ma3:message>"
+            ></select>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSPMT011033">카테고리 선택</ma3:message>
+          </th>
+          <td>
+            <select
+              data-name="prdctAttrbId"
+              id="prdctAttrbId"
+              name="prdctAttrbId"
+              title="<ma3:message code='PMSPMT011034'>속성구분</ma3:message>"
+            ></select>
+            <select
+              data-name="prdctCdId"
+              id="prdctCdId"
+              name="prdctCdId"
+              title="<ma3:message code='PMSPMT011035'>속성명</ma3:message>"
+            ></select>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSPMT011036">파일선택</ma3:message>
+          </th>
+          <td colspan="3">
+            <div class="adm-form-img">
+              <div class="adm-notice" id="imgShowDt">
+                <em data-name="imgFileName"></em>
+                <button
+                  type="button"
+                  data-name="imgView"
+                  class="adm-btn-preview"
+                >
+                  <ma3:message code="PMSPMT011037">미리보기</ma3:message>
+                </button>
+                <button type="button" data-name="imgDel" class="adm-btn-delete">
+                  <ma3:message code="PMSPMT011038">삭제</ma3:message>
+                </button>
+              </div>
+              <form
+                id="frm"
+                name="frm"
+                method="post"
+                enctype="multipart/form-data"
+                onSubmit="return false;"
+              >
+                <input
+                  type="file"
+                  id="imgFile"
+                  name="imgFile"
+                  data-name="fileSearach2"
+                  style="display: none"
+                />
+                <input
+                  type="hidden"
+                  data-name="svdAttchdFileNm"
+                  id="svdAttchdFileNm"
+                  value=""
+                />
+                <input
+                  type="hidden"
+                  data-name="svdAttchdFileUrl"
+                  id="svdAttchdFileUrl"
+                  value=""
+                />
+              </form>
+              <input
+                type="text"
+                data-name="imgFileNmTxt"
+                title="<ma3:message code='PMSPMT011039'>파일경로</ma3:message>"
+                class="tit"
+                disabled="true"
+              />
+              <button
+                type="button"
+                data-name="fileSerach1"
+                class="adm-btn-search3"
+              >
+                <ma3:message code="PMSPMT011040">찾아보기</ma3:message>
+              </button>
+              <button type="button" id="imgApply" class="adm-btn-regist">
+                <ma3:message code="PMSPMT011041">등록</ma3:message>
+              </button>
+              <p class="info">
+                <ma3:message code="PMSPMT011042"
+                  >상품이미지는 (W)232 x (H)195로 jpg, png, gif만 등록하셔야
+                  최적화 된 이미지를 노출하실 수 있습니다.</ma3:message
+                >
+              </p>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSPMT011043">사용유무</ma3:message>
+          </th>
+          <td colspan="3">
+            <span class="form-radio">
+              <input
+                type="radio"
+                name="radio1"
+                data-name="useInd"
+                id="radio1_1"
+                value="Y"
+              />
+              <label for="radio1_1"
+                ><ma3:message code="PMSPMT011044">사용</ma3:message></label
+              >
+            </span>
+            <span class="form-radio">
+              <input
+                type="radio"
+                name="radio1"
+                data-name="useInd"
+                id="radio1_2"
+                value="N"
+              />
+              <label for="radio1_2"
+                ><ma3:message code="PMSPMT011045">비사용</ma3:message></label
+              >
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- // 2019-03-28 테이블 사용여부 컬럼 추가  -->
+
+  <div class="adm-list-paging">
+    <div class="btn">
+      <button type="button" class="adm-btn-write">
+        <ma3:message code="PMSPMT011046">확인</ma3:message>
+      </button>
+      <a href="javascript:void(0);" class="adm-btn-cancel"
+        ><ma3:message code="PMSPMT011047">취소</ma3:message></a
+      >
+    </div>
+  </div>
+  <form>
+    <input type="hidden" id="beforeIcnCd" data-name="beforeIcnCd" value="" />
+    <input type="hidden" id="icnNm" data-name="icnNm" value="" />
+  </form>
+  <div
+    class="pop-content"
+    id="modal_2"
+    title="<ma3:message code='PMSPMT000029'>이미지 미리보기</ma3:message>"
+  >
+    <div class="adm-image-preview"><img src="" id="imgViewer" /></div>
+  </div>
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  var codeListTr = null;
+  documentReady("#PMSPMTICM00120V", function (dom) {
+    var icnCd = "${ACTION_DATA.icnCd}";
+    var prdctCdId = "";
+    /* 화면세팅 */
+    function setPage() {
+      $(dom).find("#imgShowDt").hide();
+      qryChn();
+    }
+
+    /* 채널정보 */
+    function qryChn() {
+      var chnData = {
+        cmmnCd: "CHN",
+      };
+      loadAction(
+        chnData,
+        dom,
+        "/product/PMSPMTPTR001_103S.act",
+        function (data) {
+          var chnJson = data.CMMN_LIST || {};
+          if (chnJson.length > 0) {
+            delSelectAllOptions("chnnlMkCd");
+            for (var i = 0; i < chnJson.length; i++) {
+              addSelectOptions(
+                "chnnlMkCd",
+                chnJson[i].CD_NM,
+                chnJson[i].CTGRY_CD
+              );
+            }
+          }
+          qryAttrb();
+        }
+      );
+    }
+
+    /* 속성구분조회 */
+    function qryAttrb() {
+      loadAction({}, dom, "/product/PMSPMTICM001_103S.act", function (data) {
+        var ATTRB_LIST = data.ATTRB_LIST || [];
+        if (ATTRB_LIST.length > 0) {
+          delSelectAllOptions("prdctAttrbId");
+          addSelectOptions(
+            "prdctAttrbId",
+            "<ma3:message code='PMSPMT011007'>전체</ma3:message>",
+            ""
+          );
+          for (var i = 0; i < ATTRB_LIST.length; i++) {
+            addSelectOptions(
+              "prdctAttrbId",
+              ATTRB_LIST[i].ATTRB_NM,
+              ATTRB_LIST[i].PRDCT_ATTRB_ID
+            );
+          }
+          delSelectAllOptions("prdctCdId");
+          addSelectOptions(
+            "prdctCdId",
+            "<ma3:message code='PMSPMT011007'>전체</ma3:message>",
+            ""
+          );
+        }
+        if (icnCd != null && icnCd != "") {
+          var qryJson = {
+            icnCd: icnCd,
+          };
+          loadAction(
+            qryJson,
+            dom,
+            "/product/PMSPMTICM001_202S.act",
+            success_icnInfo
+          );
+        }
+      });
+    }
+
+    /* 단건조회*/
+    function success_icnInfo(data) {
+      var icnData = data.icnInfo || {};
+      if (icnData.ICN_CD) {
+        $(dom).find("#beforeIcnCd").val(icnData.ICN_CD);
+        prdctCdId = icnData.PRDCT_CD_ID.trim();
+        $(dom)
+          .find("#prdctAttrbId")
+          .val(icnData.PRDCT_ATTRB_ID)
+          .trigger("change");
+        $(dom).find("#chnnlMkCd").val(icnData.CHNNL_MK_CD);
+        $(dom).find("#icnNm").val(icnData.ICN_NM);
+        var USE_IND = $(dom).find("[data-name=useInd]");
+        for (var i = 0; i < USE_IND.length; i++) {
+          if (USE_IND[i].value == icnData.USE_IND.trim()) {
+            USE_IND[i].checked = true;
+          }
+        }
+        /* 상품등록 이미지 */
+        var imgSrc = icnData.SVD_ATTCHD_FILE_URL + icnData.SVD_ATTCHD_FILE_NM;
+        if (imgSrc) {
+          $(dom).find("#imgShowDt").show();
+          $(dom)
+            .find("[data-name=imgFileName]")
+            .text(
+              "<ma3:message code='PMSPMT011048'>업로드</ma3:message> : " +
+                icnData.SVD_ATTCHD_FILE_NM
+            );
+          $(imgViewer)
+            .find("#imgViewer")
+            .attr("src", SERVER_URL + imgSrc);
+        }
+        $(dom).find("#svdAttchdFileUrl").val(icnData.SVD_ATTCHD_FILE_URL);
+        $(dom).find("#svdAttchdFileNm").val(icnData.SVD_ATTCHD_FILE_NM);
+      }
+    }
+
+    /* 속성구분 변경시 */
+    $(dom)
+      .find("#prdctAttrbId")
+      .bind("change", function () {
+        var prdctAttrbId = $(dom).find("#prdctAttrbId").val();
+        delSelectAllOptions("prdctCdId");
+        addSelectOptions(
+          "prdctCdId",
+          "<ma3:message code='PMSPMT011007'>전체</ma3:message>",
+          ""
+        );
+        if (prdctAttrbId) {
+          var qryJson = {
+            prdctAttrbId: prdctAttrbId,
+          };
+          loadAction(
+            qryJson,
+            dom,
+            "/product/PMSPMTICM001_203S.act",
+            function (data) {
+              var ATTRB_CD_LIST = data.ATTRB_CD_LIST || [];
+              if (ATTRB_CD_LIST.length > 0) {
+                for (var i = 0; i < ATTRB_CD_LIST.length; i++) {
+                  addSelectOptions(
+                    "prdctCdId",
+                    ATTRB_CD_LIST[i].CD_NM,
+                    ATTRB_CD_LIST[i].PRDCT_CD_ID.trim()
+                  );
+                }
+              }
+              /* 단건조회 이후 */
+              if (prdctCdId) {
+                $(dom).find("#prdctCdId").val(prdctCdId);
+              }
+            }
+          );
+        }
+      });
+
+    /* 버튼 */
+
+    /* 이미지파일찾기 */
+    $(dom)
+      .find("[data-name=fileSerach1]")
+      .bind("click", function () {
+        $(dom).find("[data-name=fileSearach2]").click();
+      });
+
+    /* 이미지파일찾기 */
+    $(dom)
+      .find("[data-name=fileSearach2]")
+      .bind("change", function (e) {
+        handleImgFile(e);
+      });
+
+    /* 이미지 뷰어 */
+    var imgViewer = $(dom).find("#modal_2");
+
+    /* 이미지 미리보기 */
+    $(dom)
+      .find("[data-name=imgView]")
+      .bind("click", function () {
+        $("#modal_2").dialog("open");
+      });
+
+    /* 이미지 삭제 */
+    $(dom)
+      .find("[data-name=imgDel]")
+      .bind("click", function () {
+        //fileSearach2
+        MessageDialog.confirm(
+          "'Alert",
+          "<ma3:message code='PMSPMT000056'>등록된 이미지를 삭제 하시겠습니까?</ma3:message>",
+          function (result) {
+            if (result) {
+              var file = $(dom).find("[data-name=fileSearach2]");
+              file.replaceWith((file = file.clone(true)));
+              file.val("");
+              $(dom).find("[data-name=imgFileNmTxt]").val("");
+              $(dom).find("#imgShowDt").hide();
+              $(dom).find("#svdAttchdFileNm").val("");
+              $(dom).find("#svdAttchdFileUrl").val("");
+              /* 미리보기 view 노출 */
+              $(imgViewer).find("#imgViewer").attr("src", "");
+            }
+          }
+        );
+      });
+
+    /* 이미지 등록버튼 */
+    $(dom)
+      .find("#imgApply")
+      .bind("click", function () {
+        var imgValue = $(dom).find("[data-name=imgFileNmTxt]").val();
+        if (!imgValue) {
+          alert(
+            "<ma3:message code='PMSPMT000015'>이미지를 선택해 주세요.</ma3:message>"
+          );
+          return;
+        }
+        /* 파일업로드 */
+        doFileUpload(
+          $(dom).find("[name=frm]"),
+          "/product/PMSPMTPTR001_213S.act",
+          imgCallbackSuc
+        );
+      });
+
+    /* 이미지 업로드 성공시 */
+    var imgCallbackSuc = function (data) {
+      $(dom).find("#svdAttchdFileNm").val(data.imgFileName);
+      $(dom).find("#svdAttchdFileUrl").val(data.imgFileUrl);
+      alert("<ma3:message code='PMSPMT000016'>이미지 등록 성공.</ma3:message>");
+    };
+
+    /* 이미지 핸들러 */
+    function handleImgFile(e) {
+      var fileNm = $(dom).find("[data-name=fileSearach2]").val();
+      var files = e.target.files;
+      var filesArr = Array.prototype.slice.call(files);
+
+      filesArr.forEach(function (f) {
+        if (!f.type.match("image.*")) {
+          MessageDialog.alert(
+            "Alert",
+            "<ma3:message code='PMSPMT000017'>확장자는 이미지만 가능 합니다.</ma3:message>"
+          );
+          return false;
+        }
+
+        sel_file = f;
+
+        var reader = new FileReader();
+        reader.onload = function (e) {
+          $(dom).find("[data-name=imgFileNmTxt]").val(fileNm);
+          $(dom)
+            .find("[data-name=imgFileName]")
+            .text(
+              "<ma3:message code='PMSPMT011048'>업로드</ma3:message> : " +
+                fileNm
+            );
+          $(dom).find("#imgShowDt").show();
+          /* 이미지뷰어 src */
+          $(imgViewer).find("#imgViewer").attr("src", e.target.result);
+        };
+        reader.readAsDataURL(f);
+      });
+    }
+
+    /* 저장&수정버튼 */
+    $(dom)
+      .find(".adm-btn-write")
+      .bind("click", function () {
+        var icnNm = $(dom).find("#prdctCdId :selected").text();
+        $(dom).find("#icnNm").val(icnNm);
+
+        var inputJson = {};
+        $(dom).find("[data-name]").inputToJson(inputJson);
+
+        if (!inputJson.prdctAttrbId) {
+          alert(
+            "<ma3:message code='PMSPMT000057'>속성구분을 선택해 주세요.</ma3:message>"
+          );
+          return;
+        }
+
+        if (!inputJson.prdctCdId) {
+          alert(
+            "<ma3:message code='PMSPMT000058'>속성명을 선택해 주세요.</ma3:message>"
+          );
+          return;
+        }
+
+        if (icnCd != null && icnCd != "") {
+          inputJson.isModify = "true";
+          inputJson.beforeIcnCd = icnCd;
+        }
+
+        if (!inputJson.useInd) {
+          alert(
+            "<ma3:message code='PMSPMT000045'>사용유무를 선택해 주세요.</ma3:message>"
+          );
+          return;
+        }
+
+        var ICN_CD = inputJson.prdctAttrbId + inputJson.prdctCdId;
+        /* 등록자 */
+        inputJson.registId = "${ L_SESSION.LOGIN_DATA.USER_ID }";
+        inputJson.icnCd = ICN_CD;
+        loadAction(
+          inputJson,
+          dom,
+          "/product/PMSPMTICM001_204S.act",
+          success_icnModify
+        );
+      });
+
+    function success_icnModify(data) {
+      var check = data.selectCheck || "";
+      if (check == "true") {
+        alert(
+          "<ma3:message code='PMSPMT000059'>이미 등록된 속성명입니다. 다시확인해 주세요.</ma3:message>"
+        );
+      } else {
+        alert("<ma3:message code='PMSPMT000060'>저장되었습니다.</ma3:message>");
+        loadView("/product/PMSPMTICM001_10V.view", dom, {});
+      }
+      return;
+    }
+
+    /* 취소버튼 */
+    $(dom)
+      .find(".adm-btn-cancel")
+      .bind("click", function () {
+        loadView("/product/PMSPMTICM001_10V.view", dom, {});
+        return;
+      });
+
+    /* 이미지 미리보기 */
+    $("#modal_2").dialog({
+      autoOpen: false,
+      modal: true,
+      resizable: false,
+      height: 550,
+      width: 800,
+      buttons: {
+        /* '삭제': function(){
+	                $(this).dialog('close');
+	            }, */
+        닫기: function () {
+          $(this).dialog("close");
+        },
+      },
+      open: function () {
+        $("html").css({ "overflow-y": "hidden" });
+      },
+      close: function () {
+        $("html").css({ "overflow-y": "auto" });
+      },
+    });
+
+    setPage();
+  });
+  //]]>
+</script>

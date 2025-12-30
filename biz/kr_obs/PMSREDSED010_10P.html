@@ -1,0 +1,91 @@
+<!-- 퍼블확인용(개발쪽에서 사용하시면 안되요)// -->
+<script src="../../resource/js/jquery/jquery-3.3.1.min.js"></script>
+<script src="../../resource/js/jquery/jquery-ui.min.js"></script>
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<!-- //퍼블확인용(개발쪽에서 사용하시면 안되요) -->
+
+<div id="PMSREDSED010_10P">
+  <!-- #content -->
+  <!-- // #content -->
+
+  <!-- modal pop-->
+  <div class="pop-content" id="modal_1" title="변수 목록">
+    <div class="adm-table-list">
+      <table>
+        <caption>
+          변수 목록
+        </caption>
+        <colgroup>
+          <col style="width: 20%" />
+          <col style="width: 80%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">NO</th>
+            <th scope="col">변수</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>62</td>
+            <td>CUST_NAME</td>
+          </tr>
+
+          <tr>
+            <td>61</td>
+            <td>CUST_NAME</td>
+          </tr>
+
+          <tr>
+            <td>60</td>
+            <td>CUST_NAME</td>
+          </tr>
+
+          <tr>
+            <td>59</td>
+            <td>CUST_NAME</td>
+          </tr>
+
+          <tr>
+            <td>58</td>
+            <td>CUST_NAME</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- //modal pop-->
+</div>
+
+<!-- 퍼블확인용(개발쪽에서 사용하시면 안되요)// -->
+<script type="text/javascript">
+  $(document).ready(function () {
+    var $modal = $("#modal_1");
+
+    $modal.dialog({
+      autoOpen: true,
+      modal: true,
+      resizable: false,
+      width: 450,
+      height: 500,
+      buttons: [
+        {
+          text: "확인",
+          class: "",
+          click: function () {
+            $(this).dialog("close");
+          },
+        },
+        {
+          text: "취소",
+          class: "",
+          click: function () {
+            $(this).dialog("close");
+          },
+        },
+      ],
+      open: function (event, ui) {},
+    });
+  });
+</script>
+<!-- //퍼블확인용(개발쪽에서 사용하시면 안되요) -->

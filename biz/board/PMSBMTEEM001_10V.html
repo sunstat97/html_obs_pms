@@ -1,0 +1,379 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 게시판관리 > 응모자관리 * 설 명 : 응모자관리 리스트 조회 * 작
+성 자 : 서홍민 (926876) * 작 성 일 : 2019. 02. 27 * 관련 서비스 : *
+PMSBMTEEM001_101S ( 응모자관리 리스트 조회) * * Copyright ⓒ SC제일은행. All
+Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2019. 02. 27/서홍민)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSBMTEEM001_10V">
+  <form id="frm" name="frm" method="POST">
+    <iframe id="excelIframe" name="excelIframe" width="0" height="0"></iframe>
+
+    <!-- #content -->
+    <div class="adm-top-search">
+      <div class="inner">
+        <span class="tit"
+          ><ma3:message code="PMSBMT006001">검색조건</ma3:message></span
+        >
+        <select id="schFlag" name="schFlag" title="구분">
+          <option value="">전체</option>
+          <option value="T">제목</option>
+          <option value="C">내용</option>
+        </select>
+        <input
+          type="text"
+          id="keyword"
+          data-name="keyword"
+          title="검색어입력"
+        />
+        <button type="button" id="admBtnSearch" class="adm-btn-search">
+          <ma3:message code="PMSBMT006002">검색</ma3:message>
+        </button>
+      </div>
+    </div>
+
+    <div class="adm-list-top">
+      <p class="total right-total">
+        <ma3:message code="PMSBMT006003">검색결과 : 총 </ma3:message
+        ><span id="totalCnt"></span>
+        <ma3:message code="PMSBMT006004">건</ma3:message>
+      </p>
+    </div>
+
+    <div class="adm-table-list">
+      <table>
+        <caption>
+          <ma3:message code="PMSBMT006005">응모자 관리 목록</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 5%" />
+          <col style="width: 7%" />
+          <col style="width: 5%" />
+          <col style="width: 6%" />
+          <col style="width: 10%" />
+          <col style="width: 4%" />
+          <col style="width: 25%" />
+          <col style="width: 3%" />
+          <col style="width: 9%" />
+          <col style="width: 8%" />
+          <col style="width: 6%" />
+          <col style="width: 5%" />
+          <col style="width: 6%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">
+              <ma3:message code="PMSBMT006006">번호</ma3:message>
+            </th>
+            <th scope="col">
+              <ma3:message code="PMSBMT006007">분류</ma3:message>
+            </th>
+            <th scope="col">
+              <ma3:message code="PMSBMT003062">이벤트ID</ma3:message>
+            </th>
+            <th scope="col">
+              <ma3:message code="PMSBMT006008">제목</ma3:message>
+            </th>
+            <th scope="col">
+              <ma3:message code="PMSBMT006009">게시/종료일</ma3:message>
+            </th>
+            <th scope="col">담당자</th>
+            <th scope="col">
+              <ma3:message code="PMSBMT006010">날짜지정 Down</ma3:message>
+            </th>
+            <th scope="col">
+              <ma3:message code="PMSBMT006011">응모수</ma3:message>
+            </th>
+            <th scope="col">
+              <ma3:message code="PMSBMT006012">응모자 다운</ma3:message>
+            </th>
+            <th scope="col">
+              <ma3:message code="PMSBMT006013">응모자 삭제</ma3:message>
+            </th>
+            <th scope="col">유저메타 수</th>
+            <th scope="col">유저메타 다운</th>
+            <th scope="col">유저메타 삭제</th>
+          </tr>
+        </thead>
+        <tbody id="boardList">
+          <tr>
+            <td data-name="RCNT">20</td>
+            <td data-name="EVNT_CTGRY">세일즈앱</td>
+            <td data-name="SEQNO">1</td>
+            <td data-name="TITLE">오픈 이벤트</td>
+            <td>
+              <span data-name="S_DATE"></span><br />/<span
+                data-name="E_DATE"
+              ></span>
+            </td>
+            <td data-name="EMPLY_NM">오픈 이벤트</td>
+            <td data-name="">
+              <span class="form-checkbox alone">
+                <input type="checkbox" id="checkbox1_1" name="checkbox1_1" />
+                <label for="checkbox1_1">선택</label>
+              </span>
+              <input type="date" id="sDate" data-name="sDate" title="시작일" />
+              ~
+              <input type="date" id="eDate" data-name="eDate" title="종료일" />
+            </td>
+            <td data-name="APL_CNT">2</td>
+            <td>
+              <button type="button" id="bntExcelDown" class="adm-btn-excel">
+                <ma3:message code="PMSBMT006014">엑셀다운로드</ma3:message>
+              </button>
+            </td>
+            <td>
+              <button type="button" id="btnDelete" class="adm-btn-del">
+                <ma3:message code="PMSBMT006015">삭제</ma3:message>
+              </button>
+            </td>
+
+            <td data-name="USER_META_CNT">2</td>
+
+            <td>
+              <button type="button" id="btnMetaExcelDown" class="adm-btn-excel">
+                <ma3:message code="PMSBMT006014">엑셀다운로드</ma3:message>
+              </button>
+            </td>
+            <td>
+              <button type="button" id="btnMetaDelete" class="adm-btn-del">
+                <ma3:message code="PMSBMT006015">삭제</ma3:message>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="adm-list-paging">
+      <div id="pagingDiv"></div>
+    </div>
+    <!-- // #content -->
+  </form>
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSBMTEEM001_10V", function (dom) {
+    var json = {};
+
+    var isSearch = false;
+
+    //Lister 생성
+    var listTr = $(dom).find("#boardList").lister();
+    listTr.ready().effect("fold", 10);
+
+    /* 검색 */
+    $(dom)
+      .find("#admBtnSearch")
+      .on("click", function () {
+        isSearch = true;
+        doList(1);
+      });
+
+    /* DB조회 */
+    function doList(cPage) {
+      // 		json = {};
+
+      // lister 영역 초기화
+      listTr.empty();
+
+      if (isSearch) {
+        json.schFlag = $(dom).find("[name=schFlag]").val();
+        json.keyword = $(dom).find("[data-name=keyword]").val();
+        isSearch = false;
+      }
+
+      json.paging = cPage || 1;
+      //서비스호출
+      loadAction(json, dom, "/board/PMSBMTEEM001_101S.act", function (data) {
+        listTr.empty();
+
+        var dataList = data.result;
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (inx, value) {
+            // lister에 추가
+            listTr.add(value, function (row, item) {
+              if (item.APL_CNT == 0) {
+                item.APL_CNT = "0";
+              }
+              if (item.USER_META_CNT == 0) {
+                item.USER_META_CNT = "0";
+              }
+
+              $(row).jsonToInput(item);
+
+              // 각 Row의 이벤트는 여기서 처리
+              //엑셀 다운로드
+              $(row)
+                .find("#bntExcelDown")
+                .on("click", function () {
+                  fncExcelDownLoad(item.SEQNO);
+                  return false;
+                });
+
+              //삭제
+              $(row)
+                .find("#btnDelete")
+                .on("click", function () {
+                  fncAplCntDelete(item.SEQNO);
+                  return false;
+                });
+
+              //유저 메타 엑셀 다운
+              $(row)
+                .find("#btnMetaExcelDown")
+                .on("click", function () {
+                  fncMetaExcelDownLoad(item.SEQNO);
+                  return false;
+                });
+
+              //유저 메타 엑셀 삭제
+              $(row)
+                .find("#btnMetaDelete")
+                .on("click", function () {
+                  fncMetaCntDelete(item.SEQNO);
+                  return false;
+                });
+            });
+          });
+
+          $(dom).find("#totalCnt").text(data.totalCount);
+
+          ext.paging.create(
+            "#pagingDiv",
+            data.totalCount,
+            10,
+            function (num) {
+              doList(num);
+            },
+            false
+          );
+        } else {
+          $(dom)
+            .find("#listTr")
+            .html(
+              "<tr><td colspan='8'><ma3:message code='PMSBMT006016'>조회결과가 없습니다.</ma3:message></td></tr>"
+            );
+        }
+      });
+    }
+
+    /* 엑셀 다운로드 */
+    function fncExcelDownLoad(seqno) {
+      var data = "?seqno=" + seqno;
+
+      var checkbox1_1 = $(dom).find(":checkbox[name=checkbox1_1]");
+      if (checkbox1_1.is(":checked")) {
+        if ($(dom).find("[data-name=sDate]").val() == "") {
+          alert(
+            "<ma3:message code='PMSBMT006017'>기간을 입력해 주세요.</ma3:message>"
+          );
+          return false;
+        }
+        if ($(dom).find("[data-name=eDate]").val() == "") {
+          alert(
+            "<ma3:message code='PMSBMT006017'>기간을 입력해 주세요.</ma3:message>"
+          );
+          return false;
+        }
+
+        data =
+          "?seqno=" +
+          seqno +
+          "&sDate=" +
+          $(dom).find("[data-name=sDate]").val() +
+          "&eDate=" +
+          $(dom).find("[data-name=eDate]").val();
+      }
+
+      $("#frm")
+        .attr({
+          target: "excelIframe",
+          action: "/board/PMSBMTEEM001_102S.act" + data,
+        })
+        .submit();
+    }
+
+    /* 삭제 */
+    function fncAplCntDelete(seqno) {
+      if (
+        confirm(
+          "<ma3:message code='PMSBMT006018'>삭제 하시겠습니까?</ma3:message>"
+        )
+      ) {
+        json = {};
+        json.seqno = seqno;
+        //서비스호출
+        loadAction(json, dom, "/board/PMSBMTEEM001_103S.act", function (data) {
+          loadView("/board/PMSBMTEEM001_10V.view", dom, {});
+        });
+      }
+    }
+
+    /* 엑셀 다운로드 */
+    function fncMetaExcelDownLoad(seqno) {
+      var data = "?seqno=" + seqno;
+
+      var checkbox1_1 = $(dom).find(":checkbox[name=checkbox1_1]");
+      if (checkbox1_1.is(":checked")) {
+        if ($(dom).find("[data-name=sDate]").val() == "") {
+          alert(
+            "<ma3:message code='PMSBMT006017'>기간을 입력해 주세요.</ma3:message>"
+          );
+          return false;
+        }
+        if ($(dom).find("[data-name=eDate]").val() == "") {
+          alert(
+            "<ma3:message code='PMSBMT006017'>기간을 입력해 주세요.</ma3:message>"
+          );
+          return false;
+        }
+
+        data =
+          "?seqno=" +
+          seqno +
+          "&sDate=" +
+          $(dom).find("[data-name=sDate]").val() +
+          "&eDate=" +
+          $(dom).find("[data-name=eDate]").val();
+      }
+
+      $("#frm")
+        .attr({
+          target: "excelIframe",
+          action: "/board/PMSBMTEEM001_104S.act" + data,
+        })
+        .submit();
+    }
+
+    /* 삭제 */
+    function fncMetaCntDelete(seqno) {
+      fncMetaCntDelete;
+      if (
+        confirm(
+          "<ma3:message code='PMSBMT006018'>삭제 하시겠습니까?</ma3:message>"
+        )
+      ) {
+        json = {};
+        json.seqno = seqno;
+        //서비스호출
+        loadAction(json, dom, "/board/PMSBMTEEM001_105S.act", function (data) {
+          loadView("/board/PMSBMTEEM001_10V.view", dom, {});
+        });
+      }
+    }
+
+    /* 최조 조회 */
+    doList(1);
+  });
+  //]]>
+</script>

@@ -1,0 +1,504 @@
+/*common*/
+b{font-weight:bold;}
+
+/* margin */
+/* .sb_hidden {display:none !important;} */
+.marT5 {margin-top:5px !important;}
+.mar_b5{margin-bottom:0.15rem !important;}
+.mar_b15{margin-bottom:0.3rem !important;}
+
+/* padding */
+.pd_t5 {padding-top:5px !important;}
+.pd_t10{padding-top:10px !important;}
+
+/* width */
+.w100c {width:100px !important;}
+
+/* text-align */
+.text_c {text-align:center !important;}
+.text_r {text-align:right !important;}
+
+/* Agreement */
+/* text */
+.agreement_wrap {min-height:100%;background:#f8f8f8;margin-top:0.312rem;}
+.agreement_wrap:first-child {margin-top:0;}
+.agreement_wrap h1 {font-size:0.338rem;font-weight:bold;margin-bottom:0.195rem;display:block;background:none !important;}
+.agreement_wrap h1 strong {font-size:0.338rem;font-weight:bold;margin-bottom:0.195rem;display:block;background:none !important;}
+#SBCP15_tabCon01 ul,
+#SBCP15_tabCon01 ul {margin-top:0.13rem;}
+.productView .title,
+#detail1 .title3 {font-size:0.273rem;margin-bottom:0.13rem;display:block;margin-top:0.13rem;font-weight:bold;}
+.agreement_wrap h2 {font-size:0.273rem;margin-bottom:0.13rem;display:block;margin-top:0.13rem;background:none !important;}
+.agreement_wrap h2:first-child {margin-top:0;}
+.agreement_wrap h2 span {font-size:0.273rem;font-weight:bold !important;}
+.agreement_wrap h2 strong {font-size:0.273rem !important;}
+.agreement_wrap h2 strong u {font-size:0.247rem !important;}
+.agreement_wrap p {line-height:0.39rem;font-size:0.247rem;background:none !important;margin-left:0 !important;padding-bottom:0.13rem;}
+.agreement_wrap p strong {background:none !important;}
+.agreement_wrap ol,
+.agreement_wrap ul {line-height:0.39rem;margin-left:0 !important;}
+.agreement_wrap ol li,
+.agreement_wrap ul li {font-size:0.247rem;margin-top:0.13rem;}
+.agreement_wrap ol li u,
+.agreement_wrap ul li strong u {font-size:0.247rem;margin-top:0.13rem;}
+.agreement_wrap ol li:first-child,
+.agreement_wrap ul li:first-child {margin-top:0;}
+.agreement_wrap ul li ol {margin-top:0.13rem;}
+.agreement_wrap span {font-size:0.247rem;background:none !important;}
+.agreement_wrap ol li ul li strong {font-size:0.247rem;}
+.agreement_wrap ul li strong {font-size:0.247rem;}
+/* .agreement_wrap ol li ul li > strong {margin-top:0.312rem;display:inline-block;font-size:0.247rem !important;background:none !important;} */
+/* .agreement_wrap ol li ul li:first-child > strong {margin-top:0;} */
+.agreement_wrap a[style*="COLOR: blue"],
+.agreement_wrap p[style="COLOR: #f00"],
+.agreement_wrap span[style*="color:red"],
+.agreement_wrap strong[style*="color:red"],
+.agreement_wrap li[style*="COLOR: #f00"],
+.agreement_wrap li[style*="COLOR: #ff0000"],
+.agreement_wrap span[style*="COLOR: #ff0000"] {color:#ee537c !important;}
+.agreement_wrap span[style*="COLOR: blue"] {color:#ee537c !important;font-weight:normal !important;}
+.agreement_wrap .sc_logo + .date {margin-bottom:0.312rem;}
+/* .agreement_wrap .sc_logo {text-indent:-99999px;overflow:hidden;display:block;background:url('/images/subimg/chb_log_reb.png') no-repeat center;background-size:100% 100%;width:1.9435rem;height:0.2665rem;} */
+.bor_solid_t {border-top:1px solid #ddd;padding-top:0.312rem;margin-top:0.312rem;}
+.bor_solid_l {border-left:1px solid #ddd;}
+.bor_solid_r {border-right:1px solid #ddd;}
+.bor_solid_b {border-bottom:1px solid #ddd;}
+
+.type1 tbody td.text_l {text-align:left !important;}
+
+.pdCont.black, 
+.pdCont.gray {border-top:1px solid #ddd;background:#eee;color:#767676;padding:0.13rem;font-size:0.247rem;}
+.pdCont.fb {background:#eee;color:#767676;padding:0.26rem;font-size:0.247rem;}
+.pdCont.fb + div {margin-top:0.312rem;}
+
+.obj-wrap * {font-size:0.247rem;}
+
+/* table */
+.type1 {margin:0.13rem 0;border:0 !important;}
+.type1 * {font-size:0.247rem;}
+.type1 thead th, .type1 tbody td,.type1 tbody th {text-align:center;  border-top:1px solid #ddd; font-size:0.247rem; border-bottom:1px solid #ddd;padding:0.13rem 0.078rem;}
+.type1 thead th {border-right:1px solid #ddd; background:#eee;}
+.type1 thead th:last-child {border-right:0;}
+.type1 tbody td {border-right:1px solid #ddd;  color:#555;}
+.type1 tbody td:last-child {border-right:0;}
+.type1 tbody th {background:#eee;border-bottom:1px solid #ddd;border-right:1px solid #ddd;}
+.type1 tbody tr:first-child th {border-top:1px solid #ddd;}
+.type1 tbody td ul {text-align:left;}
+.type1 img {max-width:100%;}
+.decsArea .list_style01 li[style="BACKGROUND: none transparent scroll repeat 0% 0%; COLOR: #de2431; PADDING-LEFT: 0px"]:before {display:none;}
+.tbl_data_type4[caption="포인트 사용가능한 가맹점 안내"] thead th {width:auto !important;}
+.tbl_data_type4[caption="포인트 사용가능한 가맹점 안내"] tbody th,
+.tbl_data_type4[caption="포인트 사용가능한 가맹점 안내"] tbody td {width:25% !important;}
+.tbl_data_type4 {table-layout:fixed;margin:0.13rem 0;width:100%;border:0 !important;}
+
+/*.tbl_data_type4 colgroup col{width:auto !important;}*/
+.tbl_data_type4 thead th, .tbl_data_type4 tbody td,.tbl_data_type4 tbody th {text-align:center; border-left:0;border-top:1px solid #ddd; font-size:0.247rem;border-bottom:1px solid #ddd;padding:0.13rem;}
+.tbl_data_type4 thead th:first-child {border-left:0;}
+.tbl_data_type4 thead th {border-left:0;border-right:1px solid #ddd; background:#eee;position:relative;}
+.tbl_data_type4 thead th:last-child {border-right:0;}
+.tbl_data_type4 tbody td {border-right:1px solid #ddd;color:#555;border-left:0;text-align:left;position:relative;}
+.tbl_data_type4 tbody td:last-child {border-right:0;}
+.tbl_data_type4 tbody th {background:#eee;border-left:0;border-bottom:1px solid #ddd;border-right:1px solid #ddd;text-align:left;}
+.tbl_data_type4 tbody tr:first-child th {border-top:1px solid #ddd;}
+.tbl_data_type4 tr > *{letter-spacing:-0.01rem;word-break:break-word;} 
+.outer_cardinfo_detail .tbl_data_type4 colgroup {display:none;}
+.l {text-align:left !important;}
+.c {text-align:center !important;}
+/* .tbl_data_type4 td[data-label="분류"] {width:32%;} */
+.tbl_data_type4 td[data-label="분류"] img {height:0.26rem;}
+.tbl_data_type4.tbl_data_type4_new tbody td {text-align:center;}
+.tbl_data_type4.tbl_data_type4_new tbody td p {text-align:left;}
+.goodsViw_cont .table_type_2 {width:100% !important;table-layout:fixed;}
+.table_type_2 {border:0 !important;margin-bottom:0.13rem;margin-top:0.13rem;}
+.table_type_2 table{table-layout:fixed;}
+.table_type_2 thead th, .table_type_2 tbody td,.table_type_2 tbody th {text-align:center;padding:0.13rem; border-top:1px solid #ddd;font-size:0.247rem;border-bottom:1px solid #ddd;}
+.table_type_2 thead th.multyLine, .table_type_2 tbody td.multyLine, .table_type_2 tbody th.multyLine {height:0.975rem;}
+.table_type_2 thead th {border-left:0;border-right:1px solid #ddd; background:#eee;}
+.table_type_2 thead th:last-child {border-right:0;}
+.table_type_2 tbody th {border-left:0;border-right:1px solid #ddd; background:#eee;}
+.table_type_2 tbody td {border-left:0;border-right:1px solid #ddd;color:#555;}
+.table_type_2 tbody td:last-child {border-right:0;}
+.table_type_2 tr > *{word-break:break-word;}
+
+.tbListType1 {border:0 !important;margin-top:0.13rem;margin-bottom:0.13rem;}
+.tbListType1 colgroup {display:none;}
+.tbListType1 thead th, .tbListType1 tbody td,.tbListType1 tbody th {text-align:center;padding:0.13rem; border-top:1px solid #ddd;font-size:0.247rem;border-bottom:1px solid #ddd;}
+.tbListType1 thead th.multyLine, .tbListType1 tbody td.multyLine, .tbListType1 tbody th.multyLine {height:0.975rem;}
+.tbListType1 thead th {border-left:0;border-right:1px solid #ddd; background:#eee;}
+.tbListType1 thead th:last-child {border-right:0;}
+.tbListType1 tbody th {border-left:0;border-right:1px solid #ddd; background:#eee;}
+.tbListType1 tbody td {border-left:0;border-right:1px solid #ddd;color:#555;}
+.tbListType1 tbody td:last-child {border-right:0;}
+.tbListType1 + p {margin-top:0.13rem;}
+.tbListType1 + .title{border-top:0;}
+/*horizontal type */
+/* .tbListType1 {margin-bottom:0.325rem;} */
+.tbListType1 tbody tr:first-child th {border-top:1px solid #ddd;}
+.tbListType1 + .textView {padding-left:0;}
+.tbListType1 + .textView:before {display:none;}
+
+.tbl_data_type1 {border:0 !important;}
+.tbl_data_type1 colgroup {display:none;} 
+.tbl_data_type1 thead th, .tbl_data_type1 tbody td,.tbl_data_type1 tbody th {border-left:0;text-align:center;padding:0.13rem; border-top:1px solid #ddd;font-size:0.247rem;border-bottom:1px solid #ddd;}
+.tbl_data_type1 tbody td {border-left:0;border-right:1px solid #ddd;color:#555;background:#f8f8f8;}
+.tbl_data_type1 tbody td:last-child {border-right:0;}
+.tbl_data_type1 tbody th {border-left:0;background:#eee;border-bottom:1px solid #ddd;border-right:1px solid #ddd;}
+.tbl_data_type1.bor_solid_t {margin-bottom:0.13rem;}
+
+.tbl_data_type1 tbody th.m.pd_l20.w100c {width:100px;}
+.tbl_data_type1 tbody td {padding:0.13rem;}
+.outer_cardinfo_detail .tbl_data_type1 tbody td {text-align:left;}
+
+.listTbl:last-child{margin-bottom:0;}
+.listTbl table, table.listTbl{border-top:1px solid #ddd;}
+.listTbl thead th{border-right:1px solid #ddd;background: #eee;}
+.listTbl thead th:last-child{border-right:0;}
+.listTbl thead th,
+.listTbl tbody td,
+.listTbl tbody th{position:relative;text-align:center;border-bottom:1px solid #ddd;}
+.listTbl tbody td{border-right:1px solid #ddd;}
+.listTbl tbody td:last-child{border-right:0;}
+
+#rateTable {border:0 !important;margin-top:0.13rem;margin-bottom:0.13rem;}
+#rateTable colgroup {display:none;}
+#rateTable thead th {border-right:1px solid #ddd;background:#eee;font-weight:bold;}
+#rateTable thead th:last-child {border-right:0;}
+#rateTable thead th, #rateTable tbody td, #rateTable tbody th {border-left:0;text-align:center;padding:0.13rem; border-top:1px solid #ddd;font-size:0.247rem;border-bottom:1px solid #ddd;}
+#rateTable tbody td {border-left:0;border-right:1px solid #ddd;color:#555;background:#f8f8f8;}
+#rateTable tbody td:last-child {border-right:0;}
+#rateTable tbody th {border-left:0;background:#eee;border-bottom:1px solid #ddd;border-right:1px solid #ddd;font-weight:bold;}
+
+/* Accordion st */
+.accordionArea .tabinner .prod_scont_box {padding-top:1.04rem;}
+ 
+/* .productView p {margin-bottom:0.13rem;font-size:0.247rem;text-align:left !important;color:#555;} */
+/* .productView ul {margin-bottom:0.13rem;} */
+.productView ul li {font-size:0.247rem;/* margin-top:0.13rem; */}
+.productView ul li:first-child {margin-top:0;}
+/*.productView p {font-size:0.247rem !important;text-align:left;color:#222 !important;}*/
+.productView .article02 p span {font-size:0.247rem; font-family: 'notokr' !important;color:#222;}
+.productView .title {font-size:0.273rem;font-weight:bold;/* border-top:1px solid #ddd; */padding-top:0.286rem;margin-bottom:0.13rem;display:block;margin-top:0.286rem;}
+.productView .title:first-child,
+.productView div:first-child + .title{margin-top:0;border-top:0;padding-top:0;}
+.productView .textView {font-size:0.247rem;color:#222;/* padding-bottom:0.13rem; */display:block;position:relative;}
+.productView img {max-width:100%;}
+/*.productView .textView:before {content:'';display:block;background:#222;width:2px;height:2px;left:0;top:0.0.1352rem;position:absolute;}*/
+.productView > ul > li {position:relative;/* margin-bottom:0.13rem; */font-size:0.247rem;line-height:0.39rem;/* padding-left:0.13rem; */}
+/* .productView > ul > li:before {position:absolute;content:'';display:block;width:2px;height:2px;background:#222;left:0;top:0.156rem;} */
+.productView li[style*="COLOR: #de2431"],
+.productView span[style*="COLOR: #f00"],
+.productView p[style*="COLOR: #ff3300"],
+.productView span[style*="COLOR: #ff3300"],
+.productView span[style*="COLOR: #ff0000"] {color:#ee537c !important;}
+/* .productView img[alt="KDIC 보호금융상품 1인당 최고 5천만원"] {width:0.91rem;} */
+.productView p[style*="FONT-SIZE: 11px"],
+.productView p[style*="FONT-SIZE: 10px"],
+.productView ul li[style*="font-size:12px"]{font-size:0.247rem !important;}
+.simg_tit {font-weight:500;font-size:0.26rem;}
+.detail_data .list_style01 > li,
+.decs_text .list_style01 > li {font-size:0.26rem;font-weight:500;padding-left:0.13rem;margin-bottom:0.13rem;}
+.decs_text .list_style01 > li:before {content:'';display:block;width:2px;height:2px;position:absolute;left:0;top:0.13rem;}
+.decsArea li[style*="COLOR: #de2431"] {color:#ee537c !important;}
+.detail_data .list_style01 > li:before {display:none;}
+
+ul.list_style01 {line-height:0.351rem;margin-bottom:0.13rem;}
+ul.list_style01[style="MARGIN-LEFT: 13px"]{margin-left:0 !important;}
+ul.list_style01 > li {position:relative;margin-bottom:0.13rem;font-size:0.247rem;padding-left:0.13rem;}
+ul.list_style01 > li:before {content:'';display:none;width:2px;height:2px;background:#222;top:0.13rem;left:0;position:absolute;}
+.list_circle > li {font-size:0.247rem;position:relative;padding-left:0.26rem;height:auto !important;}
+.list_circle > li:before {position:absolute;display:block;left:0;top:0.026rem;}
+.list_circle > li:nth-child(1):before {content:'①';}
+.list_circle > li:nth-child(2):before {content:'②';}
+.list_circle > li:nth-child(3):before {content:'③';}
+.list_circle > li:nth-child(4):before {content:'④';}
+.list_circle > li:nth-child(5):before {content:'⑤';}
+.list_circle > li:nth-child(6):before {content:'⑥';}
+.list_circle > li:nth-child(7):before {content:'⑦';}
+.list_circle > li:nth-child(8):before {content:'⑧';}
+.list_circle > li:nth-child(9):before {content:'⑨';}
+.list_circle > li:nth-child(10):before {content:'⑩';}
+.list_circle > li:nth-child(11):before {content:'⑪';}
+.list_circle > li:nth-child(12):before {content:'⑫';}
+ul.list_style01 li:before {position:absolute;content:'';display:block;width:2px;height:2px;background:#222;left:0;top:0.1352rem;}
+ul.list_style01 li:last-child {margin-bottom:0;}
+ul.list_style01 li u {color:#222;}
+.list_guide {line-height:0.351rem;margin:0 !important;}
+.list_guide li {position:Realtive;margin-bottom:0.13rem;font-size:0.247rem;}
+
+.tit_area {font-size:0.273rem;font-weight:bold;/* border-top:1px solid #ddd; */padding-top:0.286rem;margin-bottom:0.13rem;display:block;margin-top:0.286rem;}
+.tit_area img {width:0.65rem;}
+.fl.tit_area.c {text-align:left !important;}
+
+.outer_cardinfo_detail li:first-child .tit_area {border-top:0;margin-top:0;padding-top:0;}
+.productView .font_naNormal {font-size:0.273rem;font-weight:bold;margin-bottom:0.13rem;display:block;}
+.productView .font_naNormal.pd_t30:first-child {margin-top:0 !important;}
+.bg_gray.pd_t30.pd_b20.pd_l30:first-child {border-bottom:1px solid #ddd;padding-bottom:0.286rem;margin-bottom:0.286rem;}
+
+.productView .list_bullet {width:2px;height:2px;background:#222;display:inline-block;position:relative;top:0.143rem;margin-right:0.13rem;}
+.productView .list_bullet img {width:100%;}
+.productView .list_txt {font-size:0.247rem;/*38px*/color:#555;display:inline-block;position:relative;margin-bottom:0.13rem !important;}
+
+.productView .pro_Tit {font-size:0.273rem;font-weight:bold;margin-bottom:0.13rem;display:block;margin-top:0.286rem;}
+.productView .pro_Tit:first-child {margin-top:0;}
+.productView .tblTopTxt {display:block;margin-bottom:0.195rem;text-align:right;margin-top:0.26rem;color:#767676;}
+
+/* text */
+.productView .goodsviw_cont {font-size:0.247rem;margin-bottom:0.13rem;}
+.productView .title3 {font-size:0.273rem;font-weight:bold;/* border-top:1px solid #ddd; */padding-top:0.286rem;margin-bottom:0.2rem;display:block;}
+.productView .title3:first-child {border-top:0;margin-top:0;padding-top:0;}
+.productView .align_left {text-align:left;}
+.productView .align_center {text-align:center;}
+
+.casaProd .prlist li span {margin-bottom:0;padding-left:0;}
+.casaProd .prlist li:last-child {margin-bottom:0;}
+.lay img {width:100%;}
+
+
+/* .bcProd .article02 {position:relative;} */
+.decs_card {height:3.354rem;}
+.decs_card img {height:100%;}
+.decs_text + .logo {display:none;position:absolute;right:0.325rem;z-index:0;}
+.decs_text + .logo span {height:0.39rem;display:inline-block;margin-left:0.195rem;}
+.decs_text + .logo span img {height:100%;}
+
+.bg_gray.pd_t30 {background:transparent !important;}
+
+.list_style01 li.year_charge {display:none;border-top:1px solid #ddd;padding-top:0.325rem;margin-top:0.325rem;padding-left:0;background:none;position:relative;text-align:right;}
+.list_style01 li.year_charge:before {display:none;}
+.list_style01 li.year_charge .font_naNormal{display:inline-block;border:0.02rem solid #e6e6e6;border-radius:0.1rem;background:#e6e6e6;}
+.list_style01 li.year_charge .font_naNormal span{display:-inline-block;text-align: center;color: #555;padding:0.2rem 0.4rem;}
+
+.cardinfo_smalldata_area {line-height:0.364rem;margin-top:0.26rem;display:none;}
+.cardinfo_smalldata_area li {color:#555;}
+.year_charge .blue {margin-top:0.26rem;}
+.year_charge .cls_detail_ycharge {display:none;}
+/* .tbl_data_type4.tbl_data_type4_new colgroup {display:block;} */
+
+.blue {color:#ee537c !important;}
+
+
+.additional_infotxt p {font-size:0.247rem;}
+.additional_infotxt.bg_white {background:transparent !important;}
+.additional_infotxt p {font-size:0.247rem;}
+
+.overHidden.bg_white {background:transparent !important;}
+.nocard_info_img {display:block;}
+.nocard_info_img img {width:100%;}
+
+.productView .cont p {font-size:0.247rem;color:#222;/* margin-bottom:0.13rem !important; */line-height:1.5;}
+/* .mar_b5.dis_block.black {margin-top:0.286rem;display:block;} */
+.black.dis_block {margin-bottom:0.078rem;display:inline-block;font-size:0.273rem;}
+.pro_sect .pro_Tit {font-size:0.273rem;font-weight:bold;margin-bottom:0.13rem;display:block;} 
+.pro_sect .prlist li {position:relative;/* margin-bottom:0.13rem; */font-size:0.247rem;}
+.pro_sect .tblTopTxt {display:block;margin-bottom:0.195rem;text-align:right;margin-top:0.26rem;color:#767676;}
+.pro_sect .prlist .listTbl > table colgroup {display:none;}
+.listTbl:last-child {margin-bottom:0;}
+
+
+
+.mainPreview {margin-top:-0.325rem;}
+.mainPreview h3 {font-size:0.338rem;line-height:1.2;margin-bottom:0.325rem;}
+.mainPreview h2 {color:#767676;font-size:0.247rem;font-weight:normal;}
+.mainPreview h2 + br {display:none;}
+
+.scrollBox .agreement_wrap * {font-size:0.247rem;}
+.scrollBox .agreement_wrap h1 {font-weight:bold;margin-bottom:0.195rem;display:block; color:#333;}
+.scrollBox .agreement_wrap h2 {margin-bottom:0.13rem;display:block;margin-top:0.13rem;color:#333;}
+.scrollBox .agreement_wrap p {line-height:0.39rem;color:#333;}
+.scrollBox .agreement_wrap ul li,
+.scrollBox .agreement_wrap ul li span,
+.scrollBox .agreement_wrap .type1 td,
+.scrollBox .agreement_wrap .type1 td span {color:#333;}
+
+.obj-wrap + ol {margin-top:0.312rem;}
+
+.popup.popStyle02 .notice_wrap ul.list_style01 {margin-bottom:0;}
+.popup.popStyle02 .notice_wrap ul.list_style01 > li:before {display:none;}
+.popup.popStyle02 .notice_wrap .text .list_style01.brief_content_list li {margin:0;color:#767676;}
+
+ul.list_style01.brief_content_list{margin-bottom:0.4rem;}
+
+.check_list.first {margin-top:0;}
+.check_list {margin-top:0.13rem;}
+.check_list li {margin-top:0.13rem;}
+.check_list li:first-child {margin-top:0;}
+.check_list li span {vertical-align:middle;}
+.check_list .check_list_img1 {text-align:left;display:inline-block;width:0.65rem;margin-right:0.13rem;}
+.check_list .check_list_img2 {text-align:left;display:inline-block;width:0.78rem;margin-right:0.13rem;}
+.check_list .check_list_img1 img,
+.check_list .check_list_img2 img {width:100%;}
+
+.tp07_01,
+.tp07_02,
+.tp07_03,
+.tp07_04 {width:1.56rem;display:inline-block;}
+.pd_b10 {padding-bottom:0.13rem;}
+
+
+.ui_bk {margin-top:0.13rem;}
+table[summary="창구출금, ATM(인출,이체) 전자금융 항목으로 정의되어있다."] colgroup {display:none;}
+
+#id_detail_ycharge .list_style01 li {padding-left:0;font-size:0.247rem !important;}
+
+
+.goodsViw_cont,
+.comt_txt{line-height:0.4rem;font-size:0.26rem;color:#222;}
+.title_goddsViw{margin-bottom:0.2rem;font-size:0.28rem;line-height:0.42rem;color:#222;font-weight:bold;}
+
+.pro_sect:last-child{margin-top:0.286rem;padding-top:0.286rem;border-top:1px solid #ddd;}
+
+ul li{position:relative;margin-bottom: 0.1rem;line-height: 0.38rem;color: #222;font-size: 0.26rem;text-align: left;}
+ul li:last-child{margin-bottom:0;}
+
+
+/* 카드상세 */
+.outer_cardinfo_detail .tit_area{margin-bottom:0.3rem;}
+.card_cont_area strong{margin-bottom:0.15rem;}
+/* .card_cont_area ul{margin-bottom:0.6rem;} */
+
+
+/* wjlee - 금상몰 카드 상세 영역 개발 맞춤 */
+[data-ui-name="product-card"] .list_style01.brief_content_list li {padding-left:0;}
+[data-ui-name="product-card"] .list_style01.brief_content_list li:before {display:none; content:''; height:0; width:0;}
+[data-ui-name="product-card"] ul.list_style01 > li:before {position:absolute;content:'';display:block;width:2px;height:2px;background:#222;left:0;top:0.1352rem;}
+ ul.list_style01 li:before {display:none; position:absolute;content:'';display:block;width:0;height:0;background:#222;left:0;top:0.1352rem;}
+ol.list_circle > li:before {top:0;}
+
+/* wjlee 1905231600 */
+.productView ul li {font-size:0.26rem !important; line-height:1.154 !important;}
+.productView .textView {font-size:0.26rem !important; line-height:1.154 !important;}
+.productView .textView * {font-size:0.26rem !important; line-height:1.154 !important;}
+.productView ul li {font-size:0.26rem !important; line-height:1.154 !important;}
+.pro_sect .prlist li {font-size:0.26rem !important; line-height:1.154 !important;}
+
+/***************************** wjlee 190614_1558 금상몰 카드 상세 테이블 스타일 리셋 *************************************************************
+.listTbl table th,
+.listTbl table td {font-size:0.26rem !important; line-height:1.154 !important;}
+.tbListType1 table th,
+.tbListType1 table td {font-size:0.26rem !important; line-height:1.154 !important;}
+.listTbl thead th {border:none; color:#555; font-weight:normal;}
+.tbListType1 thead th,
+.listTbl thead th{border-right:none; position: relative; padding: 0.32rem 0; color: #555; font-size: 0.26rem; text-align: center; font-weight: normal; background: #eee;}
+.listTbl thead th {padding:0.22rem 0 !important;}
+.tbListType1 thead th:before,
+.listTbl thead th:before {display: block; content: ''; position: absolute; bottom: 0; left: 0; width: 0.02rem; height: 0.4rem; background: #fff;}
+
+.tbListType1 thead th:first-child:before,
+.listTbl thead th:first-child:before {display: none;}
+
+.tbListType1 tbody tr,
+.listTbl tbody tr {border-bottom: 0.02rem solid #e6e6e6;}
+
+.tbListType1 tbody th,
+.listTbl tbody th {padding: 0.32rem 0.2rem; color: #555; font-size: 0.26rem; font-weight: normal; text-align: center;}
+
+.tbListType1 tbody td,
+.listTbl tbody td {border:none; padding: 0.32rem 0.2rem; color: #555; font-size: 0.26rem; text-align: center;} */
+
+/* wjlee 1905271934 금상몰 카드 상세 영역 개발 맞춤 */
+[data-ui-name="product-card"] .list_style01.brief_content_list.card-star-box li {padding-left:0.36rem;}
+[data-ui-name="product-card"] .list_style01.brief_content_list.card-star-box li:before {content:''; display:block; width:0.2rem; height:0.2rem; position:absolute; left:0; top:0.2rem; background:url(/resource/images/cmm/common.png) no-repeat -9.278rem -1.080rem;background-size:9.6rem auto;}
+
+/* wjlee 190530_1510 */
+.productView ul li {line-height:1.538em !important;}
+.productView .textView {line-height:1.538em !important;}
+.productView .textView * {line-height:1.538em !important;}
+
+
+/* wjlee 190530_1515 금상몰 이체 상세 > 금리안내 탭 테이블 */
+/***************************** wjlee 190614_1558 금상몰 카드 상세 테이블 스타일 리셋 *************************************************************
+#rateTable table th,
+#rateTable table td {font-size:0.26rem !important; line-height:1.538em !important; word-break:keep-all;}
+#rateTable thead th {background: #eee; color: #555; font-size: 0.26rem; text-align: center; font-weight: normal; padding:0.22rem 0.06rem !important; border:none; position: relative; word-break:keep-all;}
+#rateTable thead th:before {display: block; content: ''; position: absolute; bottom: 0; left: 0; width: 0.02rem; height: 0.4rem; background: #fff;}
+#rateTable thead th:first-child:before {display: none;}
+
+#rateTable tbody tr {border-bottom: 0.02rem solid #e6e6e6;}
+
+#rateTable tbody th {padding: 0.32rem 0.2rem; color: #555; font-size: 0.26rem; font-weight: normal; text-align: center;}
+
+#rateTable tbody th,
+#rateTable tbody td {border:none; padding: 0.32rem 0.2rem; color: #555; font-size: 0.26rem; text-align: center; word-break:keep-all;}
+#rateTable tbody td {background-color:transparent;} */
+
+/* wjlee 190530_1534 금상몰 이체 상세 */
+.productView ul li {font-size:0.26rem !important; line-height:1.538em !important;}
+.pro_sect .prlist li {font-size:0.26rem !important; line-height:1.538em !important;}
+
+.goodsViw_cont {overflow:hidden;}
+.goodsViw_cont .table_type_2 {table-layout:auto;}
+
+/***************************** wjlee 190614_1558 금상몰 카드 상세 테이블 스타일 리셋 *************************************************************
+.table_type_2 {}
+.table_type_2 table th,
+.table_type_2 table td {font-size:0.26rem !important; line-height:1.154 !important;}
+.table_type_2 thead th {background: #eee; border:none; color:#555; font-weight:normal; text-align: center; position: relative; padding:0.22rem 0.06rem !important;}
+.table_type_2 thead th:before,
+.table_type_2 thead th:before {display: block; content: ''; position: absolute; bottom: 0; left: 0; width: 0.02rem; height: 0.4rem; background-color: #fff;}
+
+.table_type_2 thead th:first-child:before,
+.table_type_2 thead th:first-child:before {display: none;}
+
+.table_type_2 tbody tr {border-bottom: 0.02rem solid #e6e6e6;}
+.table_type_2 tbody th {border-top:none; border-right:0; color: #555; font-size: 0.26rem; font-weight: normal; text-align: center; padding: 0.32rem 0.2rem;}
+.table_type_2 tbody td {background-color:transparent; border:none; padding: 0.32rem 0.2rem; color: #555; font-size: 0.26rem; text-align: center;}
+
+.tbListType1 thead th,
+.listTbl thead th {word-break:keep-all;}
+
+.tbl_data_type4 {}
+.tbl_data_type4 table th,
+.tbl_data_type4 table td {font-size:0.26rem !important; line-height:1.154 !important;}
+.tbl_data_type4 thead th {background: #eee; border:none; color:#555; font-weight:normal; text-align: center; position: relative; padding:0.22rem 0.06rem !important;}
+.tbl_data_type4 thead th:before,
+.tbl_data_type4 thead th:before {display: block; content: ''; position: absolute; bottom: 0; left: 0; width: 0.02rem; height: 0.4rem; background-color: #fff;}
+
+.tbl_data_type4 thead th:first-child:before,
+.tbl_data_type4 thead th:first-child:before {display: none;}
+
+.tbl_data_type4 tbody tr {border-bottom: 0.02rem solid #e6e6e6;}
+.tbl_data_type4 tbody th {background-color:transparent; border:none; color: #555; font-size: 0.26rem; font-weight: normal; text-align: center; padding: 0.32rem 0.2rem;}
+.tbl_data_type4 tbody td {background-color:transparent; border:none; padding: 0.32rem 0.2rem; color: #555; font-size: 0.26rem; text-align: center;}
+.tbl_data_type4 tbody tr:first-child th {border:none;}
+
+.tbl_data_type1 {}
+.tbl_data_type1 .bor_solid_b {border-bottom:none;}
+.tbl_data_type1 .bor_solid_t {border-top:none;}
+.tbl_data_type1 thead th,
+.tbl_data_type1 tbody td,
+.tbl_data_type1 tbody th {border-top:none;}
+.tbl_data_type1 {width:100%;}
+.tbl_data_type1 tbody th,
+.tbl_data_type1 tbody td {font-size:0.26rem; vertical-align:middle;}
+.tbl_data_type1 tbody th {background-color:#eee; border-right:none; border-bottom:0.02rem solid #fff; color:#222; font-weight:normal; text-align:center;}
+.tbl_data_type1 tbody tr:first-child td {border-top:0.02rem solid #eee;}
+.tbl_data_type1 tbody td {background-color:transparent; border-top:none; border-bottom:none; position:relative; padding:0.4rem 0 0.4rem 0.3rem;}
+.tbl_data_type1 tbody td:after {background-color:#eee; content:""; display:block; box-sizing:border-box; position:absolute; left:0.3rem; bottom:0; padding-left:0.3rem; height:0.02rem; width:100%; z-index:1;}
+.tbl_data_type1 tbody td p {overflow:hidden; border-bottom:none; color:#555; letter-spacing:-0.01rem; line-height:1.538em; word-break:break-all; padding-top:0; padding-bottom:0;}
+.tbl_data_type1 tbody td p strong {color:#222;} */
+
+
+
+
+/**************************************************************************************************************************************************************
+                                              2019.06.05(수) 이후 CSS 작업
+***************************************************************************************************************************************************************/
+
+/* wjlee 190606_1649 */
+#rateTable {table-layout:fixed;}
+
+
+/* wjlee 190610_2115 */
+.tbListType1 thead th,
+.listTbl thead th {border:none;}
+.tbListType1 tbody th,
+.listTbl tbody th {background-color:transparent; border-right:none;}
+.tbListType1 tbody tr:first-child th {border-top:none;}
+#rateTable tbody th,
+#rateTable tbody td {word-break:break-word;}
+.pro_sect:last-child {margin-top:0; padding-top:0; border-top:none;}
+
+
+/* wjlee 190610_2127 금상몰 > 카드상세 */
+[data-ui-name="product-card"] .cmm-toogle-border ul.list_style01 > li {font-size:0.26rem; line-height:1.538em;}
+

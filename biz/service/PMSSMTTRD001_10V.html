@@ -1,0 +1,738 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 서비스관리 > 비대면 상품 관리 * 설 명 : 비대면 상품 관리 * 작
+성 자 : 박명훈 (930776) * 작 성 일 : 2021. 05. 07 * 관련 서비스 : *
+PMSSMTEML001_101S (페이지) * PMSSMTEML001_102S (LPC 전송 상태 조회) *
+PMSSMTEML001_103S (전자문서 목록 조회) * PMSSMTEML001_104S (전자문서 다운로드) *
+PMSSMTEML001_104S (전자문서 재전송 복구) * Copyright ⓒ SC제일은행. All Right
+Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2019. 04. 27/박명훈)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSMTTRD001_10V" data-page-first="Y">
+  <div class="adm-top-search">
+    <div class="inner">
+      <span class="tit"
+        ><ma3:message code="PMSBMT005002">검색기간</ma3:message></span
+      >
+      <input
+        type="date"
+        name="S_DATE"
+        data-name="S_DATE"
+        title="<ma3:message code='PMSBMT005003'>시작일</ma3:message>"
+      />
+      ~
+      <input
+        type="date"
+        name="E_DATE"
+        data-name="E_DATE"
+        title="<ma3:message code='PMSBMT005004'>종료일</ma3:message>"
+      />
+    </div>
+    <div class="inner">
+      <span class="tit">검색조건</span>
+      <select data-name="schFlag" name="schFlag">
+        <option value="">
+          <ma3:message code="PMSPMT001007">전체</ma3:message>
+        </option>
+        <option value="PRDNM">
+          <ma3:message code="PMSPMT001011">상품명</ma3:message>
+        </option>
+        <option value="CUSTNM">이름</option>
+        <option value="APPLYNUM">신청번호</option>
+        <option value="CUSTJM">주민번호</option>
+        <option value="CUSTNO">고객번호</option>
+      </select>
+      <select data-name="PRGRSS_STS_CD" name="PRGRSS_STS_CD">
+        <option value="DONE">완료</option>
+        <option value="PRGS">진행중</option>
+        <option value="RECT">거절</option>
+        <option value="KEEP">심사중</option>
+        <option value="CNCL">취소</option>
+        <option value="">전체</option>
+      </select>
+      <input
+        type="text"
+        name="keyword"
+        data-name="keyword"
+        title="<ma3:message code='PMSPMT001013'>검색어입력</ma3:message>"
+      />
+      <button type="button" id="searchBt" class="adm-btn-search">
+        <ma3:message code="PMSPMT001014">검색</ma3:message>
+      </button>
+    </div>
+  </div>
+  <!-- 
+	    <div class="adm-list-top">
+	    	<span class="total">
+	    		* 전송시간이 5분 이상 소요되므로 이후에 확인하시기 바랍니다.<br/>
+	    	</span>
+	    </div> 
+    -->
+  <div class="adm-table-list">
+    <table>
+      <caption>
+        Email 전송관리
+      </caption>
+      <colgroup>
+        <col style="width: 5%" />
+        <!--No       -->
+        <col style="width: 10%" />
+        <!--상품명   -->
+        <col style="width: 6%" />
+        <!--신청일   -->
+        <col style="width: 8%" />
+        <!--이름     -->
+        <col style="width: 8%" />
+        <!--주민번호 -->
+        <col style="width: 6%" />
+        <!--고객번호 -->
+        <col style="width: 6%" />
+        <!--거래번호 -->
+        <col style="width: 7%" />
+        <!--접수번호 -->
+        <col style="width: 7%" />
+        <!--신청번호 -->
+        <col style="width: 11%" />
+        <!--콜센터 상태코드 -->
+        <col style="width: 7%" />
+        <!--비대면 진행상태 -->
+        <col style="width: 10%" />
+        <!--전자문서 진행상태 -->
+        <col style="width: 8%" />
+        <!--진행상태변경 -->
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">No</th>
+          <th scope="col">상품명</th>
+          <th scope="col">신청일</th>
+          <th scope="col">이름</th>
+          <th scope="col">주민번호</th>
+          <th scope="col">고객번호</th>
+          <th scope="col">거래번호</th>
+          <th scope="col">대출접수번호</th>
+          <th scope="col">대출신청번호</th>
+          <th scope="col">콜센터상태코드</th>
+          <th scope="col">비대면진행상태</th>
+          <th scope="col">전자문서진행상태</th>
+          <th scope="col">진행상태변경</th>
+        </tr>
+      </thead>
+      <tbody id="boardList">
+        <td data-name="RNCNT"></td>
+        <td data-name="PRDCT_NM"></td>
+        <td data-name="INIT_REGIST_DT"></td>
+        <td data-name="USER_NM"></td>
+        <td data-name="SSN"></td>
+        <td data-name="CUST_NO"></td>
+        <td data-name="TRAD_NO"></td>
+        <td data-name="LOAN_ACCPT_NO"></td>
+        <td data-name="LOAN_REQ_NO"></td>
+        <td data-name="CALL_CNTR_STS_CD_NM"></td>
+        <td data-name="PRGRSS_STS_CD_NM"></td>
+        <td data-name="SND_STS_NAME"></td>
+        <td>
+          <button type="button" data-name="SEND_MAIL" class="adm-btn-apply">
+            변경
+          </button>
+        </td>
+      </tbody>
+    </table>
+  </div>
+  <div class="adm-list-paging">
+    <div id="pagingDiv"></div>
+  </div>
+
+  <!-- dialog -->
+  <div class="pop-content" id="modal_1" title="진행상태변경">
+    <div class="adm-table-list">
+      <div>
+        <table>
+          <colgroup>
+            <col style="width: 25%" />
+            <col style="width: 25%" />
+            <col style="width: 25%" />
+            <col style="width: 25%" />
+          </colgroup>
+          <tbody data-name="EML_CUST">
+            <tr>
+              <td>현재 거래내역 상태</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="adm-table-list">
+      <table>
+        <caption>
+          비대면거래상세
+        </caption>
+        <colgroup>
+          <col style="width: 25%" />
+          <col style="width: 25%" />
+          <col style="width: 25%" />
+          <col style="width: 25%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <td>상품명</td>
+            <td>콜센터상태코드</td>
+            <td>진행상태코드</td>
+            <td>전자문서진행코드</td>
+          </tr>
+        </thead>
+        <tbody data-name="TRAD_LIST"></tbody>
+      </table>
+    </div>
+    <div class="adm-table-list">
+      <div>
+        <table>
+          <colgroup>
+            <col style="width: 25%" />
+            <col style="width: 25%" />
+            <col style="width: 25%" />
+            <col style="width: 25%" />
+          </colgroup>
+          <tbody>
+            <tr>
+              <td>비대면거래상태변경</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="adm-table-list">
+      <table>
+        <caption>
+          비대면거래상태변경
+        </caption>
+        <colgroup>
+          <col style="width: 25%" />
+          <col style="width: 25%" />
+          <col style="width: 25%" />
+          <col style="width: 25%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <td>콜센터상태코드</td>
+            <td>진행상태코드</td>
+            <td>전자문서진행코드</td>
+            <td>상태변경요청</td>
+          </tr>
+        </thead>
+        <tbody data-name="CODE_STATUS"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  var codeListTr = null;
+  documentReady("#PMSSMTTRD001_10V", function (dom) {
+    var json = {};
+    var isSearch = true;
+    var pageSize = "10";
+    var paging = 1;
+
+    /* List 생성 */
+    codeListTr = $(dom).find("#boardList").lister();
+    codeListTr.ready().effect("fold", 10);
+
+    /* 페이지 생성 */
+    function setPage() {
+      qryBoardList(1);
+    }
+
+    //달력일자 컨트롤
+    function nowDate() {
+      var StringDate =
+        JUtilDate.getYear() +
+        "" +
+        JUtilDate.getMonth() +
+        "" +
+        JUtilDate.getDay();
+      return StringDate;
+    }
+
+    function getDate(strDate) {
+      var StringDate = "";
+
+      var year = Number(strDate.substring(0, 4));
+      var mon = Number(strDate.substring(4, 6));
+      var date = Number(strDate.substring(6, 8)) + 45;
+
+      var result = new Date(year, mon, date);
+
+      year = result.getFullYear();
+      mon = result.getMonth();
+      date = result.getDate();
+
+      StringDate =
+        year +
+        "" +
+        (mon < 10 ? "0" + mon : mon) +
+        (date < 10 ? "0" + date : date);
+      return StringDate;
+    }
+
+    /* 검색버튼 클릭 */
+    $(dom)
+      .find("#searchBt")
+      .bind("click", function () {
+        isSearch = true;
+        paging = 1;
+        ext.paging.nowPageNo = 1;
+        qryBoardList(1);
+      });
+
+    /* 팝업 */
+    var TRAD_LIST = $(dom).find("[data-name=TRAD_LIST]");
+    var CODE_STATUS = $(dom).find("[data-name=CODE_STATUS]");
+
+    /* 게시판 정보 DB조회 */
+    function qryBoardList(cPage) {
+      if (isSearch == true) {
+        json = {};
+        $(dom).find("[data-name]").inputToJson(json);
+        isSearch = false;
+      }
+      json.paging = cPage || 1;
+
+      loadAction(json, dom, "/service/PMSSMTTRD001_102S.act", function (data) {
+        console.log("#######PMSSMTTRD001_102S : " + JSON.stringify(data));
+        codeListTr.empty();
+        var dataList = data.CODE_LIST;
+        var LOAN_ADD_LPC_TRAN = data.LOAN_ADD_LPC_TRAN;
+        var now = nowDate();
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (inx, value) {
+            // lister에 추가
+            codeListTr.add(value, function (row, item) {
+              var PRGRSS_STS_CD = item.PRGRSS_STS_CD;
+              if (PRGRSS_STS_CD == "PRGS") {
+                item.PRGRSS_STS_CD_NM = item.PRGRSS_STS_CD + "(진행중)";
+              } else if (PRGRSS_STS_CD == "DONE") {
+                item.PRGRSS_STS_CD_NM = item.PRGRSS_STS_CD + "(완료)";
+              } else if (PRGRSS_STS_CD == "CNCL") {
+                item.PRGRSS_STS_CD_NM = item.PRGRSS_STS_CD + "(취소)";
+              } else if (PRGRSS_STS_CD == "RECT") {
+                item.PRGRSS_STS_CD_NM = item.PRGRSS_STS_CD + "(거절)";
+              } else if (PRGRSS_STS_CD == "KEEP") {
+                item.PRGRSS_STS_CD_NM = item.PRGRSS_STS_CD + "(심사중)";
+              } else if (PRGRSS_STS_CD == "" || PRGRSS_STS_CD == null) {
+                item.PRGRSS_STS_CD_NM = item.PRGRSS_STS_CD + "(-)";
+              }
+
+              var BIZ_TYPE =
+                item.BIZ_TYPE == undefined ? "" : item.BIZ_TYPE.trim();
+              var SND_STS_NAME = getDocumentSendStatusName(item.SND_STS);
+
+              switch (BIZ_TYPE) {
+                case "CRPL": //돌려드림론(순수,집단)
+                case "SPPL": //직장인중금리
+                case "MAPL": //모바일소액대출 , 토스소액대출
+                case "NSPL": //새희망홀씨
+                case "CMJG": //퍼스트 전세 보증론 신청
+                case "CMJL": //퍼스트 전세 보증론 연기
+                  item.SND_STS_NAME = SND_STS_NAME;
+                  break;
+                default:
+                  item.SND_STS_NAME = "";
+                  break;
+              }
+
+              item.CALL_CNTR_STS_CD_NM =
+                item.CALL_CNTR_STS_CD + "(" + item.CALL_CNTR_STS_CD_NM + ")";
+
+              /* 이메일 전송 상세 조회 팝업 */
+              $(row)
+                .find("[data-name=SEND_MAIL]")
+                .on("click", function () {
+                  var infoJson = {};
+                  /* 데이터 세팅 */
+                  infoJson = item;
+                  tradInfoDetail(infoJson);
+                });
+
+              //화면 테이블 반영
+              $(row).jsonToInput(item, "");
+            });
+          });
+        }
+        /* 목록, 취소 페이징 처리 */
+        ext.paging.nowPageNo = paging || 1;
+        /* 페이지 등록 */
+        ext.paging.create(
+          "#pagingDiv",
+          data.TOTAL_COUNT,
+          pageSize,
+          function (num) {
+            qryBoardList(num);
+            paging = num;
+          },
+          false
+        );
+        $(dom).find("#totalCnt").text(data.TOTAL_COUNT);
+      });
+    }
+
+    function tradInfoDetail(tradInfo) {
+      $(TRAD_LIST).empty();
+
+      var docStr = "";
+      docStr += "<tr>";
+      docStr += "<td><B>" + tradInfo.PRDCT_NM + "</B></td>";
+      docStr += "<td><B>" + tradInfo.PRGRSS_STS_CD_NM + "</B></td>";
+      docStr += "<td>" + tradInfo.CALL_CNTR_STS_CD_NM + "</td>";
+      docStr +=
+        "<td>" + tradInfo.SND_STS + "(" + tradInfo.SND_STS_NAME + ")" + "</td>";
+      docStr += "</tr>";
+
+      $(TRAD_LIST).empty().append(docStr);
+
+      loadAction(
+        tradInfo,
+        dom,
+        "/service/PMSSMTTRD001_103S.act",
+        function (resultData) {
+          console.log("#####resultData : " + JSON.stringify(resultData));
+
+          var result = "";
+          result += "<tr>";
+          result += "<td>";
+          var CALL_CNTR_STS_CD_LIST = resultData.CALL_CNTR_STS_CD_LIST;
+          result +=
+            '<select data-name="CHANGE_CALL_CNTR_STS_CD" name="CHANGE_CALL_CNTR_STS_CD">';
+          for (var i = 0; i < CALL_CNTR_STS_CD_LIST.length; i++) {
+            var code = CALL_CNTR_STS_CD_LIST[i].CODE;
+            var codeNm = CALL_CNTR_STS_CD_LIST[i].CODE_NM;
+            console.log(
+              "#########CALL_CNTR_STS_CD_LIST DATA code : [" + code + "]"
+            );
+            if (tradInfo.CALL_CNTR_STS_CD == code) {
+              result +=
+                '<option value="' +
+                code +
+                '" data-label="' +
+                codeNm +
+                '" selected >' +
+                code +
+                "(" +
+                codeNm +
+                ")" +
+                "</option>";
+            } else {
+              result +=
+                '<option value="' +
+                code +
+                '" data-label="' +
+                codeNm +
+                '" >' +
+                code +
+                "(" +
+                codeNm +
+                ")" +
+                "</option>";
+            }
+          }
+          result += "</select>";
+          result += "</td>";
+          result += "<td>";
+
+          var PRGRSS_STS_CD_LIST = resultData.PRGRSS_STS_CD_LIST;
+          result +=
+            '<select data-name="CHANGE_PRGRSS_STS_CD" name="CHANGE_PRGRSS_STS_CD">';
+          for (var i = 0; i < PRGRSS_STS_CD_LIST.length; i++) {
+            var code = PRGRSS_STS_CD_LIST[i].CODE;
+            var codeNm = PRGRSS_STS_CD_LIST[i].CODE_NM;
+            console.log(
+              "#########PRGRSS_STS_CD_LIST DATA code : [" + code + "]"
+            );
+            if (tradInfo.PRGRSS_STS_CD == code) {
+              result +=
+                '<option value="' +
+                code +
+                '" data-label="' +
+                codeNm +
+                '" selected >' +
+                code +
+                "(" +
+                codeNm +
+                ")" +
+                "</option>";
+            } else {
+              result +=
+                '<option value="' +
+                code +
+                '" data-label="' +
+                codeNm +
+                '" >' +
+                code +
+                "(" +
+                codeNm +
+                ")" +
+                "</option>";
+            }
+          }
+          result += "</select>";
+          result += "</td>";
+          result += "<td>";
+          var EDOC_SND_STS_LIST = resultData.EDOC_SND_STS_LIST;
+          result +=
+            '<select data-name="CHANGE_EDOC_SND_STS" name="CHANGE_EDOC_SND_STS">';
+          for (var i = 0; i < EDOC_SND_STS_LIST.length; i++) {
+            var object = EDOC_SND_STS_LIST[i];
+            for (var key in object) {
+              console.log(
+                "#########CALL_CNTR_STS_CD_LIST DATA code : [" + key + "]"
+              );
+              if (tradInfo.SND_STS == key) {
+                result +=
+                  '<option value="' +
+                  key +
+                  '" data-label="' +
+                  object[key] +
+                  '" selected>' +
+                  key +
+                  "(" +
+                  object[key] +
+                  ")" +
+                  "</option>";
+              } else {
+                result +=
+                  '<option value="' +
+                  key +
+                  '" data-label="' +
+                  object[key] +
+                  '">' +
+                  key +
+                  "(" +
+                  object[key] +
+                  ")" +
+                  "</option>";
+              }
+            }
+          }
+          result += "</select>";
+          result += "</td>";
+
+          result += "<td>";
+          result +=
+            '<button type="button" data-name="ChageUserTradInfoBtn" class="adm-btn-search">거래상태변경</button>';
+          result += "</td>";
+          result += "</tr>";
+
+          $(CODE_STATUS).empty().append(result);
+
+          /* 재전송 이벤트 처리 */
+          $(CODE_STATUS)
+            .find('[data-name="ChageUserTradInfoBtn"]')
+            .on("click", function () {
+              var CHANGE_PRGRSS_STS_CD = $(CODE_STATUS)
+                .find('[data-name="CHANGE_PRGRSS_STS_CD"]')
+                .val();
+              var CHANGE_CALL_CNTR_STS_CD = $(CODE_STATUS)
+                .find('[data-name="CHANGE_CALL_CNTR_STS_CD"]')
+                .val();
+              var CHANGE_EDOC_SND_STS = $(CODE_STATUS)
+                .find('[data-name="CHANGE_EDOC_SND_STS"]')
+                .val();
+              var CHANGE_PRGRSS_STS_CD_NM = $(CODE_STATUS)
+                .find('[data-name="CHANGE_PRGRSS_STS_CD"] option:selected ')
+                .data("label");
+              var CHANGE_CALL_CNTR_STS_CD_NM = $(CODE_STATUS)
+                .find('[data-name="CHANGE_CALL_CNTR_STS_CD"] option:selected ')
+                .data("label");
+              var CHANGE_EDOC_SND_STS_NM = $(CODE_STATUS)
+                .find('[data-name="CHANGE_EDOC_SND_STS"] option:selected ')
+                .data("label");
+              console.log(
+                "######CHANGE_EDOC_SND_STS_NM : " + CHANGE_EDOC_SND_STS_NM
+              );
+
+              var param = {};
+              param.PRGRSS_STS_CD = CHANGE_PRGRSS_STS_CD;
+              param.CALL_CNTR_STS_CD = CHANGE_CALL_CNTR_STS_CD;
+              param.SND_STS = CHANGE_EDOC_SND_STS;
+
+              param.PRGRSS_STS_CD_NM = CHANGE_PRGRSS_STS_CD_NM;
+              param.CALL_CNTR_STS_CD_NM = CHANGE_CALL_CNTR_STS_CD_NM;
+              param.SND_STS_NM = CHANGE_EDOC_SND_STS_NM;
+
+              param.CUST_NO = tradInfo.CUST_NO;
+              param.TRAD_NO = tradInfo.TRAD_NO;
+              param.BIZ_TYPE = tradInfo.BIZ_TYPE;
+
+              if (
+                confirm(
+                  "선택된 값으로 거래상태를 변경하시겠습니까?\n진행상태조회:[" +
+                    CHANGE_PRGRSS_STS_CD +
+                    "]\n콜센터상태코드:[" +
+                    CHANGE_CALL_CNTR_STS_CD +
+                    "]\n전자문서상태코드:[" +
+                    CHANGE_EDOC_SND_STS +
+                    "]"
+                )
+              ) {
+                loadAction(
+                  param,
+                  dom,
+                  "/service/PMSSMTTRD001_104S.act",
+                  function (resultData) {
+                    var RESULT_TRADINFO_COUNT =
+                      resultData.RESULT_TRADINFO_COUNT;
+                    var RESULT_EDOCINFO_COUNT =
+                      resultData.RESULT_EDOCINFO_COUNT;
+                    if (
+                      RESULT_TRADINFO_COUNT == 1 &&
+                      RESULT_EDOCINFO_COUNT == 1
+                    ) {
+                      alert("업데이트에 성공하였습니다.");
+                    } else {
+                      if (RESULT_TRADINFO_COUNT == 0)
+                        alert("비대면 거래정보 업데이트에 실패하였습니다.");
+                      if (RESULT_EDOCINFO_COUNT == 0)
+                        alert("전자문서 거래정보 업데이트에 실패하였습니다.");
+                    }
+                    if (RESULT_TRADINFO_COUNT == 1) {
+                      var PRGRSS_STS_CD = resultData.PRGRSS_STS_CD;
+                      var CALL_CNTR_STS_CD = resultData.CALL_CNTR_STS_CD;
+                      var PRGRSS_STS_CD_NM =
+                        PRGRSS_STS_CD + "(" + resultData.PRGRSS_STS_CD_NM + ")";
+                      var CALL_CNTR_STS_CD_NM =
+                        CALL_CNTR_STS_CD +
+                        "(" +
+                        resultData.CALL_CNTR_STS_CD_NM +
+                        ")";
+                      tradInfo.PRGRSS_STS_CD = PRGRSS_STS_CD;
+                      tradInfo.CALL_CNTR_STS_CD = CALL_CNTR_STS_CD;
+                      tradInfo.PRGRSS_STS_CD_NM = PRGRSS_STS_CD_NM;
+                      tradInfo.CALL_CNTR_STS_CD_NM = CALL_CNTR_STS_CD_NM;
+                    }
+                    if (RESULT_EDOCINFO_COUNT == 1) {
+                      var SND_STS = resultData.SND_STS;
+                      var SND_STS_NM = resultData.SND_STS_NM;
+                      tradInfo.SND_STS = SND_STS;
+                      tradInfo.SND_STS_NAME = SND_STS_NM;
+                    }
+                    console.log("####tradInfo : " + JSON.stringify(tradInfo));
+                    tradInfoDetail(tradInfo);
+                  }
+                );
+              } else {
+                return;
+              }
+            });
+          console.log("##tradInfo : " + JSON.stringify(tradInfo));
+          $("#modal_1").data("tranDataDetail", tradInfo).dialog("open");
+          //$('#modal_1').dialog('open');
+        }
+      );
+    }
+
+    /*
+     ** 모바일통합상담 실행전문 복구 프로세스(데이터 재전송)
+     */
+    function recovery_MCI_T_CLCL74_transmit(tradInfo) {
+      console.log(
+        "######recovery_MCI_T_CLCL74_transmit : " + JSON.stringify(tradInfo)
+      );
+
+      loadAction(
+        tradInfo,
+        dom,
+        "/service/PMSSMTTRD001_106S.act",
+        function (resultData) {}
+      );
+    }
+
+    /*
+     ** 전자문서 상태코드
+     */
+    function getDocumentSendStatusName(snd_sts_name) {
+      var result = "";
+
+      switch (snd_sts_name) {
+        case "LPC000":
+          result = "문서 확인 중";
+          break;
+        case "LPC001":
+          result = "AMS 전송 준비";
+          break;
+        case "LPC002":
+          result = "AMS 전송 완료";
+          break;
+        case "LPC003":
+          result = "LPC 이미지 전송 준비";
+          break;
+        case "LPC004":
+          result = "LPC 이미지 전송 완료";
+          break;
+        case "LPC005":
+          result = "LPC 신청정보 전송 준비";
+          break;
+        case "LPC006":
+          result = "LPC 신청정보 전송 완료";
+          break;
+        case "LPC007":
+          result = "공전소 문서 전송 준비";
+          break;
+        case "LPC008":
+          result = "공전소 문서 전송 완료";
+          break;
+        case "LPC009":
+          result = "고객 이메일 발송 준비";
+          break;
+        case "LPC010":
+          result = "고객 이메일 발송 완료";
+          break;
+        case "LPC011":
+          result = "추가서류 발송 준비";
+          break;
+        case "LPC012":
+          result = "추가서류 발송 완료";
+          break;
+        default:
+          result = snd_sts_name;
+          break;
+      }
+      return result;
+    }
+
+    /* 신청서류 다운로드 */
+    $("#modal_1").dialog({
+      autoOpen: false,
+      modal: true,
+      resizable: false,
+      height: 550,
+      width: 1300,
+      buttons: {
+        MCI테스트: function () {
+          var tranDataDetail = $("#modal_1").data("tranDataDetail");
+
+          //화면 재구성
+          recovery_MCI_T_CLCL74_transmit(tranDataDetail);
+        },
+        확인: function () {
+          $(this).dialog("close");
+        },
+      },
+      open: function () {
+        $("html").css({ "overflow-y": "hidden" });
+      },
+      close: function () {
+        $("html").css({ "overflow-y": "auto" });
+      },
+    });
+  }); //documentReady
+  //]]>
+</script>

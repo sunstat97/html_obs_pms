@@ -1,0 +1,696 @@
+<!--
+********************************************************************************
+* <pre>
+* 업   무   명 : HOME > F/W 시스템관리 > 배포관리
+* 설        명 : 배포관리 목록 화면
+* 설        명 : 
+* 작   성   자 : 송병상 (925781)
+* 작   성   일 : 2019. 02. 27
+* 관련 서비스  : 
+*				PMSSYMDEP001_101S ( 배포관리 )
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* 최초작성 (1.0/2019. 02. 27/송병상)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<style type="text/css">
+.moreIcon {background: rgba(0,0,0,0) url(/resource/images/cmm/common.png) no-repeat -134px 6px;background-size: 250px auto;width: 20px;height: 25px;display: inline-block;}
+.nomoreIcon {width: 20px;height: 30px;display: inline-block;}
+
+/* 상단 Tab 박스 */
+.depTabBox {text-align: right;margin: 0px;border: none;}
+
+/* 디렉토리 목록 */
+.depListBox {display: flex;}
+.depListBox > div {width: 30%;height: 600px;overflow: auto;border: solid 0.1rem #c5c5c5;padding: 10px;}
+.depListBox > div:last-child {width: 70%;margin-left: 10px;}
+.depListBox .selectRow {background-color: #eee;}
+.depListBox .dirItem {white-space: nowrap;min-width: 60%;}
+
+/* 파일 목록 */
+.fileInfo {white-space: nowrap;}
+.fileInfo label {white-space: nowrap;}
+.fileInfo > span:first-child {width: 410px;overflow: hidden;text-overflow: ellipsis;}
+.fileInfo > span:last-child {width: 130px;float: right;line-height: 40px;font-family: -webkit-body;}
+</style>
+<div id="PMSSYMDEP001_10V">
+	<form name="schFrm" id="schFrm">
+		<input type="hidden" name="rownum" 				data-name="rownum" 				value=""/>
+		<input type="hidden" name="paging" 				data-name="paging" 				value=""/>
+		<input type="hidden" name="deplymntPkgSts" 		data-name="deplymntPkgSts" 		value=""/>
+		<input type="hidden" name="deplymntRequstRslt" 	data-name="deplymntRequstRslt" 	value=""/>
+		<input type="hidden" name="schTxt" 				data-name="schTxt" 				value=""/>
+	</form>	
+
+    <div class="adm-tab" id="mainTab" data-tab-name="tab-style-01">
+        <a href="#none" class="active"><ma3:message code="PMSSYM001083">배포요청</ma3:message></a>
+        <a href="#none"><ma3:message code="PMSSYM001084">배포결과</ma3:message></a>
+    </div>    
+    
+    <div id="tab1_content">
+	    <div class="adm-top-search">
+	        <div class="inner">
+	            <span class="tit"><ma3:message code="PMSSYM001085">배포타겟</ma3:message></span>
+	            <select id="vobName">
+	            	<option value=""><ma3:message code="PMSCMM001004">선택</ma3:message></option>
+	            	<option value="MA3:A">IB_MB30_A</option>
+	            	<option value="MA3:W">IB_MB30_W</option>
+	            	<option value="PMS:A">IB_MB30PMS_A</option>
+	            	<option value="PMS:W">IB_MB30PMS_W</option>
+					<option value="EDC:A">IB_EDOC_A</option>
+					<option value="VCG:A">CG_APP_A</option>
+	            </select>	            
+	        </div>
+	    </div>
+	    
+	    <div class="adm-tab depTabBox" data-tab-name="tab-style-01">
+	        <a href="#none" class="active"><ma3:message code="PMSSYM001086">파일목록</ma3:message></a>
+	        <a href="#none"><ma3:message code="PMSSYM001087">배포요청목록</ma3:message></a>
+	    </div>
+			    
+		<div class="depListBox">
+			<div id="directDiv">
+			</div>
+			<div class="adm-table-list">
+				<div id="fileDiv"></div>
+				<div id="selDiv" style="display:none;">
+				    <div class="adm-top-search">
+				        <div class="inner">
+				            <span class="tit"><ma3:message code="PMSSYM001088">CSR 번호</ma3:message></span>
+				            <input type="text" id="deplymntCsrNo" title="<ma3:message code="PMSSYM001088">CSR 번호</ma3:message>" data-filter="len[64]" />
+				            <button type="button" class="adm-btn-search" id="diffBtn" style="display:none;">배포검증</button>
+				            <button type="button" class="adm-btn-search" id="processBtn"><ma3:message code="PMSSYM001089">배포실행</ma3:message></button>
+				        </div>
+				        <div class="inner">
+				        	<span class="tit"><ma3:message code="PMSSYM001009">설명</ma3:message></span>
+							<input type="text" id="deplymntPkgDesc" title="<ma3:message code="PMSSYM001009">설명</ma3:message>" style="width:85%;" data-filter="len[512]" />
+							<input type="hidden" id="deplymntPkgId" />
+				        </div>
+				    </div>
+				
+				    <div class="adm-table-list">
+				        <table>
+				            <caption><ma3:message code="PMSSYM001077">배포파일목록</ma3:message></caption>
+				            <colgroup>
+				                <col style="width:auto;">
+				                <col style="width:15%;">
+				            </colgroup>
+				            <thead>
+				                <tr>
+				                    <th scope="col"><ma3:message code="PMSSYM001090">배포파일</ma3:message></th>
+				                    <th scope="col"><ma3:message code="PMSCMM001002">삭제</ma3:message></th>
+				                </tr>
+				            </thead>
+				            <tbody id="selList"></tbody>
+				        </table>
+				    </div>
+				</div>
+			</div>
+		</div>
+		
+	    <div class="adm-list-paging">
+	        <div class="btn">
+	            <a href="#none" class="adm-btn-new" id="addBtn"><ma3:message code="PMSSYM001056">배포추가</ma3:message></a>
+	        </div>
+	    </div>
+	</div>
+	
+	<div id="tab2_content" style="display:none;">
+	    <div class="adm-top-search">
+	        <div class="inner">
+	            <span class="tit"><ma3:message code="PMSSYM001091">상태</ma3:message></span>
+	            <select title="<ma3:message code="PMSSYM001091">상태</ma3:message>" id="deplymntPkgSts">
+	                <option value=""><ma3:message code="PMSCMM001016">전체</ma3:message></option>
+	                <option value="01"><ma3:message code="PMSCMM001012">진행중</ma3:message></option>
+	                <option value="02"><ma3:message code="PMSCMM001013">완료</ma3:message></option>
+	                <option value="99"><ma3:message code="PMSCMM001005">취소</ma3:message></option>
+	            </select>
+	            
+	            <span class="tit m-l40"><ma3:message code="PMSSYM001084">배포결과</ma3:message></span>
+	            <select title="<ma3:message code="PMSSYM001084">배포결과</ma3:message>" id="deplymntRequstRslt">
+	                <option value=""><ma3:message code="PMSCMM001016">전체</ma3:message></option>
+	                <option value="00"><ma3:message code="PMSCMM001014">성공</ma3:message></option>
+	                <option value="99"><ma3:message code="PMSCMM001015">실패</ma3:message></option>
+	            </select>
+	            
+	            <span class="tit m-l40"><ma3:message code="PMSSYM001088">CSR번호</ma3:message></span>
+	            <input type="text" title="<ma3:message code="PMSSYM001088">CSR번호</ma3:message>" id="schTxt">
+	            <button type="button" class="adm-btn-search" id="doHistorySearch"><ma3:message code="PMSCMM001001">검색</ma3:message></button>
+	        </div>
+	    </div>
+	
+	    <div class="adm-list-top">
+	        <span class="total" id="totalCnt"></span>
+	        <select title="<ma3:message code="PMSCMM001018">리스트 출력수</ma3:message>" id="paging">
+	            <option value="10"><ma3:message code="PMSCMM001019">10개</ma3:message></option>
+	            <option value="25"><ma3:message code="PMSCMM001020">25개</ma3:message></option>
+	            <option value="50"><ma3:message code="PMSCMM001021">50개</ma3:message></option>
+	            <option value="100"><ma3:message code="PMSCMM001022">100개</ma3:message></option>
+	        </select>
+	    </div>
+	
+	    <div class="adm-table-list">
+	        <table>
+	            <caption><ma3:message code="PMSSYM001092">배포이력목록</ma3:message></caption>
+				<colgroup>
+					<col style="width:6%;">
+					<col style="width:18%;">
+					<col style="width:18%;">
+					<col style="width:auto;">
+					<col style="width:10%;">
+					<col style="width:16%;">
+					<col style="width:10%;">
+				</colgroup>
+				<thead>
+					<tr>
+						<th scope="col"><ma3:message code="PMSCMM001023">번호</ma3:message></th>
+						<th scope="col"><ma3:message code="PMSSYM001093">배포ID</ma3:message></th>
+						<th scope="col"><ma3:message code="PMSSYM001085">배포타겟</ma3:message></th>
+						<th scope="col"><ma3:message code="PMSSYM001088">CSR번호</ma3:message></th>
+						<th scope="col"><ma3:message code="PMSSYM001091">상태</ma3:message></th>
+						<th scope="col"><ma3:message code="PMSSYM001094">요청일시</ma3:message></th>
+						<th scope="col"><ma3:message code="PMSSYM001095">요청결과</ma3:message></th>
+					</tr>
+				</thead>
+				<tbody id="historyListTr">
+					<tr>
+						<td data-name="RN"></td>
+						<td><a href="#none" data-name="DEPLYMNT_PKG_ID"></a></td>
+						<td data-name="VOB_NAME"></td>
+						<td data-name="DEPLYMNT_CSR_NO"></td>
+						<td data-name="DEPLYMNT_PKG_STS_FMT"></td>
+						<td data-name="DEPLYMNT_REQUST_TMP_FMT"></td>
+						<td data-name="DEPLYMNT_REQUST_RSLT_FMT"></td>
+					</tr>
+				</tbody>
+	        </table>
+	    </div>
+	
+	    <div class="adm-list-paging" id="pagingDiv">
+	    </div>	
+	</div>
+
+	<div class="pop-content" id="modal_1" title="배포검증 오류목록">
+		<div class="adm-diff-preview" >
+		</div>
+	</div>
+
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSSYMDEP001_10V", function(dom){
+	var addFlag		= false;
+	var selectList	= [];
+	var dirList 	= null;
+
+	var sessUserId  = "${ L_SESSION.LOGIN_DATA.USER_ID}" ; //로그인사용자 ID
+
+	//if (sessUserId == "834513") {
+		$(dom).find("#diffBtn").show();
+	//}
+	
+	//Lister 생성
+	var historyListTr = $(dom).find('#historyListTr').lister();
+	historyListTr.ready().effect('normal', 10);
+	
+	var fileListEdit = function(path, callBackFunc){
+		// 파일목록 초기화
+		$(dom).find("#fileDiv").html("");
+		
+		// 파일목록 출력
+		var json = {};
+			json["dirPath"] = path;
+			
+		loadAction(json, null, "/system/PMSSYMDEP001_102S.act", function(data){
+			var fileList = data.FILE_LIST;
+			if ( fileList && fileList.length > 0 ){
+				$.each(fileList, function(inx, value) {
+					var rst = selectList.findIndex(function(item, i){
+						return item.path === value.PATH;
+					});
+					
+					var tmpStr = "";
+						tmpStr += "<div class=\"fileInfo\">";
+						tmpStr += "	<span class=\"form-checkbox\">";
+						tmpStr += "    <input type=\"checkbox\" id=\"filList_"+inx+"\" value=\""+value.PATH+"\" data-name=\""+value.NAME+"\" "+(rst != -1 ? "checked" : "")+">";
+						tmpStr += "    <label for=\"filList_"+inx+"\" title=\""+value.NAME+"\">"+value.NAME+"</label>";
+						tmpStr += "	</span>";						
+						tmpStr += "	<span>"+value.DATE+"</span>";
+						tmpStr += "</div>";
+						
+					$(dom).find("#fileDiv").append(tmpStr);
+				});
+			}
+			else {
+				$(dom).find("#fileDiv").append("<div><ma3:message code="PMSSYM001096">파일이 없습니다.</ma3:message></div>");
+			}
+			
+			if (callBackFunc) {
+				callBackFunc();
+			}
+		});
+	}
+	
+	var directoryListEdit = function(vobName, callBackFunc){
+		// tab 초기화
+		$(dom).find(".depTabBox a").removeClass("active");
+		$(dom).find(".depTabBox a").eq(0).addClass("active");
+		
+		// 디렉토리 목록 초기화
+		$(dom).find("#directDiv").html("");
+		
+		// 파일목록 초기화
+		$(dom).find("#fileDiv").html("");
+		
+		// dtlList show & hide
+		$(dom).find("#fileDiv").show();
+		$(dom).find("#selDiv").hide();
+		
+		if ( vobName != "" ){
+			var json 		= {};
+			json["vobName"]	= vobName;
+			
+			loadAction(json, null, "/system/PMSSYMDEP001_102S.act", function(data){
+				// 배포정보
+				$(dom).find("#deplymntPkgId").val("");
+				if ( data.DEPLYMNT != null && data.DEPLYMNT.DEPLYMNT_PKG_ID != null ) {
+					$(dom).find("#deplymntPkgId").val(data.DEPLYMNT.DEPLYMNT_PKG_ID);
+				}
+				
+				// 상세목록
+				selectList	= [];
+				if ( data.DEPLYMNT_DTL != null ) {
+					// 배포파일목록
+					var dataList = data.DEPLYMNT_DTL;
+					if ( dataList && dataList.length > 0 ) {
+						$.each(dataList, function(inx, value) {
+							var menuInfo = {};
+							menuInfo["name"] = value.DEPLYMNT_FILE_NM;
+							menuInfo["path"] = value.DEPLYMNT_FILE_PATH + "/" + value.DEPLYMNT_FILE_NM;
+						
+							selectList.push(menuInfo);
+						});
+					}
+				}
+				
+				dirList = data.DIR_LIST;
+				
+				if ( dirList && dirList.length > 0 ){
+					$.each(dirList, function(inx, value) {
+						if ( value.DEPTH > 1 ){
+							var style	= "";
+							var depth 	= parseInt(value.DEPTH);
+							var pr		= ((depth - 1) * 20) - 10;
+							var iCon	= "moreIcon";
+							style		= "margin-left:"+pr+"px;";
+							
+							// 3depth 이상은 숨김
+							if ( value.DEPTH > 3 ){
+								style = style + "display:none;";	
+							}
+							
+							// 하위 자식이 있는지 체크
+							if ( value.HAS_CHILD != "Y" ) {
+								iCon	= "nomoreIcon";
+							}
+							
+							$(dom).find("#directDiv").append("<div class=\"dirItem\" data-path=\""+value.PATH+"\" data-parentpath=\""+value.PARENT_PATH+"\" style=\""+style+"\"><span class=\""+iCon+"\"></span>"+value.NAME+"</div>");
+						}
+						else {
+							$(dom).find("#directDiv").append("<div class=\"dirItem\" data-path=\""+value.PATH+"\" style=\"padding:7px 0;\">"+value.NAME+"</div>");
+						}
+					});
+					
+					// root class 추가
+					var firstRow = $(dom).find("#directDiv div").eq(0);
+					firstRow.addClass("selectRow");
+					
+					// root class 파일목록생성
+					fileListEdit($(firstRow).data("path"), callBackFunc);
+				}
+				else {
+					if ( callBackFunc ) {
+						callBackFunc();
+					}
+				}
+			});
+		}
+	}
+	
+	// 상단 Tab 클릭
+	$(dom).find("#mainTab a").bind("click", function(){
+		if ( $(this).index() == 0 ){
+			$(dom).find("#tab1_content").show();
+			$(dom).find("#tab2_content").hide();
+		}
+		else {
+			$(dom).find("#tab1_content").hide();
+			$(dom).find("#tab2_content").show();
+			
+			// 데이터 초기화
+			$(dom).find('#schFrm :input').val("");
+			
+			// 초기 조회
+			$(dom).find("#schFrm [data-name='paging']").val($(dom).find("#paging").val());
+			callHistoryList(1);
+		}
+	});
+	
+	// 배포대상 변경시 화면 데이타 조회
+	$(dom).find("#vobName").bind("change", function(){
+		directoryListEdit($(this).val(), null)
+	});
+	
+	// 디렉토리 선택 시 파일 목록 노출
+	$(dom).on("click", "#directDiv div", function(){
+		// tab 초기화
+		$(dom).find(".depTabBox a").removeClass("active");
+		$(dom).find(".depTabBox a").eq(0).addClass("active");
+		
+		// dtlList show & hide
+		$(dom).find("#fileDiv").show();
+		$(dom).find("#selDiv").hide();
+		
+		var path = $(this).data("path");
+		
+		// 펼치기 & 숨기기
+		if ( $(this).hasClass("selectRow") ){
+			if ( $(dom).find("#directDiv div[data-parentpath='"+path+"']").length > 0 ) {
+				if ( $(dom).find("#directDiv div[data-parentpath='"+path+"']").eq(0).is(":visible") ) {
+					$(dom).find("#directDiv div[data-parentpath^='"+path+"']").slideUp(300);	
+				}
+				else {
+					$(dom).find("#directDiv div[data-parentpath='"+path+"']").slideDown(300);	
+				}
+			}
+		}
+		else {
+			$(dom).find("#directDiv div[data-parentpath='"+path+"']").slideDown(300);
+		}
+		
+		// select Class 초기화
+		$(dom).find("#directDiv div").removeClass("selectRow");
+		$(this).addClass("selectRow");		
+		
+		// 파일목록생성
+		fileListEdit(path, null);
+	});
+	
+	// 배포추가
+	$(dom).find("#addBtn").bind("click", function(){
+		if ( !addFlag ) {
+			addFlag = true;
+			
+			if ( $(dom).find("#fileDiv input:checked").length == 0 ) {
+				MessageDialog.alert("Alert", "<ma3:message code="PMSSYM001058">파일을 선택해 주세요.</ma3:message>");
+			}
+			else {
+				$(dom).find("#fileDiv input:checked").each(function(){
+					var name	= $(this).data("name");
+					var path	= $(this).val();
+					var rst = selectList.findIndex(function(item, i){
+						return item.path === path;
+					});
+				
+					if ( rst == -1 ){
+						var menuInfo = {};
+						menuInfo["name"] = name;
+						menuInfo["path"] = path;
+						
+						selectList.push(menuInfo);
+					}
+				});
+				
+				var json = {};
+				json["vobName"] 	 	 = $(dom).find("#vobName").val();			//배포대상
+				json["deplymntPkgId"]  	 = $(dom).find("#deplymntPkgId").val();		//배포대상ID
+				json['deplymntFileList'] = JSON.stringify(selectList);				//배포파일목록
+				
+				//배포등록
+				loadAction(json, null, "/system/PMSSYMDEP001_103S.act", function(data){
+					$(dom).find("#deplymntPkgId").val(data.DEPLYMNT_PKG_ID);
+				});				
+				
+				$(dom).find(".depTabBox a").eq(1).click();
+			}
+
+			addFlag = false;
+		}
+	});
+	
+	// 배포삭제
+	$(dom).on("click", ".delBtn", function(){
+		var trObj  	= $(this).closest("tr");
+		var path	= trObj.find("td").eq(0).attr("title");
+		
+		var rst = selectList.findIndex(function(item, i){
+			return item.path === path;
+		});
+		
+		// JsonArray에서 삭제
+		selectList.splice(rst, 1);
+		
+		var json = {};
+		json["vobName"] 	 	 = $(dom).find("#vobName").val();			//배포대상
+		json["deplymntPkgId"]  	 = $(dom).find("#deplymntPkgId").val();		//배포대상ID
+		json['deplymntFileList'] = JSON.stringify(selectList);				//배포파일목록
+		
+		//배포등록
+		loadAction(json, null, "/system/PMSSYMDEP001_103S.act", function(data){
+			trObj.remove();
+		});
+	});
+	
+	// 탭 변경
+	$(dom).find(".depTabBox > a").bind("click", function(){
+		// dtlList show & hide
+		$(dom).find("#fileDiv").hide();
+		$(dom).find("#selDiv").hide();
+		
+		// 파일목록
+		if ( $(this).index() == 0 ){
+			if ( $(dom).find("#directDiv div.selectRow").length > 0 ){
+				// root class 파일목록생성
+				fileListEdit($(dom).find("#directDiv div.selectRow").data("path"), null);
+			}
+			
+			$(dom).find("#fileDiv").show();
+		}
+		// 배포요청목록
+		else {
+			// 선택목록 초기화
+			$(dom).find("#selList").html("");
+			
+			if ( selectList && selectList.length > 0 ){
+				$.each(selectList, function(inx, value) {
+					var tmpStr =  "<tr>";
+						tmpStr += "	<td class=\"t-left\" style=\"text-overflow:ellipsis;overflow:hidden;\" title=\""+value.path+"\">"+value.name+"</td>";
+						tmpStr += "	<td><a href=\"#none\" class=\"delBtn\"><em class=\"tag4\"><ma3:message code="PMSCMM001002">삭제</ma3:message></em></a></td>";
+						tmpStr += "</tr>";
+						
+					$(dom).find("#selList").append(tmpStr);
+				});
+			}
+			else {
+				$(dom).find("#selList").append("<tr><td colspan=\"2\"><ma3:message code="PMSSYM001059">추가된 파일이 없습니다.</ma3:message></td></tr>");
+			}
+			
+			$(dom).find("#selDiv").show();
+		}
+	});
+
+	// 배포 History 조회
+	var callHistoryList = function(rownum){
+		ext.paging.nowPageNo = rownum;
+		$(dom).find("#schFrm [data-name='rownum']").val(rownum);
+		
+		var json 	= {};
+		$(dom).find('#schFrm').find('[data-name]').inputToJson(json);
+		
+		loadAction(json, null, "/system/PMSSYMDEP001_105S.act", function(data){
+			//PMSSYM001001	건수 : 총 {0}건
+			$(dom).find("#totalCnt").text(I18N.get("PMSSYM001001", [data.TOTAL_COUNT_FMT]));			
+			
+			// lister 영역 초기화
+			historyListTr.empty();
+			
+			// 조회 결과 처리
+			var dataList = data.LIST;
+			if ( dataList && dataList.length > 0 ) {
+				$.each(dataList, function(inx, value) {
+					// lister에 추가
+					historyListTr.add(value, function(row, item){
+						$(row).jsonToInput(item);
+						
+						// 각 Row의 이벤트는 여기서 처리
+						$(row).find("[data-name='DEPLYMNT_PKG_ID']").bind("click", function(){
+							// 진행중인 건만 배포요청으로 이동
+							if ( item.DEPLYMNT_PKG_STS == "01" ){
+								// 상단 Tab 변경
+								$(dom).find("#mainTab a").eq(0).trigger("click");
+								
+								// VobName 변경
+								$(dom).find("#vobName").val(item.DEPLYMNT_TRGT_ID);
+								
+								// directory 조회
+								directoryListEdit(item.DEPLYMNT_TRGT_ID, function(){
+									$(dom).find(".depTabBox > a").eq(1).trigger("click");
+								})
+							}
+							// 완료나 취소건은 배포목록을 팝업으로 호출
+							else {
+								var json = {};
+								json["deplymntPkgId"] = item.DEPLYMNT_PKG_ID;
+								
+								showPopup("/system/PMSSYMDEP002_10P.view", json);
+							}
+						});
+					});
+				});
+			}
+			else {
+				$(dom).find('#historyListTr').html("<tr><td colspan='7'><ma3:message code="PMSSYM001074">조회결과가 없습니다.</ma3:message></td></tr>");
+			}
+			
+			// 페이징 처리
+			ext.paging.create ("#pagingDiv", data.TOTAL_COUNT, 10, function(num){
+				callHistoryList(num);
+			}, false);
+		});
+	}
+	
+	// 배포 History 조회 버튼 클릭
+	$(dom).find("#doHistorySearch").bind("click", function(){
+		$(dom).find("#schFrm [data-name='paging']").val				($(dom).find("#paging").val());
+		$(dom).find("#schFrm [data-name='deplymntPkgSts']").val		($(dom).find("#deplymntPkgSts").val());
+		$(dom).find("#schFrm [data-name='deplymntRequstRslt']").val	($(dom).find("#deplymntRequstRslt").val());
+		$(dom).find("#schFrm [data-name='schTxt']").val				($(dom).find("#schTxt").val());
+		
+		callHistoryList(1);
+	});
+
+	// 배포 실행
+	$(dom).find("#diffBtn").bind("click", function(){
+		if ( selectList && selectList.length > 0 ){
+			MessageDialog.confirm("confirm", "배포목록을 검증하시겠습니까?", function(rst){
+				if ( rst ){
+					var json = {};
+						json["deplymntPkgId"]  	 = $(dom).find("#deplymntPkgId").val();		//배포대상ID
+						json["deplymntCsrNo"] 	 = $(dom).find("#deplymntCsrNo").val();		//CSR번호
+						json["deplymntPkgDesc"]  = $(dom).find("#deplymntPkgDesc").val();	//배포설명
+						
+					//배포 실행
+					loadAction(json, null, "/system/PMSSYMDEP001_106S.act", function(data){
+						if (data.mismatchList.length == 0) {
+							$('.adm-diff-preview').html("");
+							alert("검증이 정상적으로 완료되었습니다.")
+						} else {
+							var misAlert1 = "배포목록 총 "+data.depFileList.length+"건 중 "+data.mismatchList.length+"건이 일치하지 않습니다.\n\n";
+							var misAlert2 = "";
+							misAlert2+=	"<table border='1' style='width:800px;'>";
+							misAlert2+=	"	<colgroup>";
+							misAlert2+=	"	<col style='width:100px;'>";
+							misAlert2+=	"	<col style='width:700px;'>";
+							misAlert2+=	"</colgroup>";
+							$.each(data.mismatchList, function(idx, obj){
+								//misAlert += obj.SOURCE_PATH+"\n"+obj.DIFF+"\n";
+								misAlert2+=	"<tr height='30px;'>";
+								misAlert2+=	"<td style='background-color:#EAEAEA;padding:10px;'>파일경로</td>";
+								misAlert2+=	"<td style='padding:10px;color:#2e73cd;'>"+obj.SOURCE_PATH.replaceAll("<", "&lt;").replace(/\n/g, "<br>")+"</td>";
+								misAlert2+=	"</tr>";
+								misAlert2+=	"<tr>";
+								misAlert2+=	"<td colspan='2' style='padding:10px;'>"+obj.DIFF.replaceAll("<", "&lt;").replace(/\n/g, "<br>")+"</td>";
+								misAlert2+=	"</tr>";
+							});
+							misAlert2+=	"</table>"
+							alert(misAlert1);
+							//MessageDialog.alert("Alert", misAlert);
+							$('#modal_1').dialog('open');
+							$('.adm-diff-preview').html(misAlert2);
+						}
+					});
+				}
+			});
+
+		} else {
+			MessageDialog.alert("Alert", "<ma3:message code="PMSSYM001059">추가된 파일이 없습니다.</ma3:message>");
+		}		
+	});
+	
+	// 배포 실행
+	$(dom).find("#processBtn").bind("click", function(){
+		if ( selectList && selectList.length > 0 ){
+			if ( $.trim($(dom).find("#deplymntCsrNo").val()) == "" ) {
+				MessageDialog.alert("Error", "<ma3:message code="PMSSYM001097">CSR번호를 입력해 주세요.</ma3:message>", function(){
+					$(dom).find("#deplymntCsrNo").focus();
+				});
+			}
+			else {
+				MessageDialog.confirm("confirm", "<ma3:message code="PMSSYM001140">배포를 실행하시겠습니까?</ma3:message>", function(rst){
+					if ( rst ){
+						var json = {};
+							json["deplymntPkgId"]  	 = $(dom).find("#deplymntPkgId").val();		//배포대상ID
+							json["deplymntCsrNo"] 	 = $(dom).find("#deplymntCsrNo").val();		//CSR번호
+							json["deplymntPkgDesc"]  = $(dom).find("#deplymntPkgDesc").val();	//배포설명
+							
+						//배포 실행
+						loadAction(json, null, "/system/PMSSYMDEP001_104S.act", function(data){
+							MessageDialog.alert("Alert", "<ma3:message code="PMSSYM001141">배포가 완료되었습니다.<br />처리결과를 확인해 주세요.</ma3:message>", function(){
+								// 초기화
+								selectList	= [];
+								$(dom).find("#fileDiv input:checked").removeAttr("checked", false);
+								
+								$(dom).find("#deplymntPkgId").val("");
+								$(dom).find("#deplymntCsrNo").val("");
+								$(dom).find("#deplymntPkgDesc").val("");
+								
+								// tab 초기화
+								$(dom).find(".depTabBox a").removeClass("active");
+								$(dom).find(".depTabBox a").eq(0).addClass("active");
+								
+								// dtlList show & hide
+								$(dom).find("#fileDiv").show();
+								$(dom).find("#selDiv").hide();						
+								
+								// 배포결과 Tab Open
+								$(dom).find("#mainTab a").eq(1).trigger("click");
+							});
+						});
+					}
+				});
+			}
+		}
+		else {
+			MessageDialog.alert("Alert", "<ma3:message code="PMSSYM001059">추가된 파일이 없습니다.</ma3:message>");
+		}		
+	});
+	
+	// init
+	$(dom).find("#vobName").trigger("change");
+
+	$('#modal_1').dialog({
+		autoOpen: false,
+		modal: true,
+		resizable: false,
+		height: 550,
+		width: 800,
+		buttons: {
+			'close': function(){
+				$(this).dialog('close');
+			},
+		},
+		open: function() {
+			$('html').css({'overflow-y':'hidden'});
+		},
+		close: function() {
+			$('html').css({'overflow-y':'auto'});
+		}
+	});
+});
+//]]>
+</script>

@@ -1,0 +1,244 @@
+<!--
+********************************************************************************
+* 업 무 명 : HOME > 배너관리 > 퍼스널뱅킹 관리 > 메인 얼랏바 관리(국문) * 설 명
+: 메인 얼랏바 관리(국문) * 작 성 자 : 허자영 (950403) * 작 성 일 : 2023. 03. 13
+* 관련 서비스 : * * Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2023. 02. 21/허자영)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSBNRBIZ003_10V">
+  <div class="adm-top-search">
+    <div class="inner">
+      <span class="tit">게시물 검색</span>
+      <select id="ADDTNL_CLMN_03" name="ADDTNL_CLMN_03">
+        <option value="">전체</option>
+        <option value="Y">게시</option>
+        <option value="N">비게시</option>
+      </select>
+      <input
+        type="text"
+        id="keyword"
+        name="keyword"
+        style="width: 150px"
+        title="검색어 입력"
+      />
+      <button type="button" class="adm-btn-search" id="searchBtn">검색</button>
+    </div>
+  </div>
+
+  <div id="resultDiv" style="display: none">
+    <div class="adm-table-border top">
+      <table>
+        <colgroup>
+          <col style="width: 8%" />
+          <col style="width: *" />
+          <col style="width: 18%" />
+          <col style="width: 10%" />
+          <col style="width: 10%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">번호</th>
+            <th scope="col">Alert제목</th>
+            <th scope="col">기간</th>
+            <th scope="col">게시일</th>
+            <th scope="col">게시여부</th>
+          </tr>
+        </thead>
+        <tbody id="result"></tbody>
+      </table>
+    </div>
+
+    <div class="adm-list-paging">
+      <div class="btn">
+        <button type="button" class="adm-btn-search" onclick="viewEditForm();">
+          등록
+        </button>
+      </div>
+    </div>
+
+    <div class="adm-list-paging">
+      <!-- 페이징 -->
+      <div id="pagingDiv"></div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSBNRBIZ003_10V", function (dom) {
+    var boardId = "${ACTION_DATA.boardId}"; // 게시판ID(B10156:국문, B10157:영문)
+    var boardType = ""; // 게시판타입
+    var URI = "${ACTION_DATA.URI}";
+
+    // 검색버튼 클릭 이벤트
+    $(dom)
+      .find("#searchBtn")
+      .bind("click", function () {
+        fnSearch();
+      });
+
+    // 페이지 init
+    getBoard();
+
+    // 게시판 정보조회 함수
+    function getBoard() {
+      loadAction(
+        { BULLTNBRD_ID: boardId },
+        dom,
+        "/board/PMSBMTBKD001_102S.act",
+        function (data) {
+          if (data.result.length == 0) {
+            alert("삭제되었거나 존재하지 않는 게시판입니다.");
+            return;
+          }
+
+          boardType = data.result.BULLTNBRD_TYPE_CD;
+          fnSearch();
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    }
+
+    // 게시물 목록조회 함수
+    function fnSearch(num) {
+      var param = {};
+      param.BULLTNBRD_ID = boardId;
+      param.ADDTNL_CLMN_03 = $(dom).find("#ADDTNL_CLMN_03 :selected").val();
+      param.keyword = $(dom).find("#keyword").val();
+      param.PAGING = num || 1;
+
+      loadAction(
+        param,
+        dom,
+        "/board/PMSBMTBKD001_103S.act",
+        function (data) {
+          var resultHtml =
+            '<tr><td colspan="5">등록된 내용이 없습니다.</td></tr>';
+          if (data.result.length > 0) {
+            resultHtml = "";
+            $.each(data.result, function (idx, obj) {
+              var offAncInd = "";
+              if (obj.OFFCL_ANNUNCMNT_IND == "Y") {
+                offAncInd = "고정";
+              }
+
+              var openInd = "";
+              if (obj.OPEN_IND == "Y") {
+                openInd = "게시";
+              } else if (obj.OPEN_IND == "N") {
+                openInd = "비게시";
+              }
+
+              var ctgryId = "";
+              if (obj.FRM_ID == "B10086") {
+                if (obj.CTGRY_ID == "0") {
+                  ctgryId = '<font color="red">[국문]</font>';
+                } else if (obj.CTGRY_ID == "1") {
+                  ctgryId = '<font color="red">[국문]</font>';
+                } else {
+                  ctgryId = '<font color="red">[영문]</font>';
+                }
+              }
+
+              resultHtml += "<tr>";
+              resultHtml +=
+                '	<td style="text-align:center" class="tdListNo">' +
+                offAncInd +
+                "</td>";
+              resultHtml +=
+                '	<td style="text-align:left">' +
+                ctgryId +
+                '<a href="#;" onclick="editBulltn(\'' +
+                obj.BULLTN_ID +
+                "');\">" +
+                obj.BULLTN_SBJCT +
+                "</a>&#160;";
+              if (obj.NEW_DNMNTD_IND == "Y") {
+                if (obj.REGIST_DT == "Y") {
+                  resultHtml +=
+                    '<input type="text" style="background-color:#FF0000; width:25px; color:#FFFFFF" value="new"/>';
+                }
+              }
+              resultHtml += "	</td>";
+              resultHtml +=
+                '	<td style="text-align:center">' +
+                obj.BULLTN_DAY_START.replace(/-/, ".") +
+                " ~ " +
+                obj.BULLTN_DAY_END.replace(/-/, ".") +
+                "</td>";
+              resultHtml +=
+                '	<td style="text-align:center">' +
+                obj.REGIST_DT.replace(/-/, ".") +
+                "</td>";
+              resultHtml +=
+                '	<td style="text-align:center">' + openInd + "</td>";
+              resultHtml += "</tr>";
+            });
+          }
+          $(dom).find("#result").html(resultHtml);
+          $(dom).find("#resultDiv").show();
+
+          // 목록번호 출력
+          var listNo = data.totCnt - (param.PAGING - 1) * 10;
+          var $el = $(".tdListNo");
+          if ($el.length) {
+            for (var i = 0; i < $el.length; i++) {
+              if (i > 0) listNo--;
+              if ($el.eq(i).html() == "") $el.eq(i).html(listNo);
+            }
+          } else {
+            $el.html(listNo);
+          }
+
+          // 페이징
+          ext.paging.create(
+            "#pagingDiv",
+            data.totCnt,
+            10,
+            function (num) {
+              fnSearch(num);
+            },
+            false
+          );
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    }
+
+    // 등록화면 이동 함수
+    viewEditForm = function () {
+      var param = {};
+      param.URI = URI;
+      param.GUBN = "I";
+      param.boardId = boardId;
+      loadView("/banner/PMSBNRBIZ003_20V.view", dom, param);
+    };
+
+    // 상세화면 이동 함수
+    editBulltn = function (id) {
+      var param = {};
+      param.URI = URI;
+      param.GUBN = "U";
+      param.boardId = boardId;
+      param.BULLTN_ID = id;
+      loadView("/banner/PMSBNRBIZ003_20V.view", dom, param);
+    };
+  });
+
+  //]]>
+</script>

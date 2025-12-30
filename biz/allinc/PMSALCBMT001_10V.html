@@ -1,0 +1,270 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 제휴 > 제휴대출 은행관리 * 설 명 : 제휴대출 은행관리 리스트
+화면 * 작 성 자 : 구현정 (920041) * 작 성 일 : 2021.10.29 * 관련 서비스 :
+PMSALCBMT001_101S (제휴대출 은행 리스트 화면 진입) PMSALCBMT001_102S (제휴대출
+은행 리스트 조회) * Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2021.10.29/구현정)
+* [변경내용요약] (1.0/20xx.xx.xx/홍길동)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSALCBMT001_10V">
+  <!-- #content start-->
+  <div class="adm-top-search">
+    <div class="inner">
+      <span class="tit">제휴은행</span>
+      <select data-name="schFlag" name="schFlag">
+        <option value="">전체</option>
+        <option value="N">제휴은행명</option>
+        <option value="C">제휴은행 ID</option>
+      </select>
+      <input
+        type="text"
+        name="keyword"
+        data-name="keyword"
+        title="검색어입력"
+      />
+    </div>
+    <div class="inner">
+      <span class="tit">제휴여부</span>
+      <span class="form-radio">
+        <input
+          type="radio"
+          name="stsFlag"
+          id="stsAll"
+          data-name="stsFlagAll"
+          value=""
+          checked
+        />
+        <label for="stsALL">전체</label>
+      </span>
+      <span class="form-radio">
+        <input
+          type="radio"
+          name="stsFlag"
+          id="stsY"
+          data-name="stsFlagY"
+          value="Y"
+        />
+        <label for="stsY">제휴중</label>
+      </span>
+      <span class="form-radio">
+        <input
+          type="radio"
+          name="stsFlag"
+          id="stsN"
+          data-name="stsFlagN"
+          value="N"
+        />
+        <label for="stsN">제휴종료</label>
+      </span>
+    </div>
+  </div>
+
+  <div class="adm-list-paging">
+    <div class="btn">
+      <button type="button" id="admBtnSearch" class="adm-btn-search">
+        검색
+      </button>
+    </div>
+  </div>
+
+  <div class="adm-list-top">
+    <p class="total right-total">검색결과 : 총 <span id="totalCnt"></span>건</p>
+  </div>
+
+  <div class="adm-table-list">
+    <table>
+      <caption>
+        제휴사 검색
+      </caption>
+      <colgroup>
+        <col style="width: 5%" />
+        <col style="width: 10%" />
+        <col style="width: 25%" />
+        <col style="width: 5%" />
+        <col style="width: 25%" />
+        <col style="width: 20%" />
+        <col style="width: 15%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">No</th>
+          <th scope="col">제휴은행 ID</th>
+          <th scope="col">제휴은행명</th>
+          <th scope="col">제휴상태</th>
+          <th scope="col">연결 URL</th>
+          <th scope="col">이미지</th>
+          <th scope="col">작성일자</th>
+        </tr>
+      </thead>
+      <tbody data-name="ALLINCLOAN_LIST"></tbody>
+    </table>
+  </div>
+
+  <div class="adm-list-paging">
+    <div id="pagingDiv"></div>
+    <!-- 페이징 -->
+    <div class="btn" data-name="BTN_ADD_OPEN">
+      <a href="javascript:void(0);" id="applyBt" class="adm-btn-write">등록</a>
+    </div>
+  </div>
+  <!-- // #content end-->
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSALCBMT001_10V", function (dom) {
+    var paging = "1"; // 시작페이지
+    var pageSize = "10"; // 한 페이지당 가져올 갯수
+
+    var schFlag = ""; // 검색조건 - 제휴사명,제휴사ID
+    var keyword = ""; // 입력검색어
+    var stsFlag = ""; // 검색조건 - 제휴중,제휴종료
+
+    setInitPage(); // 화면 초기 세팅
+    function setInitPage() {
+      paging = "${ACTION_DATA.paging}";
+      pageSize = "${ACTION_DATA.pageSize}";
+
+      schFlag = "${ACTION_DATA.schFlag}";
+      keyword = "${ACTION_DATA.keyword}";
+      stsFlag = "${ACTION_DATA.stsFlag}";
+
+      $(dom).find("[data-name='schFlag']").val(schFlag);
+      $(dom).find("[data-name='keyword']").val(keyword);
+
+      if (stsFlag == "Y") {
+        $(dom).find("[data-name='stsFlagY']").prop("checked", true);
+      } else if (stsFlag == "N") {
+        $(dom).find("[data-name='stsFlagN']").prop("checked", true);
+      }
+      inqAlncloanList(paging);
+    }
+
+    // 제휴은행 리스트 조회
+    function inqAlncloanList(cPage) {
+      $(dom).find("[data-name='ALLINCLOAN_LIST']").empty(); // 화면 비우기
+      $(dom).find("#totalCnt").empty(); // 화면 비우기
+
+      var paramJson = {};
+      paramJson.paging = cPage || 1; // 현재 페이지 번호
+      paramJson.pageSize = pageSize; // 한 페이지당 불러올 데이터갯수
+
+      paramJson.schFlag = schFlag; // 전체,제휴사명,제휴사ID - "",N,C
+      paramJson.keyword = keyword; // 검색 입력 키워드 text
+      paramJson.stsFlag = stsFlag; // 전체,제휴중,제휴종료 - "", Y,N
+
+      loadAction(
+        paramJson,
+        dom,
+        "/allinc/PMSALCBMT001_102S.act",
+        function (data) {
+          var LMT_LIST_RESULT = data.result; // 검색 리스트
+          var TOTAL_CNT = data.TOTAL_CNT; // 검색 결과 총 갯수
+
+          if (LMT_LIST_RESULT.length > 0) {
+            var resultHTML = "";
+
+            for (var i = 0; i < LMT_LIST_RESULT.length; i++) {
+              var rnCnt = LMT_LIST_RESULT[i].RN; // No
+              var allincOrgCode = LMT_LIST_RESULT[i].ALLINC_ORG_CODE; // 제휴사ID
+              var allincOrgNm = LMT_LIST_RESULT[i].ALLINC_ORG_NM; // 제휴사명
+              var allincUrl = LMT_LIST_RESULT[i].ALLINC_URL; // 연결URL
+              var allincImg = LMT_LIST_RESULT[i].ALLINC_IMG; // 이미지
+              var registDt = LMT_LIST_RESULT[i].REGIST_DT; // 작성일자
+              var allincOrgSts = LMT_LIST_RESULT[i].ALLINC_ORG_STS; // 제휴상태
+              var linkSts = allincOrgSts == "Y" ? "제휴중" : "제휴종료"; // 제휴상태 판별 화면 txt
+
+              resultHTML += "<tr>";
+              resultHTML += "<td data-name='RNCNT'>" + rnCnt + "</td>";
+              resultHTML +=
+                "<td data-name='ALLINC_ORG_CODE'>" + allincOrgCode + "</td>";
+              resultHTML += "<td>";
+              resultHTML +=
+                "<a href='javascript:void(0);' id='" +
+                allincOrgCode +
+                "' data-name='ALLINC_ORG_NM'>" +
+                allincOrgNm +
+                "</a>";
+              resultHTML += "</td>";
+              resultHTML += "<td>" + linkSts + "</td>";
+              resultHTML += "<td data-name='ALLINC_URL'>" + allincUrl + "</td>";
+              resultHTML += "<td data-name='ALLINC_IMG'>" + allincImg + "</td>";
+              resultHTML += "<td data-name='REGIST_DT'>" + registDt + "</td>";
+              resultHTML += "</tr>";
+            }
+            $(dom).find("[data-name='ALLINCLOAN_LIST']").append(resultHTML); // 그리기
+          } else {
+            alert("해당 데이터가 없습니다.");
+          }
+          /* 목록, 취소 페이징 처리 */
+          ext.paging.nowPageNo = paging || 1;
+          /* 페이지 등록 */
+          ext.paging.create(
+            "#pagingDiv",
+            TOTAL_CNT,
+            pageSize,
+            function (num) {
+              inqAlncloanList(num);
+              paging = num;
+            },
+            false
+          );
+          $(dom).find("#totalCnt").append(TOTAL_CNT); // 그리기
+        }
+      );
+    }
+
+    // 제휴은행 검색 btn
+    $(dom)
+      .find("#admBtnSearch")
+      .on("click", function () {
+        paging = 1;
+        ext.paging.nowPageNo = 1;
+
+        schFlag = $(dom).find("[data-name='schFlag']").val();
+        keyword = $(dom).find("[data-name='keyword']").val();
+        stsFlag = $(dom).find("[name='stsFlag']:checked").val();
+
+        inqAlncloanList(1);
+      });
+
+    // 제휴은행 이름 클릭 - 상세/수정 페이지
+    $(dom).on("click", "[data-name='ALLINC_ORG_NM']", function () {
+      var allincOrgCode = $(this).attr("id");
+      loadWritePage(allincOrgCode);
+    });
+
+    // 제휴은행 등록 btn
+    $(dom)
+      .find(".adm-btn-write")
+      .on("click", function () {
+        loadWritePage("");
+      });
+
+    // 등록,수정 페이지(20V) 이동
+    function loadWritePage(allincOrgCode) {
+      var pageJson = {}; // 페이징 데이터 세팅
+      pageJson.paging = paging;
+      pageJson.pageSize = pageSize;
+
+      pageJson.schFlag = schFlag;
+      pageJson.keyword = keyword;
+      pageJson.stsFlag = stsFlag;
+
+      if (allincOrgCode != "") {
+        pageJson.ALLINC_ORG_CODE = allincOrgCode; //제휴은행코드(수정)
+      }
+      loadView("/allinc/PMSALCBMT001_20V.view", dom, pageJson);
+    }
+  });
+  //]]>
+</script>

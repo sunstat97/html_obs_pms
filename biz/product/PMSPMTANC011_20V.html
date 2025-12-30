@@ -1,0 +1,595 @@
+<!--
+********************************************************************************
+* 업   무   명 : HOME > 공시관리 > 상품공시
+* 설		명 : 약관/상품설명서관리 수정 및 상세화면
+* 작   성   자 : 허자영 (950403)
+* 작   성   일 : 2023. 03. 13
+* 관련 서비스  : 
+*
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2023. 02. 21/허자영)
+* </pre>
+******************************************************************************** 
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id='PMSPMTANC011_20V'>
+	<div class="adm-table-write">
+		<table>
+			<colgroup>
+				<col style="width:15%;"/> 
+				<col style="width:*;"/>
+			</colgroup>
+			<tbody>
+				<tr style="height:50px">
+					<th scope="row" style="text-align:center">파일명</th>
+					<td style="text-align:left">
+						<input type="text" id="PRVSN_NM" value="${ACTION_DATA.resultList[0].PRVSN_NM}"/>
+						<button type="button" class="adm-btn-search" onclick="updatePrvsnNm()">파일명 수정</button>
+					</td>
+				</tr>
+				<tr style="height:50px">
+					<th style="text-align:center">구분</th>
+					<td style="text-align:left">
+						<span id="PRVSN_MK_DESC">
+							${ACTION_DATA.resultList[0].PRVSN_MK_DESC}
+						</span>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<form name="WriModiForm" id="WriModiForm" method="post">
+		<input type="hidden" id="REG_PRVSN_ID"		name="REG_PRVSN_ID"		value="${ACTION_DATA.resultList[0].PRVSN_ID}" />
+		<input type="hidden" id="REG_PRVSN_MK"		name="REG_PRVSN_MK"		value="${ACTION_DATA.resultList[0].PRVSN_MK}" />
+		<input type="hidden" id="REG_AMNDMNT_SERNO"	name="REG_AMNDMNT_SERNO"value="${ACTION_DATA.resultList[(fn:length(ACTION_DATA.resultList)-1)].AMNDMNT_SERNO}" />
+		
+		<div class="adm-table-write" style="margin-top:20px">
+			<h2 class="adm-tit">파일등록</h2>
+			<div class="adm-list-paging">
+				<div class="f-left">
+					<button type="button" class="adm-btn-search" onclick="deleteDetailAll();" >선택삭제</button>
+				</div>
+			</div>
+			<br>
+			<table>
+				<colgroup>
+					<col style="width:6%;"/>
+					<col style="width:6%;"/>
+					<col style="width:23%;"/>
+					<col style="width:10%;"/>
+					<col style="width:10%;"/>
+					<col style="width:*;"/>
+					<col style="width:17%;"/>
+				</colgroup>
+				<thead>
+					<tr style="height:50px">
+						<th>
+							<span class="form-checkbox alone">
+								<input type="checkbox" name="btn_all" id="btn_all" onclick="allchk()">
+							</span>
+						</th>
+						<th>번호</th>
+						<th>파일</th>
+						<th>시행일</th>
+						<th>종료일</th>
+						<th>내용</th>
+						<th>기존고객<br />적용여부</th>
+					</tr>
+				</thead>
+				<tbody>
+					<c:forEach items="${ACTION_DATA.resultList}" var="resultList" varStatus="status">
+						<tr style="height:50px">
+							<td style="text-align:center">
+								<span class="form-checkbox alone">
+									<input type="checkbox" name="btn_chk" onclick="allchk()" value="${resultList.AMNDMNT_SERNO}">
+								</span>
+								<input type="hidden" name="PRVSN_ID"		id="PRVSN_ID${status.count}"		value="${resultList.PRVSN_ID}"/>
+								<input type="hidden" name="AMNDMNT_SERNO"	id="AMNDMNT_SERNO${status.count}"	value="${resultList.AMNDMNT_SERNO}"/>
+							</td>
+							<td style="text-align:center">${resultList.AMNDMNT_SERNO}</td>
+							<td style="text-align:center"><a href="#;" onclick="doRegPrvsn('${resultList.PRVSN_ID}', '${resultList.AMNDMNT_SERNO}', '2')">${resultList.AMNDMNT_AFT_FILE_NM}</a></td>
+							<td style="text-align:center">${resultList.ENFRCMNT_DT}</td>
+							<td style="text-align:center">${resultList.END_DT}</td>
+							<td style="text-align:center">${resultList.AMNDMNT_CNTNT}</td>
+							<td style="text-align:center">${resultList.EXSTNG_PARTY_EFFCTV_FLG_DESC}</td>
+						</tr>
+					</c:forEach>
+				</tbody>
+			</table>
+		</div>
+		<div class="adm-list-paging">
+			<div class="btn">
+				<a href="#none;" class="adm-btn-write" onclick="doRegPrvsn('','','1');">등록</a>
+				<a href="#none;" class="adm-btn-cancel" onclick="getList();">취소</a>
+			</div>
+		</div>
+	</form>
+	
+	<div class="pop-content" id="modal_1" title="개정파일 등록">
+		<form name="frm" method="post" enctype="multipart/form-data" onSubmit="return false;">
+			<input type="hidden" id="dirKey"		name="dirKey">
+			<input type="hidden" id="fieldNm"		name="fieldNm">
+			<input type="hidden" id="PRVSN_ID"		name="PRVSN_ID">
+			<input type="hidden" id="AMNDMNT_SERNO"	name="AMNDMNT_SERNO">
+			<input type="hidden" id="RGSTRNT_ID"	name="RGSTRNT_ID">
+			<input type="hidden" id="CHNG_MAN_ID"	name="CHNG_MAN_ID">
+			
+			<div class="adm-table-write" style="margin-top:20px">
+				<table>
+					<colgroup>
+						<col style="width:20%;"/>
+						<col style="width:*;"/>
+					</colgroup>
+					<tbody>
+						<tr>
+							<th>파일명</th>
+							<td>
+								<input type="text" id="PRVSN_NM" name="PRVSN_NM" style="width:500px" maxlength="100" readonly/>
+							</td>
+						</tr>
+						<tr>
+							<th>구분</th>
+							<td>
+								<input type="text" id="PRVSN_MK" name="PRVSN_MK" style="width:500px" maxlength="100" readonly/>
+							</td>
+						</tr>
+						<tr>
+							<th>개정 전 파일</th>
+							<td>
+								<span id="regFile1Div" style="display:none;">
+									<input type="text" id="AMNDMNT_BFR_FILE_NM" name="AMNDMNT_BFR_FILE_NM" style="width:600px;" readonly />
+								</span>
+								<input type="text" class="tit" id="imgFile1Txt" title="파일경로" disabled>
+								<button type="button" class="adm-btn-search" id="search_imgFile1">찾아보기</button>
+								<input type="file" id="imgFile1" name="imgFile1" style="display:none;"/>
+							</td>
+						</tr>
+						<tr>
+							<th>개정 후 파일</th>
+							<td>
+								<span id="regFile2Div" style="display:none;">
+									<input type="text" id="AMNDMNT_AFT_FILE_NM" name="AMNDMNT_AFT_FILE_NM" style="width:600px;" readonly />
+								</span>
+								<input type="text" class="tit" id="imgFile2Txt" title="파일경로" disabled>
+								<button type="button" class="adm-btn-search" id="search_imgFile2">찾아보기</button>
+								<input type="file" id="imgFile2" name="imgFile2" style="display:none;"/>
+							</td>
+						</tr>
+						<tr>
+							<th>개정대비표</th>
+							<td>
+								<span id="regFile3Div" style="display:none;">
+									<input type="text" id="AMNDMNT_VS_TBL_FILE_NM" name="AMNDMNT_VS_TBL_FILE_NM" style="width:600px;" readonly />
+								</span>
+								<input type="text" class="tit" id="imgFile3Txt" title="파일경로" disabled>
+								<button type="button" class="adm-btn-search" id="search_imgFile3">찾아보기</button>
+								<input type="file" id="imgFile3" name="imgFile3" style="display:none;"/>
+							</td>
+						</tr>
+						<tr>
+							<th>기존고객적용여부</th>
+							<td>
+								<span class="form-radio">
+									<input type="radio" name="EXSTNG_PARTY_EFFCTV_FLG" id="EXSTNG_PARTY_EFFCTV_FLG1" value="1" checked/>
+									<label for="EXSTNG_PARTY_EFFCTV_FLG1">예</label>
+								</span>
+								<span class="form-radio">
+									<input type="radio" name="EXSTNG_PARTY_EFFCTV_FLG" id="EXSTNG_PARTY_EFFCTV_FLG0" value="0"/>
+									<label for="EXSTNG_PARTY_EFFCTV_FLG0">아니오</label>
+								</span>
+							</td>
+						</tr>
+						<tr>
+							<th>시행일</th>
+							<td>
+								<input type="date" id="ENFRCMNT_DT" name="ENFRCMNT_DT" title="시행시작일">
+								<span class="form-checkbox">
+									<input type="checkbox" id="END_DT_CHECK" name="END_DT_CHECK" onClick="checkEndDt();"/>
+									<label for="END_DT_CHECK">종료일 지정</label>
+								</span>
+								<input type="date" id="END_DT" name="END_DT" title="시행종료일" disabled>
+							</td>
+						</tr>
+						<tr>
+							<th>내용</th>
+							<td>
+								<textarea name="AMNDMNT_CNTNT" id="AMNDMNT_CNTNT" style="width:97%; height:200px; display:block;"></textarea>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<div class="adm-list-paging">
+				<div class="btn">
+					<span id="regBtnDiv">
+						<button type="button" class="adm-btn-write" onclick="saveDatas(1); return false;">등록</button>
+						<button type="button" class="adm-btn-cancle" onclick="closeModal();">취소</button>
+					</span>
+					<span id="mdfBtnDiv" style="display:none;">
+						<button type="button" class="adm-btn-write" onclick="saveDatas(2); return false;">수정</button>
+						<button type="button" class="adm-btn-cancle" onclick="closeModal();">취소</button>
+					</span>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSPMTANC011_20V", function(dom){
+	var loginID		= "${L_SESSION.LOGIN_DATA.USER_ID}";
+	var endDt		= "";
+	var submitType	= "";
+	
+	// 팝업 - 상품공시실 약관/상품설명서
+	$('#modal_1').dialog({
+		autoOpen: false,
+		modal: true,
+		resizable: false,
+		height: 700,
+		width: 900,
+		open: function() {
+			$('html').css({'overflow-y':'hidden'});
+		},
+		close: function() {
+			$('html').css({'overflow-y':'auto'});
+		},
+		create: function() {
+			$('html').css({'overflow-y':'auto'});
+		}
+	});
+	
+	// 모달팝업 찾아보기 버튼 클릭 이벤트
+	$('#modal_1').find('[id^="search_imgFile"]').bind('click', function(){
+		var idx = $(this).attr('id').indexOf('_');
+		var id = $(this).attr('id').substring(idx+1);
+		$('#'+id).click();
+	});
+	
+	// 개정전 파일, 개정 후 파일, 개정대비표 찾아보기 버튼 값 change 이벤트
+	$('#modal_1').find("#imgFile1, #imgFile2, #imgFile3").bind("change", function(e){
+		handleFile(e, $(this).attr('id'));
+	});
+
+	function handleFile(e, id){
+		var fileNm = $('#modal_1').find('#'+id).val();
+		var files = e.target.files;
+		var filesArr = Array.prototype.slice.call(files);
+		
+		filesArr.forEach(function(f){
+			var reader = new FileReader();
+			reader.onload = function (e){
+				$('#modal_1').find('#'+id+'Txt').val(fileNm);
+			}
+			reader.readAsDataURL(f);
+		});
+	}
+	
+	// 모달 닫기 이벤트
+	closeModal = function(){
+		$('#modal_1').dialog('close');
+		loadView("/product/PMSPMTANC011_20V.view", dom, {prvsnId: $('#REG_PRVSN_ID').val()});
+	}
+	
+	// 저장(파일업로드 포함- 1:등록, 2:수정)
+	saveDatas = function(type){
+		var imgUpChk	= false;
+		var setDataChk	= false;
+		submitType		= type;
+		
+		if(submitType == '1'){
+			if($('#imgFile2').val() == ''){
+				alert('개정 후 파일을 선택해주세요');
+				return;
+			}
+		}
+		
+		if($('#ENFRCMNT_DT').val() == ''){
+			alert('시행일 입력해주세요');
+			return;
+		}
+		
+		if($("#AMNDMNT_CNTNT").val() == ''){
+			alert('내용을 입력해주세요');
+			return;
+			
+		}
+		
+		if(JUtilInput.chkInputBite($("#AMNDMNT_CNTNT").val()) > 1000){
+			alert('내용을 입력해주세요');
+			return;
+		}
+		
+		// 파일 체크
+		var fieldNm = '';
+		for(var i=1; i<4; i++){ // 3개
+			if(typeof $('#imgFile' + i).val() != "undefined" && $('#imgFile' + i).val() != ''){
+				setDataChk = true;
+			}
+			if($('#imgFile' + i).val() != ''){
+				fieldNm += 'imgFile'+i+',';
+				imgUpChk = true;
+			}
+		}
+		$('#fieldNm').val(fieldNm);
+		
+		if(submitType == "1"){ // 등록
+			if(setDataChk == false){
+				alert('최소1건이상 파일 및 내용을 등록해야 합니다');
+				return;
+			}
+		}
+		
+		// 파일업로드
+		if(imgUpChk){
+			$('#modal_1').find('#dirKey').val("PRODUCT"); // 설정한 경로key값
+			doFileUpload($('[name=frm]'), '/product/PMSPMTANC011_205S.act', doSave);
+			
+		// 파일 업로드 후 등록/수정
+		}else{
+			doSave();
+		}
+	}
+	
+	// 데이터 등록 및 수정 함수
+	doSave = function(result){
+		var param = {};
+		if(typeof result != 'undefined' && result.imgFile1 != ''){
+			param.AMNDMNT_BFR_FILE_NM = result.imgFile1;
+			$('#AMNDMNT_BFR_FILE_NM').val(result.imgFile1);
+		}else{
+			// 등록
+			if(submitType == "1"){
+				$("#AMNDMNT_BFR_FILE_NM").val('');
+			}else{
+				param.AMNDMNT_BFR_FILE_NM = $("#AMNDMNT_BFR_FILE_NM").val();
+			}
+		}
+		if(typeof result != 'undefined' && result.imgFile2 != ''){
+			param.AMNDMNT_AFT_FILE_NM = result.imgFile2;
+			$('#AMNDMNT_AFT_FILE_NM').val(result.imgFile2);
+		}else{
+			// 등록
+			if(submitType == "1"){
+				$("#AMNDMNT_AFT_FILE_NM").val('');
+			}else{
+				param.AMNDMNT_AFT_FILE_NM = $("#AMNDMNT_AFT_FILE_NM").val();
+			}
+		}
+		if(typeof result != 'undefined' && result.imgFile3 != ''){
+			param.AMNDMNT_VS_TBL_FILE_NM = result.imgFile3;
+			$('#AMNDMNT_VS_TBL_FILE_NM').val(result.imgFile3);
+		}else{
+			// 등록
+			if(submitType == "1"){
+				$("#AMNDMNT_VS_TBL_FILE_NM").val('');
+			}else{
+				param.AMNDMNT_VS_TBL_FILE_NM = $("#AMNDMNT_VS_TBL_FILE_NM").val();
+			}
+		}
+		
+		param.PRVSN_ID					= $('#PRVSN_ID').val();
+		param.AMNDMNT_SERNO				= $('#AMNDMNT_SERNO').val();
+		param.ENFRCMNT_DT				= $('#ENFRCMNT_DT').val().replace(/-/g,'');
+		param.END_DT					= $('#END_DT').val().replace(/-/g,'');
+		param.EXSTNG_PARTY_EFFCTV_FLG	= $('[name="EXSTNG_PARTY_EFFCTV_FLG"]').eq(0).is(":checked") ? '1':'0';
+		param.AMNDMNT_CNTNT				= $("#AMNDMNT_CNTNT").val();
+		
+		if(submitType == "1"){ // 등록
+			param.RGSTRNT_ID = loginID;
+		}else{
+			param.CHNG_MAN_ID = loginID;
+		}
+		
+		var targetUri = '';
+		if(submitType == '1'){// 등록
+			targetUri = '/product/PMSPMTANC011_206S.act';
+		}else{
+			targetUri = '/product/PMSPMTANC011_207S.act';
+		}
+		
+		loadAction(param, dom, targetUri, function(data){
+			if(submitType == "1"){
+				alert("등록이 완료되었습니다.");
+				// 등록후 수정 버튼으로 전환
+				$("#regBtnDiv").hide();
+				$("#mdfBtnDiv").show();
+				// 파일
+				$("#regFile1Div").show();
+				$("#regFile2Div").show();
+				$("#regFile3Div").show();
+				// 새롭게 채번된 개정일련번호 SET
+				$("#AMNDMNT_SERNO").val($('#REG_PRVSN_ID').val());
+
+				var param = {
+						prvsnId: $('#REG_PRVSN_ID').val()
+				};
+				loadView('/product/PMSPMTANC011_20V.view', dom, param);
+				
+			}else{
+				alert("수정이 완료되었습니다.1");
+
+				var param = {
+						prvsnId: $('#REG_PRVSN_ID').val()
+				};
+				loadView('/product/PMSPMTANC011_20V.view', dom, param);
+			}
+			
+		}, function(data){
+			var errorCode = data["error.code"];
+			var errorMsg = data["error.message"];
+			alert(errorCode + "\n" + errorMsg);
+		});
+	}
+	
+	// 파일명 수정 함수
+	updatePrvsnNm = function(){
+		var param = {};
+		param.PRVSN_ID = $(dom).find('#REG_PRVSN_ID').val();
+		param.PRVSN_MK = $(dom).find('#REG_PRVSN_MK').val();
+		param.PRVSN_NM = $(dom).find('#PRVSN_NM').val();
+		
+		loadAction(param, dom, "/product/PMSPMTANC011_202S.act", function(data){
+			alert("파일명이 수정 되었습니다");
+			getList();
+			
+		}, function(data){
+			var errorCode = data["error.code"];
+			var errorMsg = data["error.message"];
+			alert(errorCode + "\n" + errorMsg);
+		});
+	}
+	
+	// thead의 체크박스 클릭 이벤트 함수
+	allchk = function(){
+		var $btn_all = $('[name="btn_all"]');
+		if($btn_all.is(':checked')){
+			$('[name="btn_chk"]').each(function(){
+				$(this).attr('checked', true);
+			});
+		}else{	
+			$('[name="btn_chk"]').each(function(){
+				$(this).attr('checked', false);
+			});
+		}
+	}
+	
+	// 상품공시약관변경 삭제
+	deleteDetailAll = function(){
+		if($('[name="btn_chk"]:checked').length<1){
+			alert("삭제할 항목을 선택해 주세요.");
+			return;
+		}
+		
+		if(confirm("선택한 항목을  삭제하시겠습니까?")){
+			var chkVal = "";
+			$('[name="btn_chk"]').each(function(){
+				if($(this).is(':checked')){
+					chkVal += $(this).val() + ",";
+				}
+			});
+			
+			if(chkVal.length > 0){
+				chkVal.substring(0, chkVal.length - 1);
+			}
+			
+			var param = {};
+			param.AMNDMNT_SERNO	= chkVal;
+			param.PRVSN_ID		= $(dom).find('#REG_PRVSN_ID').val();
+			
+			loadAction(param, dom, "/product/PMSPMTANC011_203S.act", function(data){
+				alert("삭제 되었습니다");
+				getList();
+				
+			}, function(data){
+				var errorCode = data["error.code"];
+				var errorMsg = data["error.message"];
+				alert(errorCode + "\n" + errorMsg);
+			});
+		}
+	}
+	
+	// 목록이동함수
+	getList = function(prdCd, prdTypeCd){
+		loadView("/product/PMSPMTANC011_10V.view", dom, {});
+	}
+	
+	// 등록버튼 클릭 이벤트
+	doRegPrvsn = function(prvsnId, amndmntSerno, regMdfType){
+		$('#modal_1').dialog('open');
+		if(prvsnId === ''){
+			prvsnId		= $('#REG_PRVSN_ID').val();
+			amndmntSerno= $('#REG_AMNDMNT_SERNO').val();
+		}
+		
+		var param = {};
+		param.PRVSN_ID		= prvsnId;
+		param.AMNDMNT_SERNO	= amndmntSerno;
+		
+		loadAction(param, dom, "/product/PMSPMTANC011_204S.act", function(data){
+			if(regMdfType != '1'){
+				$('#modal_1').find('#regFile1Div').show();
+				$('#modal_1').find('#regFile2Div').show();
+				$('#modal_1').find('#regFile3Div').show();
+				$('#modal_1').find('#END_DT').attr("disabled", false);
+				$('#modal_1').find('#regBtnDiv').hide();
+				$('#modal_1').find('#mdfBtnDiv').show();
+			}else{
+				$('#modal_1').find('#regFile1Div').hide();
+				$('#modal_1').find('#regFile2Div').hide();
+				$('#modal_1').find('#regFile3Div').hide();
+				$('#modal_1').find('#END_DT').attr("disabled", true);
+				$('#modal_1').find('#regBtnDiv').show();
+				$('#modal_1').find('#mdfBtnDiv').hide();
+			}
+			$('#modal_1').find('#PRVSN_ID').val(prvsnId);
+
+			var result = data.result;
+			if(typeof result != 'undefined' && result.length>0){
+				$('#modal_1').find('#PRVSN_ID').val(result[0].PRVSN_ID);
+				$('#modal_1').find('#AMNDMNT_SERNO').val(result[0].AMNDMNT_SERNO);
+				$('#modal_1').find('#AMNDMNT_BFR_FILE_NM').val(result[0].AMNDMNT_BFR_FILE_NM);
+				$('#modal_1').find('#AMNDMNT_AFT_FILE_NM').val(result[0].AMNDMNT_AFT_FILE_NM);
+				$('#modal_1').find('#AMNDMNT_VS_TBL_FILE_NM').val(result[0].AMNDMNT_VS_TBL_FILE_NM);
+				
+				if(result[0].EXSTNG_PARTY_EFFCTV_FLG == '1'){
+					$('#modal_1').find('[name="EXSTNG_PARTY_EFFCTV_FLG"]').eq(0).attr('checked', true);
+				}else{
+					$('#modal_1').find('[name="EXSTNG_PARTY_EFFCTV_FLG"]').eq(1).attr('checked', true);
+				}
+				
+
+				if (result[0].ENFRCMNT_DT != "" && typeof result[0].ENFRCMNT_DT != "undefined") {
+				$('#modal_1').find('#ENFRCMNT_DT').val(JUtilFormat.toDate(result[0].ENFRCMNT_DT.trim(),'-'));
+				}
+
+				if (result[0].END_DT != "" && typeof result[0].END_DT != "undefined") {
+				$('#modal_1').find('#END_DT').val(JUtilFormat.toDate(result[0].END_DT.trim(),'-'));
+				$('#modal_1').find('#END_DT_CHECK').attr('checked', result[0].END_DT.trim() == '' ? false:true);
+				}
+				
+				checkEndDt();
+				$('#modal_1').find('#RGSTRNT_ID').val(result[0].RGSTRNT_ID);
+				$('#modal_1').find('#CHNG_MAN_ID').val(loginID);
+				$('#modal_1').find('#PRVSN_NM').val(result[0].PRVSN_NM);
+				$('#modal_1').find('#PRVSN_MK').val(result[0].PRVSN_MK == '1'? '약관':'상품설명서');
+				$('#modal_1').find('#AMNDMNT_CNTNT').html(result[0].AMNDMNT_CNTNT);
+			}else{
+				$('#modal_1').find('#AMNDMNT_CNTNT').html('');
+			}
+			
+		}, function(data){
+			var errorCode = data["error.code"];
+			var errorMsg = data["error.message"];
+			alert(errorCode + "\n" + errorMsg);
+		});
+	}
+	
+	checkEndDt = function(){
+		if($('#END_DT_CHECK').is(':checked') == true){
+			if($('#END_DT').val() == ""){
+				$('#END_DT').val(endDt);
+			}
+			$('#END_DT').attr("disabled", false);
+			$('#END_DT_BTN').attr("disabled", false);
+			
+		}else{
+			endDt = $('#END_DT').val();
+			$('#END_DT').val('');
+			$('#END_DT').attr("disabled", true);
+			$('#END_DT_BTN').attr("disabled", true);
+		}
+		
+	}
+	
+});
+
+//]]>
+</script>
+ 

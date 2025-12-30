@@ -1,0 +1,1494 @@
+<!--
+********************************************************************************
+* 업   무   명 : HOME > 상품관리 > 상품공시
+* 설		명 : 공시상품 등록 및 조회화면 
+* 작   성   자 : 허자영 (950403)
+* 작   성   일 : 2023. 03. 13
+* 관련 서비스  : 
+*
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2023. 02. 21/허자영)
+* </pre>
+********************************************************************************
+********************************************************************************
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id='PMSPMTANC001_11V'>
+	<div class="adm-table-write">
+		<input type="hidden" id="REGIST_STS" value="${ACTION_DATA.REGIST_STS}"/> <!-- 결재상태코드 -->
+		<table>
+			<colgroup>
+				<col style="width:16%;"/>
+				<col style="width:24%;"/>
+				<col style="width:*;"/>
+				<col style="width:*;"/>
+				<col style="width:*;"/>
+				<col style="width:14%;"/>
+			</colgroup>
+			<tbody>
+				<tr style="height:50px">
+					<th scope="row" style="text-align:left">상품명[상품코드]</th>
+					<td colspan="4" style="text-align:left">
+						<input type="hidden" name="CHK_PRDCT_ID" id="CHK_PRDCT_ID" value="${ACTION_DATA.PRDCT_ID}"/>
+						<span id="PRDCT_NM" <c:if test="${ACTION_DATA.REGIST_STS ne '05' or ACTION_DATA.REGIST_STS ne '07'}"> disabled style="opacity:0.5;"</c:if>>${ACTION_DATA.PRDCT_NM}[${ACTION_DATA.PRDCT_CD}]</span>&nbsp;
+						<input type="text" id="PRDCT_ID" value="${ACTION_DATA.PRDCT_ID}" <c:if test="${ACTION_DATA.gubn eq 'U'}"> disabled style="opacity:0.5;"</c:if>/>
+					</td>
+					<td>
+						<button type="button" id="btnPrdct" class="adm-btn-search" onclick="openLinkProduct('PRDCT_ID', 'PRDCT_NM')" <c:if test="${ACTION_DATA.gubn eq 'U'}">disabled style="opacity:0.5;"</c:if>>상품조회</button>
+					</td>
+				</tr>
+				<tr style="height:50px">
+					<th style="text-align:left">구분</th>
+					<td style="text-align:left">
+						<span id="PRDCT_MK_NM">
+							${ACTION_DATA.PRDCT_MK_NM}
+						</span>
+					</td>
+					<th style="text-align:left">유형</th>
+					<td colspan="3">
+						<select id="PUB_NTC_PRDCT_TYPE_CD" name="PUB_NTC_PRDCT_TYPE_CD" <c:if test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}"> disabled  style="opacity:0.5;"</c:if>>
+							<c:forEach items="${ACTION_DATA.subCdList}" var="subCdList">
+								<c:if test="${fn:substring(subCdList.SUB_CD, 0, 1) eq ACTION_DATA.subMenuId}">
+									<option value="${fn:trim(subCdList.SUB_CD)}" <c:if test="${fn:trim(ACTION_DATA.PUB_NTC_PRDCT_TYPE_CD) eq fn:trim(subCdList.SUB_CD)}">selected</c:if>>${subCdList.CD_NM}</option>
+								</c:if>
+							</c:forEach>
+						</select>
+					</td>
+				</tr>
+				<tr style="height:50px">
+					<th>게시여부</th>
+					<td colspan="5">
+						<span class="form-radio">
+							<input type="radio" name="BULLTN_FLG" id="BULLTN_FLG1" value="1" <c:if test="${ACTION_DATA.BULLTN_FLG eq '1'}">checked</c:if>/>
+							<label for="BULLTN_FLG1">게시</label>
+						</span>
+						<span class="form-radio">
+							<input type="radio" name="BULLTN_FLG" id="BULLTN_FLG0" value="0" <c:if test="${ACTION_DATA.BULLTN_FLG eq '0' or ACTION_DATA.gubn eq 'I'}">checked</c:if>/>
+							<label for="BULLTN_FLG0">비게시</label>
+						</span>
+					</td>
+				</tr>
+				<tr style="height:50px">
+					<th style="text-align:left">공통약관</th>
+					<td style="text-align:left">
+						<a href="${ACTION_DATA.ANC_URL}/hp/file/ap/pd/${ACTION_DATA.PRVSN_NM1}" target="_blank"><span id="CMMN_PRVSN_NM">${ACTION_DATA.CMMN_PRVSN_NM}</span></a>
+						<input type="hidden" name="CMMN_PRVSN_ID" id="CMMN_PRVSN_ID" value="${ACTION_DATA.CMMN_PRVSN_ID}"/>
+					</td>
+					<td>
+						<!-- 약관아이디  -->
+						<select id="CMMN_CNTRCT_FLG" name="CMMN_CNTRCT_FLG" <c:if test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}"> disabled style="opacity:0.5;"</c:if>> 
+							<option value="">선택</option>
+							<option value="1" <c:if test="${ACTION_DATA.CMMN_CNTRCT_FLG eq '1'}">selected</c:if>>1.홈페이지게시</option>
+							<option value="2" <c:if test="${ACTION_DATA.CMMN_CNTRCT_FLG eq '2'}">selected</c:if>>2.계약서류게시</option>
+							<option value="3" <c:if test="${ACTION_DATA.CMMN_CNTRCT_FLG eq '3'}">selected</c:if>>3.홈+계약 게시</option>
+						</select> 
+					</td>
+					<td>
+						<span class="form-checkbox">
+							<input type="checkbox" id="CMMN_MP_FLG" name="CMMN_MP_FLG" <c:if test="${ACTION_DATA.CMMN_MP_FLG eq 'Y'}">checked</c:if>/>
+							<label for="CMMN_MP_FLG">MP</label>
+						</span>
+					</td>
+					<td colspan="2">
+						<button type="button" id="btnDel1" class="adm-btn-apply" onclick="prvsnDel('CMMN_CNTRCT_FLG','CMMN_PRVSN_NM', 'CMMN_PRVSN_ID', '0')" <c:if test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}"> disabled style="opacity:0.5;"</c:if>>삭제</button>
+						<button type="button" id="btnAdd1" class="adm-btn-apply" onclick="do1('1','CMMN_PRVSN_ID','CMMN_PRVSN_NM')" <c:if test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}"> disabled style="opacity:0.5;"</c:if>>가져오기</button>
+					</td>
+				</tr>
+				<tr style="height:50px">
+					<th style="text-align:left">카테고리공통약관</th>
+					<td style="text-align:left">
+						<a href="${ACTION_DATA.ANC_URL}/hp/file/ap/pd/${ACTION_DATA.PRVSN_NM2}" target="_blank"><span id="CTGRY_CMMN_PRVSN_NM">${ACTION_DATA.CTGRY_CMMN_PRVSN_NM}</span></a>
+						<input type="hidden" name="CTGRY_CMMN_PRVSN_ID" id="CTGRY_CMMN_PRVSN_ID" value="${ACTION_DATA.CTGRY_CMMN_PRVSN_ID}" />
+					</td>
+					<td>
+						<!-- 카테고리공통약관아이디  -->
+						<select id="CTGRY_CNTRCT_FLG" name="CTGRY_CNTRCT_FLG" <c:if test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}"> disabled style="opacity:0.5;"</c:if>>
+							<option value="">선택</option>
+							<option value="1" <c:if test="${ACTION_DATA.CTGRY_CNTRCT_FLG eq '1'}">selected</c:if>>1.홈페이지게시</option>
+							<option value="2" <c:if test="${ACTION_DATA.CTGRY_CNTRCT_FLG eq '2'}">selected</c:if>>2.계약서류게시</option>
+							<option value="3" <c:if test="${ACTION_DATA.CTGRY_CNTRCT_FLG eq '3'}">selected</c:if>>3.홈+계약 게시</option>
+						</select> 
+					</td>
+					<td>
+						<span class="form-checkbox">
+							<input type="checkbox" id="CTGRY_MP_FLG" name="CTGRY_MP_FLG" <c:if test="${ACTION_DATA.CTGRY_MP_FLG eq 'Y'}">checked</c:if>/>
+							<label for="CTGRY_MP_FLG">MP</label>
+						</span>
+					</td>
+					<td colspan="2">
+						<button type="button" id="btnDel2" class="adm-btn-apply" onclick="prvsnDel('CTGRY_CNTRCT_FLG','CTGRY_CMMN_PRVSN_NM', 'CTGRY_CMMN_PRVSN_ID', '0')" <c:if test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}"> disabled style="opacity:0.5;"</c:if>>삭제</button>
+						<button type="button" id="btnAdd2" class="adm-btn-apply" onclick="do1('1','CTGRY_CMMN_PRVSN_ID','CTGRY_CMMN_PRVSN_NM')" <c:if test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}"> disabled style="opacity:0.5;"</c:if>>가져오기</button>
+					</td>
+				</tr>
+				<tr style="height:50px">
+					<th style="text-align:left">상품약관</th>
+					<td style="text-align:left">
+						<a href="${ACTION_DATA.ANC_URL}/hp/file/ap/pd/${ACTION_DATA.PRVSN_NM3}" target="_blank"><span id="PRDCT_PRVSN_NM">${ACTION_DATA.PRDCT_PRVSN_NM}</span></a>
+						<input type="hidden" name="PRDCT_PRVSN_ID" id="PRDCT_PRVSN_ID" value="${ACTION_DATA.PRDCT_PRVSN_ID}"/>
+					</td>
+					<td>
+						<!-- 상품약관아이디  -->
+						<select id="PRDCTP_CNTRCT_FLG" name="PRDCTP_CNTRCT_FLG" <c:if test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}"> disabled style="opacity:0.5;"</c:if>>
+							<option value="">선택</option>
+							<option value="1" <c:if test="${ACTION_DATA.PRDCTP_CNTRCT_FLG eq '1'}">selected</c:if>>1.홈페이지게시</option>
+							<option value="2" <c:if test="${ACTION_DATA.PRDCTP_CNTRCT_FLG eq '2'}">selected</c:if>>2.계약서류게시</option>
+							<option value="3" <c:if test="${ACTION_DATA.PRDCTP_CNTRCT_FLG eq '3'}">selected</c:if>>3.홈+계약 게시</option>
+						</select> 
+					</td>
+					<td>
+						<span class="form-checkbox">
+							<input type="checkbox" id="PRDCTP_MP_FLG" name="PRDCTP_MP_FLG" <c:if test="${ACTION_DATA.PRDCTP_MP_FLG eq 'Y'}">checked</c:if>/>
+							<label for="PRDCTP_MP_FLG">MP</label>
+						</span>
+					</td>
+					<td colspan="2">
+						<button type="button" id="btnDel3" class="adm-btn-apply" onclick="prvsnDel('PRDCTP_CNTRCT_FLG','PRDCT_PRVSN_NM', 'PRDCT_PRVSN_ID', '0')" <c:if test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}"> disabled style="opacity:0.5;"</c:if>>삭제</button>
+						<button type="button" id="btnAdd3" class="adm-btn-apply" onclick="do1('1','PRDCT_PRVSN_ID','PRDCT_PRVSN_NM')" <c:if test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}"> disabled style="opacity:0.5;"</c:if>>가져오기</button>
+					</td>
+				</tr>
+				<tr style="height:50px">
+					<th style="text-align:left">상품설명서(상세)</th>
+					<td style="text-align:left">
+						<a href="${ACTION_DATA.ANC_URL}/hp/file/ap/pd/${ACTION_DATA.PRVSN_NM4}" target="_blank"><span id="PRDCT_EXPLN_DOC_NM">${ACTION_DATA.PRDCT_EXPLN_DOC_NM}</span></a>
+						<input type="hidden" name="PRDCT_EXPLN_DOC_ID" id="PRDCT_EXPLN_DOC_ID" value="${ACTION_DATA.PRDCT_EXPLN_DOC_ID}"/>
+					</td>
+					<td>
+						<!-- 상품설명서아이디  -->
+						<select id="PRDCTE_CNTRCT_FLG" name="PRDCTE_CNTRCT_FLG" <c:if test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}"> disabled style="opacity:0.5;"</c:if>>
+							<option value="">선택</option>
+							<option value="1" <c:if test="${ACTION_DATA.PRDCTE_CNTRCT_FLG eq '1'}">selected</c:if>>1.홈페이지게시</option>
+							<option value="2" <c:if test="${ACTION_DATA.PRDCTE_CNTRCT_FLG eq '2'}">selected</c:if>>2.계약서류게시</option>
+							<option value="3" <c:if test="${ACTION_DATA.PRDCTE_CNTRCT_FLG eq '3'}">selected</c:if>>3.홈+계약 게시</option>
+						</select> 
+					</td>
+					<td>
+						<span class="form-checkbox">
+							<input type="checkbox" id="PRDCTE_MP_FLG" name="PRDCTE_MP_FLG" <c:if test="${ACTION_DATA.PRDCTE_MP_FLG eq 'Y'}">checked</c:if>/>
+							<label for="PRDCTE_MP_FLG">MP</label>
+						</span>
+					</td>
+					<td colspan="2">
+						<button type="button" id="btnDel4" class="adm-btn-apply" onclick="prvsnDel('PRDCTE_CNTRCT_FLG','PRDCT_EXPLN_DOC_NM', 'PRDCT_EXPLN_DOC_ID', '0')" <c:if test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}"> disabled style="opacity:0.5;"</c:if>>삭제</button>
+						<button type="button" id="btnAdd4" class="adm-btn-apply" onclick="do1('2','PRDCT_EXPLN_DOC_ID','PRDCT_EXPLN_DOC_NM')" <c:if test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}"> disabled style="opacity:0.5;"</c:if>>가져오기</button>
+					</td>
+				</tr>
+				<tr id="EXPL" style="height:50px">
+					<th style="text-align:left">상품안내장</th>
+					<td style="text-align:left">
+						<a href="${ACTION_DATA.ANC_URL}/hp/file/ap/pd/${ACTION_DATA.PRVSN_NM5}" target="_blank"><span id="PRDCT_EXPLN_DOC_NM_NEW">${ACTION_DATA.PRDCT_EXPLN_DOC_NM_NEW}</span></a>
+						<input type="hidden" name="PRDCT_EXPLN_DOC_ID_NEW" id="PRDCT_EXPLN_DOC_ID_NEW" value="${ACTION_DATA.PRDCT_EXPLN_DOC_ID_NEW}"/>
+					</td>
+					<td>
+						<!-- 상품설명서(핵심)  -->
+						<select id="BANNR_CNTRCT_FLG" name="BANNR_CNTRCT_FLG" <c:if test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}"> disabled style="opacity:0.5;"</c:if>>
+							<option value="">선택</option>
+							<option value="1" <c:if test="${ACTION_DATA.BANNR_CNTRCT_FLG eq '1'}">selected</c:if>>1.홈페이지게시</option>
+							<option value="2" <c:if test="${ACTION_DATA.BANNR_CNTRCT_FLG eq '2'}">selected</c:if>>2.계약서류게시</option>
+							<option value="3" <c:if test="${ACTION_DATA.BANNR_CNTRCT_FLG eq '3'}">selected</c:if>>3.홈+계약 게시</option>
+						</select>  
+					</td>
+					<td>
+						<span class="form-checkbox">
+							<input type="checkbox" id="MP_FLG" name="MP_FLG" <c:if test="${ACTION_DATA.MP_FLG eq 'Y'}">checked</c:if>/>
+							<label for="MP_FLG">MP</label>
+						</span>
+					</td>
+					<td colspan="2">
+						<button type="button" id="btnDel5" class="adm-btn-apply" onclick="prvsnDel('BANNR_CNTRCT_FLG','PRDCT_EXPLN_DOC_NM_NEW', 'PRDCT_EXPLN_DOC_ID_NEW', '0')" <c:if test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}"> disabled style="opacity:0.5;"</c:if>>삭제</button>
+						<button type="button" id="btnAdd5" class="adm-btn-apply" onclick="do1('2','PRDCT_EXPLN_DOC_ID_NEW','PRDCT_EXPLN_DOC_NM_NEW')" <c:if test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}"> disabled style="opacity:0.5;"</c:if>>가져오기</button>
+					</td>
+				</tr>
+
+				
+				<tr <c:if test="${ACTION_DATA.subMenuId ne 'B' && ACTION_DATA.subMenuId ne 'D'}">style="display:none;"</c:if>>
+					<th style="text-align:left">상품공시</th>
+					<td style="text-align:left">
+						<a href="${ACTION_DATA.ANC_URL}/hp/file/ap/pd/${ACTION_DATA.PRVSN_NM6}" target="_blank"><span id="PRDCT_DOC1_NM">${ACTION_DATA.PRDCT_DOC1_NM}</span></a>
+						<input type="hidden" name="PRDCT_DOC1_ID" id="PRDCT_DOC1_ID" value="${ACTION_DATA.PRDCT_DOC1_ID}"/>
+					</td>
+					<td>
+						<!-- 상품설명서(핵심)  -->
+						<select id="PRDCTD1_CNTRCT_FLG" name="PRDCTD1_CNTRCT_FLG" <c:if test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}"> disabled style="opacity:0.5;"</c:if>>
+							<option value="">선택</option>
+							<option value="1" <c:if test="${ACTION_DATA.PRDCTD1_CNTRCT_FLG eq '1'}">selected</c:if>>1.홈페이지게시</option>
+							<option value="2" <c:if test="${ACTION_DATA.PRDCTD1_CNTRCT_FLG eq '2'}">selected</c:if>>2.계약서류게시</option>
+							<option value="3" <c:if test="${ACTION_DATA.PRDCTD1_CNTRCT_FLG eq '3'}">selected</c:if>>3.홈+계약 게시</option>
+						</select>  
+					</td>
+					<td>
+						<span class="form-checkbox">
+							<input type="checkbox" id="PRDCTD1_MP_FLG" name="PRDCTD1_MP_FLG" <c:if test="${ACTION_DATA.PRDCTD1_MP_FLG eq 'Y'}">checked</c:if>/>
+							<label for="PRDCTD1_MP_FLG">MP</label>
+						</span>
+					</td>
+					<td colspan="2">
+						<button type="button" id="btnDel6" class="adm-btn-apply" onclick="prvsnDel('PRDCTD1_CNTRCT_FLG','PRDCT_DOC1_NM', 'PRDCT_DOC1_ID', '0')" <c:if test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}"> disabled style="opacity:0.5;"</c:if>>삭제</button>
+						<button type="button" id="btnAdd6" class="adm-btn-apply" onclick="do1('2','PRDCT_DOC1_ID','PRDCT_DOC1_NM')" <c:if test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}"> disabled style="opacity:0.5;"</c:if>>가져오기</button>
+					</td>
+				</tr>
+				<tr <c:if test="${ACTION_DATA.subMenuId ne 'B' && ACTION_DATA.subMenuId ne 'D'}">style="display:none;"</c:if>>
+					<th style="text-align:left">상품공시(구)</th>
+					<td style="text-align:left">
+						<a href="${ACTION_DATA.ANC_URL}/hp/file/ap/pd/${ACTION_DATA.PRVSN_NM7}" target="_blank"><span id="PRDCT_DOC2_NM">${ACTION_DATA.PRDCT_DOC2_NM}</span></a>
+						<input type="hidden" name="PRDCT_DOC2_ID" id="PRDCT_DOC2_ID" value="${ACTION_DATA.PRDCT_DOC2_ID}"/>
+					</td>
+					<td>
+						<!-- 상품설명서(핵심)  -->
+						<select id="PRDCTD2_CNTRCT_FLG" name="PRDCTD2_CNTRCT_FLG" <c:if test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}"> disabled style="opacity:0.5;"</c:if>>
+							<option value="">선택</option>
+							<option value="1" <c:if test="${ACTION_DATA.PRDCTD2_CNTRCT_FLG eq '1'}">selected</c:if>>1.홈페이지게시</option>
+							<option value="2" <c:if test="${ACTION_DATA.PRDCTD2_CNTRCT_FLG eq '2'}">selected</c:if>>2.계약서류게시</option>
+							<option value="3" <c:if test="${ACTION_DATA.PRDCTD2_CNTRCT_FLG eq '3'}">selected</c:if>>3.홈+계약 게시</option>
+						</select>  
+					</td>
+					<td>
+						<span class="form-checkbox">
+							<input type="checkbox" id="PRDCTD2_MP_FLG" name="PRDCTD2_MP_FLG" <c:if test="${ACTION_DATA.PRDCTD2_MP_FLG eq 'Y'}">checked</c:if>/>
+							<label for="PRDCTD2_MP_FLG">MP</label>
+						</span>
+					</td>
+					<td colspan="2">
+						<button type="button" id="btnDel7" class="adm-btn-apply" onclick="prvsnDel('PRDCTD2_CNTRCT_FLG','PRDCT_DOC2_NM', 'PRDCT_DOC2_ID', '0')" <c:if test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}"> disabled style="opacity:0.5;"</c:if>>삭제</button>
+						<button type="button" id="btnAdd7" class="adm-btn-apply" onclick="do1('2','PRDCT_DOC2_ID','PRDCT_DOC2_NM')" <c:if test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}"> disabled style="opacity:0.5;"</c:if>>가져오기</button>
+					</td>
+				</tr>
+				<c:if test="${ACTION_DATA.LST_UPDER_ID ne null and ACTION_DATA.LST_UPDER_ID ne ''}">
+					<tr style="height:50px">
+						<th style="text-align:left">최종수정자</th>
+						<td colspan = "5" style="text-align:left">
+							${ACTION_DATA.LST_UPDER_ID}(${ACTION_DATA.LST_UPDER_NM})
+						</td>
+					</tr>
+				</c:if>
+				<tr style="height:50px">
+					<th style="text-align:left">최종변경일</th>
+					<td colspan="2">
+						<c:choose>
+							<c:when test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}">
+								<span>${ACTION_DATA.ENFRCMNT_DT2}</span>
+								<input type="hidden" name="LAST_CHNG_DT" id="LAST_CHNG_DT" value="${ACTION_DATA.ENFRCMNT_DT2}"/>
+							</c:when>
+							<c:otherwise>
+								<input type="date" id="LAST_CHNG_DT" name="LAST_CHNG_DT" title="최종변경일" value="${ACTION_DATA.ENFRCMNT_DT2}">
+							</c:otherwise>
+						</c:choose>
+						<br/><span style="font-size:10px;color:red;">약관 상품설명서 동의 최종 변경 게시일자</span>
+					</td>
+					<th style="text-align:left">판매종료일</th>
+					<td colspan="2">
+						<c:choose>
+							<c:when test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}">
+								<span>${ACTION_DATA.END_DT}</span>
+								<input type="hidden" name="END_DT" id="END_DT" value="${ACTION_DATA.END_DT}"/>
+							</c:when>
+							<c:otherwise>
+								<input type="date" id="END_DT" name="END_DT" title="판매종료일" value="${ACTION_DATA.END_DT}">
+							</c:otherwise>
+						</c:choose>
+					</td>
+				</tr>
+				<tr style="height:50px">
+					<th style="text-align:left">공시개시일</th>
+					<td colspan="2">
+						<c:choose>	
+							<c:when test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}">
+								<span>${ACTION_DATA.PUB_ANNUNCMNT_OEPN_DT}</span>
+								<input type="hidden" name="PUB_ANNUNCMNT_OEPN_DT" id="PUB_ANNUNCMNT_OEPN_DT" value="${ACTION_DATA.PUB_ANNUNCMNT_OEPN_DT}"/>
+							</c:when>		
+							<c:otherwise>
+								<input type="date" id="PUB_ANNUNCMNT_OEPN_DT" name="PUB_ANNUNCMNT_OEPN_DT" title="공시개시일" value="${ACTION_DATA.PUB_ANNUNCMNT_OEPN_DT}">
+							</c:otherwise>
+						</c:choose>
+						<br/><span style="font-size:10px;color:red;">상품설명서 공시개시일</span>
+					</td>
+					<th style="text-align:left">공시종료일</th>
+					<td colspan="2">
+						<c:choose>
+							<c:when test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}">
+								<span>${ACTION_DATA.PUB_ANNUNCMNT_END_DT}</span>
+								<input type="hidden" id="PUB_ANNUNCMNT_END_DT" name="PUB_ANNUNCMNT_END_DT" value="${ACTION_DATA.PUB_ANNUNCMNT_END_DT}"/>
+							</c:when>	
+							<c:otherwise>
+								<input type="date" id="PUB_ANNUNCMNT_END_DT" name="PUB_ANNUNCMNT_END_DT" title="공시종료일" value="${ACTION_DATA.PUB_ANNUNCMNT_END_DT}">
+							</c:otherwise>
+						</c:choose>
+						<br/><span style="font-size:10px;color:red;">상품설명서 심의일 +2년 또는 별도협의일</span>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	
+	<div class="adm-table-write" style="margin-top:20px">
+		<input type="hidden" id="ROWNUM" value="2"/>
+		
+		<h2 class="adm-tit">※계약서류 추가제공목록</h2>
+		<div class="adm-list-paging">
+			<div class="btn">
+				<button type="button" class="adm-btn-search" id="listAdd" onclick="addRow();" <c:if test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}">disabled style="opacity:0.5;"</c:if>>목록추가</button>
+			</div>
+		</div>
+		<br>
+		<table id="addFile">
+			<colgroup>
+				<col style="width:*;"/>
+				<col style="width:25%;"/>
+				<col style="width:25%;"/>
+			</colgroup>
+			<thead>
+				<tr style="height:50px">
+					<th>파일명</th>
+					<th>계약서류제공여부</th>
+					<th>비고</th>
+				</tr>
+			</thead>
+			<tbody>
+				<c:choose>
+					<c:when test="${!empty ACTION_DATA.REGIST_STS}">
+						<c:forEach items="${ACTION_DATA.extraDocList}" var="extraDocList" varStatus="status">
+							<tr style="height:50px">
+								<td>
+									<a href="${ACTION_DATA.ANC_URL}/hp/file/ap/pd/${extraDocList.EXTRA_PRVSN_FILE}" id="EXTRA_EXPLN_DOC_FILE${status.count}" target="_blank"><span id="EXTRA_EXPLN_DOC_NM${status.count}">${extraDocList.EXTRA_PRVSN_NM}</span></a>
+									<input type="hidden" name="EXTRA_EXPLN_DOC_ID${status.count}" id="EXTRA_EXPLN_DOC_ID${status.count}" value="${extraDocList.EXTRA_PRVSN_ID}"/>
+									<input type="hidden" name="CNTRCT_MP_FLG_VAL${status.count}" id="CNTRCT_MP_FLG_VAL${status.count}" value=""/>
+								</td>
+								<td>
+									<select id="extraDoc${status.count}" name="extraDoc${status.count}" <c:if test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}">disabled style="opacity:0.5;"</c:if>> 
+										<option value="">선택</option>
+										<option value="1" <c:if test="${extraDocList.EXTRA_PRVSN_FLG eq '1'}">selected</c:if>>1.홈페이지게시</option>
+										<option value="2" <c:if test="${extraDocList.EXTRA_PRVSN_FLG eq '2'}">selected</c:if>>2.계약서류게시</option>
+										<option value="3" <c:if test="${extraDocList.EXTRA_PRVSN_FLG eq '3'}">selected</c:if>>3.홈+계약 게시</option>
+									</select>
+									<span class="form-checkbox">
+										<input type="checkbox" id="CNTRCT_MP_FLG${status.count}" name="CNTRCT_MP_FLG${status.count}" <c:if test="${extraDocList.CNTRCT_MP_FLG eq 'Y'}">checked</c:if>/>
+										<label for="CNTRCT_MP_FLG${status.count}">MP</label>
+									</span>
+								</td>
+								<td>
+									<button type="button" class="adm-btn-search" id="delete${status.count}" onclick="deleteLine(this);" <c:if test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}">disabled style="opacity:0.5;"</c:if>>삭제</button>&#160;
+									<button type="button" class="adm-btn-search" id="getDoc${status.count}" onclick="do1('1','EXTRA_EXPLN_DOC_ID${status.count}','EXTRA_EXPLN_DOC_NM${status.count}');" <c:if test="${ACTION_DATA.REGIST_STS eq '02' or ACTION_DATA.REGIST_STS eq '08'}">disabled style="opacity:0.5;"</c:if>>가져오기</button>
+								</td>
+							</tr>
+						</c:forEach>
+					</c:when>
+					<c:otherwise>
+						<tr style="height:50px">
+							<td>
+								<a id="EXTRA_EXPLN_DOC_FILE1" target="_blank"><span id="EXTRA_EXPLN_DOC_NM1"></span></a>
+								<input type="hidden" name="EXTRA_EXPLN_DOC_ID1" id="EXTRA_EXPLN_DOC_ID1" value=""/>
+								<input type="hidden" name="CNTRCT_MP_FLG_VAL1" id="CNTRCT_MP_FLG_VAL1" value=""/>
+							</td>
+							<td>
+								<select id="extraDoc1" name="extraDoc1">
+									<option value="">선택</option>
+									<option value="1">1.홈페이지게시</option>
+									<option value="2">2.계약서류게시</option>
+									<option value="3">3.홈+계약 게시</option>
+								</select>
+								<span class="form-checkbox">
+									<input type="checkbox" id="CNTRCT_MP_FLG1" name="CNTRCT_MP_FLG1"/>
+									<label for="CNTRCT_MP_FLG1">MP</label>
+								</span>
+							</td>
+							<td>
+								<button type="button" class="adm-btn-search" id="delete1" onclick="deleteLine(this);">삭제</button>&#160;
+								<button type="button" class="adm-btn-search" id="getDoc1" onclick="do1('1','EXTRA_EXPLN_DOC_ID1','EXTRA_EXPLN_DOC_NM1');">가져오기</button>
+							</td>
+						</tr>
+					</c:otherwise>
+				</c:choose>
+			</tbody>
+		</table>
+	</div>
+	
+	<div class="adm-table-write" id="APPR_REQ">
+		<jsp:include page="/WEB-INF/views/pms/biz/common/PMSCMMSAM001_10V.jsp" />
+		<table>
+			<caption>승인요청내용 입력</caption>
+			<colgroup>
+				<col style="width:15%;">
+				<col style="width:35%;">
+				<col style="width:15%;">
+				<col style="width:35%;">
+			</colgroup>
+			<tbody>
+				<tr>
+					<th scope="row">승인요청내용</th>
+					<td colspan="3">
+						<textarea cols="100" rows="5" title="승인요청내용 입력" id="APPR_REQ_TXT"></textarea>
+						<p class="info">승인 요청사항을 등록합니다.</p>
+						<input type="hidden" id="APP_STATUS"> 
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	
+	<div class="adm-list-paging" id="APPR_REQ1">
+		<div class="f-left">
+			<a href="#none;" class="adm-btn-list">목록</a>
+		</div>
+		<div class="btn">
+			<a href="#none;" class="adm-btn-write" id="BTN_TMP_SAVE">임시저장</a>
+			<a href="#none;" class="adm-btn-write" id="BTN_APPR_REQ_SAVE">승인요청</a>
+			<a href="#none;" class="adm-btn-write" id="BTN_APPR_REQ_SAVE_RE">재승인요청</a>
+			<a href="#none;" class="adm-btn-cancel" id="BTN_APPR_REQ_SAVE_CANCLE">승인요청 취소</a>
+		</div>
+	</div>
+	
+	<div class="adm-table-write" id="APPR_SIGN1">
+		<table>
+			<caption>결재내용입력</caption>
+			<colgroup>
+				<col style="width:15%;">
+				<col style="width:35%;">
+				<col style="width:15%;">
+				<col style="width:35%;">
+			</colgroup>
+			<tbody>
+				<tr>
+					<th scope="row">결재내용입력</th>
+					<td colspan="3">
+						<textarea cols="100" rows="5" title="결재내용입력" id="APPR_SIGN_TXT"></textarea>
+						<p class="info">결재 내용을 등록합니다.</p>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<div class="adm-list-paging" id="APPR_SIGN">
+		<div class="f-left">
+			<a href="#none;" class="adm-btn-list" id="BTN_LIST">목록</a>
+		</div>
+		<div class="btn">
+			<a href="#none;" class="adm-btn-cancel" id="BTN_APPR_SIGN_SAVE">승인</a>
+			<a href="#none;" class="adm-btn-cancel" id="BTN_APPR_SIGN_RETURN">반려</a>
+		</div>
+	</div>
+	
+	<div class="pop-content" id="modal_1" title="상품공시실 약관/상품설명서">
+		<div class="adm-top-search">
+			<span class="tit">유형</span>
+			<select title="유형" name="PRVSN_MK" id="PRVSN_MK">
+				<option value="">전체</option>
+				<option value="1">약관</option>
+				<option value="2">상품설명서</option>
+				<option value="3">기타</option>
+			</select>
+			<input type="text" id="keyword" name="keyword" title="검색어입력" value="" style="width:200px;">
+			<button type="button" class="adm-btn-search" onclick="getList();">검색</button>
+		</div>
+		
+		<div class="adm-table-list">
+			<table>
+				<colgroup>
+					<col style="width:20%;">
+					<col style="width:*;">
+					<col style="width:20%;">
+				</colgroup>
+				<thead>
+					<tr>
+						<th scope="col">코드</th>
+						<th scope="col">파일명</th>
+						<th scope="col">구분</th>
+					</tr>
+				</thead>
+				<tbody id="result">
+				</tbody>
+			</table>
+		</div>
+		<div class="adm-list-paging"><!-- 페이징 -->
+			<div id="pagingDiv"></div>
+		</div>
+	</div>
+
+	<!-- subMenuId(A,B,C,D,E,F,G,H,I,J)일 때 상품조회 팝업 -->
+	<div class="pop-content" id="modal_2" title="관련상품 URL 검색">
+		<input type="hidden" id="checkName" value="">
+		<div class="adm-top-search">
+			<select name="SEARCH_PRDCT_MK_CD" id="SEARCH_PRDCT_MK_CD">
+				<option value="0000">전체</option>
+				<option value="BP1001">예금</option>
+				<option value="BP1002">신탁</option>
+				<option value="BP1003">대출</option>
+				<option value="BP1004">보험</option>
+				<option value="BP1005">카드</option>
+				<option value="BP1006">펀드</option>
+				<option value="BP1007">퇴직연금</option>
+				<option value="BP1009">외환</option>
+				<option value="BP1010">현대카드</option>
+			</select>
+			<input type="text" id="KEYWORD" name="KEYWORD" title="검색어입력" value="" onkeyup="enterkey(this);" style="width:230px;">
+			<button type="button" class="adm-btn-search" onclick="getList2();">찾아보기</button>
+		</div>
+		
+		<div class="adm-table-list">
+			<table>
+				<colgroup>
+					<col style="width:10%;">
+					<col style="width:*;">
+					<col style="width:10%;">
+					<col style="width:11%;">
+					<col style="width:11%;">
+					<col style="width:11%;">
+				</colgroup>
+				<thead>
+					<tr>
+						<th scope="col">구분</th>
+						<th scope="col">상품명</th>
+						<th scope="col">상품ID</th>
+						<th scope="col">계정과목코드</th>
+						<th scope="col">종별코드</th>
+						<th scope="col">세부코드</th>
+					</tr>
+				</thead>
+				<tbody id="result2">
+				</tbody>
+			</table>
+		</div>
+		<div class="adm-list-paging"><!-- 페이징 -->
+			<div id="pagingDiv2"></div>
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript">
+// ASIS - SCWWW\SCWWW_HTML\hp\js\pms\Common.js
+PMScontextPathWeb = "/hp";
+PMSproductViewUrl = "http://www.scfirstbank.com" + PMScontextPathWeb + "/kr/fp/HP_FP_Product.jsp"; // 상품조회 프론트 페이지 URL
+//
+//<![CDATA[
+documentReady("#PMSPMTANC001_11V", function(dom){
+	var gubn		= "${ACTION_DATA.gubn}";				// 서비스 구분(I:등록, U:수정)
+	var URI			= "${ACTION_DATA.uri}";					// 전 스텝 요청URI
+	var subMenuId	= "${ACTION_DATA.subMenuId}";			// 서브메뉴ID
+	var loginID		= "${L_SESSION.LOGIN_DATA.USER_ID}";	// 로그인ID
+	var userLvl		= "${L_SESSION.LOGIN_DATA.USER_LVL}";	// 사용자등급(PUL001:관리자, PUL002:결재자, PUL003:사용자)
+	var APPR_CD		= "${ACTION_DATA.apprCd}";				// 결재메뉴에서 넘어온 기본키
+	var APP_STATUS	= "${ACTION_DATA.APP_STATUS}";			// 결재상태코드
+	
+	// 약관 가져오기 관련 파라미터
+	var prvCd = '';
+	var prvNm = '';
+	
+	// 화면 초기화
+	init();
+	
+	// 팝업 - 상품공시실 약관/상품설명서
+	$('#modal_1').dialog({
+		autoOpen: false,
+		modal: true,
+		resizable: false,
+		height: 650,
+		width: 720,
+		open: function() {
+			$('html').css({'overflow-y':'hidden'});
+		},
+		close: function() {
+			$('html').css({'overflow-y':'auto'});
+		}
+	});
+
+	// 팝업 - 상품조회
+	$('#modal_2').dialog({
+		autoOpen: false,
+		modal: true,
+		resizable: false,
+		height: 650,
+		width: 720,
+		open: function() {
+			$('html').css({'overflow-y':'hidden'});
+		},
+		close: function() {
+			$('html').css({'overflow-y':'auto'});
+		}
+	});
+	
+	// 임시저장버튼 클릭 이벤트
+	$(dom).find('#BTN_TMP_SAVE').bind('click', function(){
+		var pflag = 'save';
+		if(APP_STATUS == 'PF4002' || APP_STATUS == 'PF4005'){
+			pflag = 'Resave';
+		}
+		saveForm(pflag);
+	});
+
+	// 승인요청, 재승인요청버튼 클릭 이벤트
+	$(dom).find('#BTN_APPR_REQ_SAVE, #BTN_APPR_REQ_SAVE_RE').bind('click', function(){
+		var apprReqTxt = $(dom).find('#APPR_REQ_TXT').val();
+		if(apprReqTxt == "" || apprReqTxt == null){
+			alert('승인요청내용을 입력하여 주십시요.');
+			$(dom).find('#APPR_REQ_TXT').focus();
+			return;
+		}
+		saveForm('RequestApproval');
+	});
+
+	// 승인요청취소버튼 클릭 이벤트
+	$(dom).find('#BTN_APPR_REQ_SAVE_CANCLE').bind('click', function(){
+		var apprReqTxt = $(dom).find("#APPR_REQ_TXT").val();
+		if(apprReqTxt == "" || apprReqTxt == null){
+			alert("승인요청취소내용을 입력하여 주십시요.");
+			$(dom).find("#APPR_REQ_TXT").focus();
+			return;
+		}
+		saveForm('CancelRequestApproval');
+	});
+
+	// 반려버튼 클릭 이벤트
+	$(dom).find('#BTN_APPR_SIGN_RETURN').bind('click', function(){
+		saveForm('return');
+	});
+
+	// 승인버튼 클릭 이벤트
+	$(dom).find('#BTN_APPR_SIGN_SAVE').bind('click', function(){
+		saveForm('ApprovalCompleted');
+	});
+	
+	// 목록 버튼 클릭 이벤트
+	$(dom).find('.adm-btn-list').bind('click', function(){
+		reloadList();
+	});
+	
+	// 화면 reload 함수
+	reloadList = function(pflag){
+		// 상품공시 메뉴에서 들어온 경우
+		if(!APPR_CD){
+			var uri = '${ACTION_DATA.uri}';
+			var idx = Number(uri.indexOf('_'));
+			if(pflag == 'save' || pflag == 'Resave'){
+				uri = uri.substring(0,idx)+'_11V.view';
+				loadView(uri, dom, {prdCd : $('#PRDCT_ID').val()});
+				
+			}else{
+				uri = uri.substring(0,idx)+'_10V.view';
+				loadView(uri, dom, {});
+			}
+
+		// 결재 메뉴에서 들어온 경우
+		}else{
+			loadView("/authorization/PMSAMTSAM001_11V.view", dom, {});
+		}
+	}
+	
+	// 공통약관 ~ 상품안내장 삭제버튼 클릭 함수
+	prvsnDel = function(fileflag, fieldNm, fieldId, val){
+		$('#'+fileflag).find('option').eq(0).attr('selected', true);
+		$('#'+fieldNm).html(''); 
+		$('#'+fieldId).val(val); 
+	}
+
+	/* 계약서류 추가제공목록 영역 함수 */
+	// ROW 삭제 함수
+	deleteLine = function(obj){
+		var $tr = $(obj).parent().parent();
+		var $table = $(dom).find('#addFile');
+		var totalRowCnt = $table.find('tr').length;
+ 		if(totalRowCnt > 2){
+			$tr.remove();
+ 		}else{
+ 			$tr.remove();
+			addRow();
+ 			return;
+ 		}
+	}
+	
+	// ROW 추가 함수
+	addRow = function(){
+		var $table = $(dom).find('#addFile');
+		var totalRowCnt = $table.find('tr').length;
+		if(11 <= totalRowCnt){
+			alert("10개까지만 입력가능합니다");
+			return;
+		}
+		
+		var regist_sts = $(dom).find('#REGIST_STS').val();
+		var Cnt = Number($(dom).find('#ROWNUM').val());
+		if(Cnt == 0){
+			Cnt = 2;
+		}
+	
+		var disabled ='';
+		if(regist_sts == '02' || regist_sts == '08'){
+			disabled = 'disabled style="opacity:0.5;"';
+		}
+		
+		var html = '';
+		html += '<tr style="height:50px">';
+		html += '<td>';
+		html += '	<span id="EXTRA_EXPLN_DOC_NM'+Cnt+'">';
+		html += '	</span>';
+		html += '	<input type="hidden" name="EXTRA_EXPLN_DOC_ID'+Cnt+'" id="EXTRA_EXPLN_DOC_ID'+Cnt+'" value=""/>';
+		html += '	<input type="hidden" name="CNTRCT_MP_FLG_VAL'+Cnt+'" id="CNTRCT_MP_FLG_VAL'+Cnt+'" value=""/>';
+		html += '</td>';
+		html += '<td>';
+		html += '	<select id="extraDoc'+Cnt+'" name="extraDoc'+Cnt+'" id="extraDoc'+Cnt+'" '+disabled+'>';
+		html += '		<option value="">선택</option>';
+		html += '		<option value="1">1.홈페이지게시</option>';
+		html += '		<option value="2">2.계약서류게시</option>';
+		html += '		<option value="3">3.홈+계약 게시</option>';
+		html += '	</select>';
+		html += '	<span class="form-checkbox">';
+		html += '		<input type="checkbox" name="CNTRCT_MP_FLG'+Cnt+'" id="CNTRCT_MP_FLG'+Cnt+'"/>';
+		html += '		<label for="CNTRCT_MP_FLG'+Cnt+'">MP</label>';
+		html += '	</span>';
+		html += '</td>';
+		html += '<td>';
+		html += '	<button type="button" class="adm-btn-search" id="delete'+Cnt+'" onclick="deleteLine(this);" '+disabled+'>삭제</button>&#160;';
+		html += '	<button type="button" class="adm-btn-search" id="getDoc'+Cnt+'" onclick="do1(\'1\',\'EXTRA_EXPLN_DOC_ID'+Cnt+'\',\'EXTRA_EXPLN_DOC_NM'+Cnt+'\')" '+disabled+'>가져오기</button>&#160;';
+		html += '</td>';
+		html += '</tr>';
+		
+		$(dom).find('#addFile').find('tbody').append(html);
+		$(dom).find('#ROWNUM').val(Cnt+1);
+	}
+	
+	// 가져오기 버튼 클릭 함수
+	do1 = function(prvsnMk , varCd , varNm){
+		$('#modal_1').dialog('open');
+		$('#modal_1').find('#PRVSN_MK').val(prvsnMk);
+		prvCd = varCd;
+		prvNm = varNm;
+		getList();
+	}
+	
+	// 가져오기 AJAX 함수
+	getList = function(num){
+		var param = {};
+		param.PRVSN_MK	= $('#modal_1').find('#PRVSN_MK').val();
+		param.keyword	= $('#modal_1').find('#keyword').val();
+		param.PAGING	= num || 1;
+		
+		loadAction(param, dom, "/product/PMSPMTANC001_113S.act", function(data){
+			var resultHtml = '<tr><td colspan="3">조회된 게시물이 없습니다.</td></tr>';
+			if(data.result.length > 0){
+				resultHtml = '';
+				$.each(data.result, function(idx, obj){
+					resultHtml += '<tr>';
+					resultHtml += '	<td style="text-align:center">'+obj.PRVSN_ID+'</td>';
+					resultHtml += '	<td style="text-align:center"><a href="#;" onclick="getPrvsn(\''+obj.PRVSN_ID+'\',\''+obj.PRVSN_NM+'\',\''+obj.PRVSN_MK+'\');">'+obj.PRVSN_NM+'</a></td>';
+					resultHtml += '	<td style="text-align:center">'+obj.PRVSN_MK_DESC+'</td>';
+					resultHtml += '</tr>';
+				});
+			}
+			$('#modal_1').find('#result').html(resultHtml);
+			
+			// 페이징
+			ext.paging.create("#pagingDiv", data.totCnt, 10, function(num){
+				getList(num)
+			}, false);
+			
+		}, function(data){
+			var errorCode = data["error.code"];
+			var errorMsg = data["error.message"];
+			alert(errorCode + "\n" + errorMsg);
+		});
+	}
+	
+	// 가져오기 버튼 RETURN 함수
+	getPrvsn = function(prvsnId, prvsnNm, prvsnMk){
+		$('#'+prvCd).val(prvsnId);
+		$('#'+prvNm).html(prvsnNm);
+		$("#modal_1").dialog('close');
+	}
+
+	// 상품조회 버튼 클릭 함수(관련상품 검색  팝업창 호출)
+	openLinkProduct = function(inputID, inputName){
+		if(subMenuId == "A" || subMenuId == "B" || subMenuId == "C" || subMenuId == "D" || subMenuId == "E" || subMenuId == "G" || subMenuId == "H" || subMenuId == "I" || subMenuId == "J"){
+			$('#modal_2').dialog('open');
+			$('#modal_2').find('#checkName').val('T');
+			getList2();
+		}
+	}
+	
+	// 상품조회 AJAX 함수
+	getList2 = function(num){
+		var param = {};
+		param.SEARCH_PRDCT_MK_CD= $('#modal_2').find('#SEARCH_PRDCT_MK_CD').val();
+		param.SEARCH_TYPE		= '0000';
+		param.KEYWORD			= $('#modal_2').find('#KEYWORD').val();
+		param.PAGING			= num || 1;
+		alert(param.PAGING);
+		
+		loadAction(param, dom, "/product/PMSPMTANC001_112S.act", function(data){
+			var resultHtml = '<tr><td colspan="6">검색 결과가 없습니다.</td></tr>';
+			if(data.result.length > 0){
+				resultHtml = '';
+				$.each(data.result, function(idx, obj){
+					var prdctCdNm = '';
+					if(obj.PRDCT_MK_CD == 'BP1001'){
+						prdctCdNm = '예금';
+					}else if(obj.PRDCT_MK_CD == 'BP1002'){
+						prdctCdNm = '신탁';
+					}else if(obj.PRDCT_MK_CD == 'BP1003'){
+						prdctCdNm = '대출';
+					}else if(obj.PRDCT_MK_CD == 'BP1004'){
+						prdctCdNm = '보험';
+					}else if(obj.PRDCT_MK_CD == 'BP1005'){
+						prdctCdNm = '카드';
+					}else if(obj.PRDCT_MK_CD == 'BP1006'){
+						prdctCdNm = '펀드';
+					}else if(obj.PRDCT_MK_CD == 'BP1007'){
+						prdctCdNm = '퇴직연금';
+					}else if(obj.PRDCT_MK_CD == 'BP1008'){
+						prdctCdNm = '외환';
+					}else if(obj.PRDCT_MK_CD == 'BP1010'){
+						prdctCdNm = '현대카드';
+					}
+					
+					resultHtml += '<tr>';
+					resultHtml += '	<td style="text-align:center">'+prdctCdNm+'</td>';
+					resultHtml += '	<td style="text-align:center"><a href="#;" onclick="copyURL(\''+obj.PRDCT_ID+'\',\''+obj.PRDCT_NM+'\');">'+obj.PRDCT_NM+'</a></td>';
+					resultHtml += '	<td style="text-align:center">'+obj.PRDCT_ID+'</td>';
+					resultHtml += '	<td style="text-align:center">'+obj.ACCT_SBJCT_CD+'</td>';
+					resultHtml += '	<td style="text-align:center">'+obj.SBJCT_CD+'</td>';
+					resultHtml += '	<td style="text-align:center">'+obj.DTL_CD+'</td>';
+					resultHtml += '</tr>';
+				})
+			}
+			$('#modal_2 #result2').html(resultHtml);
+			
+			ext.paging.create("#pagingDiv2", data.totCnt, 10, function(num){
+				getList2(num)
+			}, false);
+			
+		}, function(data){
+			var errorCode = data["error.code"];
+			var errorMsg = data["error.message"];
+			alert(errorCode + "\n" + errorMsg);
+		});
+	}
+	
+	// 상품조회 모달 엔터키 이벤트
+	enterkey = function(){
+		if(event.keyCode == 13){
+			getList2();
+		}
+	}
+	
+	// 상품조회 a클릭 이벤트 함수
+	copyURL = function(id, name){
+		var url = PMSproductViewUrl + '?id=' + id;
+		if('T' == $('#modal_2').find('#checkName').val()){
+			setLinkURL(url, name);
+		}
+	}
+	
+	// 상품조회 모달 리스트 클릭 RETURN 함수
+	function setLinkURL(url, name){
+		$('#modal_2').dialog('close');
+		var len		= url.indexOf("id=")+3;
+		var lenTot	= url.length;
+		var id		= url.substr(len, lenTot-len);
+
+		if(typeof(name) != 'undefined'){
+			loadAction({PRDCT_ID : id}, dom, "/product/PMSPMTANC001_114S.act", function(data){
+				if(data.result != null && data.result != undefined){
+					var prdctId		= data.result.PRDCT_ID;
+					var prdctNm		= data.result.PRDCT_NM;
+					var prdctMkCd	= data.result.PRDCT_MK_CD;
+					
+					var prdctMkNm = '';
+					if(prdctMkCd == 'BP1001'){ //예금
+						prdctMkNm = "예금"
+					}else if(prdctMkCd == 'BP1002'){ // 신탁
+						prdctMkNm = "신탁"
+					}else if(prdctMkCd == 'BP1003'){ // 대출
+						prdctMkNm = "대출"
+					}else if(prdctMkCd == 'BP1004'){ // 보험
+						prdctMkNm = "보험"
+					}else if(prdctMkCd == 'BP1005'){ // 카드
+						prdctMkNm = "카드"	
+					}else if(prdctMkCd == 'BP1006'){ // 펀드
+						prdctMkNm = "펀드"
+					}else if(prdctMkCd == 'BP1007'){ // 퇴직연금
+						prdctMkNm = "퇴직연금"
+					}else if(prdctMkCd == 'BP1010'){ // 현대카드
+						prdctMkNm = "현대카드"
+					}else{
+						prdctMkNm = '';
+					}
+
+					$('#PRDCT_ID').val(prdctId);
+					$('#PRDCT_NM').html(prdctNm);
+					$('#PRDCT_MK_NM').html(prdctMkNm);
+				}
+				
+			}, function(data){
+				var errorCode = data["error.code"];
+				var errorMsg = data["error.message"];
+				alert(errorCode + "\n" + errorMsg);
+			});
+		}
+	}
+	
+	// 결재 관련 버튼 함수
+	saveForm = function(pflag){
+		// 유효성 체크
+		if(!validation()){
+			return false;
+		}
+		
+		// 상품공시 파라미터 세팅
+		var param = {};
+		param.PRDCT_ID				= $('#PRDCT_ID').val();						// 상품코드
+		param.PRDCT_NM				= $('#PRDCT_NM').html();					// 상품명
+		param.PUB_NTC_PRDCT_TYPE_CD	= $('#PUB_NTC_PRDCT_TYPE_CD').val();		// 상품유형
+		param.BULLTN_FLG			= $('[name="BULLTN_FLG"]:checked').val();	// 게시여부
+		param.CMMN_PRVSN_ID			= $('#CMMN_PRVSN_ID').val();				// 공통약관ID
+		param.CTGRY_CMMN_PRVSN_ID	= $('#CTGRY_CMMN_PRVSN_ID').val();			// 카테고리공통약관ID
+		param.PRDCT_PRVSN_ID		= $('#PRDCT_PRVSN_ID').val();				// 상품약관ID
+		param.PRDCT_EXPLN_DOC_ID	= $('#PRDCT_EXPLN_DOC_ID').val();			// 상품설명서(상세)ID
+		param.PRDCT_EXPLN_DOC_ID_NEW= $('#PRDCT_EXPLN_DOC_ID_NEW').val();		// 상품안내장ID
+		param.PRDCT_DOC1_ID			= $('#PRDCT_DOC1_ID').val();				// 상품안내장ID
+		param.PRDCT_DOC2_ID			= $('#PRDCT_DOC2_ID').val();				// 상품안내장ID
+		param.LAST_CHNG_DT			= $('#LAST_CHNG_DT').val();					// 최종변경일
+		param.END_DT				= $('#END_DT').val();						// 판매종료일
+		param.PUB_ANNUNCMNT_OEPN_DT	= $('#PUB_ANNUNCMNT_OEPN_DT').val();		// 공시개시일
+		param.PUB_ANNUNCMNT_END_DT	= $('#PUB_ANNUNCMNT_END_DT').val();			// 공시종료일
+		
+		// 약관게시종류 파라미터 세팅
+		param.CMMN_CNTRCT_FLG	= $('#CMMN_CNTRCT_FLG').val();
+		param.CTGRY_CNTRCT_FLG	= $('#CTGRY_CNTRCT_FLG').val();
+		param.PRDCTP_CNTRCT_FLG	= $('#PRDCTP_CNTRCT_FLG').val();
+		param.PRDCTE_CNTRCT_FLG	= $('#PRDCTE_CNTRCT_FLG').val();
+		param.BANNR_CNTRCT_FLG	= $('#BANNR_CNTRCT_FLG').val();
+		param.PRDCTD1_CNTRCT_FLG	= $('#PRDCTD1_CNTRCT_FLG').val();
+		param.PRDCTD2_CNTRCT_FLG	= $('#PRDCTD2_CNTRCT_FLG').val();
+		
+		// 약관게시 MP 플래그값 세팅
+		var CMMN_MP_FLG = 'N';
+		if($("#CMMN_MP_FLG").is(":checked")){
+			CMMN_MP_FLG = 'Y';
+		}
+		param.CMMN_MP_FLG = CMMN_MP_FLG;
+
+		var CTGRY_MP_FLG = 'N';
+		if($("#CTGRY_MP_FLG").is(":checked")){
+			CTGRY_MP_FLG = 'Y';
+		}
+		param.CTGRY_MP_FLG = CTGRY_MP_FLG;
+
+		var PRDCTP_MP_FLG = 'N';
+		if($("#PRDCTP_MP_FLG").is(":checked")){
+			PRDCTP_MP_FLG = 'Y';
+		}
+		param.PRDCTP_MP_FLG = PRDCTP_MP_FLG;
+
+		var PRDCTE_MP_FLG = 'N';
+		if($("#PRDCTE_MP_FLG").is(":checked")){
+			PRDCTE_MP_FLG = 'Y';
+		}
+		param.PRDCTE_MP_FLG = PRDCTE_MP_FLG;
+
+		var MP_FLG = 'N';
+		if($("#MP_FLG").is(":checked")){
+			MP_FLG = 'Y';
+		}
+		param.MP_FLG = MP_FLG;
+
+		var PRDCTD1_MP_FLG = 'N';
+		if($("#PRDCTD1_MP_FLG").is(":checked")){
+			PRDCTD1_MP_FLG = 'Y';
+		}
+		param.PRDCTD1_MP_FLG = PRDCTD1_MP_FLG;
+
+		var PRDCTD2_MP_FLG = 'N';
+		if($("#PRDCTD2_MP_FLG").is(":checked")){
+			PRDCTD2_MP_FLG = 'Y';
+		}
+		param.PRDCTD2_MP_FLG = PRDCTD2_MP_FLG;
+
+		
+		// 계약서류 추가제공목록 파라미터 세팅
+		var rowNum = $('#ROWNUM').val();
+		for(var i=1; i<rowNum; i++){
+			param['EXTRA_EXPLN_DOC_ID'+i]=$('#EXTRA_EXPLN_DOC_ID'+i).val();
+			param['EXTRA_EXPLN_DOC_NM'+i]=$('#EXTRA_EXPLN_DOC_NM'+i).html();
+			param['CNTRCT_MP_FLG_VAL'+i]=$('#CNTRCT_MP_FLG_VAL'+i).val();
+			param['extraDoc'+i]=$('#extraDoc'+i).val();
+		}
+		param.ROWNUM = rowNum;
+		
+		// 작성자, 수정자, 결재플래그값 세팅
+		param.RGSTRNT_ID	= loginID;
+		param.CHNG_MAN_ID	= loginID;
+		param.pflag			= pflag;
+		
+		var isModify, targetUri;
+		if(pflag == 'save'){									// 저장
+			param.REGIST_STS = '01';									//결재상태코드
+			targetUri = '/product/PMSPMTANC001_115S.act';
+		
+		}else if(pflag == 'Resave'){							// 임시저장
+			param.REGIST_STS	= '01';									// 결재상태코드
+			param.RGSTRNT_ID	= loginID;								// 작성자 ID
+			param.CHNG_MAN_ID	= loginID;								// 수정자 ID
+			param.LST_UPDER_ID	= loginID;								// 최종수정자ID
+			param.LST_UPDER_NM	= '최종수정자';							// 최종수정자명
+			targetUri = '/product/PMSPMTANC001_116S.act';
+			
+		}else if(pflag == "RequestApproval"){					// 승인요청
+			isModify			= 'PF4003';								// 결재상태코드(결재관리테이블)
+			param.REGIST_STS	= '02';									// 결재상태코드
+			param.RGSTRNT_ID	= loginID;								// 작성자 ID
+			param.CHNG_MAN_ID	= loginID;								// 수정자 ID
+			param.LST_UPDER_ID	= loginID;								// 최종수정자ID
+			param.LST_UPDER_NM	= '최종수정자';							// 최종수정자명
+			param.DRAWER		= loginID;								// 기안자 ID
+			param.DRAWER_NM		= '기안자명';								// 기안자명
+			param.APPR_SIGN_ID	= $('#aVoterUserId').val();				// 결재자 ID
+			param.APPR_USER_DEPT= $('#aVoterUserDept').val();			// 결재자 부서
+			param.apprReqTxt	= $(dom).find('#APPR_REQ_TXT').val();	// 승인요청내용
+			targetUri = '/product/PMSPMTANC001_116S.act';
+			
+		}else if(pflag == "CancelRequestApproval"){				// 승인요청취소
+			isModify			= 'PF4012';								// 결재상태코드(결재관리테이블)
+			param.REGIST_STS	= '01';									// 결재상태코드
+			param.RGSTRNT_ID	= loginID;								// 작성자 ID
+			param.CHNG_MAN_ID	= loginID;								// 수정자 ID
+			param.LST_UPDER_ID	= loginID;								// 최종수정자ID
+			param.LST_UPDER_NM	= '최종수정자';							// 최종수정자명
+			param.DRAWER		= loginID;								// 기안자 ID
+			param.apprReqTxt	= $(dom).find('#APPR_REQ_TXT').val();	// 승인요청내용
+			targetUri = '/product/PMSPMTANC001_116S.act';
+			
+		}else if(pflag == "return"){							// 반려
+			isModify			= 'PF4004';								// 결재상태코드(결재관리테이블)
+			param.REGIST_STS	= '04';									// 결재상태코드
+			param.RGSTRNT_ID	= loginID;								// 작성자 ID
+			param.CHNG_MAN_ID	= loginID;								// 수정자 ID
+			param.LST_UPDER_ID	= loginID;								// 최종수정자ID
+			param.LST_UPDER_NM	= '최종수정자';							// 최종수정자명
+			param.DRAWER		= loginID;								// 기안자 ID
+			param.apprSignTxt	= $(dom).find('#APPR_SIGN_TXT').val();	// 결재내용
+			param.BULLTN_FLG	= '0';									// 게시여부(0:비게시)으로 세팅
+			targetUri = '/product/PMSPMTANC001_116S.act';
+			
+		}else if(pflag == "ApprovalCompleted"){					// 승인완료
+			isModify			= 'PF4005';								// 결재상태코드(결재관리테이블)
+			param.REGIST_STS	= '03';									// 결재상태코드
+			param.RGSTRNT_ID	= loginID;								// 작성자 ID
+			param.CHNG_MAN_ID	= loginID;								// 수정자 ID
+			param.LST_UPDER_ID	= loginID;								// 최종수정자ID
+			param.LST_UPDER_NM	= '최종수정자';							// 최종수정자명
+			param.DRAWER		= loginID;								// 기안자 ID
+			param.apprSignTxt	= $(dom).find('#APPR_SIGN_TXT').val();	// 결재내용
+			param.BULLTN_FLG	= '1';									// 게시여부(1:게시)으로 세팅
+			targetUri = '/product/PMSPMTANC001_116S.act';
+		}
+		
+		// 결재테이블 관련 파라미터 세팅
+		var uriIdx = URI.indexOf('_');
+		param.apprMenuId	= URI.substring(uriIdx-12, uriIdx)+'_11V';
+		param.isModify		= isModify;
+		param.apprStatus	= isModify;
+		param.TABLE_TYPE	= '';
+		
+		
+		// AJAX 호출
+		loadAction(param, dom, targetUri, function(data){
+			var ERRMSG = data.ERRMSG;
+			if(ERRMSG != "" && ERRMSG != undefined){
+				alert(ERRMSG);
+				return false; 
+			}
+
+			var pFlag	= data.pflag;
+			var sResult	= data.result;
+			var sMsg	= "";
+			
+			if(sResult=="1"){
+				sMsg = sMsg + "정상처리 되었습니다.";
+			}else if(sResult=="0"){
+				sMsg = sMsg + "처리중 오류가 발생하였습니다.";
+			}else{
+				sMsg = sMsg + "처리중 에러가 발생하였습니다.";
+			}	
+			alert(sMsg);
+			reloadList(pflag);
+			
+		}, function(data){
+			var errorCode = data["error.code"];
+			var errorMsg = data["error.message"];
+			alert(errorCode + "\n" + errorMsg);
+		});
+	}
+	
+	function validation(){
+		var lastChngDt			= $('#LAST_CHNG_DT').val();			// 최종변경일
+		var endDt				= $('#END_DT').val();				// 판매종료일
+		var pubAnnuncmntOpenDt	= $('#PUB_ANNUNCMNT_OEPN_DT').val();// 공시개시일
+		var pubAnnuncmntEndDt	= $('#PUB_ANNUNCMNT_END_DT').val();	// 공시종료일
+
+		
+		// 추가항목 테이블 
+		var totalRowCnt = $(dom).find('#addFile').find('tr').length;
+		totalRowCnt = Number(totalRowCnt); // 여기서 +1
+		var addrow = $(dom).find('#ROWNUM').val();
+		var dtRegExp = /^(19|20)\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[0-1])$/;
+		var cnt = 0;
+
+		if($("#PRDCT_NM").html() == ''){
+			alert('상품명은 필수항목입니다');
+			return false;
+		}
+
+		if($('#PRDCT_ID').val() == ''){
+			alert('상품은 필수항목입니다');
+			return false;
+		}
+
+		if($("#CMMN_PRVSN_ID").val() != ''){
+			if($('#CMMN_PRVSN_NM').html() != '' && $("#CMMN_CNTRCT_FLG").val() == ''){
+				alert('공통약관 게시방법을 선택해주세요');
+				return false;
+			}
+		}
+
+		if($("#CTGRY_CMMN_PRVSN_ID").val() != ''){
+			if($("#CTGRY_CMMN_PRVSN_NM").html() != '' && $("#CTGRY_CNTRCT_FLG").val() == ''){
+				alert('카테고리 공통약관 게시방법을 선택해주세요');
+				return false;
+			}
+		}
+		
+		if($("#PRDCT_PRVSN_ID").val() != ''){
+			if($("#PRDCT_PRVSN_NM").html() != '' && $("#PRDCTP_CNTRCT_FLG").val() == ''){
+				alert('상품약관 게시방법을 선택해주세요');
+				return false;
+			}
+		}
+
+		if($("#PRDCT_EXPLN_DOC_ID").val() != ''){
+			if($("#PRDCT_EXPLN_DOC_NM").html() != '' && $("#PRDCTE_CNTRCT_FLG").val() == ''){
+				alert('상품설명서(상세) 게시방법을 선택해주세요');
+				return false;
+			}
+		}
+
+		if($("#PRDCT_EXPLN_DOC_ID_NEW").val() != ''){
+			if($("#PRDCT_EXPLN_DOC_NM_NEW").html() != '' && $("#BANNR_CNTRCT_FLG").val() == ''){
+				alert('상품설명서(핵심) 게시방법을 선택해주세요');
+				return false;
+			}
+		}
+
+		if($("#PRDCT_DOC1_ID").val() != ''){
+			if($("#PRDCT_DOC1_NM").html() != '' && $("#PRDCTD1_CNTRCT_FLG").val() == ''){
+				alert('상품공시 게시방법을 선택해주세요');
+				return false;
+			}
+		}
+
+		if($("#PRDCT_DOC2_ID").val() != ''){
+			if($("#PRDCT_DOC2_NM").html() != '' && $("#PRDCTD2_CNTRCT_FLG").val() == ''){
+				alert('상품공시(구) 게시방법을 선택해주세요');
+				return false;
+			}
+		}
+		
+		if($("#CMMN_PRVSN_ID").val() == '0' || $('#CMMN_PRVSN_ID').val() == ''){
+			if($("#CMMN_PRVSN_NM").html() == '' && $("#CMMN_CNTRCT_FLG").val() != ''){
+				alert('공통약관을 선택해주세요');
+				return false;
+			}
+		}
+		
+		if($("#CTGRY_CMMN_PRVSN_ID").val() == '0' || $("#CTGRY_CMMN_PRVSN_ID").val() == ''){
+			if($("#CTGRY_CMMN_PRVSN_NM").html() == '' && $("#CTGRY_CNTRCT_FLG").val() != ''){
+				alert('카테고리 공통약관을 선택해주세요');
+				return false;
+			}
+		}
+		
+		
+		if($("#PRDCT_PRVSN_ID").val() == '0' || $("#PRDCT_PRVSN_ID").val() == ''){
+			if($("#PRDCT_PRVSN_NM").html() == '' && $("#PRDCTP_CNTRCT_FLG").val() != ''){
+				alert('상품약관을 선택해주세요');
+				return false;
+			}
+		}
+		
+		
+		
+		if($("#PRDCT_EXPLN_DOC_ID").val() == '0' || $('#PRDCT_EXPLN_DOC_ID').val() == ''){
+			if($("#PRDCT_EXPLN_DOC_NM").html() == '' && $("#PRDCTE_CNTRCT_FLG").val() != ''){
+				alert('상품설명서(상세)를 선택해주세요');
+				return false;
+			}
+		}
+		
+		if($("#PRDCT_EXPLN_DOC_ID_NEW").val() == '0' || $('#PRDCT_EXPLN_DOC_ID_NEW').val() == ''){
+			if($("#PRDCT_EXPLN_DOC_NM_NEW").html() == '' && $("#BANNR_CNTRCT_FLG").val() != ''){
+				alert('상품설명서(핵심)를 선택해주세요');
+				return false;
+			}
+		}
+
+		if($("#PRDCT_DOC1_ID").val() == '0' || $('#PRDCT_DOC1_ID').val() == ''){
+			if($("#PRDCT_DOC1_NM").html() == '' && $("#PRDCTD1_CNTRCT_FLG").val() != ''){
+				alert('상품공시을 선택해주세요');
+				return false;
+			}
+		}
+
+		if($("#PRDCT_DOC2_ID").val() == '0' || $('#PRDCT_DOC2_ID').val() == ''){
+			if($("#PRDCT_DOC2_NM").html() == '' && $("#PRDCTD2_CNTRCT_FLG").val() != ''){
+				alert('상품공시(구)을 선택해주세요');
+				return false;
+			}
+		}
+
+		if($('#CMMN_PRVSN_ID').val() != '' && $('#CMMN_PRVSN_ID').val() != '0'){
+			cnt++;
+		}
+		if($('#CTGRY_CMMN_PRVSN_ID').val() != '' && $('#CTGRY_CMMN_PRVSN_ID').val() != '0'){
+			cnt++;
+		}
+		if($('#PRDCT_PRVSN_ID').val() != '' && $('#PRDCT_PRVSN_ID').val() != '0'){
+			cnt++;
+		}
+		if($('#PRDCT_EXPLN_DOC_ID').val() != '' && $('#PRDCT_EXPLN_DOC_ID').val() != '0'){
+			cnt++;
+		}
+		if($('#PRDCT_DOC1_ID').val() != '' && $('#PRDCT_DOC1_ID').val() != '0'){
+			cnt++;
+		}
+		if($('#PRDCT_DOC2_ID').val() != '' && $('#PRDCT_DOC2_ID').val() != '0'){
+			cnt++;
+		}
+		
+		if(cnt < 1){
+			alert('약관 또는 상품설명서 중 최소 하나를 등록해야합니다');
+			return false;
+		}
+
+		if(lastChngDt.trim() != "" && !dtRegExp.test(lastChngDt)){
+			alert("최종변경일의 날짜형식이 올바르지 않습니다.\nex) 2017-01-01");
+			return false;
+		}
+
+		if(endDt.trim() != "" && !dtRegExp.test(endDt)){
+			alert("판매종료일의 날짜형식이 올바르지 않습니다.\nex) 2017-01-01");
+			return false;
+		}
+
+		if(pubAnnuncmntOpenDt.trim() != "" && !dtRegExp.test(pubAnnuncmntOpenDt)){
+			alert("공시개시일의 날짜형식이 올바르지 않습니다.\nex) 2017-01-01");
+			return false;
+		}
+
+		if(pubAnnuncmntEndDt.trim() != "" && !dtRegExp.test(pubAnnuncmntEndDt)){
+			alert("공시종료일의 날짜형식이 올바르지 않습니다.\nex) 2017-01-01");
+			return false;
+		}
+		
+		for(i=1; i<addrow; i++){
+			if($("#EXTRA_EXPLN_DOC_ID" + i) != null && $("#EXTRA_EXPLN_DOC_ID" + i).val() == ''){ 
+				if($("#extraDoc" + i).val() != ''){
+					alert("추가제공 계약서류를 입력하세요");
+					return false;
+				} 
+			}
+			
+			if($("#EXTRA_EXPLN_DOC_ID" + i) != null && $("#EXTRA_EXPLN_DOC_ID" + i).val() != ''){
+				if($("#extraDoc" + i).val() == ''){
+					alert("추가제공 계약서류제공여부를 입력하세요");
+					return false;
+				}
+
+				if($("#CNTRCT_MP_FLG" + i).is(':checked')){
+					$("#CNTRCT_MP_FLG_VAL" + i).val("Y");
+				}else{
+					$("#CNTRCT_MP_FLG_VAL" + i).val("N");
+				}
+			}
+		}
+		
+		var arr = new Array();
+		for(i=1; i<addrow; i++){
+			if($("#EXTRA_EXPLN_DOC_ID" + i) != null && $("#EXTRA_EXPLN_DOC_ID" + i).val() != ''){
+				var id = $("#EXTRA_EXPLN_DOC_ID" + i).val();
+				arr.push(id);
+			}
+		}
+		
+		if($('#CMMN_PRVSN_ID').val() != '' && $('#CMMN_PRVSN_ID').val() != 0){
+			arr.push($('#CMMN_PRVSN_ID').val());
+		}
+		if($('#CTGRY_CMMN_PRVSN_ID').val() != '' && $('#CTGRY_CMMN_PRVSN_ID').val() != 0 ){
+			arr.push($('#CTGRY_CMMN_PRVSN_ID').val());
+		}
+		if($('#PRDCT_PRVSN_ID').val() != '' && $('#PRDCT_PRVSN_ID').val() != 0){
+			arr.push($('#PRDCT_PRVSN_ID').val());
+		}
+		if($('#PRDCT_EXPLN_DOC_ID').val() != '' && $('#PRDCT_EXPLN_DOC_ID').val() != 0){
+			arr.push($('#PRDCT_EXPLN_DOC_ID').val());
+		}
+		if($('#PRDCT_EXPLN_DOC_ID_NEW').val() != '' && $('#PRDCT_EXPLN_DOC_ID_NEW').val() != 0){
+			arr.push($('#PRDCT_EXPLN_DOC_ID_NEW').val());
+		}
+		if($('#PRDCT_DOC1_ID').val() != '' && $('#PRDCT_DOC1_ID').val() != 0){
+			arr.push($('#PRDCT_DOC1_ID').val());
+		}
+		if($('#PRDCT_DOC2_ID').val() != '' && $('#PRDCT_DOC2_ID').val() != 0){
+			arr.push($('#PRDCT_DOC2_ID').val());
+		}
+
+		for(var i=0; i<arr.length; i++){
+			if(arr.indexOf(arr[i]) != arr.lastIndexOf(arr[i])){
+				alert("서류명 중복값 입력불가");
+				return false;
+			}
+		}
+		
+		return true;
+	}
+	
+	// 화면 초기화 함수
+	function init(){
+		// 계약서류 추가제공목록 tr 갯수 세팅
+		var totCnt = $('#addFile').find('tr').length;
+		$('#ROWNUM').val(totCnt);
+		$(dom).find("#APP_STATUS").val(APP_STATUS);
+		
+		// 결재 태그 CONTROL
+		$(dom).find("#APPR_REQ").hide();	// 승인요청영역
+		$(dom).find("#APPR_REQ1").hide();	// 사용자버튼영역
+		$(dom).find("#APPR_SIGN1").hide();	// 결재영역
+		$(dom).find("#APPR_SIGN").hide();	// 결재자 버튼영역
+		
+		// 사용자
+		if(userLvl == "PUL003"){
+			// 승인상태에 따른 화면 visible true false
+			status_control();
+		
+		// 결재자인경우
+		}else if(userLvl == "PUL002"){
+			// 작성자
+			$(dom).find("#APPR_REQ").hide();	// 작성자 승인요청내역
+			$(dom).find("#APPR_REQ1").hide();	// 작성자 버튼
+			
+			// 결재자
+			$(dom).find("#APPR_SIGN1").show();
+			$(dom).find("#APPR_SIGN").show();
+			$(dom).find("#BTN_APPR_SIGN_SAVE").show();
+			$(dom).find("#BTN_APPR_SIGN_RETURN").show();
+			
+			//승인완료건이면!!
+			if(APP_STATUS =="PF4005"){
+				// 결재자
+				$(dom).find("#APPR_SIGN1").hide();
+				$(dom).find("#BTN_LIST").show();
+				$(dom).find("#BTN_APPR_SIGN_SAVE").hide();
+				$(dom).find("#BTN_APPR_SIGN_RETURN").hide();
+			}
+			
+			// 결재자이나 접근을 리스트에서 했으면 모든버튼 비활성화 
+			if(APPR_CD == "" || APPR_CD == null){
+				// 결재자
+				$(dom).find("#APPR_SIGN1").hide();
+				$(dom).find("#BTN_LIST").show();
+				$(dom).find("#BTN_APPR_SIGN_SAVE").hide();
+				$(dom).find("#BTN_APPR_SIGN_RETURN").hide();
+				
+			}
+			
+		}
+		
+	}
+	
+	// 결재선 가져오기 함수
+	function checkerCheck(){
+		var showChecker = 'N';
+		// 미입력 || 입력중
+		if(APP_STATUS == "PF4001" ||APP_STATUS =="PF4002"){
+			showChecker = 'Y';
+		// 승인완료
+		}else if(APP_STATUS == "PF4005"){
+			showChecker = 'Y';
+		}
+		
+		if(showChecker = 'Y'){
+			loadAction({}, {}, "/my/PMSMYPMYM001_101S.act", function(data){
+				var vResult = data.vResult || '';
+				if ( vResult ) {
+					$("#aVoterUserId").val(vResult.USER_ID);
+					$("#aVoterUserNm").val(vResult.USER_NM);
+					$("#aVoterUserPst").val(vResult.USER_PST);
+					$("#aVoterUserDept").val(vResult.USER_DEPT);
+				}
+			});
+		}
+	}
+	
+	// 승인상태에 따른 화면 컨트롤
+	function status_control(){
+		// 결재자 조회
+		if(gubn == 'U'){
+			checkerCheck();
+		}
+		$(dom).find("#APPR_REQ").show();	// 승인요청영역
+		$(dom).find("#APPR_REQ1").show();	// 사용자버튼영역
+		$(dom).find("#APPR_SIGN").hide();
+		$(dom).find("#APPR_SIGN1").hide();
+		
+		// 임시저장 
+		if(APP_STATUS =="PF4002"){
+			$(dom).find("#BTN_TMP_SAVE").show();			// 임시저장버튼
+			$(dom).find("#BTN_APPR_REQ_SAVE").show();		// 승인요청버튼
+			$(dom).find("#BTN_APPR_REQ_SAVE_RE").hide();	// 재승인요청
+			$(dom).find("#APPR_REQ").show();				// 승인요청영역
+			$(dom).find("#APPR_REQ_TXT").show();			// 승인요청내용입력
+			$(dom).find("#BTN_APPR_REQ_SAVE_CANCLE").hide();// 승인요청취소버튼
+			
+		// 결재대기중(승인요청 후)
+		}else if(APP_STATUS =="PF4003"){
+			$(dom).find("#BTN_TMP_SAVE").hide();			// 임시저장버튼
+			$(dom).find("#BTN_APPR_REQ_SAVE").hide();		// 승인요청버튼
+			$(dom).find("#BTN_APPR_REQ_SAVE_RE").hide();	// 재승인요청
+			$(dom).find("#APPR_REQ").show();				// 승인요청영역
+			$(dom).find("#APPR_REQ_TXT").show();			// 승인요청내용입력
+			$(dom).find("#BTN_APPR_REQ_SAVE_CANCLE").show();// 승인요청취소버튼
+			$(dom).find("#PMSCMMSAM00110V").hide();			// 결재자 목록 hide
+			
+		// 승인완료 	
+		}else if(APP_STATUS =="PF4005"){
+			$(dom).find("#BTN_TMP_SAVE").show();			//임시저장버튼
+			$(dom).find("#BTN_APPR_REQ_SAVE").hide();		//승인요청버튼
+			$(dom).find("#BTN_APPR_REQ_SAVE_RE").hide();	//재승인요청
+			$(dom).find("#APPR_REQ").hide();				//승인요청내용입력
+			$(dom).find("#APPR_REQ_TXT").hide();			//승인요청내용입력
+			$(dom).find("#BTN_APPR_REQ_SAVE_CANCLE").hide();//승인요청취소버튼
+		
+		// 반려
+		}else if(APP_STATUS =="PF4004"){
+			$(dom).find("#BTN_TMP_SAVE").hide();			//임시저장버튼
+			$(dom).find("#BTN_APPR_REQ_SAVE").hide();		//승인요청버튼
+			$(dom).find("#BTN_APPR_REQ_SAVE_RE").show();	//재승인요청
+			$(dom).find("#APPR_REQ").show();				//승인요청내용입력
+			$(dom).find("#APPR_REQ_TXT").show();			//승인요청내용입력
+			$(dom).find("#BTN_APPR_REQ_SAVE_CANCLE").show();//승인요청취소버튼
+			$(dom).find("#PMSCMMSAM00110V").hide();			// 결재자 목록 hide
+			
+		}else{
+			$(dom).find("#BTN_TMP_SAVE").show();			//임시저장버튼
+			$(dom).find("#BTN_APPR_REQ_SAVE").hide();		//승인요청버튼
+			$(dom).find("#BTN_APPR_REQ_SAVE_RE").hide();	//재승인요청
+			$(dom).find("#APPR_REQ").hide();				//승인요청내용입력
+			$(dom).find("#APPR_REQ_TXT").hide();			//승인요청내용입력
+			$(dom).find("#BTN_APPR_REQ_SAVE_CANCLE").hide();//승인요청취소버튼
+		}
+	}
+});
+
+//]]>
+</script>

@@ -1,0 +1,171 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > IB ADMIN > 스피드조회 계좌등록 * 설 명 : * 작 성 자 : 허자영
+(950403) * 작 성 일 : 2023. 02. 21 * 관련 서비스 : * * * Copyright ⓒ SC제일은행.
+All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2023. 02. 21/허자영)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSADMSAM001_10V">
+  <ul class="adm-text-dot">
+    <li>
+      스피드조회서비스가 가능하도록 등록 또는 해지를 위한 관리자용 페이지입니다.
+    </li>
+    <li>
+      스피드조회서비스 등록여부는 UI통합단말(1002-1-2)에서 조회하시기 바랍니다.
+    </li>
+    <li>
+      입출금계좌를 입력하신 후 [등록] 또는 [해지] 버튼을 클릭하시기 바랍니다.
+    </li>
+  </ul>
+  <div class="adm-top-search">
+    <div class="inner">
+      <span class="tit">계좌번호 입력</span>
+      <input
+        type="text"
+        id="YIGJNO"
+        name="YIGJNO"
+        value=""
+        title="계좌번호 입력"
+        maxlength="11"
+      />
+    </div>
+    <div class="inner">* 계좌번호 입력시 (-)없이 입력하시기 바랍니다.</div>
+  </div>
+
+  <div class="adm-list-paging">
+    <div class="btn">
+      <button type="button" class="adm-btn-search searchBtn" data-search="add">
+        등록
+      </button>
+      <button
+        type="button"
+        class="adm-btn-search searchBtn"
+        data-search="cancel"
+      >
+        해지
+      </button>
+    </div>
+  </div>
+
+  <div id="resultDiv" style="display: none">
+    <h2 class="adm-tit">
+      등록/해지 결과
+      <span style="font-weight: normal"
+        >스피드조회서비스의 등록 또는 해지 결과입니다.</span
+      >
+    </h2>
+    <div class="adm-table-write">
+      <table>
+        <colgroup>
+          <col style="width: auto" />
+          <col style="width: auto" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>계좌번호</th>
+            <th>등록여부</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td id="YOGJNO" style="text-align: center"></td>
+            <td id="YOUPGBN" style="text-align: center"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <br />
+    <div class="adm-list-paging">
+      <div class="btn">
+        <button type="button" id="initBtn" class="adm-btn-search">
+          초기화면
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSADMSAM001_10V", function (dom) {
+    $(dom)
+      .find(".searchBtn")
+      .bind("click", function () {
+        searchRequest($(this).data("search"));
+      });
+
+    $(dom)
+      .find("#initBtn")
+      .bind("click", function () {
+        $(dom).find("#YIGJNO").val("");
+        $(dom).find("#resultDiv").hide();
+      });
+
+    function searchRequest(arg) {
+      if (arg == "add") {
+        if (!confirm("스피드조회계좌 등록을 하시겠습니까?", "확인", "취소")) {
+          return;
+        }
+      } else if (arg == "cancel") {
+        if (!confirm("스피드조회계좌 해지을 하시겠습니까?", "확인", "취소")) {
+          return;
+        }
+      } else {
+        alert("스피드조회계좌 등록이나 해지가 아닌 거래가 발생하였습니다.");
+        return;
+      }
+
+      var param = {};
+      param.YIGJNO = $(dom).find("#YIGJNO").val();
+
+      if (arg == "add") {
+        param.YIUPGBN = "2";
+      } else if (arg == "cancel") {
+        param.YIUPGBN = "3";
+      }
+
+      loadAction(
+        param,
+        dom,
+        "/ibadmin/PMSADMSAM001_101S.act",
+        function (data) {
+          var YOGJNO = JUtilFormat.toAccount(
+            "023",
+            data.hostResult.bodyData.YOGJNO
+          );
+          var YOUPGBN = data.hostResult.bodyData.YOUPGBN;
+          var YOUPGBNTXT = "해지완료";
+          if (YOUPGBN == "2") {
+            YOUPGBNTXT = "등록완료";
+          }
+
+          $(dom).find("#YOGJNO").html(JUtilMask.maskData("04", YOGJNO));
+          $(dom).find("#YOUPGBN").html(YOUPGBNTXT);
+          $(dom).find("#resultDiv").show();
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+
+      <!-- 쓰임 문의 필요
+      setString(xmlDoc, "COMPARE_ACCT_YN", "Y");
+      setString(xmlDoc, "ACCT_SELECT_NO", form.YIGJNO.value);
+      setString(xmlDoc, "ACCT_E2E_TEXT_NAME", "CgAcctNumText");
+      setString(xmlDoc, "ACCT_ACCOUNT_NAME", "YIGJNO");
+      -->
+    }
+  });
+
+  //]]>
+</script>

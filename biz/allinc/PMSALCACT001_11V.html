@@ -1,0 +1,175 @@
+<!--
+********************************************************************************
+* 업   무   명 : PMS > 제휴 > 제휴대출 정산
+* 설        명 : 제휴대출 정산 화면
+* 작   성   자 : 송화준 (920046)
+* 작   성   일 : 2021.11.10
+* 관련 서비스  : 
+				PMSALCACT001_101S (리스트 화면 진입)
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* [변경내용요약] (1.0/20xx.xx.xx/홍길동)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSALCACT001_11V">
+<form id="frm" name="frm" method="POST">
+<iframe id="excelIframe" name="excelIframe" width="0" height="0" ></iframe>
+	<div class="adm-tab">
+	        <a href="javascript:void(0);" id="feeTab">수수료 정산</a>
+	        <a href="javascript:void(0);" id="listTab" class="active">정산내역 목록</a>
+	</div>
+	<div class="adm-top-search">
+		<div class="inner">
+			<span class="tit">검색기간</span>
+			<input type="month" id="schDate" data-name="schDate" name="schDate">
+        </div>
+        <div class="inner">
+            <span class="tit">제휴은행명</span>
+            <select data-name="schFlag" id="schFlag" name="schFlag">
+            	<option value="">전체</option>
+            	<c:forEach items="${ACTION_DATA.alcList}"  var="result" varStatus="status"  >	
+            		<option value="${result.ALLINC_ORG_CODE}">( ${result.ALLINC_ORG_CODE} ) ${result.ALLINC_ORG_NM}</option>
+            	</c:forEach>
+            </select>
+        </div>
+	</div>
+	<div class="adm-list-paging">
+		<div class="btn">
+			<button type="button" id="excelBt" class="adm-btn-search">엑셀저장</button>
+			<button type="button"  id="searchBtn" class="adm-btn-search">검색</button>
+		</div>
+    </div>
+	    <div class="adm-table-list">
+	    	<table>
+	    		<thead>
+	            	<tr><td>수수료 정산</td></tr>
+	            </thead>
+	    	</table>
+	        <table>
+	            <caption>수수료 정산 내역</caption>
+	            <colgroup>
+	                <col style="width:7%;">
+	                <col style="width:13%;">
+	                <col style="width:7%;">
+	                <col style="width:auto;">
+	                <col style="width:7%;">
+	                <col style="width:auto;">
+	                <col style="width:auto;">
+	                <col style="width:auto;">
+	                <col style="width:auto;">
+	            </colgroup>
+	            <thead>
+	                <tr>
+	                    <th scope="col">정산년월</th>
+	                    <th scope="col">제휴은행</th>
+	                    <th scope="col">상품신청</br>(업체연결)</th>
+	                    <th scope="col">연결수수료</br>(단위 : 원)</th>
+	                    <th scope="col">실행</th>
+	                    <th scope="col">신청금액 합계</br>(단위 : 원)</th>
+	                    <th scope="col">신규수수료</br>(단위 : 원)</th>
+	                    <th scope="col">수수료 합계</br>(부가세 미포함)</th>
+	                    <th scope="col">수정일자</th>
+	                </tr>
+	            </thead>
+	            <tbody data-name="boardList">
+	            </tbody>
+	        </table>
+	    </div>
+	   </form> 
+</div>
+<script type="text/javascript">
+//<![CDATA[
+	documentReady("#PMSALCACT001_11V", function(dom) {
+		var json = {};
+		
+		/* 승인 내역 */
+		$(dom).find("#feeTab").click( function (){
+			json = {};
+			json.isType = "listTab";
+			loadView("/allinc/PMSALCACT001_10V.view", dom, json);
+		});
+		
+		/* 검색 */
+		$(dom).find("#searchBtn").click(function() {
+			$(dom).find("[data-name=boardList]").empty();
+			var nowday =  $(dom).find("[data-name=schDate]").val();
+			var nowMonth = nowDate();
+			
+			json.schFlag = $(dom).find("[data-name=schFlag]").val();
+			json.schDate = nowday.replace(/-/gi,'');
+			json.isType = "listTab";
+			
+			if( json.schDate == "" ) {
+				alert("검색 날짜 형식이 올바르지 않습니다.")
+				return;
+			}
+			 
+			if( json.schDate >= nowMonth.substring(0,6) ) {
+				alert("데이터가 없습니다.")
+				return;
+			}
+			
+			loadAction(json, dom, "/allinc/PMSALCACT001_102S.act", function(data) {
+				var acctList = data.result || "";
+				var acctHtml = "";
+				if(acctList && acctList.length > 0){
+					$.each(acctList, function( idx, value) {
+						var TOT_BRDC_FEE = (acctList[idx].TOT_BRDC_FEE != "0") ? JUtilFormat.toMoney(acctList[idx].TOT_BRDC_FEE) : "0";
+						var TOT_AMT = (acctList[idx].TOT_AMT != "0") ? JUtilFormat.toMoney(acctList[idx].TOT_AMT) : "0";
+						var TOT_FEE = (acctList[idx].TOT_FEE != "0") ? JUtilFormat.toMoney(acctList[idx].TOT_FEE) : "0";
+						var SUM_FEE = (acctList[idx].SUM_FEE != "0") ? JUtilFormat.toMoney(acctList[idx].SUM_FEE) : "0";
+						
+						acctHtml +='<tr>';  
+						acctHtml +='<td>' + (acctList[idx].STD_YYMM).substring(0,4) + "년 " + (acctList[idx].STD_YYMM).substring(4,6) + "월" +  '</td>'
+						acctHtml +='<td>' + acctList[idx].ALLINC_NM + '</td>'
+						acctHtml +='<td>' + acctList[idx].TOT_REQ_CNT + '</td>'
+						acctHtml +='<td>' + TOT_BRDC_FEE + '</td>'
+						acctHtml +='<td>' + acctList[idx].TOT_EXEC_CNT + '</td>'
+						acctHtml +='<td>' + TOT_AMT + '</td>'
+						acctHtml +='<td>' + TOT_FEE + '</td>'
+						acctHtml +='<td>' + SUM_FEE + '</td>'
+						acctHtml +='<td>' + (acctList[idx].UPD_DT).substring(0,4) + "-" + (acctList[idx].UPD_DT).substring(4,6) + "-" + (acctList[idx].UPD_DT).substring(6,8) +  '</td>'
+						acctHtml +='</tr>';
+					});
+				} else {
+					alert("데이터가 없습니다.");
+					return false;
+				}
+				$(dom).find("[data-name=boardList]").append(acctHtml);
+			});
+			
+		});
+		
+		/* 엑셀 다운로드 */
+		$(dom).find("#excelBt").click(function(){
+			var schDate= $(dom).find("[data-name=schDate]").val();
+			var schFlag = $(dom).find("[data-name=schFlag]").val();
+			var nowDate = schDate.replace(/-/gi,'');
+			
+			if ( schDate.length < 6 ) {
+				alert("검색 날짜 형식이 올바르지 않습니다.");
+				return;
+			}
+
+			console.log("nowDate : " + nowDate + " schFlag : "+ schFlag);
+			$("#frm").attr( {target:"excelIframe", action:"/allinc/PMSALCACT001_105S.act?nowDate="+nowDate}).submit();
+			
+		})
+		
+		
+		/* 현재날짜 구하기 */
+		function nowDate(){
+			var StringDate = JUtilDate.getYear() + JUtilDate.getMonth() + JUtilDate.getDay();
+			return StringDate;
+		}
+		
+	});		
+//]]>
+</script>
+

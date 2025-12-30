@@ -1,0 +1,203 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 서비스관리 > 검색키워드관리(펀드) * 설 명 : PMS
+검색키워드관리(펀드) 리스트 조회 * 작 성 자 : 김철현 (951006) * 작 성 일 :
+2024.12.02 * 관련 서비스 : PMSSMTSKF001_101S ( 서비스 목록 조회 ) * Copyright ⓒ
+SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2024.12.02/김철현)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSSMTSKF001_10V">
+  <!-- #content -->
+
+  <div class="adm-top-search">
+    <div class="inner">
+      <span class="tit"
+        ><ma3:message code="PMSSMT11600">키워드 검색</ma3:message></span
+      >
+      <input type="text" id="keyword" data-name="keyword" title="<ma3:message
+        code="PMSSMT031002"
+        >검색어입력</ma3:message
+      >">
+      <button type="button" id="admBtnSearch" class="adm-btn-search">
+        <ma3:message code="PMSSMT031003">검색</ma3:message>
+      </button>
+    </div>
+  </div>
+
+  <div class="adm-table-list">
+    <table>
+      <caption>
+        <ma3:message code="PMSSMT11601">검색키워드(펀드)리스트</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 7%" />
+        <col style="width: 15%" />
+        <col style="width: 7%" />
+        <col style="width: auto" />
+        <col style="width: 15%" />
+        <col style="width: 20%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">
+            <ma3:message code="PMSSMT031005">번호</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSSMT031012">승인여부</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSSMT031013">언어구분</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSSMT11602">검색 키워드</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSSMT031008">게시여부</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSSMT031009">작성일</ma3:message>
+          </th>
+        </tr>
+      </thead>
+      <tbody id="listTr">
+        <tr>
+          <td data-name="RN1"></td>
+          <td data-name="APP_STATUS"></td>
+          <td data-name="LOCTN_CD_NM"></td>
+          <td data-name="KEY_WORD_NM"></td>
+          <td><em data-name="D_FLAG"></em></td>
+          <td data-name="REGIST_DT"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="adm-list-paging">
+    <div id="pagingDiv"></div>
+    <div class="btn" data-name="BTN_ADD_OPEN">
+      <a href="#" id="admBtnNew" class="adm-btn-new"
+        ><ma3:message code="PMSSMT031010">등록</ma3:message></a
+      >
+    </div>
+  </div>
+  <!--
+  <!-- paging -->
+  <div id="pagingDiv" class="adm-list-paging"></div>
+  <!-- //paging -->
+
+  <div class="btn">
+    <a href="#" id="admBtnNew" class="adm-btn-new"
+      ><ma3:message code="PMSSMT031010">등록</ma3:message></a
+    >
+  </div>
+  -->
+
+  <!-- // #content -->
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  var listTr = null;
+  documentReady("#PMSSMTSKF001_10V", function (dom) {
+    var json = {};
+    var paging = "";
+    var userLvl = "${ L_SESSION.LOGIN_DATA.USER_LVL  }";
+
+    /* List 생성 */
+    listTr = $(dom).find("#listTr").lister();
+    listTr.ready().effect("fold", 10);
+
+    function setPage() {
+      if (userLvl != "PUL003") {
+        $(dom).find("[data-name=BTN_ADD_OPEN]").hide();
+      }
+      /* 이전화면으로 오는 값 세팅*/
+      paging = "${ACTION_DATA.paging}";
+      var pageSize = "${ACTION_DATA.pageSize}";
+      doList(1);
+    }
+
+    $(dom)
+      .find("#admBtnNew")
+      .click(function () {
+        loadView("/service/PMSSMTSKF001_20V.view", dom, json);
+      });
+
+    /* 검색버튼 클릭 */
+    $(dom)
+      .find("#admBtnSearch")
+      .bind("click", function () {
+        /* if ( $.trim($(dom).find("[data-name=keyword]").val()) == "") {
+			MessageDialog.alert("Alert", "<ma3:message code='PMSSMT031011'>검색어를 입력해 주세요.</ma3:message>");
+			$(dom).find("[data-name=keyword]").focus();
+			return false;
+		} */
+        ext.paging.nowPageNo = 1;
+        doList(1);
+      });
+
+    /* DB조회 */
+
+    function doList(cPage) {
+      // lister 영역 초기화
+      listTr.empty();
+
+      json = {};
+      json.keyword = $(dom).find("[data-name=keyword]").val();
+      json.paging = cPage || 1;
+      loadAction(json, dom, "/service/PMSSMTSKF001_101S.act", function (data) {
+        listTr.empty();
+        var dataList = data.result;
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (inx, value) {
+            // lister에 추가
+            listTr.add(value, function (row, item) {
+              //게시여부
+              if (item.D_FLAG == "Z00001") {
+                item.D_FLAG =
+                  '<ma3:message code="PMSSMT032006">게시</ma3:message>';
+
+                $(row).find("[data-name=D_FLAG]").addClass("tag3");
+              } else if (item.D_FLAG == "Z00002") {
+                item.D_FLAG =
+                  '<ma3:message code="PMSSMT032007">비게시</ma3:message>';
+                $(row).find("[data-name=D_FLAG]").addClass("tag4");
+              }
+
+              $(row).jsonToInput(item);
+              // 각 Row의 이벤트는 여기서 처리
+              $(row).bind("click", function () {
+                json.SEQNO = item.SEQNO;
+                loadView("/service/PMSSMTSKF001_20V.view", dom, json);
+              });
+            });
+          });
+        }
+
+        ext.paging.create(
+          "#pagingDiv",
+          data.totalCount,
+          10,
+          function (num) {
+            doList(num);
+            paging = num;
+          },
+          false
+        );
+
+        $(dom).find("#totalCnt").text(data.totalCount);
+      });
+    }
+    setPage();
+    // 최초 조회
+    doList(1);
+  });
+  //]]>
+</script>

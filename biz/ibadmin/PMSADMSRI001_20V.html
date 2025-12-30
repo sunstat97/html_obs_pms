@@ -1,0 +1,177 @@
+<!--
+********************************************************************************
+* 업   무   명 : PMS > IB ADMIN > SSO 등록정보조회
+* 설		명 : 
+* 작   성   자 : 허자영 (950403)
+* 작   성   일 : 2023. 02. 21
+* 관련 서비스  : 
+*				
+*
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2023. 02. 21/허자영)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id='PMSADMSRI001_20V'>
+	<h2 class="adm-tit">SSO DB 사용자 정보변경</h2>
+	<div class="adm-table-write" >
+		<table>
+			<colgroup>
+				<col style="width:20%;"/>
+				<col style="width:*;"/>
+			</colgroup>
+			<tbody>
+				<tr style="height:50px">
+					<th scope="row">이용자번호</th>
+					<td style="text-align:left">
+						<input type="hidden" id="UserID" value="<c:out value="${ACTION_DATA.UserID}"/>">
+						<span id="UsreIDText"><c:out value="${ACTION_DATA.UserID}"/></span>
+					</td>
+				</tr>
+				<tr style="height:50px">
+					<th scope="row">패스워드</th>
+					<td style="text-align:left">
+						<input type="text" id="UserPass" style="width:180px;" maxlength="10"/> * 패스워드 변경시에만 입력
+					</td>
+				</tr>
+				<tr style="height:50px">
+					<th scope="row">주민/사업자번호</th>
+					<td style="text-align:left">
+						<input type="text" id="CivilNumber" style="width:180px;" maxlength="13" value="<c:out value="${ACTION_DATA.CivilNumber}"/>"/>
+					</td>
+				</tr>
+				<tr style="height:50px">
+					<th scope="row">사용자유형</th>
+					<td style="text-align:left">
+						<span class="form-radio">
+							<input type="radio" name="userType" id="userTypeP" value="P" <c:if test="${ACTION_DATA.UserType eq 'P'}">checked</c:if>/>
+							<label for="UserTypeP">개인</label>
+						</span>
+						<span class="form-radio">
+							<input type="radio" name="userType" id="UserTypePC" value="PC" <c:if test="${ACTION_DATA.UserType eq 'PC'}">checked</c:if>/>
+							<label for="UserTypePC">개인사업자</label>
+						</span>
+						<span class="form-radio">
+							<input type="radio" name="userType" id="UserTypeC" value="C" <c:if test="${ACTION_DATA.UserType eq 'C'}">checked</c:if>/>
+							<label for="UserTypeC">법인</label>
+						</span>
+					</td>
+				</tr>
+				<tr style="height:50px">
+					<th scope="row">권한정보</th>
+					<td style="text-align:left">
+						<span class="form-radio">
+						<input type="radio" name="authType" id="authTypeP" value="PORTAL" <c:if test="${ACTION_DATA.AuthType eq 'PORTAL'}">checked</c:if>/>
+						<label for="authTypeP">개인포탈 사용자</label>
+					</span>
+					<span class="form-radio">
+						<input type="radio" name="authType" id="authTypeI" value="IB" <c:if test="${ACTION_DATA.AuthType eq 'IB'}">checked</c:if>/>
+						<label for="authTypeI">개인뱅킹 사용자</label>
+					</span>
+					<span class="form-radio">
+						<input type="radio" name="authType" id="authTypeC" value="CIB" <c:if test="${ACTION_DATA.AuthType eq 'CIB'}">checked</c:if>/>
+						<label for="authTypeC">기업뱅킹 사용자</label>
+					</span>
+					</td>
+				</tr>
+				<tr style="height:50px">
+					<th scope="row">외환포탈 사용여부</th>
+					<td style="text-align:left">
+						<span class="form-checkbox">
+							<input type="checkbox" name="isFxPortal" id="isFxPortal" <c:if test="${ACTION_DATA.FXPORTAL eq 'Y'}">checked</c:if>/>
+							<label for="isFxPortal">외환포탈 사용</label>
+						</span>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<br>
+	
+	
+	<ul class="adm-text-dot" id="updateResult" style="display:none;">
+	</ul>
+	<br>
+	<div class="adm-list-paging">
+		<div class="btn">
+			<button type="button" id="updateBtn" class="adm-btn-search">수정</button>
+			<button type="button" id="initBtn" class="adm-btn-search">돌아가기</button>
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSADMSRI001_20V", function(dom){
+	$(dom).find('#updateBtn').bind('click', function(){
+		if($(dom).find('#CivilNumber').val() == ''){
+			alert('주민번호를 입력하십시요.');
+			$(dom).find('#CivilNumber').focus();
+			return false;
+		}
+		
+		var UserID		= $(dom).find('#UserID').val();
+		var PASS		= $(dom).find('#UserPass').val();
+		var CivilNumber	= $(dom).find('#CivilNumber').val();
+		var UserType	= getCheckedValue($(dom).find('[name="userType"]'));
+		var AuthType	=  getCheckedValue($(dom).find('[name="authType"]'));
+		var FXPORTAL = 'N';
+		if($(dom).find('#isFxPortal').is(":checked")){
+			FXPORTAL = 'Y';
+		}
+		
+		var param = {};
+		param.GUBN			= 'U';
+		param.UserID		= UserID;
+		param.PASS			= PASS;
+		param.CivilNumber	= CivilNumber;
+		param.UserType		= UserType;
+		param.AuthType		= AuthType;
+		param.FXPORTAL		= FXPORTAL;
+		
+		loadAction(param, dom, "/ibadmin/PMSADMSRI001_103S.act", function(data){
+			var resultValue = data.result;
+			var html = '<li>작업처리중에 오류가 발생하였습니다.</li>';
+			if(resultValue == 'true'){
+				html = '<li>정상적으로 동기화 처리 작업이 수행되었습니다.</li>';
+			}
+			$(dom).find('#updateResult').html(html);
+			$(dom).find('#updateResult').show();
+			
+		}, function(data){
+			var errorCode = data["error.code"];
+			var errorMsg = data["error.message"];
+			alert(errorCode + "\n" + errorMsg);
+			return;
+		});
+	});
+
+	$(dom).find('#initBtn').bind('click', function(){
+		loadView("/ibadmin/PMSADMSRI001_10V.view", dom, {});
+	});
+	
+	function getCheckedValue(radioObj){
+		if(!radioObj)
+			return "";
+		var radioLength = radioObj.length;
+		if(typeof(radioLength) == 'undefined')
+			if(radioObj.checked)
+				return radioObj.value;
+			else
+				return "";
+		for(var i = 0; i < radioLength; i++) {
+			if(radioObj[i].checked) {
+				return radioObj[i].value;
+			}
+		}
+		return "";
+	}
+});
+
+//]]>
+</script>

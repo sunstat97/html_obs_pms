@@ -1,0 +1,415 @@
+<link
+  rel="stylesheet"
+  href="../../resource/css/admin.css"
+/><!-- 퍼블리셔 확인용(기존 include 파일 사용하시면 css 적용됩니다.) -->
+
+<div id="PMSREDDPC020_10V">
+  <div class="adm-tab" id="mainTab" data-tab-name="tab-style-01">
+    <a href="#none" class="active">모바일뱅킹</a>
+    <a href="#none">홈페이지</a>
+    <a href="#none">MP(ETC)</a>
+  </div>
+
+  <div class="adm-top-search">
+    <form id="frm" name="frm" method="POST">
+      <button type="button" id="excelBtn" class="adm-btn-download">
+        <ma3:message code="">엑셀다운로드</ma3:message>
+      </button>
+      <iframe id="excelIframe" name="excelIframe" width="0" height="0"></iframe>
+      <div class="inner">
+        <span class="tit"><ma3:message code="">검색조건</ma3:message></span>
+        <select name="" title="검색 필드">
+          <option value="">
+            <ma3:message code="">전체</ma3:message>
+          </option>
+          <option value="">
+            <ma3:message code="">DP명</ma3:message>
+          </option>
+          <option value="">
+            <ma3:message code="">코너명</ma3:message>
+          </option>
+          <option value="">
+            <ma3:message code="">고객군명</ma3:message>
+          </option>
+          <option value="">
+            <ma3:message code="">아이템명</ma3:message>
+          </option>
+        </select>
+        <input
+          type="text"
+          name="keyword"
+          data-name="keyword"
+          title="검색어입력"
+          style="width: 430px"
+          value="아이템 B"
+        />
+        <button type="button" id="searchBt" class="adm-btn-search">
+          <ma3:message code="">검색</ma3:message>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="adm-list-top">
+    <span class="total"
+      ><ma3:message code="PMSPMT001015">건수 : </ma3:message
+      ><ma3:message code="PMSPMT001016">총 </ma3:message
+      ><span id="totalCnt">25</span
+      ><ma3:message code="PMSPMT001017"> 건</ma3:message></span
+    >
+    <select
+      data-name="pageSize"
+      title="<ma3:message code=''>리스트</ma3:message> <ma3:message code=''>출력수</ma3:message>"
+    >
+      <option value="10">
+        <ma3:message code="PMSPMT001018">10개</ma3:message>
+      </option>
+      <option value="30">
+        <ma3:message code="PMSPMT001019">30개</ma3:message>
+      </option>
+      <option value="50">
+        <ma3:message code="PMSPMT001020">50개</ma3:message>
+      </option>
+      <option value="100">
+        <ma3:message code="PMSPMT001021">100개</ma3:message>
+      </option>
+      <option value="200">
+        <ma3:message code="PMSPMT001022">200개</ma3:message>
+      </option>
+    </select>
+  </div>
+
+  <div class="adm-table-list">
+    <table id="dynamic-table">
+      <caption>
+        DP 설정 목록
+      </caption>
+      <colgroup>
+        <col style="width: 10%" />
+        <col style="width: 15%" />
+        <col style="width: 15%" />
+        <col style="width: 15%" />
+        <col style="width: 15%" />
+        <col style="width: 15%" />
+        <col style="width: 15%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>DP명</th>
+          <th>코너명</th>
+          <th>고객군명</th>
+          <th>아이템명</th>
+          <th>진행 상태</th>
+          <th>승인 상태</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <script>
+      const tableData = [
+        {
+          No: 11,
+          DP명: "마이페이지 메인",
+          코너명: "마이 메인 상단",
+          고객군: "고객군01",
+          아이템명: "아이템 A",
+          진행상태: "미사용",
+          승인상태: "승인완료",
+        },
+        {
+          No: 10,
+          DP명: "마이페이지 메인",
+          코너명: "마이 메인 상단",
+          고객군: "고객군01",
+          아이템명: "아이템 C",
+          진행상태: "미사용",
+          승인상태: "승인완료",
+        },
+        {
+          No: 9,
+          DP명: "마이페이지 메인",
+          코너명: "마이 메인 상단",
+          고객군: "고객군01",
+          아이템명: "아이템 B",
+          진행상태: "미사용",
+          승인상태: "승인완료",
+        },
+        {
+          No: 8,
+          DP명: "마이페이지 메인",
+          코너명: "마이 메인 상단",
+          고객군: "고객군02",
+          아이템명: "아이템 B",
+          진행상태: "미사용",
+          승인상태: "승인완료",
+        },
+        {
+          No: 7,
+          DP명: "마이페이지 메인",
+          코너명: "마이 메인 상단",
+          고객군: "고객군03",
+          아이템명: "아이템 B",
+          진행상태: "미사용",
+          승인상태: "승인완료",
+        },
+        {
+          No: 6,
+          DP명: "마이페이지 메인",
+          코너명: "마이 메인 하단",
+          고객군: "고객군03",
+          아이템명: "아이템 B",
+          진행상태: "진행중",
+          승인상태: "승인완료",
+        },
+        {
+          No: 5,
+          DP명: "모바일 홈",
+          코너명: "홈 상단",
+          고객군: "고객군10",
+          아이템명: "아이템 B",
+          진행상태: "진행예정",
+          승인상태: "결재대기중",
+        },
+        {
+          No: 4,
+          DP명: "모바일 홈",
+          코너명: "홈 중단",
+          고객군: "고객군07",
+          아이템명: "아이템 B",
+          진행상태: "진행예정",
+          승인상태: "입력중",
+        },
+        {
+          No: 3,
+          DP명: "모바일 홈",
+          코너명: "홈 하단",
+          고객군: "고객군08",
+          아이템명: "-",
+          진행상태: "진행예정",
+          승인상태: "취소요청",
+        },
+        {
+          No: 2,
+          DP명: "홈페이지 메인",
+          코너명: "메인 상단",
+          고객군: "고객군07",
+          아이템명: "-",
+          진행상태: "미사용",
+          승인상태: "승인완료",
+        },
+      ];
+
+      /**
+       * TD 요소 생성 헬퍼 함수
+       */
+      function createCell(
+        content,
+        rowspan = null,
+        className = null,
+        linkUrl = null
+      ) {
+        const td = document.createElement("td");
+
+        if (linkUrl) {
+          const a = document.createElement("a");
+          a.href = linkUrl;
+          a.textContent = content;
+          a.style.display = "inline-block";
+          a.style.paddingLeft = "0";
+          td.appendChild(a);
+        } else {
+          td.textContent = content;
+        }
+
+        if (rowspan > 1) {
+          td.setAttribute("rowspan", rowspan);
+        }
+
+        if (className) {
+          td.className = className;
+        }
+
+        return td;
+      }
+
+      /**
+       * 데이터 가공: Rowspan 값 및 병합 여부 플래그를 계산하여 데이터에 추가
+       * 병합 기준: DP명 > 코너명 > 고객군 > 아이템명 순으로 적용
+       */
+      function preprocessData(data) {
+        const processedData = [];
+        // 병합 계층의 기본 키들을 미리 정의
+        const primaryKeys = ["DP명", "코너명", "고객군"];
+
+        for (let i = 0; i < data.length; i++) {
+          const currentItem = { ...data[i] };
+          currentItem.skip = {};
+          currentItem.rowspan = {};
+
+          // 1. DP명, 코너명, 고객군 계층적 rowspan 계산
+          // 이 필드들은 '이전 계층의 필드까지' 모두 같아야 병합 가능
+          primaryKeys.reduce((prevKeys, currentKey) => {
+            const checkKeys = [...prevKeys, currentKey];
+
+            // 현재 셀을 건너뛸지 결정하는 조건: 이전 행과 모든 체크 키 값이 동일해야 함
+            const shouldSkip =
+              i > 0 &&
+              checkKeys.every((key) => data[i][key] === data[i - 1][key]);
+
+            if (shouldSkip) {
+              currentItem.skip[currentKey] = true;
+            } else {
+              let count = 1;
+              let j = i + 1;
+              // rowspan 계산: 다음 행의 모든 체크 키 값이 현재 항목과 동일한 동안 카운트
+              while (
+                j < data.length &&
+                checkKeys.every((key) => data[j][key] === currentItem[key])
+              ) {
+                count++;
+                j++;
+              }
+              currentItem.rowspan[currentKey] = count;
+            }
+            return checkKeys;
+          }, []);
+
+          // 2. 아이템명, 진행상태, 승인상태의 유연한 rowspan 계산
+          // 이 필드들은 '고객군까지의 값'과 '자신의 값'이 모두 같을 때만 병합
+          const flexibleFields = ["아이템명", "진행상태", "승인상태"];
+
+          const checkBase = (data1, data2) =>
+            data1.DP명 === data2.DP명 &&
+            data1.코너명 === data2.코너명 &&
+            data1.고객군 === data2.고객군;
+
+          flexibleFields.forEach((key) => {
+            const shouldSkip =
+              i > 0 &&
+              checkBase(data[i], data[i - 1]) &&
+              data[i][key] === data[i - 1][key];
+
+            if (shouldSkip) {
+              currentItem.skip[key] = true;
+            } else {
+              let count = 1;
+              let j = i + 1;
+              while (
+                j < data.length &&
+                checkBase(data[j], currentItem) &&
+                data[j][key] === currentItem[key]
+              ) {
+                count++;
+                j++;
+              }
+              currentItem.rowspan[key] = count;
+            }
+          });
+
+          processedData.push(currentItem);
+        }
+        return processedData;
+      }
+
+      /**
+       * 테이블 렌더링: 가공된 데이터를 바탕으로 동적으로 <tr>과 <td>를 생성하여 테이블에 추가
+       */
+      function renderTable(data) {
+        const tableBody = document.querySelector("#dynamic-table tbody");
+        if (!tableBody) return;
+
+        tableBody.innerHTML = "";
+
+        data.forEach((item) => {
+          const tr = document.createElement("tr");
+          const isInactive = item.진행상태 === "미사용";
+          const linkUrl = "PMSREDDPC021_10V.html";
+
+          tr.appendChild(createCell(item.No));
+
+          // DP명
+          if (!item.skip.DP명) {
+            tr.appendChild(createCell(item.DP명, item.rowspan.DP명));
+          }
+
+          // 코너명 (링크 적용)
+          if (!item.skip.코너명) {
+            tr.appendChild(
+              createCell(
+                item.코너명,
+                item.rowspan.코너명,
+                isInactive ? "disable-row" : null,
+                linkUrl
+              )
+            );
+          }
+
+          // 고객군명
+          if (!item.skip.고객군) {
+            tr.appendChild(
+              createCell(
+                item.고객군,
+                item.rowspan.고객군,
+                isInactive ? "disable-row" : null
+              )
+            );
+          }
+
+          // 아이템명
+          if (!item.skip.아이템명) {
+            tr.appendChild(
+              createCell(
+                item.아이템명,
+                item.rowspan.아이템명,
+                isInactive ? "disable-row" : null
+              )
+            );
+          }
+
+          // 진행 상태
+          if (!item.skip.진행상태) {
+            tr.appendChild(
+              createCell(
+                item.진행상태,
+                item.rowspan.진행상태,
+                isInactive ? "disable-row" : null
+              )
+            );
+          }
+
+          // 승인 상태
+          if (!item.skip.승인상태) {
+            tr.appendChild(
+              createCell(
+                item.승인상태,
+                item.rowspan.승인상태,
+                isInactive ? "disable-row" : null
+              )
+            );
+          }
+
+          tableBody.appendChild(tr);
+        });
+      }
+
+      // 초기화 및 실행
+      document.addEventListener("DOMContentLoaded", () => {
+        const finalData = preprocessData(tableData);
+        renderTable(finalData);
+      });
+    </script>
+  </div>
+
+  <div class="adm-list-paging">
+    <!-- <div id="pagingDiv"></div> -->
+    <!-- <div id="pagingDiv"></div> 만 넣으려니 아무것도 없는 것처럼 보여서 페이지네이션 css만으로 상상해서 넣은 것입니다. 
+       기존소스 활용하시면 됩니다. 수정하지 마세요~// -->
+    <button type="button" aria-label="이전 페이지">이전</button>
+    <strong>1</strong>
+    <a href="#">2</a>
+    <button type="button" class="next" aria-label="다음 페이지">다음</button>
+    <!-- //<div id="pagingDiv"></div> 만 넣으려니 아무것도 없는 것처럼 보여서 페이지네이션 css만으로 상상해서 넣은 것입니다. 
+       기존소스 활용하시면 됩니다. 수정하지 마세요~ -->
+  </div>
+</div>

@@ -1,0 +1,177 @@
+.graph-wrap{position:relative;height:5.4rem;z-index:5;}
+.graph-wrap .inner{position:absolute;top:0;left:0;top:1.27rem;left:50%;margin-left:-1.5rem;width:3rem;height:3rem;transform:rotate(45deg);}
+.graph-wrap *[class^="unit"]{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:50%;}
+.graph-wrap *[class^="unit"] div{display:block;overflow:hidden;position:absolute;top:0;left:0;width:100%;height:100%;border-radius:50%;clip:rect(0, 3rem ,1.5rem , 0);z-index:-1;}
+.graph-wrap *[class^="unit"] div:last-child{display:none;transform:rotate(180deg);}
+.graph-wrap .on div:last-child{display:block;}
+.graph-wrap *[class^="unit"] span{display:block;position:relative;width:100%;height:100%;clip:rect(0, 3rem ,1.5rem , 0);z-index:-1;}
+.graph-wrap *[class^="unit"] button{display:block;content:'';position:absolute;top:0;left:0;width:100%;height:100%;border-radius:50%;border-style:solid;border-width:0.4rem;clip:rect(0, 3rem ,1.5rem , 0);z-index:6;cursor:pointer;box-sizing:border-box;}
+.graph-wrap *[class^="unit"] button:hover{border-color:#999;}
+
+
+.graph-wrap .unit-1{transform:rotate(0deg);}
+.graph-wrap .unit-1 div{transform:rotate(0deg);}
+.graph-wrap .unit-1 button{border-color:#369;transform:rotate(-90deg);}
+
+
+.graph-wrap .unit-2{transform:rotate(90deg);}
+.graph-wrap .unit-2 div{transform:rotate(0deg);}
+.graph-wrap .unit-2 button{border-color:#000;transform:rotate(0deg);}
+.graph-wrap .unit-2 div:last-child button{border-color:#999;transform:rotate(-90deg);}
+
+
+
+/************************************ 로그인 ************************************/
+/* 로그인 방식 선택 */
+.login-menu{margin:-0.3rem;}
+.login-menu a{display:block;position:relative;padding:0 0.72rem 0 0.3rem;line-height:0.84rem;color:#222;text-align:left;border-top:0.02rem solid #f1f1f1;background:#fff;}
+.login-menu a:before{display:block;content:'';position:absolute;right:0.12rem;top:50%;margin-top:-0.24rem;width:0.48rem;height:0.4rem;background:url(/resource/images/cmm/common.png) no-repeat -4.8rem 0;background-size:9.6rem auto;}
+
+/* 인증서암호입력 */
+.login-certificate-box{overflow:hidden;overflow-y:auto;margin-bottom:0.3rem;padding:0.12rem 0.18rem;max-height:3.2rem;border:solid 0.02rem #e6e6e6;}
+.certificate-card{display:block;position:relative;margin-top:0.04rem;padding:0.35rem 0.3rem 0.35rem 1.4rem;width:100%;line-height:0.36rem;color:#222;text-align:left;border-radius:0.1rem;box-shadow:0 0.06rem 0.3rem rgba(0, 0, 0, 0.06);background:#fff;box-sizing:border-box;}
+.certificate-card span{display:block;margin-bottom:0.1rem;color:#222;font-size:0.28rem;}
+.certificate-card span.t_bold{font-weight:bold;}
+.certificate-card em{display:block;color:#888;font-size:0.24rem;}
+.certificate-card:before{display:block;content:'';position:absolute;left:0.2rem;top:50%;margin-top:-0.5rem;width:1rem;height:1rem;background:url(/resource/images/cmm/common.png) no-repeat 0 -2rem;background-size:9.6rem auto;z-index:1;}
+.certificate-card:after{display:block;content:'';position:absolute;right:0.2rem;top:50%;margin-top:-0.24rem;width:0.48rem;height:0.48rem;background:url(/resource/images/cmm/select4.png) no-repeat 0.28rem 0.1rem;background-size:0.12rem auto;}
+.certificate-card.type02:after{display:none;}
+.certificate-card:disabled{margin-top:0.6rem;box-shadow:none;background:#f0f0f0;}
+.certificate-card:disabled:before{background-position:-1rem -2rem;}
+.certificate-card.checkbox{margin-top:0.1rem;padding:0;box-shadow:none;background:none;}
+.certificate-card.checkbox:after{display:none;}
+.certificate-card.checkbox input{position:absolute;top:0;right:0;}
+.certificate-card.checkbox label{position:relative;display:block;padding:0.2rem 0.3rem 0.2rem 1.4rem;border-radius:0.07rem;box-shadow:0 0 0.06rem rgba(0, 0, 0, 0.1);background:#fff;box-sizing:border-box;}
+.certificate-card.checkbox input:checked + label:after{display:block;content:'';position:absolute;top:0;left:0;width:100%;height:100%;border-radius:0.07rem;border:solid 0.02rem #205eca;}
+.certificate-card.checkbox + *[class^="form"]{margin-top:0.6rem;}
+.cmm-tit + .certificate-card.checkbox{margin-top:0.6rem;}
+.login-certificate-box button.btn-card:before{display:block;content:'';position:absolute;right:0.12rem;top:50%;margin-top:-0.24rem;width:0.48rem;height:0.48rem;background:url(/resource/images/cmm/common.png) no-repeat -4.8rem 0;background-size:9.6rem auto;}
+.login-certificate-box .tit{padding:0.48rem;color:#222;font-size:0.27rem;text-align:center;}
+.login-certificate-box .txt{margin-bottom:0.3rem;line-height:0.48rem;color:#999;font-size:0.25rem;text-align:center;}
+.login-certificate-box + .cmm-btn-box-flex{padding:0.3rem;}
+
+.certificate-card.ubikey:before{background-position:0 -20.15rem;}
+.certificate-card.usim:before{background-position:-1rem -20.15rem;}
+.certif-type-wrap + .form-wrap{margin-top:0.7rem;}
+
+.certificate-card.none-arrow:after{display:none;}
+
+.certificate-wrap{margin-top:0.1rem;border-radius:0.07rem;box-shadow:0 0 0.06rem rgba(0, 0, 0, 0.1);overflow:hidden;}
+.certificate-wrap .certificate-card{margin-top:0;box-shadow:none;}
+.certificate-wrap .change{display:block;padding:0.2rem 0;width:100%;color:#205eca;font-size:0.24rem;text-align:center;background:#fbfbfb;}
+.cmm-tit + .certificate-wrap{margin-top:0.6rem;}
+
+.cmm-tit6 + .certificate-card{margin-top:0.5rem;}
+
+/* 아이디/비밀번호입력(인뱅ID/PW) */
+
+/* 아이디 찾기 */
+.login-wrap .input-num + .cmm-text-info{margin-top:0.4rem;}
+
+/* OTP번호 입력 */
+.login-otp-box{overflow:hidden;overflow-y:auto;margin:0.3rem 0;padding:0.12rem 0.18rem;max-height:3.84rem;border:solid 0.02rem #e6e6e6;}
+.login-otp-box .btn-card:before{display:block;content:'';position:absolute;right:0.12rem;top:50%;margin-top:-0.24rem;width:0.48rem;height:0.48rem;background:url(/resource/images/cmm/common.png) no-repeat -4.8rem 0;background-size:9.6rem auto;}
+.login-otp-box .tit{padding:0.48rem;color:#222;font-size:0.27rem;text-align:center;}
+.login-otp-box .txt{margin-bottom:0.48rem;line-height:0.48rem;color:#999;font-size:0.25rem;text-align:center;}
+.login-otp-box + .cmm-btn-box-flex{padding:0.3rem;}
+.login-otp-box .btn-go-bank{display:inline-block;width:100%;line-height:0.72rem;color:#fff;font-size:0.27rem;text-align:center;background:#999;border-radius:0.3rem;}
+.login-otp-box .pin-num{display:block;position:relative;margin:0 auto 0.36rem auto;width:3.6rem;height:0.96rem;color:#eee;background:#eee;}
+.login-otp-box .pin-num:before{display:block;position:absolute;top:0;left:0;width:100%;line-height:0.96rem;font-size:0.84rem;text-align:center;}
+.login-otp-box .pin-num.before:before{content:'□□□□□□';color:#222;}
+.login-otp-box .pin-num.after:before{content:'●●●●●●';color:#222;font-size:0.6rem;}
+
+/* 아이디 찾기 완료*/
+.cmm-top-info{margin-bottom:0.6rem;}
+.cmm-top-info:before{display:block;content:'';margin:0.4rem auto;width:2rem;height:2rem;border-radius:50%;background:#eee;}
+.cmm-top-info .tit{text-align:center;}
+.login-complete-box{overflow:hidden;overflow-y:auto;margin:0.3rem 0;padding:0.12rem 0.18rem;height:auto;border:solid 0.02rem #e6e6e6;}
+.login-complete-box .btn-card span{display:block;}
+.login-complete-box .txt{margin-bottom:0.3rem;line-height:0.48rem;color:#999;font-size:0.25rem;text-align:center;}
+.login-complete-box .txt span{color:#205eca;}
+.login-complete-box .big-txt{font-size:0.7rem;line-height:0.7rem;color:#4188e2;text-align:center;}
+
+
+/* 뱅크사인 로그인 */
+.login-bank-sign{overflow:hidden;overflow-y:auto;margin-bottom:0.3rem;padding:0.12rem 0.18rem;max-height:3.84rem;border:solid 0.02rem #e6e6e6;}
+.login-bank-sign .tit{padding:0.48rem;color:#222;font-size:2.7rem;text-align:center;}
+.login-bank-sign .txt{margin-bottom:0.48rem;line-height:0.48rem;color:#999;font-size:0.25rem;text-align:center;}
+.login-bank-sign .go_1,
+.login-bank-sign .go_2{display:inline-block;width:100%;line-height:0.6rem;color:#fff;font-size:0.27rem;text-align:center;background:#2267c6;border-radius:0.1rem;}
+.login-bank-sign.loading:after{display:block;content:'image';margin:auto;width:1.44rem;height:0.96rem;background:#f1f1f1;}
+
+/* login-pin-number */
+.login-pin-number{overflow:hidden;overflow-y:auto;margin-bottom:0.3rem;padding:0.1rem 0.15rem;max-height:3.2rem;border:solid 0.02rem #e6e6e6;}
+.login-pin-number .tit{padding:0.4rem;color:#222;font-size:0.2332rem;text-align:center;}
+.login-pin-number .txt{margin-bottom:0.4rem;line-height:0.4rem;color:#999;font-size:0.2166rem;text-align:center;}
+.login-pin-number .pin-num{display:block;position:relative;margin:0 auto 0.3rem auto;width:3rem;height:0.8rem;color:#eee;background:#eee;}
+.login-pin-number .pin-num:before{display:block;position:absolute;top:0;left:0;width:100%;line-height:0.8rem;font-size:0.7rem;text-align:center;}
+.login-pin-number .pin-num.before:before{content:'□□□□□□';color:#222;}
+.login-pin-number .pin-num.after:before{content:'●●●●●●';color:#222;font-size:0.5rem;}
+
+
+/* 생체인증서 */
+.login-bio{overflow:hidden;overflow-y:auto;margin-bottom:0.3rem;padding:0.12rem 0.18rem;max-height:3.84rem;border:solid 0.02rem #e6e6e6;}
+.login-bio .tit{padding:0.48rem;color:#222;font-size:0.27rem;text-align:center;}
+.login-bio .txt{margin-bottom:0.48rem;line-height:0.48rem;color:#999;font-size:0.25rem;text-align:center;}
+.login-bio .loading{margin:0.4rem auto;font-size:0;width:60%;}
+.login-bio .loading:before{display:block;content:'';margin:0.8rem 0 0.4rem 0;height:0.1rem;background:#369;}
+.login-bio .loading:after{display:block;content:'ICON';margin:auto;width:1.2rem;height:1.2rem;line-height:1.2rem;font-size:0.3rem;text-align:center;border:solid 0.02rem #ddd;background:#eee;}
+
+
+/* Face ID */
+.login-face-id{overflow:hidden;overflow-y:auto;margin-bottom:0.3rem;padding:0.12rem 0.18rem;max-height:3.84rem;border:solid 0.02rem #e6e6e6;}
+.login-face-id .tit{padding:0.48rem;color:#222;font-size:0.27rem;text-align:center;}
+.login-face-id .txt{margin-bottom:0.48rem;line-height:0.48rem;color:#999;font-size:0.25rem;text-align:center;}
+.login-face-id .loading{margin:0.4rem auto;font-size:0;width:60%;}
+.login-face-id .loading:before{display:block;content:'';margin:0.8rem 0 0.4rem 0;height:0.1rem;background:#369;}
+.login-face-id .loading:after{display:block;content:'ICON';margin:auto;width:1.2rem;height:1.2rem;line-height:1.2rem;font-size:0.3rem;text-align:center;border:solid 0.02rem #ddd;background:#eee;}
+
+
+/* 환율 */
+.cmm-list-rate{margin-bottom:0.8rem;padding:0.4rem 0.3rem;font-size:0;border-radius:0.1rem;box-shadow:0 0.1rem 0.2rem rgba(0, 0, 0, 0.1);background:#fff;}
+.cmm-list-rate li{font-size:0.3rem;color:#222;}
+.cmm-list-rate li .img{display:inline-block;margin-right:0.1rem;width:0.56rem;height:0.38rem;}
+.cmm-list-rate li .img img{width:100%;}
+.cmm-list-rate li + li{margin-top:0.5rem;}
+.cmm-list-rate li span.sale{margin-left:0.1rem;}
+.cmm-list-rate li span.up{color:#d0021b;}
+.cmm-list-rate li span.up:before{display:inline-block;content:'';margin-right:0.1rem;border-left:0.1rem solid transparent;border-right:0.1rem solid transparent;border-bottom:0.125rem solid #d0021b;vertical-align:middle;}
+.cmm-list-rate li span.down{color:#205eca;}
+.cmm-list-rate li span.down:before{display:inline-block;content:'';margin-right:0.1rem;border-left:0.1rem solid transparent;border-right:0.1rem solid transparent;border-top:0.125rem solid #205eca;vertical-align:middle;}
+.cmm-list-rate li span.right{float:right;}
+
+.cmm-text-dot dt + dd.dot{padding-left:0.18rem !important;}
+.cmm-text-dot dt + dd.dot:after{display:block !important;}
+
+/* 이체 */
+.cmm-list-account .t_center{text-align:center;}
+.form-checkbox.big .form-checkbox.small input{top:50%;margin-top:-0.07rem;width:0.2rem;height:0.14rem;}
+.layer-popup .cmm-top-send{padding:0;}
+.form-wrap label span{display:inline-block;}
+.form-wrap label .form-checkbox.small{min-width:auto;float:right;padding-right:0;}
+
+.cmm-top-send.be_none:before{display:none;}
+.cmm-list-link .sum.history{top:auto;bottom:0.3rem;}
+
+
+/* 계좌 업데이트 */
+*[data-ui-name="home"].home-page h3.cmm-tit6{margin-bottom:0;}
+*[data-ui-name="home"].home-page h4.cmm-tit6{margin-bottom:0.3rem;color:#888;font-weight:normal;}
+*[data-ui-name="home"].home-page h3.cmm-tit{margin-bottom:0;font-weight:normal;}
+*[data-ui-name="home"].home-page .cmm-box-top-shadow{margin-top:0.3rem;padding-top:0.4rem;}
+*[data-ui-name="home"].home-page .bank-list .item .txt1,
+*[data-ui-name="home"].home-page .bank-list .item .error{font-size:0.24rem;}
+*[data-ui-name="home"].home-page .bank-list .item .process{font-size:0.28rem;}
+
+/* main > 계좌관리 > 서비스가입 > 은행 선택 > 인증서선택 */
+*[data-ui-name="home"] .certificate-card-wrap{margin-bottom:0.6rem;}
+
+/* 계좌관리설정 > 마케팅 동의/변경 */
+*[data-ui-name="home"] .cmm-tit.home{margin-bottom:0.5rem;font-weight:normal;}
+*[data-ui-name="home"] .form-checkbox.home{margin-bottom:0.5rem;padding:0.25rem 0.3rem 0.25rem 0.2rem;border-top:0.02rem solid #e6e6e6;border-bottom:0.02rem solid #e6e6e6;}
+*[data-ui-name="home"] .form-checkbox.home input{display:none;}
+*[data-ui-name="home"] .form-checkbox.home label{padding-right:0.24rem;font-weight:normal;}
+*[data-ui-name="home"] .form-checkbox.home button{position:absolute;right:0;top:0.7rem;margin-top:-0.3rem;}
+
+
+

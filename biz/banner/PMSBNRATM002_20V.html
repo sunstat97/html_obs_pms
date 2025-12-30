@@ -1,0 +1,291 @@
+<!--
+********************************************************************************
+* 업   무   명 : HOME > 배너관리 > SELF ATM 관리 > 배경 이미지
+* 설		명 : 상세
+* 작   성   자 : 허자영 (950403)
+* 작   성   일 : 2023. 04. 24
+* 관련 서비스  : 
+*
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2023. 02. 21/허자영)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id='PMSBNRATM002_20V'>
+	<div class="adm-table-list">
+		<form name="bannerFileFrm" id="bannerFileFrm" method="post" enctype="multipart/form-data">
+			<input type="hidden" id="dirKey" name="dirKey" value="SELFATM_IMG">	<!-- 디렉토리 프로퍼티즈 KEY -->
+			<input type="hidden" id="fieldNm" name="fieldNm" value="imgFile">	<!-- 넘길 파일태그 필드명 -->
+			<input type="hidden" id="fileName" value="${ACTION_DATA.ATTCHD_FILE_NM}"/>
+			<input type="hidden" id="filePath" value="${ACTION_DATA.ATTCHD_FILE_ROUTE}"/>
+			<input type="file" id="imgFile" name="imgFile" style="display:none;"/>
+		</form>
+		<form name="contentFrm" id="contentFrm" method="post">
+			<input type="hidden" id="MRKTNG_MK" name="MRKTNG_MK" value="B" />
+			<input type="hidden" id="MRKTNG_ID" name="MRKTNG_ID" value="${ACTION_DATA.MRKTNG_ID}" />
+			<input type="hidden" id="chkEXPS_FLG" name="chkEXPS_FLG" value="${ACTION_DATA.EXPS_FLG}" />
+			
+			<table>
+				<colgroup>
+					<col style="width:20%;">
+					<col style="width:*;">
+				</colgroup>
+				<tr>
+					<th>제목</th>
+					<td style="text-align:left;"><input type="text" id="MRKTNG_TITLE" name="MRKTNG_TITLE" value="${ACTION_DATA.MRKTNG_TITLE}" style="width:350px"/></td>
+				</tr>
+				<tr>
+					<th>게시여부</th>
+					<td style="text-align:left;">
+						<select id="EXPS_FLG" name="EXPS_FLG" >
+							<option value="1" <c:if test="${ACTION_DATA.EXPS_FLG eq '1'}">selected</c:if>>게시</option>
+							<option value="2" <c:if test="${ACTION_DATA.EXPS_FLG eq '2'}">selected</c:if>>비게시</option>
+						</select>
+					</td>
+				</tr>
+				<tr>
+					<th>파일첨부</th>
+					<td style="text-align:left;">
+						<c:if test="${!empty ACTION_DATA.MRKTNG_ID}">
+							${ACTION_DATA.ATTCHD_FILE_NM} &#160;
+							<button type="button" class="adm-btn-prev" onclick="goImgView('${ACTION_DATA.ATTCHD_FILE_NM}');">미리보기</button>
+							<br><br>
+						</c:if>
+						<input type="text" class="tit" id="imgFileTxt" title="파일경로" style="width:430px" disabled>
+						<button type="button" class="adm-btn-search" id="search_imgFile">찾아보기</button>
+						<button type="button" class="adm-btn-prev" onclick="imgFileView();">첨부파일미리보기</button>
+					</td>
+				</tr>
+			</table>
+		</form>
+	</div>
+	
+	<div class="adm-list-paging">
+		<c:if test="${!empty ACTION_DATA.MRKTNG_ID}">
+			<div class="f-left">
+				<button type="button" class="adm-btn-delete" onclick="goDelete(${ACTION_DATA.MRKTNG_ID});">삭제</button>
+			</div>
+		</c:if>
+		<div class="btn">
+			<c:choose>
+				<c:when test="${!empty ACTION_DATA.MRKTNG_ID}">
+					<button type="button" class="adm-btn-update" onclick="goUpdate();">수정</button>
+				</c:when>
+				<c:otherwise>
+					<button type="button" class="adm-btn-insert" onclick="goRegister();">등록</button>
+				</c:otherwise>
+			</c:choose>
+			<button type="button" class="adm-btn-search" onclick="goList();">취소</button>
+		</div>
+	</div>
+
+	<div class="pop-content" id="modal_1" title="">
+		<div class="adm-image-preview"><img src=""/></div>
+	</div>
+	
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSBNRATM002_20V", function(dom){
+	var param = {};
+	
+	$('#modal_1').dialog({
+		autoOpen: false,
+		modal: true,
+		resizable: false,
+		height: 400,
+		width: 500,
+		buttons: {
+			'닫기': function(){
+				$('#modal_1').find('img').attr('src','');
+				$(this).dialog('close');
+			},				
+		},
+		open: function() {
+			$('html').css({'overflow-y':'hidden'});
+		},
+		close: function() {
+			$('html').css({'overflow-y':'auto'});
+		}
+	});
+	
+	goImgView = function(fileName){
+		$('[id^=ui-id]').text(fileName);
+		$('#modal_1').find('img').attr('src','${ACTION_DATA.ANC_URL}'+'/hp/file/mw/sm/ma/img/'+fileName);
+		$('#modal_1').dialog('open');
+	}
+	
+	// 찾아보기 버튼 클릭 이벤트
+	$('#search_imgFile').bind('click', function(){
+		var idx = $(this).attr('id').indexOf('_');
+		var id = $(this).attr('id').substring(idx+1);
+		$('#'+id).click();
+	});
+	
+	// 찾아보기 버튼 값 change 이벤트
+	$('#imgFile').bind('change', function(e){
+		handleFile(e, $(this).attr('id'));
+	});
+	
+	// 첨부파일 핸들러
+	handleFile = function(e, id){
+		var fileNm = $('#'+id).val();
+		var files = e.target.files;
+		var filesArr = Array.prototype.slice.call(files);
+		
+		filesArr.forEach(function(f){
+			var reader = new FileReader();
+			reader.onload = function (e){
+				$('#'+id+'Txt').val(fileNm);
+			}
+			reader.readAsDataURL(f);
+		});
+	}
+	
+	// 첨부파일 미리보기 함수
+	imgFileView = function(){
+		if($("#LINK_URL").val() == ""){
+			alert("LINK URL 을 입력하세요");
+			return false;
+		}
+			
+		if($('#imgFile').val() == ""){
+			alert("미리보기 할 이미지를 첨부하세요!");
+			return false;
+		}
+		
+		doFileUpload($('[name=bannerFileFrm]'), '/product/PMSPMTANC011_205S.act', imgBrc);
+	}
+	
+	// 첨부파일 미리보기 콜백 함수
+	imgBrc = function(result){
+		goImgView(result.imgFile);
+	}
+
+	// 수정 함수
+	goUpdate = function(){
+		if(confirm("수정 하시겠습니까?")){
+			var expsFlg = $('#EXPS_FLG :selected').val();
+			if(expsFlg != $('#chkEXPS_FLG').val()){
+				if(expsFlg == "1"){
+					var count = Number('${ACTION_DATA.expsCount}') + 1;
+
+					if(Number(count) > 4){
+						alert("현재 등록되어 있는 배경이미지 게시물 갯수 4개를 초과 하였습니다. \n다른 게시물을 삭제 및 게시여부를 변경 후 수정 하세요!");
+						return false;
+					}
+				}
+			}
+			
+			if($('#MRKTNG_TITLE').val() == "" || $('#MRKTNG_TITLE').val() == null){
+				alert("제목을 입력하세요!");
+				$('#MRKTNG_TITLE').focus();
+				return false;
+			}
+			
+			param = {};
+			param.MRKTNG_ID		= $('#MRKTNG_ID').val();
+			param.MRKTNG_TITLE	= $('#MRKTNG_TITLE').val();
+			param.LINK_URL		= '';
+			param.EXPS_FLG		= expsFlg;
+			param.EXPS_RANK		= 0;
+			param.START_DT		= '';
+			param.END_DT		= '';
+				
+			if($('#imgFile').val() == "" && $('#fileName').val() != ""){
+				param.ATTCHD_FILE_ROUTE	= $('#filePath').val();
+				param.ATTCHD_FILE_NM	= $('#fileName').val();
+				updateAtm();
+				
+			}else{
+				doFileUpload($('[name=bannerFileFrm]'), '/product/PMSPMTANC011_205S.act', updateBrc);
+			}
+		}
+	}
+	
+	updateBrc = function(result){
+		param.ATTCHD_FILE_ROUTE	= result.imgFile_PATH;
+		param.ATTCHD_FILE_NM	= result.imgFile;
+		updateAtm();
+	}
+	
+	updateAtm = function(){
+		loadAction(param, dom, "/banner/PMSBNRATM001_202S.act", function(data){
+			alert("수정이 완료 되었습니다.");
+			goList();
+			
+		}, function(data){
+			var errorCode = data["error.code"];
+			var errorMsg = data["error.message"];
+			alert(errorCode + "\n" + errorMsg);
+		});
+	}
+	
+	goRegister = function(){
+		if(confirm("등록 하시겠습니까?")){
+			if($('#MRKTNG_TITLE').val() == "" || $('#MRKTNG_TITLE').val() == null){
+				alert("제목을 입력하세요!");
+				$('#MRKTNG_TITLE').focus();
+				return false;
+			}
+					
+			if($('#imgFile').val() == ""){
+				alert("첨부할 이미지파일을 선택해주세요.");
+				$('#imgFile').focus();
+				return false;
+			}
+			
+			doFileUpload($('[name=bannerFileFrm]'), '/product/PMSPMTANC011_205S.act', insertBrc);
+		}
+	}
+	
+	insertBrc = function(result){
+		param = {};
+		param.MRKTNG_TITLE		= $('#MRKTNG_TITLE').val();
+		param.MRKTNG_MK			= $('#MRKTNG_MK').val();
+		param.LINK_URL			= '';
+		param.EXPS_FLG			= $('#EXPS_FLG :selected').val();
+		param.ATTCHD_FILE_ROUTE	= result.imgFile_PATH;
+		param.ATTCHD_FILE_NM	= result.imgFile;
+		param.EXPS_RANK			= 0;
+		param.START_DT			= '';
+		param.END_DT			= '';
+		
+		loadAction(param, dom, "/banner/PMSBNRATM001_203S.act", function(data){
+			alert("등록이 완료 되었습니다.");
+			goList();
+			
+		}, function(data){
+			var errorCode = data["error.code"];
+			var errorMsg = data["error.message"];
+			alert(errorCode + "\n" + errorMsg);
+		});
+	}
+	
+	// 취소 함수
+	goList = function(){
+		loadView("/banner/PMSBNRATM002_10V.view", dom, {});
+	}
+	
+	goDelete = function(id){
+		if(confirm("삭제 하시겠습니까?")){
+			loadAction({MARKET_ID:id}, dom, "/banner/PMSBNRATM001_204S.act", function(data){
+				goList();
+				
+			}, function(data){
+				var errorCode = data["error.code"];
+				var errorMsg = data["error.message"];
+				alert(errorCode + "\n" + errorMsg);
+			});
+		}
+	}
+});
+
+//]]>
+</script>

@@ -1,0 +1,3371 @@
+<!--
+********************************************************************************
+* 업   무   명 : 상품관리 펀드
+* 설        명 : 펀드 정보 등록/변경
+* 작   성   자 : 조성준(927074) 
+* 작   성   일 : 2019. 04. 10
+* 관련 서비스  : 
+       			PMSPMTPTR001_103S  //채널정보조회
+				PMSPMTPTR001_105S  //상품채널카테고리
+				PMSPMTPTR001_205S  //상품속성카테고리
+				PMSPMTPTR001_207S  //약관내역
+				PMSPMTPTR004_208S  //펀드상품상세 정보  팝업에서선택된내역 상세조회 (조회로 리스트에서 화면view에도 조회함!!)
+				PMSPMTPTR004_209S  //펀드상세내역조회 조회후 208S 조회함!
+				PMSPMTPTR001_211S  //펀드코드중복체크조회
+				PMSPMTPTR004_210S  //펀드기초정보조회
+				PMSPMTPTR004_202S  //펀드저장수정
+				PMSPMTPTR004_206S  //펀드클래스조회 상품팝업조회 sql
+				PMSPMTPTR001_206S  //약관내용조회
+				PMSPMTPTR001_208S  //펍업에서 선택한 약관정보조회
+				PMSPMTPTR001_214S  //펀드상품정보조회 
+				PMSPMTPTR001_214S  //구코드상품조회
+				PMSPMTPTR001_219S  //승인상태 체크 (상태에따라 MAIN TABLE OR HIST TABLE )
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2019. 04. 10/조성준)
+* </pre>
+* 펀드코드 입력후 중복조회시 FUND_CD_INFO ,FUND_PRDCT 
+* 테이블을 조회하여 기초정보 를 조회해준다 .
+* 즉 예탁원코드가 존재하지 않는 코드는 등록해도 조회가 안될것!
+********************************************************************************
+-->
+
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<!-- <%@include file="/product/smartEditor/SmartEditor2.jsp"%> -->
+
+<script>
+var iFrameSize = "120px";
+</script>
+
+	<div id="PMSPMTPTR00420V">
+		<h2 class="adm-tit"><ma3:message code='PMSPMT004001'>상품기본정보</ma3:message></h2>
+	    <ul class="adm-text-dot">
+	        <li><ma3:message code='PMSPMT004002'>상품의 기본정보를 입력하는 공간입니다.</ma3:message></li>
+	        <li><ma3:message code='PMSPMT004003'>상품개요에 입력되는 내용은 상품의 리스트와 상세보기에서 상품을 간략하게 설명하는 내용입니다.</ma3:message></li>
+	    </ul>
+	
+	    <div class="adm-table-write">
+	        <table>
+	            <caption><ma3:message code='PMSPMT004001'>상품기본정보</ma3:message></caption> 
+	            <colgroup>
+	                <col style="width:15%;">
+	                <col style="width:35%;">
+	                <col style="width:15%;">
+	                <col style="width:35%;">
+	            </colgroup>
+	            <tbody>
+	            	<tr>
+	            		<th scope="row">게시위치</th> 
+	            		<td>
+		            		<span class="form-radio">
+		                            <input type="radio" name="radio5" data-name="PRDCT_LANG_CD" id="radio5_1" value="LN1001" checked="true">
+		                            <label for="radio5_1">국문</label>
+	                        </span>
+	                        <span class="form-radio">
+		                            <input type="radio" name="radio5" data-name="PRDCT_LANG_CD" id="radio5_2" value="LN1002">
+		                            <label for="radio5_2">영문</label>
+	                        </span>
+                        </td>
+	            	</tr>
+	                <tr>
+	                    <th scope="row">펀드구분</th>
+	                    <td colspan="3">
+ 	                        <span class="form-radio">
+	                            <input type="radio" name="radio3" id="radio3_1" data-name="FUND_GB_YN" value="Y" disabled checked> 	<!-- SE1001 판매가능 -->
+	                            <label for="radio3_1">역내</label>
+	                        </span>
+	                        <span class="form-radio">
+	                            <input type="radio" name="radio3" id="radio3_2" data-name="FUND_GB_YN" value="N" disabled> 			<!-- SE1002 판매종료 -->
+	                            <label for="radio3_2">역외</label>
+	                        </span>
+	                    </td>
+	                </tr>
+	                <tr>
+	                    <th scope="row"><ma3:message code='PMSPMT004004'>펀드코드</ma3:message></th> 
+	                    <td colspan="3">
+	                        <input type="text" id="code" data-filter=":len[1,13]" data-name="PRDCT_CD" title="<ma3:message code='PMSPMT004005'>상품코드입력</ma3:message>" class="w400">
+	                        <button type="button" class="adm-btn-search" data-name="check_PRDCT_CD" >중복조회</button>
+	                        <button type="button" class="adm-btn-search" data-name="PRODT_CD_SERCH">구코드조회</button>	                        	                       
+	                        <p class="info"><ma3:message code='PMSPMT004006'>상품코드 입력 후 중복조회 또는 코드조회를 하시기 바랍니다.</ma3:message></p>
+	                    </td>
+	                </tr>
+	                <tr data-name="PRDCT_ID_SH"  >
+	                    <th scope="row"><ma3:message code='PMSPMT001170'>구)상품코드(상품ID)</ma3:message></th> 
+	                    <td data-name="PRDCT_ID_CD"></td>	                   
+	                    <input type="hidden" data-name="PRDCT_ID"  > <!--MA20 상품코드  -->
+	                    <input type="hidden" data-name="OLD_PRDCT_CD"  > <!--MA20 상품코드  -->
+	                    <th scope="row"><ma3:message code='PMSPMT001171'>구)상품명</ma3:message></th>
+	                    <td data-name="OLD_PRDCT_NM"></td>
+	                </tr>
+	                <tr data-name="PRDCT_NM_SH"  >
+	                    <th scope="row"  ><ma3:message code='PMSPMT004007'>상품명</ma3:message></th>
+	                    <td colspan="3"  >
+	                    	<label data-name="PRDCT_NM" >	                    
+	                    </td>
+	                </tr>
+	                <tr>
+	                    <th scope="row"><ma3:message code='PMSPMT004008'>운용사</ma3:message></th>
+	                    <td colspan="3">
+	                      <label data-name="ASST_TRTMNT_CO" >	                     
+	                    </td>
+	                </tr>
+	                <!-- 펀드 상품팀 요청으로 비즈타입 주석 
+	                <tr>
+	                	<th scope="row">BIZE TYPE</th>
+	                	<td>
+	                        <select id="BZTY_CD" name="BZTY_CD" data-name="BZTY_CD"  class="w100">
+	                        </select>
+	                    </td>
+	                </tr> -->
+	                <!-- 펀드 상품팀 요청으로 인하여 이미지 주석 
+	                <tr>
+	                    <th scope="row"><ma3:message code='PMSPMT004009'>상품이미지</ma3:message></th>
+		                <td colspan="3">
+	                        <div class="adm-form-img">
+	                            <div class="adm-notice" id="imgShowDt">
+	                                <em data-name="imgFileName"></em>
+	                                <button type="button" data-name="imgView" class="adm-btn-preview"><ma3:message code='PMSPMT004010'>미리보기</ma3:message></button>
+	                                <button type="button" data-name="imgDel" class="adm-btn-delete"><ma3:message code='PMSPMT004011'>삭제</ma3:message></button>
+	                            </div>
+	                            <form id="frm" name="frm" method="post" enctype="multipart/form-data" onSubmit="return false;">
+	                            	<input type="file" id="imgFile" name="imgFile" data-name="fileSearach2" style="display:none;">
+	                            	<input type="hidden" data-name="RPRSNT_IMG_NM" value="">
+	                            	<input type="hidden" data-name="RPRSNT_IMG_URL" value="">
+	                            </form>
+	                            <input type="text" data-name="imgFileNmTxt" title="<ma3:message code='PMSPMT004012'>파일경로</ma3:message>" class="tit" disabled="true">
+	                            <button type="button" data-name="fileSerach1" class="adm-btn-search3"><ma3:message code='PMSPMT001046'>찾아보기</ma3:message></button>
+	                            <button type="button" id="imgApply" class="adm-btn-regist"><ma3:message code='PMSPMT004014'>등록</ma3:message></button>
+	                            <p class="info"><ma3:message code='PMSPMT004015'>상품이미지는 (W)232 x (H)195로 jpg, png, gif만 등록하셔야 최적화 된 이미지를 노출하실 수 있습니다.</ma3:message></p>
+	                        </div>
+	                    </td>
+	                </tr> -->
+	                <tr>
+	                    <th scope="row"><ma3:message code='PMSPMT004016'>상품개요 및 특징</ma3:message></th>
+	                    <td colspan="3">
+	                        <textarea cols="100" rows="5" id="PRDCT_FTUR_KR"  data-name="PRDCT_FTUR_KR" title="<ma3:message code='PMSPMT004017'>이벤트 요약설명</ma3:message>"></textarea>
+	                        <p class="info"><ma3:message code='PMSPMT004018'>상품개요는 100자 이내로 등록 바랍니다.</ma3:message></p>
+	                    </td>
+	                </tr>
+	                <tr>
+	                    <th scope="row">서브텍스트</th>
+	                    <td colspan="3">
+	                        <input type="text" id="PRDCT_SUB_KR" data-name="PRDCT_SUB_KR" title="서브텍스트" style="width:50%;" maxlength="250">
+	                    </td>
+	                </tr>
+	                <tr>
+	                	<th scope="row">판매사위험등급</th>
+	                	<!-- <th scope="row">투자위험도</th> -->
+	                	<td>
+	                		<select name="FUND_RISK_GRADE" data-name="FUND_RISK_GRADE" disabled>
+								<option value="">투자위험도를 선택하세요.</option>
+								<option value="1">상품위험 1등급(매우높은위험)</option>
+								<option value="2">상품위험 2등급(높은위험)</option>
+								<option value="3">상품위험 3등급(다소높은위험)</option>
+								<option value="4">상품위험 4등급(보통위험)</option>
+								<option value="5">상품위험 5등급(낮은위험)</option>
+								<option value="6">상품위험 6등급(매우낮은위험)</option>
+<!-- 							<option value="1">상품위험 1등급(초저위험)</option>
+								<option value="2">상품위험 2등급(저위험)</option>
+								<option value="3">상품위험 3등급(중위험)</option>
+								<option value="4">상품위험 4등급(중상위험)</option>
+								<option value="5">상품위험 5등급(고위험)</option>
+								<option value="6">상품위험 6등급(초고위험)</option> -->
+							</select>
+	                	</td>
+	                </tr>
+	                <tr>
+	                    <th scope="row"><ma3:message code='PMSPMT004019'>판매시작일시</ma3:message></th>
+	                    <td>
+	                        <span class="form-wrap">
+	                            <input type="date" data-name="SALE_START_DT" title="<ma3:message code='PMSPMT004020'>판대시작일</ma3:message>" value="">
+  	                            <select name="SALE_START_TM" data-name="SALE_START_TM" title="<ma3:message code='PMSPMT004021'>시작시간</ma3:message>" class="w100">
+	                            </select>
+	                        </span>
+	                    </td>
+	                    <th scope="row"><ma3:message code='PMSPMT004022'>판매종료일시</ma3:message></th>
+	                    <td>
+	                        <span class="form-wrap">
+	                            <input type="date" data-name="SALE_END_DT" title="<ma3:message code='PMSPMT004023'>판매종료일</ma3:message>">
+	                            <select data-name="SALE_END_TM" name="SALE_END_TM" title="<ma3:message code='PMSPMT004024'>종료시간</ma3:message>" class="w100">	                               
+	                            </select>
+	                        </span>
+	                    </td>
+	                </tr>
+	                <!-- <tr>
+	                    <th scope="row"><ma3:message code='PMSPMT004025'>상품판매설정</ma3:message></th>  
+	                    <td colspan="3">
+	                        <span class="form-radio">
+	                            <input type="radio" name="radio2" id="radio2_1" data-name="SALE_FLG_CD" value="SE1001" checked > <!-- SE1001 판매가능-->  
+	                            <label for="radio2_1"><ma3:message code='PMSPMT004026'>판매가능</ma3:message></label>
+	                        </span>
+	                        <span class="form-radio">
+	                            <input type="radio" name="radio2" id="radio2_2" data-name="SALE_FLG_CD" value="SE1002" > <!-- SE1002 판매종료-->
+	                            <label for="radio2_2"><ma3:message code='PMSPMT004027'>판매종료</ma3:message></label>
+	                        </span>
+	                        
+	                    </td>
+	                </tr> -->
+	            </tbody>
+	        </table>
+	    </div>
+	
+	    <h2 class="adm-tit"><ma3:message code='PMSPMT004028'>클래스 펀드 관리</ma3:message><button type="button" class="adm-btn-add"  data-name="PRODT_SEARCH" ><ma3:message code='PMSPMT004029'>추가</ma3:message></button></h2>
+	
+		<input type="radio" name="radio2" id="radio2_1" data-name="SALE_FLG_CD" value="SE1001" style="display:none;">
+	    <input type="radio" name="radio2" id="radio2_2" data-name="SALE_FLG_CD" value="SE1002" style="display:none;">
+	    
+	    <ul class="adm-text-dot">
+	        <li><ma3:message code='PMSPMT004030'>클래스별 펀드를 추가등록합니다.</ma3:message></li>
+	    </ul>
+	   
+	   <!-- 클래스별펀드관리 동적생성  -->
+	    <div class="adm-table-write" data-name="fund_info_add" >
+	    </div>
+	
+		<!--
+	    <h2 class="adm-tit" data-name='APPR_CD_DIV1'><ma3:message code='PMSPMT004031'>펀드 조회 정보</ma3:message></h2>
+	
+	    <ul class="adm-text-dot" data-name='APPR_CD_DIV2'>
+	        <li><ma3:message code='PMSPMT004032'>펀드 조회 정보는 기존 PMS 에서 등록된 정보를 조회하여 보여줍니다.</ma3:message></li>
+	    </ul>
+
+	    <div class="adm-table-write" data-name='APPR_CD_DIV3'>
+	        <table>
+	            <caption><ma3:message code='PMSPMT004031'>펀드 조회 정보</ma3:message></caption>
+	            <colgroup>
+	                <col style="width:15%;">
+	                <col style="width:auto;">
+	            </colgroup>
+	            <tbody>
+	                <tr>
+	                    <th scope="row"><ma3:message code='PMSPMT004033'>설정일</ma3:message></th>
+	                    <td colspan="3">
+	                        <input type="text" readonly class="date"   data-name='INIT_DT' title="<ma3:message code='PMSPMT004033'>설정일</ma3:message>">
+	                    </td>
+	                </tr>
+	                <tr>
+	                    <th scope="row"><ma3:message code='PMSPMT004034'>가입대상</ma3:message></th>
+	                    <td colspan="3">
+	                        <input type="text" data-name='ENTRNC_OBJ'  title="<ma3:message code='PMSPMT004034'>가입대상</ma3:message>">
+	                    </td>
+	                </tr>
+	                <tr>
+	                    <th scope="row"><ma3:message code='PMSPMT004035'>최초가입금액</ma3:message></th>
+	                    <td colspan="3">
+	                        <input type="text" data-name='LOWST_AMT_EXPLN' title="<ma3:message code='PMSPMT004035'>최초가입금액</ma3:message>">
+	                    </td>
+	                </tr>
+	                <tr>
+	                    <th scope="row"><ma3:message code='PMSPMT004036'>투자방식</ma3:message></th>
+	                    <td colspan="3">
+	                        <input type="text" readonly data-name='CLLCT_WAY'  title="<ma3:message code='PMSPMT004036'>투자방식</ma3:message>">
+	                        <input type="hidden" readonly data-name='CLLCT_OPT'>
+	                    </td>
+	                </tr>
+	            </tbody>
+	        </table>
+	    </div> 
+		-->
+		
+		<h2 class="adm-tit"><ma3:message code='PMSPMT004049'>상품속성</ma3:message></h2>
+	    <ul class="adm-text-dot">
+	        <li><ma3:message code='PMSPMT004113'>상품의 카테고리 구분과 속성을 설정할 수 있는 공간입니다.</ma3:message></li>
+	        <li><ma3:message code='PMSPMT004114'>상품검색 시 키워드 및 조건 속성과 상품리스트 또는 상품상세보기에서 노출 되는 항목을 설정 하실 수 있습니다.</ma3:message></li>
+	    </ul>
+	    <div class="adm-table-write">
+	        <table>
+	            <caption><ma3:message code='PMSPMT004049'>상품속성</ma3:message></caption>
+	            <colgroup>
+	                <col style="width:15%;">
+	                <col style="width:auto;">
+	            </colgroup>
+	            <tbody data-name="ATTRB_TB">
+	            </tbody>
+	        </table>
+	    </div>
+		 
+	    <!-- <h2 class="adm-tit"><ma3:message code='PMSPMT004037'>카테고리 등록</ma3:message></h2> -->
+	    <h2 class="adm-tit"><ma3:message code='PMSPMT004037'>상품 선택 정보 등록</ma3:message></h2>
+	    <ul class="adm-text-dot">
+	        <li><ma3:message code='PMSPMT004038'>상품별 특색에 따라 선택 항목을 입력합니다.</ma3:message></li>
+<!-- 	        <li><ma3:message code='PMSPMT004038'>공통관리 > 상품목록관리 에 등록된 메뉴를 리스트 합니다.</ma3:message></li> -->
+	    </ul>
+	    <div class="adm-table-write">
+	        <table>
+	            <caption><ma3:message code='PMSPMT004037'>상품 선택 정보 등록</ma3:message></caption>
+	            <colgroup>
+	                <col style="width:15%;">
+	                <col style="width:auto;">
+	            </colgroup>
+	            <tbody  data-name="CTGRY_SYS_TB">
+	                <tr>
+	                    <th scope="row"><ma3:message code='PMSPMT004039'>모바일뱅킹 상품목록</ma3:message></th>
+	                    <td>
+	                        <span class="form-checkbox">
+	                            <input type="checkbox" id="checkbox4_1">
+	                            <label for="checkbox4_1"><ma3:message code='PMSPMT004040'>입출금</ma3:message></label>
+	                        </span>
+	                        <span class="form-checkbox">
+	                            <input type="checkbox" id="checkbox4_2">
+	                            <label for="checkbox4_2"><ma3:message code='PMSPMT004041'>예적금</ma3:message></label>
+	                        </span>
+	                    </td>
+	                </tr>
+	                <tr>
+	                    <th scope="row"><ma3:message code='PMSPMT004042'>개인인터넷뱅킹</ma3:message></th>
+	                    <td>
+	                        <span class="form-checkbox">
+	                            <input type="checkbox" id="checkbox5_1">
+	                            <label for="checkbox5_1"><ma3:message code='PMSPMT004040'>입출금</ma3:message></label>
+	                        </span>
+	                        <span class="form-checkbox">
+	                            <input type="checkbox" id="checkbox5_2">
+	                            <label for="checkbox5_2"><ma3:message code='PMSPMT004041'>예적금</ma3:message></label>
+	                        </span>
+	                    </td>
+	                </tr>
+	                <tr>
+	                    <th scope="row"><ma3:message code='PMSPMT004043'>기업인터넷뱅킹</ma3:message></th>
+	                    <td>
+	                        <span class="form-checkbox">
+	                            <input type="checkbox" id="checkbox6_1">
+	                            <label for="checkbox6_1"><ma3:message code='PMSPMT004040'>입출금</ma3:message></label>
+	                        </span>
+	                        <span class="form-checkbox">
+	                            <input type="checkbox" id="checkbox6_2">
+	                            <label for="checkbox6_2"><ma3:message code='PMSPMT004041'>예적금</ma3:message></label>
+	                        </span>
+	                    </td>
+	                </tr>
+	                <tr>
+	                    <th scope="row"><ma3:message code='PMSPMT004044'>모빌리티 플랫폼(MP)</ma3:message></th>
+	                    <td>
+	                        <span class="form-checkbox">
+	                            <input type="checkbox" id="checkbox7_1">
+	                            <label for="checkbox7_1"><ma3:message code='PMSPMT004045'>노후대비상품</ma3:message></label>
+	                        </span>
+	                        <span class="form-checkbox">
+	                            <input type="checkbox" id="checkbox7_2">
+	                            <label for="checkbox7_2"><ma3:message code='PMSPMT004046'>절세상품</ma3:message></label>
+	                        </span>
+	                        <span class="form-checkbox">
+	                            <input type="checkbox" id="checkbox7_3">
+	                            <label for="checkbox7_3"><ma3:message code='PMSPMT004047'>자산관리</ma3:message></label>
+	                        </span>
+	                        <span class="form-checkbox">
+	                            <input type="checkbox" id="checkbox7_4">
+	                            <label for="checkbox7_4"><ma3:message code='PMSPMT004048'>비즈니스파트너</ma3:message></label>
+	                        </span>
+	                    </td>
+	                </tr>
+	            </tbody>
+				<tr data-name="ATTRB_DTL_TR" style="display:none;">
+					<th scope="row">FST 추천사유 입력
+						<input type="hidden" name="DTL_LIST" id="DTL_LIST" data-name="DTL_LIST" value="2251010">
+						<input type="hidden" name="DTL_NAME" id="DTL_NAME" data-name="DTL_NAME" value="상품정보">
+						<input type="hidden" name="DTL_CHN_LIST" id="DTL_CHN_LIST" data-name="DTL_CHN_LIST" value="CHN001">
+					</th>
+					<td data-name="ATTRB_DTL_INFO">
+						<!--
+						<textarea cols="100" rows="5" id="PRDCT_FTUR_KR"  data-name="PRDCT_FTUR_KR" title="<ma3:message code='PMSPMT004017'>이벤트 요약설명</ma3:message>"></textarea>-->
+						<!--<p class="info"><ma3:message code='PMSPMT004018'>상품개요는 100자 이내로 등록 바랍니다.</ma3:message></p>-->
+
+						<!-- 상품 상세정보 탭 -->
+                        <textarea cols="100" rows="8" style="width:810px;height:120px;" data-name="DTL_INFO_CNTNT" name="DTL_INFO_CNTNT" id="DTL_INFO_CNTNT" ></textarea>
+						<!-- 상품 상세정보 탭 -->
+					</td>
+				</tr>
+	        </table>
+	    </div>
+	
+<!-- 		<h2 class="adm-tit"><ma3:message code='PMSPMT004049'>상품속성</ma3:message></h2>
+	    <ul class="adm-text-dot">
+	        <li><ma3:message code='PMSPMT004113'>상품의 카테고리 구분과 속성을 설정할 수 있는 공간입니다.</ma3:message></li>
+	        <li><ma3:message code='PMSPMT004114'>상품검색 시 키워드 및 조건 속성과 상품리스트 또는 상품상세보기에서 노출 되는 항목을 설정 하실 수 있습니다.</ma3:message></li>
+	    </ul>
+	    <div class="adm-table-write">
+	        <table>
+	            <caption><ma3:message code='PMSPMT004049'>상품속성</ma3:message></caption>
+	            <colgroup>
+	                <col style="width:15%;">
+	                <col style="width:auto;">
+	            </colgroup>
+	            <tbody data-name="ATTRB_TB">
+	            </tbody>
+	        </table>
+	    </div> -->
+	 
+	 	<h2 class="adm-tit">
+	        <ma3:message code='PMSPMT004050'>상품설명서 및 약관</ma3:message>
+	        <button type="button" data-name="alrAddFile" class="adm-btn-file2"><ma3:message code='PMSPMT004051'>등록된 파일선택</ma3:message></button>
+	    </h2>
+	    <ul class="adm-text-dot">
+	        <li><ma3:message code='PMSPMT004052'>업로드 된 상품설명서 및 약관 파일을 연결 하실 수 있습니다.</ma3:message></li>
+	    </ul>
+	    <div class="adm-table-border">
+	        <table>
+	            <caption><ma3:message code='PMSPMT004050'>상품설명서 및 약관</ma3:message></caption>
+	            <colgroup>
+	                <col style="width:15%;">
+	                <col style="width:20%;">
+	                <col style="width:auto;">
+	                <col style="width:15%;">
+	                <col style="width:25%;">	                
+	            </colgroup>
+	            <thead>
+	                <tr>
+	                    <th scope="col"><ma3:message code='PMSPMT004053'>구분</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSPMT004054'>파일명</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSPMT004055'>버튼명</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSPMT004056'>업데이트일자</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSPMT004057'>게시위치</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSPMT004011'>삭제</ma3:message></th> 
+	                    
+	                  
+	                </tr>
+	            </thead> 
+	            <tbody data-name="PRVSN_NODATA" class="adm-no-result">
+	                <tr>
+	                    <td colspan="5"><ma3:message code='PMSPMT004058'>파일이 없습니다. 아래의 버튼을 클릭하셔서 파일을 업로드 하여주시기 바랍니다.</ma3:message></td>
+	                </tr>
+	            </tbody>
+	            <tbody data-name="PRVSN_SELDATA">
+	            </tbody>
+	        </table>
+	    </div>
+	    
+	    <div class="adm-table-write">
+	        <table>
+	            <caption><ma3:message code='PMSPMT001004'>상품기본정보</ma3:message></caption>
+	            <colgroup>
+	                <col style="width:15%;">
+	                <col style="width:35%;">
+	                <col style="width:15%;">
+	                <col style="width:35%;">
+	            </colgroup>
+	            <tbody>	    
+					<tr>
+		                    <th scope="row"><ma3:message code='PMSPMT001177'>카카오 공유이미지</ma3:message></th>
+			                <td colspan="3">
+		                        <div class="adm-form-img">
+		                            <div class="adm-notice" id="imgShowDt1">
+		                                <em data-name="imgFileName1"></em>
+		                                <button type="button" data-name="imgView1" class="adm-btn-preview"><ma3:message code='PMSPMT001172'>미리보기</ma3:message></button>
+		                                <button type="button" data-name="imgDel1" class="adm-btn-delete"><ma3:message code='PMSPMT001166'>삭제</ma3:message></button>
+		                            </div>
+		                            <form id="frm1" name="frm1" method="post" enctype="multipart/form-data" onSubmit="return false;">
+		                            	<input type="file" id="imgFile" name="imgFile" data-name="fileSearach4" style="display:none;">
+		                            	<input type="hidden" data-name="ATTFILE_KKO_IMG" value="">
+		                            	<input type="hidden" data-name="ATTFILE_KKO_URL" value="">
+		                            </form>
+		                            <input type="text" data-name="imgFileNmTxt1" title="<ma3:message code='PMSPMT001174'>파일경로</ma3:message>" class="tit" disabled="true">
+		                            <button type="button" data-name="fileSerach3" class="adm-btn-search3"><ma3:message code='PMSPMT001046'>찾아보기</ma3:message></button>
+		                            <button type="button" id="imgApply1" class="adm-btn-regist"><ma3:message code='PMSPMT001173'>등록</ma3:message></button>
+		                            <p class="info"><ma3:message code='PMSPMT001178'>이미지는 (W)800 x (H)600으로 png 파일형식만 등록하셔야 최적화 된 이미지가 노출됩니다.</ma3:message></p>
+		                        </div>
+		                    </td>
+		                </tr>
+		                <tr>
+	                        <th scope="row"><ma3:message code='PMSBMT004053'>카카오 공유 딥링크 URL</ma3:message></th>
+	                        <td colspan="3"><input type="text" class="tit" data-name="ATTFILE_KKOD_URL" title="<ma3:message code='PMSBMT003008'>검색어입력</ma3:message>"></td>
+	                    </tr>
+				</tbody>
+			</table>
+		</div>
+	    
+		
+		<div class="adm-table-write" data-name="APPR_REQ" >
+			<jsp:include page="/WEB-INF/views/pms/biz/common/PMSCMMSAM001_10V.jsp" />
+	        <table>
+	            <caption><ma3:message code='PMSPMT000100'>승인요청내용 입력</ma3:message></caption>
+	            <colgroup>
+	                <col style="width:15%;">
+	                <col style="width:35%;">
+	                <col style="width:15%;">
+	                <col style="width:35%;">
+	            </colgroup>
+	            <tbody>
+	                <tr>
+	                    <th scope="row"><ma3:message code='PMSPMT000101'>승인요청내용</ma3:message></th>
+	                    <td colspan="3">
+	                        <textarea cols="100" rows="5" title="<ma3:message code='PMSPMT000100'>승인요청내용 입력</ma3:message>" data-name="APPR_REQ_TXT"  ></textarea>
+	                        <p class="info"><ma3:message code='PMSPMT000102'>승인 요청사항을 등록합니다.</ma3:message></p>
+	                        <input type="hidden" data-name="APP_STATUS"> 
+	                    </td>
+	                </tr>
+	            </tbody>
+	        </table>
+	    </div>
+	
+	    <div class="adm-list-paging"  data-name="APPR_REQ1" >
+	        <div class="f-left">
+	            <a href="#" class="adm-btn-list"><ma3:message code='PMSPMT000103'>목록</ma3:message></a>
+	        </div>
+	        <div class="btn">
+	            <button type="button" class="adm-btn-write" data-name="BTN_TMP_SAVE" ><ma3:message code='PMSPMT000104'>임시저장</ma3:message></button>
+	            <a href="#" class="adm-btn-write" data-name="BTN_APPR_REQ_SAVE" ><ma3:message code='PMSPMT000105'>승인요청</ma3:message></a>
+	            <a href="#" class="adm-btn-write" data-name="BTN_APPR_REQ_SAVE_RE"  ><ma3:message code='PMSPMT000106'>재승인요청</ma3:message></a>
+	            <a href="#" class="adm-btn-cancel" data-name="BTN_APPR_REQ_SAVE_CANCLE" ><ma3:message code='PMSPMT000107'>승인요청 취소</ma3:message></a>
+	        </div>
+	    </div>
+	
+	    <div class="adm-table-write"  data-name="APPR_SIGN1" >
+	        <table>
+	            <caption><ma3:message code='PMSPMT000108'>결재내용입력</ma3:message></caption>
+	            <colgroup>
+	                <col style="width:15%;">
+	                <col style="width:35%;">
+	                <col style="width:15%;">
+	                <col style="width:35%;">
+	            </colgroup>
+	            <tbody>
+	                <tr>
+	                    <th scope="row"><ma3:message code='PMSPMT000108'>결재내용입력</ma3:message></th>
+	                    <td colspan="3">
+	                        <textarea cols="100" rows="5" title="<ma3:message code='PMSPMT000108'>결재내용입력</ma3:message>" data-name="APPR_SIGN_TXT"  ></textarea>
+	                        <p class="info"><ma3:message code='PMSPMT000109'>결재 내용을 등록합니다.</ma3:message></p>
+	                    </td>
+	                </tr>
+	            </tbody>
+	        </table>
+	    </div>
+	
+	    <div class="adm-list-paging" data-name="APPR_SIGN"  >
+		        <div class="f-left">
+		            <a href="#" class="adm-btn-list" data-name="BTN_LIST" ><ma3:message code='PMSPMT000103'>목록</ma3:message></a>
+		        </div>
+		        <div class="btn">
+		            <a href="#" class="adm-btn-cancel" data-name="BTN_APPR_SIGN_SAVE" ><ma3:message code='PMSPMT000110'>승인</ma3:message></a>
+		            <a href="#" class="adm-btn-cancel" data-name="BTN_APPR_SIGN_RETURN" ><ma3:message code='PMSPMT000111'>반려</ma3:message></a>
+		        </div>
+	    </div>	 
+	    
+	    <!-- 개발임시버튼 -->
+	    <% if ( !SystemUtils.getRunningMode().equals(RunningMode.PRODUCT) ) { %>
+	     <div class="adm-top-search" >
+	            <button type="button" class="adm-btn-search" data-name="BTN_TEST_SAVE" >테스트 버튼(데이터삽입)</button>
+	    </div>
+	     <% } %>
+	   <!--  <div class="adm-list-paging">
+	        <div class="f-left">
+	            <a href="javascript:void(0);" class="adm-btn-list"><ma3:message code='PMSPMT004059'>목록</ma3:message></a>
+	        </div>
+	        <div class="btn">
+	            <button type="button" class="adm-btn-save"><ma3:message code='PMSPMT004060'>임시저장</ma3:message></button>
+	            <button type="button" class="adm-btn-write"><ma3:message code='PMSPMT004061'>저장</ma3:message></button>
+	            <a href="javascript:void(0);" class="adm-btn-request"><ma3:message code='PMSPMT004062'>승인요청</ma3:message></a>
+	        </div>
+	    </div> -->
+	    
+	    <!--  dialog -->
+	    <div class="pop-content" id="modal_1" title="<ma3:message code='PMSPMT004063'>상품약관 또는 설명서 파일추가</ma3:message>">
+		    <ul class="adm-text-dot">
+		        <li><ma3:message code='PMSPMT004064'>카테고리를 선택 하신 후 조회 버튼을 클릭하시면 예하의 상품이 노출 됩니다.</ma3:message></li>
+				<li><ma3:message code='PMSPMT004065'>상품리스트에서 선택을 클릭하셔서 상품등록을 하시기 바랍니다.</ma3:message></li>
+		    </ul>
+		
+		    <div class="adm-list-top">
+		        <div class="f-right">
+		            <label for="search"><ma3:message code='PMSPMT004067'>검색</ma3:message></label>
+				    <input type="text" id="search" data-name="prsvnKeyWord" title="<ma3:message code='PMSPMT004068'>상품설명서 검색</ma3:message>">
+				    <button type="button" class="adm-btn-search" id="PRVSN_SCH_BTN"><ma3:message code='PMSPMT004067'>검색</ma3:message></button>
+		        </div>
+		    </div>
+		
+		    <div class="adm-table-list">
+		        <table>
+		            <caption><ma3:message code='PMSPMT004066'>상품설명서/약관관리</ma3:message></caption>
+		            <colgroup>
+		                <col style="width:5%;">
+		                <col style="width:15%;">
+		                <col style="width:15%;">
+		                <col style="width:20%">
+		                <col style="width:auto;">
+		                <col style="width:15%">
+		            </colgroup>
+		            <thead>
+		                <tr>
+		                    <th scope="col"><ma3:message code='PMSPMT004069'>선택</ma3:message></th>
+		                    <th scope="col"><ma3:message code='PMSPMT004053'>구분</ma3:message><button type="button" data-name="PRVSN_MK_KIND" class="adm-btn-up">up</button></th>
+		                    <th scope="col"><ma3:message code='PMSPMT004070'>약관코드</ma3:message></th>
+		                    <th scope="col"><ma3:message code='PMSPMT004054'>파일명</ma3:message><button type="button" data-name="PRVSN_NM_KIND" class="adm-btn-up">up</button></th>
+		                    <th scope="col"><ma3:message code='PMSPMT004055'>버튼명</ma3:message></th>
+		                    <th scope="col"><ma3:message code='PMSPMT004056'>업데이트일자</ma3:message><button type="button" data-name="UPD_DT_KIND" class="adm-btn-up">up</button></th>
+		                    
+		                </tr>
+		            </thead>
+		            <tbody data-name="PRVN_LIST">
+		            </tbody>
+		        </table>
+		    </div>
+		</div>
+		
+		
+		<div class="pop-content" id="modal_4" title="<ma3:message code='PMSPMT000029'>이미지 미리보기</ma3:message>">
+    		<div class="adm-image-preview"><img src="" id="imgViewer1" /></div>
+		</div>
+		
+		<!--  dialog 2-->
+		<div class="pop-content" id="modal_2" title="<ma3:message code='PMSPMT004071'>상품조회</ma3:message>">
+		   
+		    <div class="adm-table-list">
+		        <table>
+		            <caption><ma3:message code='PMSPMT004071'>상품조회</ma3:message></caption>
+		            <colgroup>
+		                <col style="width:5%;">
+		                <col style="width:5%;">
+   		                <col style="width:auto;">
+		                <col style="width:auto">
+		                <col style="width:auto;">
+		                <col style="width:5%;">
+		                <col style="width:auto">
+		            </colgroup>
+		            <thead>
+		                <tr>
+		                    <th scope="col"><ma3:message code='PMSPMT004069'>선택</ma3:message></th>
+		                    <th scope="col"><ma3:message code='PMSPMT004053'>구분</ma3:message></th>
+		                    <th scope="col"><ma3:message code='PMSPMT004007'>상품명</ma3:message></th>
+		                    <th scope="col"><ma3:message code='PMSPMT004072'>예탁원펀드코드</ma3:message></th>
+		                    <th scope="col"><ma3:message code='PMSPMT004073'>펀드코드</ma3:message></th>
+		                    <th scope="col"><ma3:message code='PMSPMT004074'>판매여부</ma3:message></th>
+		                    <th scope="col"><ma3:message code='PMSPMT004075'>등록일</ma3:message></th>
+		                </tr>
+		            </thead>		            
+		            <tbody data-name="PRVN_LIST2">
+		            </tbody>		              
+		        </table>
+		    </div>
+		</div>
+		
+		
+		<div class="pop-content" id="modal_3" title="<ma3:message code='PMSPMT004076'>구 코드조회</ma3:message>">    
+		    <ul class="adm-text-dot">
+		        <li><ma3:message code='PMSPMT004077'>PMS 2.0 상품테이블의 상품코드와 상품명을 조회할 수 있습니다.</ma3:message></li>
+		    </ul>
+		
+		    <div class="adm-top-search">
+		        <span class="tit"><ma3:message code='PMSPMT004067'>검색</ma3:message></span>
+		        <select title="<ma3:message code='PMSPMT004078'>상품구분</ma3:message>" >
+		            <option><ma3:message code='PMSPMT004079'>펀드</ma3:message></option>		            
+		        </select>
+		        <select title="검색구분" name="schFlag" data-name="schFlag" >
+		            <option value="" ><ma3:message code='PMSPMT004082'>전체</ma3:message></option>
+		            <option value="C" ><ma3:message code='PMSPMT004083'>상품코드</ma3:message></option>
+		            <option value="N" ><ma3:message code='PMSPMT004007'>상품명</ma3:message></option>
+		        </select>
+		        <input type="text" title="<ma3:message code='PMSPMT004084'>검색어입력</ma3:message>" value="" data-name="PRDCT_NM1"  >
+		        <button type="button" class="adm-btn-search"  data-name="PRDCT_BTN" ><ma3:message code='PMSPMT004067'>검색</ma3:message></button>
+		    </div>
+		
+		    <div class="adm-table-list">
+		        <table>
+		            <caption><ma3:message code='PMSPMT004085'>상품코드리스트</ma3:message></caption>
+		            <colgroup>
+		                <col style="width:5%;">
+		                <col style="width:10%;">
+		                <col style="width:auto;">
+		                <col style="width:auto">
+		                <col style="width:auto">
+		                <col style="width:10%">
+		                <col style="width:10%">
+		                <col style="width:10%">
+		            </colgroup>
+		            <thead>
+		                <tr>
+		                    <th scope="col"><ma3:message code='PMSPMT004069'>선택</ma3:message></th>
+		                    <th scope="col"><ma3:message code='PMSPMT004053'>구분</ma3:message></th>
+		                    <th scope="col"><ma3:message code='PMSPMT004007'>상품명</ma3:message></th>
+		                    <th scope="col"><ma3:message code='PMSPMT004086'>상품ID</ma3:message></th>
+		                    <th scope="col"><ma3:message code='PMSPMT004083'>상품코드</ma3:message></th>
+		                    <th scope="col"><ma3:message code='PMSPMT004087'>판매게시일</ma3:message></th>
+		                    <th scope="col"><ma3:message code='PMSPMT004074'>판매여부</ma3:message></th>
+		                    <th scope="col"><ma3:message code='PMSPMT004075'>등록일</ma3:message></th>
+		                </tr>
+		            </thead>
+		            <tbody data-name="PRVN_LIST3">
+		                
+		            </tbody>
+		        </table>
+		    </div>
+		</div>
+		<!-- <div class="pop-content" id="modal_4" title="<ma3:message code='PMSPMT004088'>이미지 미리보기</ma3:message>">
+    		<div class="adm-image-preview"><img src="" id="imgViewer" /></div>
+		</div> -->
+	</div>
+<script type="text/javascript">
+	//<![CDATA[
+	documentReady("#PMSPMTPTR00420V", function(dom) {
+		var PRDCD_SEARCH = $(dom).find('[data-name=KSD_FUND_CD]');
+		var PRDCT_ACTION = '${ ACTION_DATA.PRDCT_DATA }';
+		
+		PRDCT_ACTION = PRDCT_ACTION.split("^");
+		
+		var PRDCT_DATA = PRDCT_ACTION[0];
+		var FUND_CLS_CD = PRDCT_ACTION[1];
+		
+		var PRDCT_MK_CD = 'BP1006';
+		var chnInfo = {}; 		// 채널값 
+		var class_fund_cnt = 0;
+		var sel_flag = "";  	// 클래스펀드내역 조회시 구분
+		var validationMsg = ""; // 상품속성 validation 메시지
+		
+		var APPR_CD = "${ ACTION_DATA.APPR_CD }";
+		var userId  = "${ L_SESSION.LOGIN_DATA.USER_ID   }" ;		
+		var userLvl = "${ L_SESSION.LOGIN_DATA.USER_LVL  }" ; 
+		var msgStat = "";
+		var SELE_GB = "";
+		
+		var new_prd_chk = "0";
+		
+		$(dom).find('[data-name=PRODT_CD_SERCH]').hide() ;//구코드조회 버튼  
+		$(dom).find('[data-name=PRDCT_ID_SH]').hide() ;   //구코드id
+		$(dom).find('[data-name=PRDCT_NM_SH]').hide() ;   //상품명 
+		
+		function nowDate() {
+			var StringDate = JUtilDate.getYear() + "-"
+					+ JUtilDate.getMonth() + "-" + JUtilDate.getDay();
+			return StringDate;
+		}
+		
+		function setPage() {
+
+ 			//숫자만 입력
+ 			$(document).on("keyup", "input:text[numberOnly]", function(){$(this).val($(this).val().replace(/[^0-9]/gi,""));});
+			
+			//승인요청내용
+			$(dom).find("[data-name=APPR_REQ]").hide();
+			$(dom).find("[data-name=APPR_REQ1]").hide();
+			
+			$(dom).find("[data-name=APPR_SIGN1]").hide();
+			
+			if(userLvl =="PUL003"  ){
+				//작성자 버튼
+				$(dom).find("[data-name=APPR_REQ1]").show();
+				//임시저장버튼
+				$(dom).find("[data-name=BTN_TMP_SAVE]").show();	
+				//결재자 숨김
+				$(dom).find("[data-name=APPR_SIGN]").hide();
+				$(dom).find("[data-name=APPR_SIGN1]").hide();
+			}else{
+				//결재자 숨김
+				//$(dom).find("[data-name=APPR_SIGN]").hide();
+				//목록
+				$(dom).find("[data-name=BTN_LIST]").show();
+				$(dom).find("[data-name=BTN_APPR_SIGN_SAVE]").hide();
+				$(dom).find("[data-name=BTN_APPR_SIGN_RETURN]").hide();
+			}
+			//작성자 버튼
+			$(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+			$(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+			$(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+			
+			$(dom).find("#imgShowDt1").hide();
+			
+			
+			$(dom).find('[data-name=PRODT_CD_SERCH]').hide() ;//구코드조회 버튼  
+			$(dom).find('[data-name=PRDCT_ID_SH]').hide() ;   //구코드id
+			$(dom).find('[data-name=PRDCT_NM_SH]').hide() ;   //상품명 
+			
+			delSelectAllOptions("SALE_START_TM");
+			delSelectAllOptions("SALE_END_TM");
+			$(dom).find("#imgShowDt").hide();
+
+			$(dom).find('[data-name=SALE_START_DT]').val(nowDate());
+			$(dom).find('[data-name=SALE_END_DT]').val("9999-12-31");
+			
+			for (var timeCnt=0; timeCnt<24; timeCnt++) {
+				if(timeCnt < 10){
+					timeCnt = "0" + timeCnt;
+				}
+				addSelectOptions("SALE_START_TM", timeCnt + "<ma3:message code='PMSPMT004090'>시</ma3:message>", timeCnt);
+				addSelectOptions("SALE_END_TM", timeCnt + "<ma3:message code='PMSPMT004090'>시</ma3:message>", timeCnt);
+			}
+			//메인 HIST 승인상태 조회 
+			loadAction({ PRDCT_DATA : PRDCT_DATA }, dom, "/product/PMSPMTPTR001_219S.act", function (returnData) {
+				var resultJson = returnData.result ||{};
+				if(resultJson.APP_STATUS =='PF4005'){					
+					
+					//4005 이면 메인
+					//없으면 메인
+					//그외 HIST
+					if(resultJson.APP_STATUS_HIST =='PF4005')	
+					{					
+						SELE_GB = "";		
+					}else if(resultJson.APP_STATUS_HIST =="" || resultJson.APP_STATUS_HIST  ==null){
+						SELE_GB = "";
+					}else{						
+						SELE_GB = "H"  //HIST 조회
+					}
+					
+				}else{
+					SELE_GB = "";	
+				}
+				
+				var CMMN_Json = {
+						'cmmnCd' : 'CHN'
+				};
+				loadAction(CMMN_Json, dom, "/product/PMSPMTPTR001_103S.act", function (chnData) {
+					var chnJson = chnData.CMMN_LIST || {};
+					chnInfo = chnJson;
+					var DOM_ENTRNC_TYPE_CD =  $(dom).find('[data-name=ENTRNC_TYPE]');
+					var ENTRNC_HTML = '';
+					for (var i=0; i < chnJson.length; i++) {
+						ENTRNC_HTML += '<span class="form-checkbox">';
+						ENTRNC_HTML += '<input type="checkbox" value="' +  chnJson[i].CTGRY_CD.trim() + '">';
+						ENTRNC_HTML += '<label for="checkbox2_1">' + chnJson[i].CD_NM + '</label>';
+						ENTRNC_HTML += '</span>';
+					}
+					DOM_ENTRNC_TYPE_CD.empty().append(ENTRNC_HTML);
+					/* 상품 채널 카테고리 */
+					//loadAction({PRDCT_MK_CD:PRDCT_MK_CD }, dom, "/product/PMSPMTPTR001_105S.act", success_CTGR);
+					//속성정보 노출
+					var	PRDCT_KIND = {
+							'PRDCT_MK_CD' : PRDCT_MK_CD,
+							'PRDCT_DATA' : PRDCT_DATA,
+							'SELE_GB':SELE_GB
+					};
+					/* 상품 속성카테고리 */
+					loadAction(PRDCT_KIND, dom, "/product/PMSPMTPTR001_205S.act", success_PRDCT);
+				});
+			});	
+		}
+		
+				
+		/* 상품 채널 카테고리 성공 */
+		/* var success_CTGR = function(chnData) {
+			var chnJson = chnData.CHN_LIST || {};
+			var chnResult = chnData.CHN_DATA || {};
+			var chnHtml = '';
+			for(var i=0;i<chnJson.length;i++) {
+				if (chnJson[i].CD_NM.indexOf('모바일뱅킹') >= 0) { // PMS 펀드에서 카테고리등록 섹션은 모바일뱅킹(개인)만 표시
+					chnHtml += '<tr>';
+					chnHtml += '<th scope="row">' + chnJson[i].CD_NM + '</th>';
+					chnHtml += '<td>';
+					for(var j=0;j<chnResult.length; j++) {
+						if ( chnJson[i].CTGRY_CD.trim() == chnResult[j].SUB_CD ) {
+							chnHtml += '<span class="form-checkbox">';
+							if (chnResult[j].CTGRY_SYS_NM.indexOf('지역별') >= 0 || chnResult[j].CTGRY_SYS_NM.indexOf('자산별') >= 0) { // 지역별,자산별은 고정
+								chnHtml += '<input type="checkbox" data-name="cateChk" onclick="cateChk();" id="'+ chnResult[j].CTGRY_SYS_CD.trim() +'" value="' + chnResult[j].CTGRY_SYS_CD.trim() + '" disabled checked>';
+							} else {
+								chnHtml += '<input type="checkbox" data-name="cateChk" onclick="cateChk();" id="'+ chnResult[j].CTGRY_SYS_CD.trim() +'" value="' + chnResult[j].CTGRY_SYS_CD.trim() + '">';
+							}
+							chnHtml += '<label for="'+ chnResult[j].CTGRY_SYS_CD.trim() +'">' + chnResult[j].CTGRY_SYS_NM + '</label>' ;
+							chnHtml += '</span>';
+						}
+					}
+					chnHtml += '</td>';
+					chnHtml += '</tr>';
+				}
+			}
+			$(dom).find('[data-name=CTGRY_SYS_TB]').empty().append(chnHtml);
+			//속성정보 노출
+			var	PRDCT_KIND = {
+					'PRDCT_MK_CD' : PRDCT_MK_CD,
+					'PRDCT_DATA' : PRDCT_DATA,
+					'SELE_GB':SELE_GB
+			};
+			//상품 속성카테고리
+			loadAction(PRDCT_KIND, dom, "/product/PMSPMTPTR001_205S.act", success_PRDCT);
+		} */
+		
+		
+		
+		/* 상품속성카테고리 성공 */
+		var success_PRDCT = function(resultList) {
+			var ATTRB_LIST = resultList.ATTRB_LIST || {};
+			var ATTRBCD_LIST = resultList.ATTRBCD_LIST || {};
+			var attrbHtml = '';
+			var attrbHtmlUI = '';
+			var attrbHtmlObj = new Object();
+			for (var i=0;i<ATTRB_LIST.length ;i++) {
+				if (ATTRB_LIST[i].PRDCT_ATTRB_ID != '225' && ATTRB_LIST[i].PRDCT_ATTRB_ID != '214' && ATTRB_LIST[i].PRDCT_ATTRB_ID != '161' && ATTRB_LIST[i].PRDCT_ATTRB_ID != '162' && ATTRB_LIST[i].PRDCT_ATTRB_ID != '199' && ATTRB_LIST[i].PRDCT_ATTRB_ID != '226' && ATTRB_LIST[i].PRDCT_ATTRB_ID != '235' && ATTRB_LIST[i].PRDCT_ATTRB_ID != '237' && ATTRB_LIST[i].PRDCT_ATTRB_ID != '247') {
+				//if (ATTRB_LIST[i].PRDCT_ATTRB_ID != '225' && ATTRB_LIST[i].PRDCT_ATTRB_ID != '214') {
+					var tempAttrHtml = "";
+					var countBr = 0;
+					//var attrbcdBr = ""; // 하위속성 구분
+					tempAttrHtml += '<tr>';
+					tempAttrHtml +=  '<th scope="row">' + ATTRB_LIST[i].ATTRB_NM + '</th>';
+					tempAttrHtml +=  '<td>';
+					for (var j=0;j<ATTRBCD_LIST.length;j++) {
+						if ( ATTRB_LIST[i].PRDCT_ATTRB_ID == ATTRBCD_LIST[j].PRDCT_ATTRB_ID ){
+							countBr++;
+							//if (attrbcdBr != "" && attrbcdBr != ATTRBCD_LIST[j].PRDCT_ATTRB_ID) {
+							//	countBr = 6;
+							//}
+							//attrbcdBr = ATTRBCD_LIST[j].PRDCT_ATTRB_ID;
+							
+							
+							var isChecked = '';
+							if ( ATTRBCD_LIST[j].PRDCT_CD != '' && ATTRBCD_LIST[j].PRDCT_CD != null && ATTRBCD_LIST[j].PRDCT_CD == PRDCT_DATA ) isChecked = 'checked';
+							if (ATTRBCD_LIST[j].PRDCT_ATTRB_ID == '200' && ATTRBCD_LIST[j].PRDCT_CD_ID.trim() == '664'){ isChecked = 'checked'; }// 상품속성이 세제해택이고 일반이면 체크
+							if ( ATTRB_LIST[i].SLCT_TYPE_CD.trim() == "001" ) {
+								tempAttrHtml += '<span class="form-checkbox">';
+								if (ATTRB_LIST[i].PRDCT_ATTRB_ID != '200' && ATTRB_LIST[i].PRDCT_ATTRB_ID != '221' && ATTRB_LIST[i].PRDCT_ATTRB_ID != '238' && ATTRB_LIST[i].PRDCT_ATTRB_ID != '251') {
+									tempAttrHtml += '<input type="checkbox" name="' + ATTRBCD_LIST[j].PRDCT_ATTRB_ID + '" id="' + ATTRBCD_LIST[j].PRDCT_ATTRB_ID + ATTRBCD_LIST[j].PRDCT_CD_ID + '" value="' + ATTRBCD_LIST[j].PRDCT_CD_ID + '"'+ isChecked + ' disabled>';
+								}else if(ATTRB_LIST[i].PRDCT_ATTRB_ID == '251'){
+									if(PRDCT_DATA == null || PRDCT_DATA == ''){
+										isChecked = 'checked'; // 상품속성이 FST추천펀드 여부이면 기본 체크
+										$(dom).find("[data-name=ATTRB_DTL_TR]").show();
+									}else if(isChecked == "checked"){
+										$(dom).find("[data-name=ATTRB_DTL_TR]").show();
+									}
+									tempAttrHtml += '<input type="checkbox" onclick="cateChk();" data-name="FST_FUND_YN" name="' + ATTRBCD_LIST[j].PRDCT_ATTRB_ID + '" id="' + ATTRBCD_LIST[j].PRDCT_ATTRB_ID + ATTRBCD_LIST[j].PRDCT_CD_ID + '" value="' + ATTRBCD_LIST[j].PRDCT_CD_ID.trim() + '"'+ isChecked + '>';
+								} else {
+									tempAttrHtml += '<input type="checkbox" name="' + ATTRBCD_LIST[j].PRDCT_ATTRB_ID + '" id="' + ATTRBCD_LIST[j].PRDCT_ATTRB_ID + ATTRBCD_LIST[j].PRDCT_CD_ID + '" value="' + ATTRBCD_LIST[j].PRDCT_CD_ID + '"'+ isChecked + '>';
+								}
+								tempAttrHtml += '<label for="' + ATTRBCD_LIST[j].PRDCT_ATTRB_ID + ATTRBCD_LIST[j].PRDCT_CD_ID + '">' + ATTRBCD_LIST[j].PRDCT_CD_NM + '</label>';
+								tempAttrHtml += '</span>';
+							} else if ( ATTRB_LIST[i].SLCT_TYPE_CD.trim() == "002" ) {
+								tempAttrHtml += '<span class="form-radio">';
+								if (ATTRB_LIST[i].PRDCT_ATTRB_ID != '200' && ATTRB_LIST[i].PRDCT_ATTRB_ID != '221' && ATTRB_LIST[i].PRDCT_ATTRB_ID != '252') {
+									tempAttrHtml += '<input type="radio" name="' + ATTRBCD_LIST[j].PRDCT_ATTRB_ID + '" id="' + ATTRBCD_LIST[j].PRDCT_ATTRB_ID + ATTRBCD_LIST[j].PRDCT_CD_ID + '" value="' + ATTRBCD_LIST[j].PRDCT_CD_ID + '"'+ isChecked + ' disabled>';
+								} else {
+									tempAttrHtml += '<input type="radio" name="' + ATTRBCD_LIST[j].PRDCT_ATTRB_ID + '" id="' + ATTRBCD_LIST[j].PRDCT_ATTRB_ID + ATTRBCD_LIST[j].PRDCT_CD_ID + '" value="' + ATTRBCD_LIST[j].PRDCT_CD_ID + '"'+ isChecked + '>';
+								}
+								tempAttrHtml += '<label for="' + ATTRBCD_LIST[j].PRDCT_ATTRB_ID + ATTRBCD_LIST[j].PRDCT_CD_ID + '">' + ATTRBCD_LIST[j].PRDCT_CD_NM + '</label>';
+								tempAttrHtml += '</span>';
+							}
+							if ( countBr%6 == 0 ) tempAttrHtml += '<br>';
+						}
+					}
+					
+					tempAttrHtml +=  '</td>';
+					tempAttrHtml +=  '</tr>';
+					attrbHtmlObj[ATTRB_LIST[i].PRDCT_ATTRB_ID] = tempAttrHtml;
+				}
+			}
+			//상품 선택 정보 등록 메뉴 순서 변경
+			attrbHtml +=  attrbHtmlObj['200'];	//세제혜택
+			//attrbHtml +=  attrbHtmlObj['221'];	//클래스관리
+			attrbHtml +=  attrbHtmlObj['238'];	//ESG/SI여부
+			attrbHtml +=  attrbHtmlObj['251'];	//FST추천펀드 여부
+			attrbHtml +=  attrbHtmlObj['252'];	//펀드유형
+			
+			//$(dom).find('[data-name=ATTRB_TB]').empty().append(attrbHtml);
+			$(dom).find('[data-name=CTGRY_SYS_TB]').empty();
+			$(dom).find('[data-name=ATTRB_DTL_EDITOR]').empty();
+			var DTLhtml = "";
+			for (var i=0; i<ATTRBCD_LIST.length; i++) {
+				if (ATTRBCD_LIST[i].PRDCT_ATTRB_ID == '225' ) {
+					/* 상세탭 */
+					DTLhtml += '<span class="form-checkbox">';
+					DTLhtml += '<input type="checkbox" name="225' + ATTRBCD_LIST[i].PRDCT_CD_ID +'" id="' + ATTRBCD_LIST[i].PRDCT_CD_NM + '" data-name="DTL_TYPE_CD" value="225' + ATTRBCD_LIST[i].PRDCT_CD_ID +'">'
+					DTLhtml += '<label for="' + ATTRBCD_LIST[i].PRDCT_CD_NM + '">' + ATTRBCD_LIST[i].PRDCT_CD_NM + '</label>';
+					DTLhtml += '</span>';
+				}
+			}
+
+
+			//makeEditor('DTL_INFO_CNTNT');
+			
+			// UI에서 내려오는 상품속성 그리기
+			var FRRB_LIST = ['FR2@펀드구분','FR3@상품유형','FR4@통화코드','FR6@투자지역','FR7@고난도금융상품여부','FR8@적정성원칙상품여부'];
+			var FR_LIST = resultList.FR_LIST || {};
+			for (var i=0; i<FRRB_LIST.length; i++) {
+				var countBr = 0;
+				attrbHtmlUI += '<tr>';
+				attrbHtmlUI += '<th scope="row">' + FRRB_LIST[i].split('@')[1] + '</th>';
+				attrbHtmlUI += '<td>';
+				
+				for(var j=0; j<FR_LIST.length; j++) {
+					if (FR_LIST[j].CMMN_CD == FRRB_LIST[i].split('@')[0]) {
+						//원화,외화 처리
+						if(FRRB_LIST[i].split('@')[0] == 'FR4') {
+							attrbHtmlUI += '<span class="form-radio">';
+							attrbHtmlUI += '<input type="radio" name="' + FR_LIST[j].CMMN_CD + '" id="' + FR_LIST[j].CMMN_CD + FR_LIST[j].ATTRB_CD + '" value="' + FR_LIST[j].ATTRB_CD + '" disabled>';
+							attrbHtmlUI += '<label for="' + FR_LIST[j].CMMN_CD + FR_LIST[j].ATTRB_CD + '">' + FR_LIST[j].EXPLN + '</label>';
+							attrbHtmlUI += '</span>';
+							attrbHtmlUI += '<span class="form-radio">';
+							attrbHtmlUI += '<input type="radio" name="' + FR_LIST[j].CMMN_CD + '" id="FR4500" value="500" disabled>';
+							attrbHtmlUI += '<label for="FR4500">외화</label>';
+							attrbHtmlUI += '</span>';
+							break;
+						}
+						
+						countBr++;
+						attrbHtmlUI += '<span class="form-radio">';
+						attrbHtmlUI += '<input type="radio" name="' + FR_LIST[j].CMMN_CD + '" id="' + FR_LIST[j].CMMN_CD + FR_LIST[j].ATTRB_CD + '" value="' + FR_LIST[j].ATTRB_CD + '" disabled>';
+						attrbHtmlUI += '<label for="' + FR_LIST[j].CMMN_CD + FR_LIST[j].ATTRB_CD + '">' + FR_LIST[j].EXPLN + '</label>';
+						attrbHtmlUI += '</span>';
+							
+						if ( countBr%6 == 0 ) attrbHtmlUI += '<br>';						
+					}
+				}				
+				attrbHtmlUI +=  '</td>';
+				attrbHtmlUI +=  '</tr>';				
+			}
+			
+			$(dom).find('[data-name=ATTRB_TB]').empty().append(attrbHtmlUI);
+			$(dom).find('[data-name=CTGRY_SYS_TB]').append(attrbHtml);
+			//$(dom).find('[data-name=ATTRB_TB]').append(attrbHtml);
+			
+			//FST자산유형 컨트롤
+			cateChk();
+			
+			var PRVSN_JSON = {
+					'PRDCT_MK_CD' : PRDCT_MK_CD,
+					'PRDCT_CD' : PRDCT_DATA || '',
+					'SELE_GB':SELE_GB
+			};
+			//약관내역 조회 
+			loadAction(PRVSN_JSON, dom, "/product/PMSPMTPTR001_207S.act", success_Prvsn);
+			
+		}
+		
+		/* 상품상세(선택약관) 조회 */
+		var success_Prvsn = function (resultData) {
+			var resultJson = resultData.PRVSN_LIST || {};
+			if ( resultJson.length > 0 ) {
+				$(dom).find('[data-name=PRVSN_NODATA]').hide();
+				var PRVSN_HTML = '';
+				for(var i=0;i<resultJson.length;i++) {
+					PRVSN_HTML += '<tr>';
+					PRVSN_HTML += '<input type="hidden" data-name="PRVSN_CD_LIST" value="' + resultJson[i].PRVSN_CD + '"/>';
+					PRVSN_HTML += '<th scope="row">[' + resultJson[i].CD_NM + ']</th>';
+					var pdfUrl = "";
+					if ( resultJson[i].ATT_FILE_URL && resultJson[i].ATT_FILE_NM ) pdfUrl = '<br><button type="button" data-name="prvPdf" id="' + resultJson[i].ATT_FILE_URL + resultJson[i].ATT_FILE_NM + '" class="adm-btn-search"><ma3:message code="PMSPMT001172">미리보기</ma3:message></button>';
+					PRVSN_HTML += '<td>' + resultJson[i].PRVSN_NM + pdfUrl + '</td>';
+					PRVSN_HTML += '<td>' + resultJson[i].PRVSN_BTN_NM + '</td>';
+					PRVSN_HTML += '<td>' + resultJson[i].UPD_DT + '</td>';						//E11 추가 수정
+					PRVSN_HTML += '<td>';
+					var isDisplay0 = '';
+					var isDisplay1 = '';
+					var isDisplay2 = '';
+					if ( resultJson[i].PRVSN_DISPLY_MK == '0' ) {
+						isDisplay0 = 'checked';
+					} else if ( resultJson[i].PRVSN_DISPLY_MK == '1' ) {
+						isDisplay1 = 'checked';
+					} else if ( resultJson[i].PRVSN_DISPLY_MK == '2' ) {
+						isDisplay2 = 'checked';
+					}
+					/* E11 한글 변경 추가 */
+					PRVSN_HTML += '<span class="form-radio">';
+					PRVSN_HTML += '<input type="radio" name="PRVSN_CHECK'+i+'" id="' +resultJson[i].PRVSN_CD + '0" data-name="PRVSN_DISPLY_MK" value="0" ' + isDisplay0 + '>';
+					PRVSN_HTML += '<label for="' +resultJson[i].PRVSN_CD + '0"><ma3:message code="PMSPMT001007">전체</ma3:message></label>';//<ma3:message code="PMSPMTPTR163">상품신규</ma3:message>
+					PRVSN_HTML += '</span>';
+					PRVSN_HTML += '<span class="form-radio">';
+					PRVSN_HTML += '<input type="radio" name="PRVSN_CHECK'+i+'" id="' +resultJson[i].PRVSN_CD + '1" data-name="PRVSN_DISPLY_MK" value="1"' + isDisplay1 + '>';
+					PRVSN_HTML += '<label for="' +resultJson[i].PRVSN_CD + '1"><ma3:message code="PMSPMT001163">상품신규</ma3:message></label>';//<ma3:message code="PMSPMTPTR163">상품신규</ma3:message>
+					PRVSN_HTML += '</span>';
+					PRVSN_HTML += '<span class="form-radio">';
+					PRVSN_HTML += '<input type="radio" name="PRVSN_CHECK'+i+'" id="' +resultJson[i].PRVSN_CD + '2" data-name="PRVSN_DISPLY_MK" value="2"' + isDisplay2 + '>';
+					PRVSN_HTML += '<label for="' +resultJson[i].PRVSN_CD + '2"><ma3:message code="PMSPMT001164">상품상세</ma3:message></label>';
+					PRVSN_HTML += '</span>';
+					PRVSN_HTML += '</td>';
+					PRVSN_HTML += '<td>';
+					PRVSN_HTML += '<button type="button" class="adm-btn-delete"><ma3:message code="PMSPMT001166">삭제</ma3:message></button>';
+					PRVSN_HTML += '</td>';
+					PRVSN_HTML += '</tr>';
+				}
+                $(dom).find('[data-name=PRVSN_SELDATA]').empty().append(PRVSN_HTML);
+				$(dom).find('[data-name=PRVSN_SELDATA]').show();
+				/* 약관 PDF미리보기 */
+				$(dom).find('[data-name=PRVSN_SELDATA]').on("click", "[data-name=prvPdf]" , function() {
+					var pdfPath = this.id;
+					window.open(SERVER_URL + pdfPath);
+				});
+			} else {
+				$(dom).find('[data-name=PRVSN_SELDATA]').empty().hide();
+				$(dom).find('[data-name=PRVSN_NODATA]').show();
+			}
+			/* E11 수정사항 -- 약관선택시 중복사항 체크해야함 */
+			var	DPSTJSON = {
+					'PRDCT_DATA' : PRDCT_DATA,
+					'PRDCT_MK_CD' : PRDCT_MK_CD,
+					'FUND_CLS_CD' : FUND_CLS_CD,
+					'SELE_GB':SELE_GB
+			}
+			loadAction({}, dom,"/product/PMSPMTPTR001_218S.act",function(data) {
+				var BIZE_DATA = data.BIZE_LIST || {};
+				delSelectAllOptions("BZTY_CD");
+				addSelectOptions("BZTY_CD", "전체" , "");
+				for ( var i=0;i<BIZE_DATA.length;i++ ) {
+					addSelectOptions("BZTY_CD", BIZE_DATA[i].CODE_NM+"(" + BIZE_DATA[i].CODE + ")" , BIZE_DATA[i].CODE);
+				}
+				if ( PRDCT_DATA ) {
+					$(dom).find("[data-name=PRDCT_CD]").val(PRDCT_DATA); // 펀드코드 세팅(예탁원상품코드)
+					$(dom).find("[data-name=PRDCT_CD]").attr("readonly", true);
+					//상세내역 조회 호출
+					loadAction(DPSTJSON,dom, "/product/PMSPMTPTR004_209S.act",success_DPSTINFO);
+				}
+			});
+			
+		}
+		
+		/* 결재자 조회 */
+		var checkerCheck = function(APP_STATUS, APP_STATUS_HIST, callBackFn) {
+			var showChecker = 'N';
+			
+			if(APP_STATUS =="PF4001" ||APP_STATUS =="PF4002" ){
+				showChecker = 'Y';
+			} else if( APP_STATUS =="PF4005"  ){
+				if(APP_STATUS_HIST =="PF4002" ){
+					showChecker = 'Y';
+			 	}
+			}
+			if ( showChecker = 'Y' ) {
+				loadAction({}, {}, "/my/PMSMYPMYM001_101S.act", function(data) {
+					var vResult = data.vResult || '';
+					if ( vResult ) {
+						$("#aVoterUserId").val(vResult.USER_ID);
+						$("#aVoterUserNm").val(vResult.USER_NM);
+						$("#aVoterUserPst").val(vResult.USER_PST);
+						$("#aVoterUserDept").val(vResult.USER_DEPT);
+					}
+					callBackFn();
+				});
+			} else {
+				callBackFn();
+			}
+		}
+		
+		/* 펀드정보 */
+		var success_DPSTINFO = function(resultDPST) {
+			var DPST_DATA = resultDPST.DPST_LIST || {};
+			var CTGRY_DATA = resultDPST.PRDCT_CTGRY_LIST || {};
+			if ( DPST_DATA.PRDCT_CD ) {
+				/* 상품코드 */
+				$(dom).find('[data-name=PRDCT_CD]').val(DPST_DATA.PRDCT_CD);
+				/* 상품이름 */
+				$(dom).find('[data-name=PRDCT_NM]').text(DPST_DATA.PRDCT_NM);
+				/* 금리구분 */
+				var radio_RATE_GB = $(dom).find('[data-name=INTEREST_RATE_GB]');
+				for (var i=0;i<radio_RATE_GB.length;i++) {
+					if ( radio_RATE_GB[i].value == DPST_DATA.INTEREST_RATE_GB ) {
+						radio_RATE_GB[i].checked = true;
+					}
+				}
+				
+				/* BIZE TYPE */
+				$(dom).find("[data-name=BZTY_CD]").val(DPST_DATA.BZTY_CD);
+				
+				/* 게시위치(언어구분) */
+				var PRDCT_LANG_CD = $(dom).find("[data-name=PRDCT_LANG_CD]");
+				for (var i=0;i<PRDCT_LANG_CD.length;i++) {
+					if ( PRDCT_LANG_CD[i].value == DPST_DATA.PRDCT_LANG_CD ) { // 국문:LN1001 영문:LN1002
+						PRDCT_LANG_CD[i].checked = true;
+					}
+				}
+				 
+				/* 상품등록 이미지 */
+				var imgSrc1 = DPST_DATA.ATTFILE_KKO_URL + DPST_DATA.ATTFILE_KKO_IMG;
+				if ( imgSrc1 ) { // 이미지가 있을경우
+					$(dom).find("#imgShowDt1").show();
+					$(dom).find("[data-name=imgFileName1]").text("<ma3:message code='PMSPMT001169'>업로드</ma3:message> : " + DPST_DATA.ATTFILE_KKO_IMG);
+					$(imgViewer1).find("#imgViewer1").attr("src", SERVER_URL + imgSrc1 );
+				}
+				$(dom).find('[data-name=ATTFILE_KKO_IMG]').val(DPST_DATA.ATTFILE_KKO_IMG);
+				$(dom).find('[data-name=ATTFILE_KKO_URL]').val(DPST_DATA.ATTFILE_KKO_URL);
+				/* E11 이미지view 수정필요 */
+				//$(dom).find('[data-name=RPRSNT_SRC]').attr('src', imgSrc);
+				
+				
+				//카카오 공유 딥링크 URL				
+				$(dom).find("[data-name='ATTFILE_KKOD_URL']").val(DPST_DATA.ATTFILE_KKOD_URL);
+				
+				// 판매시작일시 판매종료일시 
+				$(dom).find('[data-name=SALE_START_DT]').val(JUtilFormat.toDate(DPST_DATA.SALE_START_DT, '-')); // 판매시작 날짜
+				$(dom).find('[data-name=SALE_START_TM]').val(DPST_DATA.SALE_START_TM);							// 판매시작 시간
+				$(dom).find('[data-name=SALE_END_DT]').val(JUtilFormat.toDate(DPST_DATA.SALE_END_DT, '-'));		// 판매종료 날짜
+				$(dom).find('[data-name=SALE_END_TM]').val(DPST_DATA.SALE_END_TM);								// 판매종료 시간
+				
+				 //운용사
+				$(dom).find("[data-name=ASST_TRTMNT_CO]").text(DPST_DATA.ASST_TRTMNT_CO);
+				
+				//개요및설명				
+				//var prdct_ovviw = DPST_DATA.PRDCT_OVVIW;
+				//prdct_ovviw = prdct_ovviw.replace(/\n/gi,"<br/>");
+				if( DPST_DATA.PRDCT_FTUR_KR == null  || DPST_DATA.PRDCT_FTUR_KR == "" ){
+					$(dom).find("[data-name=PRDCT_FTUR_KR]").val( DPST_DATA.PRDCT_OVVIW );	
+				}else{
+					$(dom).find("[data-name=PRDCT_FTUR_KR]").val( DPST_DATA.PRDCT_FTUR_KR );
+				}
+				
+				/* 서브텍스트 */
+				if (DPST_DATA.PRDCT_SUB_KR == null) {
+					$(dom).find("#PRDCT_SUB_KR").val();
+				} else {
+					$(dom).find("#PRDCT_SUB_KR").val(DPST_DATA.PRDCT_SUB_KR.replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&#39;", "'"));
+				}
+				
+				//투자위험도
+				if (DPST_DATA.FUND_RISK_GRADE != null) {
+					$(dom).find('[data-name=FUND_RISK_GRADE]').val(DPST_DATA.FUND_RISK_GRADE.trim());
+				}
+				
+				//상품판매설정
+				var SALE_FLG = $(dom).find('[data-name=SALE_FLG_CD]');
+				var SE_VAL = "";
+				if (DPST_DATA.SALE_FLG.trim() == "Y") {
+					SE_VAL = "SE1001";
+				} else {
+					SE_VAL = "SE1002";
+				}
+				for (var i=0;i<SALE_FLG.length;i++) {
+					if (SALE_FLG[i].value == SE_VAL) {
+						SALE_FLG[i].checked = true;
+					}
+				}
+				
+				//승인상태 
+				$(dom).find("[data-name='APP_STATUS']").val(DPST_DATA.APP_STATUS);
+				//사용자ㅣ
+				if(userLvl =="PUL003"  ){
+					//승인자 숨기기
+					$(dom).find("[data-name=APPR_SIGN]").hide();
+					
+					
+					//승인상태에 따른 화면 visible true false
+					status_control(DPST_DATA.APP_STATUS,DPST_DATA.APP_STATUS_HIST );
+						
+					
+				}
+				//결재자인경우
+				else if(userLvl =="PUL002"  ){  
+					//작성자 승인요청내역
+					$(dom).find("[data-name=APPR_REQ]").hide();
+					//작성자 버튼
+					$(dom).find("[data-name=APPR_REQ1]").hide();
+					
+					//결재자
+					$(dom).find("[data-name=APPR_SIGN1]").show();
+					$(dom).find("[data-name=APPR_SIGN]").show();
+					$(dom).find("[data-name=BTN_APPR_SIGN_SAVE]").show();
+					$(dom).find("[data-name=BTN_APPR_SIGN_RETURN]").show();
+					
+					//승인완료건이면!!
+					if( DPST_DATA.APP_STATUS =="PF4005" & DPST_DATA.APP_STATUS_HIST == "PF4005" ){
+						//작성자 승인요청내역
+						$(dom).find("[data-name=APPR_REQ]").hide();
+						//작성자 버튼
+						$(dom).find("[data-name=APPR_REQ1]").hide();					
+						
+						//결재자
+						//$(dom).find("[data-name=APPR_SIGN]").hide();
+						$(dom).find("[data-name=APPR_SIGN1]").hide();
+						
+						//목록
+						$(dom).find("[data-name=BTN_LIST]").show();
+						$(dom).find("[data-name=BTN_APPR_SIGN_SAVE]").hide();
+						$(dom).find("[data-name=BTN_APPR_SIGN_RETURN]").hide();
+						
+					}
+					
+					//결재자이나 접근을 리스트에서 했으면 모든버튼 비활성화 
+					if(APPR_CD =="" || APPR_CD == null){
+						//작성자 승인요청내역
+						$(dom).find("[data-name=APPR_REQ]").hide();
+						//작성자 버튼
+						$(dom).find("[data-name=APPR_REQ1]").hide();
+						
+						//결재자
+						//$(dom).find("[data-name=APPR_SIGN]").hide();
+						$(dom).find("[data-name=APPR_SIGN1]").hide();
+						
+						//목록
+						$(dom).find("[data-name=BTN_LIST]").show();
+						$(dom).find("[data-name=BTN_APPR_SIGN_SAVE]").hide();
+						$(dom).find("[data-name=BTN_APPR_SIGN_RETURN]").hide();
+											
+					} else {
+						$(dom).find("[data-name=APPR_CD_DIV1]").hide();
+						$(dom).find("[data-name=APPR_CD_DIV2]").hide();
+						$(dom).find("[data-name=APPR_CD_DIV3]").hide();
+					}
+					
+				}
+
+				var DTLJSON = {
+						'PRDCT_DATA' : PRDCT_DATA,'SELE_GB':SELE_GB
+				}
+
+				/* 결재자 조회 */
+				checkerCheck(DPST_DATA.APP_STATUS,DPST_DATA.APP_STATUS_HIST , function() {
+					//클래스펀드 조회 
+					/*
+					if(PRDCT_DATA != null || PRDCT_DATA !="")
+					{						
+						selectPRVSN2();
+					}
+					*/
+
+					loadAction(DTLJSON,dom, "/product/PMSPMTPTR001_212S.act",success_DTL_INFO)
+				});
+				
+					
+					
+				 
+			}
+				//loadAction(DTLJSON,dom, "/product/PMSPMTPTR001_212S.act",success_DTL_INFO)
+			
+		}
+		
+
+		/* 상품상세정보 노출 */
+		var success_DTL_INFO = function (resultData) {
+
+			var DTLhtml = "<textarea cols=\"100\" rows=\"8\" style=\"width:810px;height:120px;\" data-name=\"DTL_INFO_CNTNT\" name=\"DTL_INFO_CNTNT\" id=\"DTL_INFO_CNTNT\" ></textarea>";
+
+			$(dom).find('[data-name=ATTRB_DTL_INFO]').empty().append(DTLhtml);
+
+			var DTL_INFO_LIST = resultData.DTL_INFO || {} ;
+
+			if(DTL_INFO_LIST.length > 0) {
+				var DTL_INFO_CNTNT = DTL_INFO_LIST[0].DTL_INFO_CNTNT.replace(/&#39;/gi,"\'");
+				//makeEditor('DTL_INFO_CNTNT', DTL_INFO_CNTNT);
+
+				$(dom).find("[data-name=DTL_INFO_CNTNT]").val(DTL_INFO_CNTNT.replaceAll("</dd><dd>","\n").replaceAll("<dd>","").replaceAll("</dd>",""));		
+			} else {
+				//makeEditor('DTL_INFO_CNTNT');
+			}
+
+			//클래스펀드 조회 
+			if(PRDCT_DATA != null || PRDCT_DATA !="")
+			{						
+				selectPRVSN2();
+			}
+			/*
+			var DTL_INFO_LIST = resultData.DTL_INFO || {} ;
+			var DTL_CHECK = $(dom).find('[data-name=ATTRB_DTL_INFO] > span.form-checkbox > input');
+			if ( DTL_INFO_LIST.length > 0 ) {
+				for (var j=0;j<DTL_INFO_LIST.length; j++) {
+					for ( var i=0; i<DTL_CHECK.length; i++) {
+						if ( DTL_CHECK[i].value == DTL_INFO_LIST[j].DTL_TYPE_CD ){
+							DTL_CHECK[i].checked = true;
+							//var dtlInfoCntnt = DTL_INFO_LIST[j].DTL_INFO_CNTNT.replace(/&#39;/gi,"\'");
+							openEditor(DTL_INFO_LIST[j].DTL_TYPE_CD, DTL_INFO_LIST[j].DTL_INFO_NM, DTL_INFO_LIST[j].DTL_INFO_CNTNT, DTL_INFO_LIST[j].DTL_INFO_CHANNEL);
+						}
+					}
+				}
+			}
+			*/	
+		}
+		
+		//승인상태에 따른 화면 컨트롤
+		function status_control(APP_STATUS,APP_STATUS_HIST){
+			//PF4001 임시저장상태 
+			if(APP_STATUS =="PF4001" ||APP_STATUS =="PF4002" ){				
+				
+				//임시저장버튼
+				$(dom).find("[data-name=BTN_TMP_SAVE]").show();							
+				//승인요청버튼
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE]").show();
+				//재승인요청					
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+				//승인요청내용입력					
+				$(dom).find("[data-name=APPR_REQ]").show();
+				$(dom).find("[data-name=APPR_REQ_TXT]").show();
+				
+				//승인요청취소버튼
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+				
+			 //승인요청이후 취소버튼활성화 	
+			}else if(APP_STATUS =="PF4003"){  			
+				//임시저장버튼
+				$(dom).find("[data-name=BTN_TMP_SAVE]").hide();							
+				//승인요청버튼
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();  
+				//재승인요청					
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+				//승인요청내용입력
+				$(dom).find("[data-name=APPR_REQ]").show();
+				$(dom).find("[data-name=APPR_REQ_TXT]").show();
+				//승인요청취소버튼
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").show();
+				$(dom).find("#PMSCMMSAM00110V").hide();
+			//승인완료 	
+			}else if( APP_STATUS =="PF4005"  ){
+				//APP_STATUS_HIST PF4005 가 아니면 완료건을 수정했다고 판단됨!!
+				//임시저장후 
+				if(APP_STATUS_HIST =="PF4002" ){
+					//임시저장버튼
+					$(dom).find("[data-name=BTN_TMP_SAVE]").show();							
+					//승인요청버튼
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE]").show();
+					//재승인요청					
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+					//승인요청내용입력					
+					$(dom).find("[data-name=APPR_REQ]").show();
+					$(dom).find("[data-name=APPR_REQ_TXT]").show();
+					
+					//승인요청취소버튼
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+				}
+				//승인요청후 
+				else if(APP_STATUS_HIST =="PF4003"){  			
+					//임시저장버튼
+					$(dom).find("[data-name=BTN_TMP_SAVE]").hide();							
+					//승인요청버튼
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();  
+					//재승인요청					
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+					//승인요청내용입력
+					$(dom).find("[data-name=APPR_REQ]").show();
+					$(dom).find("[data-name=APPR_REQ_TXT]").show();
+					//승인요청취소버튼
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").show();
+					$(dom).find("#PMSCMMSAM00110V").hide();
+				}
+				//승인완료
+				else if(APP_STATUS_HIST =="PF4005" ){
+					//임시저장버튼
+					$(dom).find("[data-name=BTN_TMP_SAVE]").show();				
+					//승인요청버튼
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();  	
+					//재승인요청					
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+					//승인요청내용입력
+					$(dom).find("[data-name=APPR_REQ]").hide();
+					$(dom).find("[data-name=APPR_REQ_TXT]").hide();
+					//승인요청취소버튼
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+				}//승인취소 반려	
+				else if(APP_STATUS_HIST =="PF4012" || APP_STATUS_HIST =="PF4004" ){
+					//임시저장버튼
+					$(dom).find("[data-name=BTN_TMP_SAVE]").show();				
+					//승인요청버튼
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();  	
+					//재승인요청					
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+					//승인요청내용입력
+					$(dom).find("[data-name=APPR_REQ]").hide();
+					$(dom).find("[data-name=APPR_REQ_TXT]").hide();
+					//승인요청취소버튼
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+				}
+				else{
+					//임시저장버튼
+					$(dom).find("[data-name=BTN_TMP_SAVE]").show();							
+					//승인요청버튼
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+					//재승인요청					
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+					//승인요청내용입력					
+					$(dom).find("[data-name=APPR_REQ]").hide();
+					$(dom).find("[data-name=APPR_REQ_TXT]").hide();
+					
+					//승인요청취소버튼
+					$(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+				}
+				
+				
+			
+			//승인취소
+			}else if(APP_STATUS =="PF4012" || APP_STATUS =="PF4004"){
+				//임시저장버튼
+				$(dom).find("[data-name=BTN_TMP_SAVE]").show();				
+				//승인요청버튼
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();  	
+				//재승인요청					
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+				//승인요청내용입력
+				$(dom).find("[data-name=APPR_REQ]").hide();
+				$(dom).find("[data-name=APPR_REQ_TXT]").hide();
+				//승인요청취소버튼
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+			
+			//반려
+			}else if(APP_STATUS =="PF4004" ){
+				//임시저장버튼
+				$(dom).find("[data-name=BTN_TMP_SAVE]").hide();				
+				//승인요청버튼
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();  	
+				//재승인요청					
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").show();
+				//승인요청내용입력
+				$(dom).find("[data-name=APPR_REQ]").hide();
+				$(dom).find("[data-name=APPR_REQ_TXT]").hide();
+				//승인요청취소버튼
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").show();
+						
+			}else{
+				//임시저장버튼
+				$(dom).find("[data-name=BTN_TMP_SAVE]").show();				
+				//승인요청버튼
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();  	
+				//재승인요청					
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+				//승인요청내용입력
+				$(dom).find("[data-name=APPR_REQ]").hide();
+				$(dom).find("[data-name=APPR_REQ_TXT]").hide();
+				//승인요청취소버튼
+				$(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+			}
+		}
+		
+		//역내외구분
+		$(dom).find("[data-name=FUND_GB_YN]").bind("click", function() {
+			
+			var tmp_find_gb = $(dom).find("[data-name='FUND_GB_YN']");
+			for(var i=0;i<tmp_find_gb.length;i++) {
+				
+				//역내
+				if(tmp_find_gb[0].checked == true)
+				{
+					$(dom).find('[data-name=PRODT_CD_SERCH]').hide() ;//구코드조회 버튼  
+					$(dom).find('[data-name=PRDCT_ID_SH]').hide() ;   //구코드id
+					$(dom).find('[data-name=PRDCT_NM_SH]').hide() ;   //상품명 
+				}//역외
+				else{
+					$(dom).find('[data-name=PRODT_CD_SERCH]').show() ; //구코드조회 버튼    
+					$(dom).find('[data-name=PRDCT_ID_SH]').show() ;    //구코드id
+					$(dom).find('[data-name=PRDCT_NM_SH]').hide() ;	   //상품명
+				}	
+			}
+			
+			
+		});
+		
+		/* 이미지파일찾기 */
+		/* 
+		$(dom).find("[data-name=fileSerach1]").bind("click", function() {
+			$(dom).find("[data-name=fileSearach2]").click();
+		});
+		 */
+		/* 
+		$(dom).find("[data-name=fileSearach2]").bind("change", function(e){
+			handleImgFile(e);
+		});
+		 */
+		/* 이미지 미리보기 */
+		/* 
+		$(dom).find("[data-name=imgView]").bind("click", function() {
+			$('#modal_4').dialog('open');
+		});
+		 */
+		/* 이미지 삭제 */
+		/* 
+		$(dom).find('[data-name=imgDel]').bind("click", function() {
+			//fileSearach2
+			// E11 다국어처리 필요 
+			MessageDialog.confirm("Alert", '<ma3:message code="PMSPMT004094">등록된 이미지를 삭제 하시겠습니까?</ma3:message>', function(result) {
+				if ( result ) {
+					var file = $(dom).find("[data-name=fileSearach2]");
+					file.replaceWith( file= file.clone( true));
+					file.val("");
+					$(dom).find("[data-name=imgFileNmTxt]").val("");
+					$(dom).find("#imgShowDt").hide();
+					$(dom).find("[data-name=RPRSNT_IMG_NM]").val("");
+					$(dom).find("[data-name=RPRSNT_IMG_URL]").val("");
+					// 미리보기 view 노출 
+					$(imgViewer).find("#imgViewer").attr("src", "");
+				}
+			});
+		});
+		 */
+		/* 이미지 등록버튼 */
+		/* 
+		$(dom).find("#imgApply").bind("click", function() {
+			var imgValue = $(dom).find("[data-name=imgFileNmTxt]").val();
+			if ( !imgValue ) {
+				alert('<ma3:message code="PMSPMT004095">이미지를 선택해 주세요.</ma3:message>');
+				return;
+			}
+			// 파일업로드 
+			doFileUpload($(dom).find('[name=frm]'), '/product/PMSPMTPTR001_213S.act', imgCallbackSuc);
+		});
+		 */
+		/* 이미지 업로드 성공시 */
+		/* 
+		var imgCallbackSuc = function (data) {
+			$(dom).find("[data-name=RPRSNT_IMG_NM]").val(data.imgFileName);
+			$(dom).find("[data-name=RPRSNT_IMG_URL]").val(data.imgFileUrl);
+			alert("이미지 등록 성공");
+		}
+		 */
+		/* 이미지 핸들러 */
+		/* 
+		function handleImgFile(e) {
+		
+			var fileNm = $(dom).find("[data-name=fileSearach2]").val();
+			var files = e.target.files;
+			var filesArr = Array.prototype.slice.call(files);
+			
+			filesArr.forEach(function(f){
+				if ( ! f.type.match("image.*")) {
+					MessageDialog.alert("Alert", '<ma3:message code="PMSPMT004096">확장자는 이미지만 가능 합니다.</ma3:message>');
+					return false;
+				}
+				
+				sel_file = f;
+				
+				var reader = new FileReader();
+				// E11 다국어 
+				reader.onload = function (e){
+					$(dom).find("[data-name=imgFileNmTxt]").val(fileNm);
+					$(dom).find("[data-name=imgFileName]").text("업로드 : " + fileNm);
+					$(dom).find("#imgShowDt").show();
+					// 이미지뷰어 src 
+					$(imgViewer).find("#imgViewer").attr("src", e.target.result);
+				}
+				reader.readAsDataURL(f);
+			});
+		}
+		  */
+		  
+		//========================================================카카오 공유 이미지 START
+			/* 버튼 모음 */
+		
+		/* 이미지파일찾기 */
+		$(dom).find("[data-name=fileSerach3]").bind("click", function() {
+			$(dom).find("[data-name=fileSearach4]").click();
+		});
+		
+		/* 이미지파일찾기 */
+		$(dom).find("[data-name=fileSearach4]").bind("change", function(e){
+			handleImgFile1(e);
+		});
+		
+		/* 이미지 미리보기 */
+		$(dom).find("[data-name=imgView1]").bind("click", function() {
+			$('#modal_4').dialog('open');
+		});
+		
+		/* 이미지 삭제 */
+		$(dom).find('[data-name=imgDel1]').bind("click", function() {
+			//fileSearach2
+			MessageDialog.confirm("'Alert", "<ma3:message code='PMSPMT001168'>등록된 이미지를 삭제 하시겠습니까?</ma3:message>", function(result) {
+				if ( result ) {
+					var file = $(dom).find("[data-name=fileSearach4]");
+					file.replaceWith( file= file.clone( true));
+					file.val("");
+					$(dom).find("[data-name=imgFileNmTxt1]").val("");					
+					$(dom).find("#imgShowDt1").hide();
+					$(dom).find("[data-name=ATTFILE_KKO_IMG]").val("");
+					$(dom).find("[data-name=ATTFILE_KKO_URL]").val("");
+					/* 미리보기 view 노출 */
+					$(imgViewer1).find("#imgViewer1").attr("src", "");
+				}
+			});
+		});
+		
+		/* 이미지 등록버튼 */
+		$(dom).find("#imgApply1").bind("click", function() {
+			var imgValue = $(dom).find("[data-name=imgFileNmTxt1]").val();
+			if ( !imgValue ) {
+				alert("<ma3:message code='PMSPMT000015'>이미지를 선택해 주세요.</ma3:message>");
+				return;
+			}
+			/* 파일업로드 */
+			doFileUpload($(dom).find('[name=frm1]'), '/product/PMSPMTPTR001_213S.act', imgCallbackSuc1);
+		});
+		
+		/* 이미지 업로드 성공시 */
+		var imgCallbackSuc1 = function (data) {
+
+			$(dom).find("[data-name=ATTFILE_KKO_IMG]").val(data.imgFileName);
+			$(dom).find("[data-name=ATTFILE_KKO_URL]").val(data.imgFileUrl);
+			alert("<ma3:message code='PMSPMT000016'>이미지 등록 성공.</ma3:message>");
+		}
+		
+		/* 이미지 핸들러 */
+		function handleImgFile1(e) {
+		
+			var fileNm = $(dom).find("[data-name=fileSearach4]").val();
+			var files = e.target.files;
+			var filesArr = Array.prototype.slice.call(files);
+			
+			filesArr.forEach(function(f){
+				if ( ! f.type.match("image.*")) {
+					MessageDialog.alert("Alert", "<ma3:message code='PMSPMT000017'>확장자는 이미지만 가능 합니다.</ma3:message>");
+					return false;
+				}
+				
+				sel_file = f;
+				
+				var reader = new FileReader();
+				reader.onload = function (e){
+					$(dom).find("[data-name=imgFileNmTxt1]").val(fileNm);
+					$(dom).find("[data-name=imgFileName1]").text("<ma3:message code='PMSPMT001169'>업로드</ma3:message> : " + fileNm);
+					$(dom).find("#imgShowDt1").show();
+					/* 이미지뷰어 src */
+					$(imgViewer1).find("#imgViewer1").attr("src", e.target.result);
+				}
+				reader.readAsDataURL(f);
+			});
+		}
+			
+		//========================================================카카오 공유 이미지 END
+		
+		/* 중복체크 */
+		$(dom).find("[data-name=check_PRDCT_CD]").bind("click", function() {
+			var PRDCT_CD = $(dom).find("[data-name=PRDCT_CD]").val();
+			
+			if(PRDCT_CD ==""|| PRDCT_CD ==null){
+				alert("<ma3:message code='PMSPMT000113'>상품코드를 입력해 주십시요.</ma3:message>");
+				return;
+			}
+			if ( JUtilInput.isHangul(PRDCT_CD) ) {
+				alert("<ma3:message code='PMSPMT000124'>상품코드에는 한글이 포함될 수 없습니다.</ma3:message>")
+				return;
+			}
+			var checkPara = {
+					"PRDCT_CD" : PRDCT_CD,		// 펀드코드
+					"PRDCT_MK_CD" : PRDCT_MK_CD // 'BP1006'
+			};
+			loadAction(checkPara, dom, "/product/PMSPMTPTR001_211S.act" , function(resultCheck) {
+				var checkJson = resultCheck.checkResult || {};
+				if ( checkJson > 0 ) {
+					new_prd_chk="0";			
+					alert('<ma3:message code="PMSPMT004097">이미 있는 번호입니다.</ma3:message>');
+				} else {
+					new_prd_chk="1";
+					alert('<ma3:message code="PMSPMT004098">사용가능한 번호입니다.</ma3:message>');
+					 checkPara = {"KSD_FUND_CD" :PRDCT_CD };
+					
+					//기초정보 조회 
+					loadAction(checkPara, dom, "/product/PMSPMTPTR004_210S.act" , function(result) {
+						var resultJson = result.DPST_LIST || {}; 
+						
+						//상품명 						
+ 						$(dom).find("[data-name=PRDCT_NM]").text(resultJson.PRDCT_NM);
+						//운용사
+						$(dom).find("[data-name=ASST_TRTMNT_CO]").text(resultJson.ASST_TRTMNT_CO);
+						
+						//개요및설명						
+						$(dom).find("[data-name=PRDCT_FTUR_KR]").val(resultJson.PRDCT_OVVIW );				
+						
+						//서브타이틀
+						$(dom).find("[data-name=PRDCT_SUB_KR]").val(resultJson.PRDCT_SUB_KR );				
+						
+						//판매시작일
+						$(dom).find("[data-name=SALE_START_DT]").val(resultJson.KFB_SALE_START_DT);
+						//설정일
+						//$(dom).find("[data-name=INIT_DT]").val(resultJson.INIT_DT);
+						//가입대상
+						//$(dom).find("[data-name=ENTRNC_OBJ]").val(resultJson.ENTRNC_OBJ);
+						//최초가입금액
+						//$(dom).find("[data-name=LOWST_AMT_EXPLN]").val(resultJson.LOWST_AMT_EXPLN);
+						//투자방식
+						/*
+						if (resultJson.CLLCT_WAY == "1") {
+							$(dom).find("[data-name=CLLCT_WAY]").val("개방형");
+						} else if (resultJson.CLLCT_WAY == "1") {
+							$(dom).find("[data-name=CLLCT_WAY]").val("폐쇄형");
+						} else {
+							$(dom).find("[data-name=CLLCT_WAY]").val("단위개방형");
+						}
+						
+						$(dom).find("[data-name=CLLCT_OPT]").val(resultJson.CLLCT_WAY);
+						*/
+						//$(dom).find("[data-name=KSD_FUND_CD]").val(PRDCT_CD); 
+						
+						$(PRDCD_SEARCH).val(PRDCT_CD);
+					}); 
+				}
+				
+			});
+		});
+		
+		/* 목록 */
+		$(dom).find('.adm-btn-list').bind('click', function() {
+			/* 페이지 검색 정보 들고가기 */
+			var returnJson = {};
+			returnJson.paging = '${ ACTION_DATA.paging }';
+			returnJson.pageSize = '${ ACTION_DATA.pageSize }';
+			returnJson.DTL_INFO_CHANNEL = '${ ACTION_DATA.DTL_INFO_CHANNEL }';
+			returnJson.keyword = '${ ACTION_DATA.keyword }';
+			returnJson.schFlag = '${ ACTION_DATA.schFlag }';
+			returnJson.PRDCT_MK_CD2 = '${ ACTION_DATA.PRDCT_MK_CD2 }';
+			returnJson.SALE_FLG_CD = '${ ACTION_DATA.SALE_FLG_CD }';
+			if ( !APPR_CD ) {
+				/* 결제로 들어오지 않았을 경우 */
+				loadView("/product/PMSPMTPTR004_10V.view", dom, returnJson);
+			} else {
+				/* 결제로 들어왔을 경우 */
+				loadView("/authorization/PMSAMTSAM001_11V.view", dom, {});
+			}
+		});
+		
+		/* 저장버튼 */
+		//$(dom).find(".adm-list-paging .btn .adm-btn-write").bind("click", function(){
+		$(dom).find("[data-name=BTN_TMP_SAVE]").bind("click", function() {			
+			SEND_PROCESS("INSERT");
+		});
+		
+		function SEND_PROCESS(isModify ){
+			var inputJson = {};
+			$(dom).find("[data-name]").inputToJson(inputJson);
+			
+			//var ENTRNC_TYPE_CD = $(dom).find('[data-name=ENTRNC_TYPE] > span > input');
+			//var ENTRNC_TYPE = [];
+			//for (var i=0; i< ENTRNC_TYPE_CD.length; i++) {
+			//	if ( ENTRNC_TYPE_CD[i].checked ) ENTRNC_TYPE.push(ENTRNC_TYPE_CD[i].value);
+			//}
+			
+			/* 채널선택 */
+			//inputJson.ENTRNC_TYPE_CD = ENTRNC_TYPE.join("|");
+			
+			/* 날짜 포맷 */
+			inputJson.SALE_START_DT = inputJson.SALE_START_DT.replace(/-/gi, '');
+			inputJson.SALE_END_DT = inputJson.SALE_END_DT.replace(/-/gi, '');
+			
+			/* FST추천펀드인 경우 추천사유 필수 입력 체크 */
+			if(inputJson.FST_FUND_YN && inputJson.DTL_INFO_CNTNT == ""){
+				alert("<ma3:message code='PMSPMT000128'>FST추천사유를 입력해 주십시요.</ma3:message>");
+				return;
+			}
+			
+			if(inputJson.DTL_INFO_CNTNT == "" && isModify == "INSERT"){
+				var DTL_INFO_CNTNT = "<dd>" + inputJson.DTL_INFO_CNTNT + "</dd>";
+				DTL_INFO_CNTNT = DTL_INFO_CNTNT.replaceAll("\n","</dd><dd>");
+				inputJson.DTL_INFO_CNTNT = DTL_INFO_CNTNT;
+			}
+			
+			/* FST자산유형 필수 입력 체크 */
+			if(inputJson.FST_FUND_YN && $("input:radio[name=252]:checked").length == 0){
+				alert("FST자산유형을 선택해 주십시요.");
+				return;
+			}
+			
+			/* 상품코드입력 */
+			if ( !inputJson.PRDCT_CD ) {
+				alert("<ma3:message code='PMSPMT000113'>상품코드를 입력해 주십시요.</ma3:message>");
+				return;
+			}
+			
+			// 클래스펀드 간 상품속성이 다르면 알럿
+			if (validationMsg != "") {
+				alert(validationMsg);
+				return;
+			}
+			
+			//메인리스트에서 넘어온 펀드코드와 입력한 펀드코드가 다르다!!			
+			if(PRDCT_DATA.length > 0){
+				if(PRDCT_DATA != inputJson.PRDCT_CD ){
+					alert('<ma3:message code="PMSPMT004099">조회한 내역과 펀드코드가 상의합니다.</ma3:message>');
+					return;
+				}	
+			}
+			
+			//신규일때
+			if ( PRDCT_DATA == "" ) {
+				if(new_prd_chk =="0"){
+					alert("<ma3:message code='PMSPMT000117'>중복조회를 확인해 주세요.</ma3:message>");
+					return;
+				}
+				
+			}
+			
+			var startTime = JUtilFormat.toNumber(inputJson.SALE_START_DT.toString() + inputJson.SALE_START_TM.toString());
+			var endTime = JUtilFormat.toNumber(inputJson.SALE_END_DT.toString() + inputJson.SALE_END_TM.toString()); 
+			if ( startTime > endTime ) {
+				alert('<ma3:message code="PMSPMT004100">날짜를 다시 선택해 주세요.</ma3:message>');
+				return;
+			}
+			/* 입출금 카테고리 */
+			var CTGRY_SYS_TB = $(dom).find('[data-name=CTGRY_SYS_TB] > tr > td > span > input');
+			var CTGRY_SYS_TB_VAL = [];
+			for (var i=0; i< CTGRY_SYS_TB.length; i++) {
+				if ( CTGRY_SYS_TB[i].checked ) {
+					CTGRY_SYS_TB_VAL.push(CTGRY_SYS_TB[i].value);
+				}
+			}
+			/* 채널카테고리 속성 */
+			inputJson.CTGRY_SYS_CD = CTGRY_SYS_TB_VAL;
+			inputJson.CTGRY_SYS_LENGTH = CTGRY_SYS_TB_VAL.length;
+			/*if ( !CTGRY_SYS_TB_VAL.length > 0 ) {
+				alert('<ma3:message code="PMSPMT004101">카테고리 속성을 선택해 주세요.</ma3:message>');
+				return;
+			}*/
+			
+			/* switch (inputJson.INTEREST_RATE_GB) {
+			 	case 'H': inputJson.INTEREST_RATE_TXT = inputJson.INTEREST_RATE_TXT_1;break;
+			 	case 'T': inputJson.INTEREST_RATE_TXT = inputJson.INTEREST_RATE_TXT_2;break;
+			 	case 'N': inputJson.INTEREST_RATE_TXT = '';break;
+			} */
+			
+			//상담기능제공
+			inputJson.CNSLT_PSSBL_IND = "";
+			
+			
+/* 			if(inputJson.FUND_RISK_GRADE ==""|| inputJson.FUND_RISK_GRADE == null){
+				alert("투자위험도를 선택하십시요");
+				return;
+			} */
+			
+			//상품판매설정
+			var SALE_FLG = $(dom).find('[data-name=SALE_FLG_CD]');
+			if(SALE_FLG[0].checked == true) {
+				inputJson.USE_IND = "Y"; //사용유무
+			} else {
+				inputJson.USE_IND = "N"; //사용유무
+			}
+			
+			/* 설정일입력 */
+			//if ( !inputJson.INIT_DT.trim() ) {
+			//	alert("설정일을 입력해 주십시요.");
+			//	return;
+			//}
+			
+			/* 가입대상입력 */
+			//if ( !inputJson.ENTRNC_OBJ.trim() ) {
+				//alert("가입대상을 입력해 주십시요.");
+				//return;
+			//}
+			
+			/* 최초가입금액입력 */
+			//if ( !inputJson.LOWST_AMT_EXPLN.trim() ) {
+				//alert("최초가입금액을 입력해 주십시요.");
+				//return;
+			//}
+			
+			/* 투자방식입력 */
+			//if ( !inputJson.CLLCT_WAY.trim() ) {
+			//	alert("투자방식을 입력해 주십시요.");
+			//	return;
+			//}
+			 
+			//공동구매여부
+			inputJson.CMMN_PRCHSE_FLG = "";
+			
+			
+			//금융상품펀드테이블인서트
+			//클래스펀드관리				
+			//inputJson.SALE_FUND_CD = $(dom).find('[data-name=SALE_FUND_CD]');
+			
+			//클래스펀드갯수
+			inputJson.CLASSS_FUND_CNT = class_fund_cnt;
+			
+			//선택된채널
+			var ENTRNC_TYPE_CHK_M		= [];	
+
+			var INIT_DT_M		= [];	
+			var SALE_FLG_M				= [];	
+			var ENTRNC_OBJ_M			= [];	
+			var LOWST_AMT_EXPLN_M		= [];	
+			var CLLCT_WAY_M				= [];	
+			var INDI_NEW_AMT_EXPLN_M	= [];	
+
+		 	//클래스펀드 갯수만큼 
+		 	for (var i = 0; i<class_fund_cnt ;i++) {
+		 	                                                              
+		 		var ENTRNC_TYPE_CD		= $(dom).find('[data-name=ENTRNC_TYPE_CD1_'+i+'] > span > input'); // 클래스펀드 > 가입채널
+				var INIT_DT				= $(dom).find('[data-name=INIT_DT'+i+'] > input');				   // 클래스펀드 > 설정일
+				var SALE_FLG			= $(dom).find(':input[name=SALE_FLG'+i+']:checked');			   // 클래스펀드 > 판매여부
+				var ENTRNC_OBJ			= $(dom).find(':input[name=ENTRNC_OBJ'+i+']:checked');			   // 클래스펀드 > 가입대상
+				var LOWST_AMT_EXPLN		= $(dom).find('[data-name=LOWST_AMT_EXPLN'+i+'] > input');		   // 클래스펀드 > 최초가입금액
+				//var CLLCT_WAY			= $(dom).find(':input[name=CLLCT_WAY'+i+']:checked');
+				var INDI_NEW_AMT_EXPLN	= $(dom).find('[data-name=INDI_NEW_AMT_EXPLN'+i+'] > input');	   // 클래스펀드 > 개인신규금액
+				var H_INDI_NEW_AMT_EXPLN= $(dom).find(':input[name=H_INDI_NEW_AMT_EXPLN'+i+']');		   // 클래스펀드 > 개인신규금액(최소금액)
+
+			 	var ENTRNC_TYPE_CHK = [];	
+			 	var ENTRNC_TYPE_CHK1 = [];
+			 	var j_chk_cnt = 0;
+			 	
+			 	for (var j = 0; j < ENTRNC_TYPE_CD.length; j++) {
+					if ( ENTRNC_TYPE_CD[j].checked ) {						
+						ENTRNC_TYPE_CHK.push(ENTRNC_TYPE_CD[j].value);
+						
+						j_chk_cnt =j_chk_cnt+1;
+					}
+
+					ENTRNC_TYPE_CHK1 = ENTRNC_TYPE_CHK.join("|");
+				} 
+
+				//if (INIT_DT.val() == "") {
+				//	alert("설정일을 입력해 주십시요.");
+				//	INIT_DT.focus();
+				//	return;
+				//}
+
+				if (LOWST_AMT_EXPLN.val() == "") {
+					alert("최초가입금액을 입력해 주십시요.");
+					LOWST_AMT_EXPLN.focus();
+					return;
+				}
+
+				if (INDI_NEW_AMT_EXPLN.val() == "") {
+					alert("개인신규금액을 입력해 주십시요.");
+					INDI_NEW_AMT_EXPLN.focus();
+					return;
+				}
+
+				var current_price = parseInt(INDI_NEW_AMT_EXPLN.val(),   10);	//Input Data
+				var min_price     = parseInt(H_INDI_NEW_AMT_EXPLN.val(), 10);	//"100000"
+
+				if(min_price > current_price) {
+					alert("개인신규금액 최소금액 "+jsFormatNumberFund(H_INDI_NEW_AMT_EXPLN.val())+"원 이상을 입력해주십시오.");
+					INDI_NEW_AMT_EXPLN.focus();
+					return false;
+				}
+
+				/* 
+				alert(INIT_DT.val());
+				alert(SALE_FLG.val());!!
+				alert(ENTRNC_OBJ.val());
+				alert(LOWST_AMT_EXPLN.val());
+				alert(CLLCT_WAY.val());!
+				alert(INDI_NEW_AMT_EXPLN.val());
+
+			 	if(j_chk_cnt == 0)
+			 	{
+			 		alert('<ma3:message code="PMSPMT004102">클래스펀드의 가입채널을 선택해 주세요.</ma3:message>');
+			 		return;
+			 	}	 */
+			 	
+			 	ENTRNC_TYPE_CHK_M.push(ENTRNC_TYPE_CHK1);
+
+				//INIT_DT_M.push(INIT_DT.val());
+				SALE_FLG_M.push(SALE_FLG.val());
+				ENTRNC_OBJ_M.push(ENTRNC_OBJ.val());
+				LOWST_AMT_EXPLN_M.push(LOWST_AMT_EXPLN.val().trim());
+				//CLLCT_WAY_M.push(CLLCT_WAY.val());
+				INDI_NEW_AMT_EXPLN_M.push(INDI_NEW_AMT_EXPLN.val().trim());
+		    }		 	
+		 			
+		 	inputJson.ENTRNC_TYPE_CD		= ENTRNC_TYPE_CHK_M;
+
+			//inputJson.INIT_DT				= INIT_DT_M;
+			inputJson.SALE_FLG_ITM			= SALE_FLG_M;
+			inputJson.ENTRNC_OBJ			= ENTRNC_OBJ_M;
+			inputJson.LOWST_AMT_EXPLN		= LOWST_AMT_EXPLN_M;
+			//inputJson.CLLCT_WAY				= CLLCT_WAY_M;
+			inputJson.INDI_NEW_AMT_EXPLN	= INDI_NEW_AMT_EXPLN_M;
+			
+		 	/* 상품 개요 및 특징 200Byte 제한 */
+			var prdByte = fncGetTextLength(inputJson.PRDCT_FTUR_KR);
+			if ( prdByte > 750 ) {
+				alert("<ma3:message code='PMSPMT000091'>상품개요 및 특징은 750byte를 초과할 수 없습니다.</ma3:message>");
+				return;
+			}
+			
+			//var ATTRB_TB = $(dom).find('[data-name=ATTRB_TB] > tr > td > span > input'); // 각 상품속성 하위메뉴
+			var ATTRB_TB = $(dom).find('[data-name=CTGRY_SYS_TB] > tr > td > span > input'); // 각 상품속성 하위메뉴
+			var ATTRB_CD = [];
+			var ATTRB_ID = [];
+			for (var i=0; i< ATTRB_TB.length; i++) {
+				if ( ATTRB_TB[i].checked && ATTRB_TB[i].name.trim() != '') {
+					ATTRB_ID.push(ATTRB_TB[i].name.trim());  // 상품속성분류ID (ex.투자성향, 투자위험도...)
+					ATTRB_CD.push(ATTRB_TB[i].value.trim()); // 상품속성하위ID (ex.초저위험, 저위험...)
+				}
+			}
+			inputJson.ATTRB_ID = ATTRB_ID;
+			inputJson.ATTRB_CD = ATTRB_CD;
+			inputJson.ATTRB_LENGTH = ATTRB_CD.length;
+			
+			/*if ( inputJson.ATTRB_LENGTH == 0 ) {
+				alert('<ma3:message code="PMSPMT004103">상품속성을 선택해 주세요.</ma3:message>');
+				return;
+			} else if ( inputJson.ATTRB_LENGTH == 1) {
+				if ( ATTRB_ID != "214" ) {
+					alert("펀드상품혜택은 필수값입니다. 하나이상 선택해 주세요.");
+					return;
+				}
+			} else if ( inputJson.ATTRB_LENGTH > 1 ) {
+				var fundAttrb = ATTRB_ID.join("|");
+				if ( !(fundAttrb.indexOf("214") > -1) ) {
+					alert("펀드상품혜택은 필수값입니다. 하나이상 선택해 주세요.");
+					return;
+				}
+			}*/
+			
+			//상품명
+			inputJson.PRDCT_NM =$(dom).find('[data-name=PRDCT_NM]').text();
+			
+			
+			//상품개요 펀드는 해당필드 조회하는값임
+			//inputJson.PRDCT_FTUR_KR = getTextArea("PRDCT_FTUR_KR");
+			//inputJson.PRDCT_FTUR_KR = "테스트 상품개요";
+			inputJson.PRDCT_MK_CD = PRDCT_MK_CD;
+			/* 상품정보선택 값 확인 */
+			var DTL_CHECK = $(dom).find('[data-name=ATTRB_DTL_INFO] > span.form-checkbox > input');
+			/*
+			var DTL_LIST = [];
+			var DTL_NAME = [];
+			for( var i=0; i < DTL_CHECK.length; i++ ) {
+			    if ( DTL_CHECK[i].checked ) {
+			        DTL_LIST.push(DTL_CHECK[i].value);
+			        DTL_NAME.push(DTL_CHECK[i].id);
+			    }
+			}
+			inputJson.DTL_LIST = DTL_LIST;
+			inputJson.DTL_NAME = DTL_NAME;
+			inputJson.DTL_LENGTH = DTL_LIST.length;
+			*/
+			
+			/* 상품상세정보 채널선택 안할때 */
+			/*
+			var DTL_CHN_LIST = [];
+			for ( var j=0;j<DTL_LIST.length; j++ ) {
+				var CHN_LIST = [];
+				CHN_LIST = inputJson['CHN' + DTL_LIST[j]];
+				var CHN_COUNT = $(dom).find("[data-name=CHN" + DTL_LIST[j] + "]");
+				var CHN_CHECK = 0;
+				for (var i=0;i < CHN_COUNT.length; i++) {
+					if ( CHN_COUNT[i].checked == true ) {
+						CHN_CHECK++;
+					}
+				}
+				if ( CHN_CHECK == 0 ) {
+					alert('<ma3:message code="PMSPMT004104">상품상세정보 채널을 선택해 주세요.</ma3:message>');
+					return;
+				}
+				
+				if ( CHN_CHECK > 1 ) {
+					CHN_LIST = CHN_LIST.join('|');
+				}
+				DTL_CHN_LIST.push(CHN_LIST);
+			}
+			
+			inputJson.DTL_CHN_LIST = DTL_CHN_LIST;
+			var DTL_INFO_CNTNT = [];
+			for ( var i=0;i<DTL_LIST.length;i++ ) {
+				var DTL_STR = getTextArea('editor' + DTL_LIST[i]);
+				DTL_INFO_CNTNT.push(DTL_STR);
+			}
+			inputJson.DTL_INFO_CNTNT = DTL_INFO_CNTNT;
+			*/
+			/* 이미지정보 확인필요 */
+			//inputJson.RPRSNT_IMG_NM = '';
+			//inputJson.RPRSNT_IMG_URL = '';
+			
+			
+			
+			//상품설명서 및 약관 > 게시위치 (ex.전체,상품신규,상품상세..)
+			var CHK_PRVSN_DISPLY_MK = inputJson.PRVSN_DISPLY_MK ||'' ;			//  ||'' <-이부분 PRVSN_DISPLY_MK  값이없으면 ''으로 변경
+			if(CHK_PRVSN_DISPLY_MK )
+			{
+				inputJson.PRVSN_LENGTH = CHK_PRVSN_DISPLY_MK.length;				
+			}else{
+				inputJson.PRVSN_LENGTH = 0 ;
+			}
+		
+			inputJson.REGIST_ID = '${L_SESSION.userId}';
+			if ( PRDCT_DATA != null && PRDCT_DATA != "" ) {
+				inputJson.isModify1 = "true";
+			}
+			//상품코드를 전역변수에 넣어준다 
+			PRDCT_DATA = inputJson.PRDCT_CD;
+
+
+			inputJson.DTL_LIST = $(dom).find('[data-name=DTL_LIST]').val();
+			inputJson.DTL_NAME = $(dom).find('[data-name=DTL_NAME]').val();
+			inputJson.DTL_CHN_LIST = $(dom).find('[data-name=DTL_CHN_LIST]').val();
+
+
+			//inputJson.DTL_INFO_CNTNT = getTextArea("DTL_INFO_CNTNT");
+			inputJson.DTL_INFO_CNTNT = $(dom).find('[data-name=DTL_INFO_CNTNT]').val();
+			
+			inputJson.REGIST_ID = userId;
+			//화면ID
+			inputJson.apprMenuId 	= "PMSPMTPTR004_20V" ;
+			inputJson.isModify 		= isModify;			
+			inputJson.apprStatus  	= isModify;
+			inputJson.RPRSNT_IMG_NM = "";
+			inputJson.RPRSNT_IMG_URL = "";
+			//inputJson.APP_STATUS = "PF4002";
+
+			//하단 메시지 처리
+			msgStat =  isModify;			
+			if(isModify =="testBTN"){
+				msgStat = "INSERT" ;
+				loadAction(inputJson, dom, "/product/PMSPMTPTR004_222S.act" , success_ptrInfo);
+			}
+			else{
+				loadAction(inputJson, dom, "/product/PMSPMTPTR004_202S.act" , success_ptrInfo);
+			}
+			
+		}
+		
+		var success_ptrInfo  = function(resultData) {
+
+			var menuLink = "/product/PMSPMTPTR004_10V.view";
+			
+			if(msgStat =="INSERT"){
+				menuLink = "/product/PMSPMTPTR004_20V.view";
+				var prdct_cd = PRDCT_DATA;
+				if (FUND_CLS_CD) {
+					prdct_cd = prdct_cd+"^"+FUND_CLS_CD;
+				}
+				
+				var json = {"PRDCT_DATA":prdct_cd};
+				alert("<ma3:message code='PMSPMT000084'>정상적으로 등록 되었습니다.</ma3:message>");
+				loadView(menuLink , dom, json);
+				return;
+			}
+			else if(msgStat =="PF4003"){
+				alert("<ma3:message code='PMSPMT000085'>승인요청 되었습니다.</ma3:message>");				
+			}else if(msgStat =="PF4012"){				
+				alert("<ma3:message code='PMSPMT000086'>승인요청취소되었습니다.</ma3:message>");
+			}else if(msgStat =="PF4005"){				
+				alert("<ma3:message code='PMSPMT000087'>승인완료되었습니다.</ma3:message>");
+				menuLink = "/authorization/PMSAMTSAM001_12V.view";
+			}else if(msgStat =="PF4004"){			
+				alert("<ma3:message code='PMSPMT000088'>반려되었습니다.</ma3:message>");
+				menuLink = "/authorization/PMSAMTSAM001_12V.view";
+			}
+			
+			loadView(menuLink , dom, {});
+		}
+		
+		//============승인 관련 컨트롤 start=============================================================================
+		//승인요청
+		$(dom).find("[data-name=BTN_APPR_REQ_SAVE]").bind("click", function() {	
+			var apprReqTxt = $(dom).find("[data-name=APPR_REQ_TXT]").val();
+			if( apprReqTxt == "" || apprReqTxt ==null ){
+				alert("<ma3:message code='PMSPMT000097'>승인요청내용을 입력하여 주십시요.</ma3:message>");
+				$(dom).find("[data-name=APPR_REQ_TXT]").focus();
+				return;
+			}
+			SEND_PROCESS("PF4003");
+			
+		});
+		
+		//재승인요청
+		$(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").bind("click", function() {	
+			var apprReqTxt = $(dom).find("[data-name=APPR_REQ_TXT]").val();
+			if( apprReqTxt == "" || apprReqTxt ==null ){
+				alert("<ma3:message code='PMSPMT000097'>승인요청내용을 입력하여 주십시요.</ma3:message>");
+				$(dom).find("[data-name=APPR_REQ_TXT]").focus();
+				return;
+			}
+			SEND_PROCESS("PF4003");
+			
+		});
+		
+		
+		//승인요청취소
+		$(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").bind("click", function() {	
+			var apprReqTxt = $(dom).find("[data-name=APPR_REQ_TXT]").val();
+			if( apprReqTxt == "" || apprReqTxt ==null ){
+				alert("<ma3:message code='PMSPMT000098'>승인요청취소내용을 입력하여 주십시요.</ma3:message>");
+				$(dom).find("[data-name=APPR_REQ_TXT]").focus();
+				return;
+			}
+			SEND_PROCESS("PF4012");
+			
+		});
+		
+		//승인 
+		$(dom).find("[data-name=BTN_APPR_SIGN_SAVE]").bind("click", function() {	
+			SEND_PROCESS("PF4005");
+			
+		});
+		
+		//반려	
+		$(dom).find("[data-name=BTN_APPR_SIGN_RETURN]").bind("click", function() {	
+			SEND_PROCESS("PF4004");
+		});		
+		
+		// 개발임시버튼 테스트 버튼(데이터삽입)
+		$(dom).find("[data-name=BTN_TEST_SAVE]").bind("click", function() {	
+			SEND_PROCESS("testBTN");
+		});
+		 
+		
+		//============승인 관련 컨트롤 end=============================================================================
+		
+		$(dom).find('[data-name=alrAddFile]').bind("click", function(evt) {
+			$('#modal_1').dialog('open');
+			prsvnKeyWord = '';
+			qryPRVN_List();
+		});
+		
+		//================================상품검색팝업 START======================
+		var PRVN_TB2 = $(dom).find("[data-name=PRVN_LIST2]");	
+		var listJson2 = {};	
+		
+		//상품검색팝업 오픈
+		$(dom).find('[data-name=PRODT_SEARCH]').bind("click", function() {
+			sel_flag = "1";
+			//listJson2.KSD_FUND_CD = $(dom).find('[data-name=PRDCT_CD]')  ;
+			//$(dom).find('[data-name=KSD_FUND_CD]').text( $(dom).find('[data-name=PRDCT_CD]') ) ;
+			
+			//PRDCT_DATA = $(dom).find('[data-name=PRDCT_CD]')  ;
+			$('#modal_2').dialog('open');
+			
+			if(PRDCT_DATA !="" || PRDCT_DATA != null)
+			{
+				$(PRDCD_SEARCH).val(PRDCT_DATA);	
+			}	
+			
+			if(PRDCT_DATA !="" || PRDCT_DATA != null)
+			{
+				//listJson2 ={'KSD_FUND_CD':$(dom).find("[data-name=PRDCT_CD]").val()}
+				
+				
+				var FUND_GB_YN = "";
+				var tmp_find_gb = $(dom).find("[data-name='FUND_GB_YN']");
+				for(var i=0;i<tmp_find_gb.length;i++) {
+					//역내
+					if(tmp_find_gb[0].checked == true)
+					{
+						FUND_GB_YN = 'Y';
+					}else{
+						FUND_GB_YN = 'N';
+					}
+				}
+			   
+				listJson2 ={'KSD_FUND_CD':$(dom).find("[data-name=PRDCT_CD]").val()  
+						   ,'FUND_GB_YN':FUND_GB_YN   }
+			}	
+			
+			//클래스펀드 호출
+			success_ptrInfo1();
+			
+			var AA = $(dom).find('[data-name=KSD_FUND_CD]') ;
+		});
+		
+		
+		/* 펀드내역(상품검색) 조회 */
+		/* $(dom).find("[data-name=PRDCT_FUND_SEARCH]").bind("click", function() {		
+			 			
+			//listJson2.KSD_FUND_CD = "";
+			
+			//listJson2.KSD_FUND_CD = PRDCT_DATA ;
+			if(PRDCT_DATA !="" || PRDCT_DATA != null)
+			{
+				$(PRDCD_SEARCH).val(PRDCT_DATA);	
+			}	
+			
+			//클래스펀드 호출
+			success_ptrInfo1();
+			
+			var AA = $(dom).find('[data-name=KSD_FUND_CD]') ;
+			
+		});	 */
+		
+		
+		
+		//클래스펀드 화면생성
+		function success_ptrInfo1() {
+			
+			
+			//호출			
+			loadAction(listJson2, dom, "/product/PMSPMTPTR004_206S.act", function(resultData) {
+			var listHtml = '';
+			var ListValue = resultData.PRDCT_PRVSN;
+			$.each(ListValue, function (inx, value) {
+					
+					
+					listHtml += '<tr>';
+					listHtml += '<td>';
+					listHtml += '<span class="form-checkbox alone">';
+					//listHtml += '<input type="checkbox" data-name="KSD_FUND_CD1" value="' + value.KSD_FUND_CD +'">';
+					listHtml += '<input type="checkbox" data-name="SALE_FUND_CD" value="' + value.SALE_FUND_CD +'">';
+					listHtml += '</span>';
+										
+					listHtml += '<td>' + value.PRDCT_GB +'</td>';
+					listHtml += '<td><a href="#none;" data-name="TITLE"></a>' + value.FUND_ABBR_NM + '</td>';
+					listHtml += '<td>' + value.KSD_FUND_CD + '</td>';
+					listHtml += '<td>' + value.SALE_FUND_CD + '</td>';
+					listHtml += '<td>' + value.KSD_USE_FLG + '</td>';
+					listHtml += '<td>' + value.KFB_SALE_START_DT + '</td>';
+		
+					//listHtml += '<td><input type="hidden" data-name="BASE_PRC">'		  + value.BASE_PRC + '</td>';
+					//listHtml += '<td><input type="hidden" data-name="PREOCCPY_SALE_FEE">' + value.PREOCCPY_SALE_FEE + '</td>';
+					//listHtml += '<td><input type="hidden" data-name="FEE_RATE">' 		  + value.FEE_RATE + '</td>';
+																		
+					listHtml += '</tr>';
+					
+				});
+				PRVN_TB2.empty().append(listHtml);
+			}); 
+		}
+		//================================상품검색팝업 END======================
+		
+		/* 팝업 */
+		var PRVN_TB = $(dom).find("[data-name=PRVN_LIST]");
+		var PRVSN_KEY = $(dom).find("[data-name=prsvnKeyWord]");
+		var PRVSN_SCH_BTN = $(dom).find("#PRVSN_SCH_BTN");
+		var PRVSN_MK_KIND = "ASC";
+		var PRVSN_NM_KIND = "ASC";
+		var UPD_DT_KIND = "ASC";
+		var prsvnKeyWord = "";
+		
+		/* 이미지 뷰어 */
+		/* var imgViewer = $(dom).find("#modal_4"); */
+		var imgViewer1 = $(dom).find("#modal_4");
+		
+		/* 검색버튼 클릭 */
+		$(PRVSN_SCH_BTN).on("click", function() {
+			prsvnKeyWord = $(PRVSN_KEY).val();
+			qryPRVN_List();
+		});
+		
+		/* 등록된 약관 오름/내림차순 시작 */
+		$(dom).find("[data-name=PRVSN_MK_KIND]").on("click", function(evt) {
+			var isUpDown = $(this).attr("class");
+			if ( isUpDown.indexOf("up") > -1 ) {
+				//adm-btn-up
+				$(this).removeClass();
+				$(this).addClass("adm-btn-down");
+				PRVSN_MK_KIND = "DESC";
+			} else {
+				$(this).removeClass();
+				$(this).addClass("adm-btn-up");
+				PRVSN_MK_KIND = "ASC";
+			}
+			qryPRVN_List();
+		});
+		
+		$(dom).find("[data-name=PRVSN_NM_KIND]").on("click", function() {
+			var isUpDown = $(this).attr("class");
+			if ( isUpDown.indexOf("up") > -1 ) {
+				//adm-btn-up
+				$(this).removeClass();
+				$(this).addClass("adm-btn-down");
+				PRVSN_NM_KIND = "DESC";
+			} else {
+				$(this).removeClass();
+				$(this).addClass("adm-btn-up");
+				PRVSN_NM_KIND = "ASC";
+			}
+			qryPRVN_List();
+		});
+		
+		$(dom).find("[data-name=UPD_DT_KIND]").on("click", function() {
+			var isUpDown = $(this).attr("class");
+			if ( isUpDown.indexOf("up") > -1 ) {
+				//adm-btn-up
+				$(this).removeClass();
+				$(this).addClass("adm-btn-down");
+				UPD_DT_KIND = "DESC";
+			} else {
+				$(this).removeClass();
+				$(this).addClass("adm-btn-up");
+				UPD_DT_KIND = "ASC";
+			}
+			qryPRVN_List();
+		});
+		/* 등록된 약관 오름/내림차순 끝 */
+		
+		
+		/* 약관삭제버튼 */
+		$(dom).find('[data-name=PRVSN_SELDATA]').on("click", "tr", function() {
+			var trDom = $(this);
+			$(trDom).find(".adm-btn-delete").on("click", function() {
+				trDom.remove();
+				var checkJson = {};
+				$(dom).find("[data-name]").inputToJson(checkJson);
+				var checkLength = 0;
+				if ( checkJson.PRVSN_DISPLY_MK ) {
+					checkLength = checkJson.PRVSN_DISPLY_MK.length;
+				}
+				if ( checkLength == 0 ) {
+					$(dom).find('[data-name=PRVSN_NODATA]').show();
+					$(dom).find('[data-name=PRVSN_SELDATA]').hide();
+				}
+			});
+		});
+		
+		/* 약관내용 조회 */
+		function qryPRVN_List() {
+			var listJson = {};
+			listJson.PRVSN_MK_KIND = PRVSN_MK_KIND;
+			listJson.PRVSN_NM_KIND = PRVSN_NM_KIND;
+			listJson.UPD_DT_KIND = UPD_DT_KIND;
+			listJson.PRDCT_MK_CD = PRDCT_MK_CD;
+			listJson.prsvnKeyWord = prsvnKeyWord;
+			$(PRVN_TB).empty();
+			loadAction(listJson, dom, "/product/PMSPMTPTR001_206S.act", function(resultData) {
+				var listHtml = '';
+				var ListValue = resultData.PRDCT_PRVSN;
+				$.each(ListValue, function (inx, value) {
+					listHtml += '<tr>';
+					listHtml += '<td>';
+					listHtml += '<span class="form-checkbox alone">';
+					listHtml += '<input type="checkbox" data-name="PRVSN_CD" value="' + value.PRVSN_CD +'">';
+					listHtml += '</span>';
+					/* E11 value.PRVSN_MK ATF001 ~ 007 */
+					//if ( PRVSN_MK )
+					listHtml += '<td>' + value.CD_NM +'</td>';
+					listHtml += '<td>' + value.PRVSN_CD + '</td>';
+					listHtml += '<td>' + value.PRVSN_NM + '</td>';
+					listHtml += '<td class="table-center">' + value.PRVSN_BTN_NM +'</td>';
+					listHtml += '<td>' + value.UPD_DT +'</td>';
+					listHtml += '</tr>';
+				});
+				$(PRVN_TB).empty().append(listHtml);
+			});
+		}
+		
+		/* 등록된약관 선택 확인 */
+		var selectPRVSN = function (selArray) {
+			var paraJson = {
+					'PRDCT_MK_CD' : PRDCT_MK_CD,			
+					'selectedList' : selArray,
+					'selectedListLength' : selArray.length
+			};
+			var checkJson = {};
+			$(dom).find("[data-name]").inputToJson(checkJson);
+			var selArrayStr = selArray.join('|');
+			var checkLength = 0;
+			if ( checkJson.PRVSN_DISPLY_MK ) {
+				checkLength = checkJson.PRVSN_DISPLY_MK.length;
+			}
+			var checkData = checkJson.PRVSN_CD_LIST;
+			if ( checkLength > 1 ) {
+				for ( var i=0;i<checkLength; i++ ) {
+					if ( selArrayStr.indexOf(checkData[i]) > -1 ) {
+						alert("<ma3:message code='PMSPMT000026'>중복된 약관이 있습니다.</ma3:message>");
+						return;
+					}
+				}
+			} else if ( checkLength == 1 ) {
+				if ( selArrayStr.indexOf( checkData ) > -1 ) {
+					alert("<ma3:message code='PMSPMT000026'>중복된 약관이 있습니다.</ma3:message>");
+					return;
+				}
+			}
+			/* 팝업에서 선택한 약관 정보 조회 */
+			loadAction(paraJson, dom, "/product/PMSPMTPTR001_208S.act", function (prvsnData) {
+				var prvsnList = prvsnData.PRVSN_LIST || {};
+				if ( prvsnList.length > 0 ) {
+					$(dom).find('[data-name=PRVSN_NODATA]').hide();
+					var PRVSN_HTML = '';
+					$.each(prvsnList, function(idx, value) {
+						var i = idx + checkLength;
+						PRVSN_HTML += '<tr>';
+						PRVSN_HTML += '<input type="hidden" data-name="PRVSN_CD_LIST" value="' + value.PRVSN_CD + '"/>';
+						PRVSN_HTML += '<th scope="row" data-name="PRVSN_CD_LIST" value="' + value.PRVSN_CD + '">' + value.CD_NM + '</th>';
+						var pdfUrl = "";
+						if ( value.ATT_FILE_URL && value.ATT_FILE_NM ) pdfUrl = '<br><button type="button" data-name="prvPdf" id="' + value.ATT_FILE_URL + value.ATT_FILE_NM + '" class="adm-btn-search"><ma3:message code="PMSPMT001172">미리보기</ma3:message></button>';
+						PRVSN_HTML += '<td>' + value.PRVSN_NM + pdfUrl + '</td>';
+						PRVSN_HTML += '<td>' + value.PRVSN_BTN_NM + '</td>';
+						PRVSN_HTML += '<td>' + value.UPD_DT + '</td>';		//E11 추가수정요망
+						PRVSN_HTML += '<td>';
+						/* E11 한글 추가 */
+						PRVSN_HTML += '<span class="form-radio">';
+						PRVSN_HTML += '<input type="radio" name="PRVSN_CHECK'+i+'" id="' + value.PRVSN_CD + '0" data-name="PRVSN_DISPLY_MK" value="0" checked>';
+						PRVSN_HTML += '<label for="' + value.PRVSN_CD + '0"><ma3:message code="PMSPMT001007">전체</ma3:message></label>';
+						PRVSN_HTML += '</span>';
+						PRVSN_HTML += '<span class="form-radio">';
+						PRVSN_HTML += '<input type="radio" name="PRVSN_CHECK'+i+'" id="' + value.PRVSN_CD + '1" data-name="PRVSN_DISPLY_MK" value="1">';
+						PRVSN_HTML += '<label for="' + value.PRVSN_CD + '1"><ma3:message code="PMSPMT001163">상품신규</ma3:message></label>';
+						PRVSN_HTML += '</span>';
+						PRVSN_HTML += '<span class="form-radio">';
+						PRVSN_HTML += '<input type="radio" name="PRVSN_CHECK'+i+'" id="' + value.PRVSN_CD + '2" data-name="PRVSN_DISPLY_MK" value="2">';
+						PRVSN_HTML += '<label for="' + value.PRVSN_CD + '2"><ma3:message code="PMSPMT001164">상품상세</ma3:message></label>';
+						PRVSN_HTML += '</span>'
+						PRVSN_HTML += '</td>';
+						PRVSN_HTML += '<td>';
+						PRVSN_HTML += '<button type="button" class="adm-btn-delete"><ma3:message code="PMSPMT002191">삭제</ma3:message></button>';
+						PRVSN_HTML += '</td>';
+						PRVSN_HTML += '</tr>';
+					});
+					$(dom).find('[data-name=PRVSN_SELDATA]').append(PRVSN_HTML);
+					$(dom).find('[data-name=PRVSN_SELDATA]').show();
+					/* 약관 PDF미리보기 */ 
+					$(dom).find('[data-name=PRVSN_SELDATA]').on("click", "[data-name=prvPdf]" , function() {
+						var pdfPath = this.id;
+						window.open(SERVER_URL + pdfPath);
+					});
+				}
+			});
+		}
+		
+		/* 약관파일 저장된약관파일에서 들고오기 */
+		$('#modal_1').dialog({
+	        autoOpen: false,
+	        modal: true,
+	        resizable: false,
+	        height: 550,
+	        width: 800,
+	        buttons: {
+	            '확인': function(){
+	            	var PRVSN_CHECKED = PRVN_TB.find('[data-name=PRVSN_CD]:checked');
+	            	var array = [];
+	            	for (var i=0;i<PRVSN_CHECKED.length;i++) {
+	            		array.push(PRVSN_CHECKED[i].value);
+	            	}
+	            	if (!PRVSN_CHECKED.length > 0) {
+	            		alert('<ma3:message code="PMSPMT004106">약관을 선택해주세요.</ma3:message>');
+	            		return;
+	            	}
+	            	selectPRVSN(array);
+	                $(this).dialog('close');
+	            },
+	            '취소': function(){
+	                $(this).dialog('close');
+	            },
+	        },
+	        open: function() {
+	            $('html').css({'overflow-y':'hidden'});
+	        },
+	        close: function() {
+	            $('html').css({'overflow-y':'auto'});
+	        }
+	    });
+		
+		
+		
+		//================================펀드상품정보 모달2================start
+		
+		var fund_info_add =  $(dom).find("[data-name=fund_info_add]"); 
+		
+		/* 선택된 펀드조회  */
+		var selectPRVSN2 = function (selarray) {
+			if(PRDCT_DATA.length > 0 && sel_flag !="1"  ){
+				var paraJson = {
+						'PRDCT_MK_CD' : PRDCT_MK_CD,			
+						'PRDCT_DATA' : PRDCT_DATA,		
+						'selectedList' : "",
+						'selectedListLength' : 0,
+						'sel_flag':sel_flag,
+						'SELE_GB':SELE_GB
+				};
+			}
+			else{ // 선택된 펀드정보를 가져올경우(클래스펀드관리 > 추가 버튼)
+				var paraJson = {
+						'PRDCT_DATA'  : PRDCT_DATA,
+						'selectedList' : selarray,
+						'selectedListLength' : selarray.length,
+						'sel_flag':sel_flag,
+						'SELE_GB':SELE_GB
+						
+				};
+			}
+			
+			//===============================펀드상품상세 동적 상세정보생성================start
+			loadAction(paraJson, dom, "/product/PMSPMTPTR004_208S.act", function (prvsnData) {
+				var prvsnList = prvsnData.PRVSN_LIST || {};
+				validationMsg = "";
+				//class_fund_cnt
+				class_fund_cnt = 0;
+				//선택해온 펀드 상품수
+				class_fund_cnt = prvsnList.length;
+				
+				if ( prvsnList.length > 0 ) {
+					//$(dom).find('[data-name=fund_info_add]').hide();
+					var PRVSN_HTML = '';
+					$.each(prvsnList, function(idx, value) { 
+						var tmp_fund_gb = "";
+						
+						if(value.FUND_GBNM =="역내"){
+							$(dom).find('[data-name=PRODT_CD_SERCH]').hide() ;//구코드조회 버튼  
+							$(dom).find('[data-name=PRDCT_ID_SH]').hide() ;   //구코드id
+							$(dom).find('[data-name=PRDCT_NM_SH]').hide() ;   //상품명 
+							
+							tmp_fund_gb = "Y";
+							
+						}
+						else if(value.FUND_GBNM =="역외"){
+							$(dom).find('[data-name=PRODT_CD_SERCH]').show() ; //구코드조회 버튼    
+							$(dom).find('[data-name=PRDCT_ID_SH]').show() ;    //구코드id
+							$(dom).find('[data-name=PRDCT_NM_SH]').hide() ;	   //상품명
+							
+							tmp_fund_gb = "N";
+						}
+						
+						//역내외구분 설정
+						var fung_gb_yn = $(dom).find('[data-name=FUND_GB_YN]');
+						for (var i=0;i<fung_gb_yn.length;i++) {
+							if ( fung_gb_yn[i].value == tmp_fund_gb ) {
+								fung_gb_yn[i].checked = true;
+							}
+						}
+						
+						// 상품판매설정
+						var SALE_FLG = $(dom).find('[data-name=SALE_FLG_CD]');
+						var SE_VAL = "";
+						if (value.SALE_FLG.trim() == "Y") {
+							SE_VAL = "SE1001";
+						} else {
+							SE_VAL = "SE1002";
+						}				
+						for (var i=0;i<SALE_FLG.length;i++) {
+							if (SALE_FLG[i].value == SE_VAL) {
+								SALE_FLG[i].checked = true;
+							}
+						}
+						
+						/*MA20 상품ID*/
+						$(dom).find('[data-name=PRDCT_ID]').val(value.PRDCT_ID); // 구)상품ID
+						/*MA20 상품코드*/
+						$(dom).find('[data-name=OLD_PRDCT_CD]').val(value.PRDCT_CD);
+						
+						if(value.PRDCT_ID != null ||value.PRDCT_ID != "" || value.PRDCT_ID != 0 ){
+							var prdct_id_cd = value.OLD_PRDCT_CD+"("+value.PRDCT_ID+")" ;
+							$(dom).find('[data-name=PRDCT_ID_CD]').text(prdct_id_cd); // 구)상품코드(상품ID)
+						}
+						
+						/*상품개요*/
+						//$(dom).find("[data-name=PRDCT_FTUR_KR]").val( value.PRDCT_OVVIW );
+
+
+						if ($(dom).find("[data-name=PRDCT_FTUR_KR]").val() == null || $(dom).find("[data-name=PRDCT_FTUR_KR]").val() == "") {
+							if( value.PRDCT_FTUR_KR == null  || value.PRDCT_FTUR_KR == "" ){
+								$(dom).find("[data-name=PRDCT_FTUR_KR]").val( value.PRDCT_OVVIW );	
+							}else{
+								$(dom).find("[data-name=PRDCT_FTUR_KR]").val( value.PRDCT_FTUR_KR );
+							}
+						} 
+
+						$(dom).find("[data-name=PRDCT_SUB_KR]").val( value.PRDCT_SUB_KR );
+						
+						//펀드 등급
+						//$(dom).find('[data-name=FUND_RISK_GRADE]').val( value.FUND_RISK_GRADE.trim() );		
+						
+						
+						//var DTLCHN = chn || '';
+						var DTLCHN = "";
+						
+						 PRVSN_HTML +='<div class="adm-table-write">' ;
+						 PRVSN_HTML +='<table>';
+						 PRVSN_HTML +='<caption><ma3:message code="PMSPMT004031">펀드 조회 정보</ma3:message></caption>';
+						 PRVSN_HTML +='<colgroup>';
+						 PRVSN_HTML +='<col style="width:10%;">';
+						 PRVSN_HTML +='<col style="width:auto;">';
+						 PRVSN_HTML +='<col style="width:15%;">';
+						 PRVSN_HTML +='<col style="width:auto;">';
+						 PRVSN_HTML +='<col style="width:10%;">';
+						 PRVSN_HTML +='<col style="width:auto;">';
+						 PRVSN_HTML +='</colgroup>';
+						 PRVSN_HTML +='<tbody>';
+
+						 PRVSN_HTML +='<tr height="60px">';
+						 PRVSN_HTML +='<input type="hidden" data-name="SALE_FUND_CD" value="' + value.SALE_FUND_CD + '">';
+						 //구코드 조회
+						 PRVSN_HTML +='<input type="hidden" data-name="PRDCT_ID1" value="' + value.PRDCT_ID + '">';
+						 PRVSN_HTML +='<input type="hidden" data-name="OLD_PRDCT_CD1" value="' + value.OLD_PRDCT_CD + '">';
+						 PRVSN_HTML +='<input type="hidden" data-name="SORT_ORD" value="' + value.SORT_ORD + '">';
+						 PRVSN_HTML +='<th scope="col">펀드명</th>';
+						 var cls_value = '';
+						 if ( value.FUND_CLS1_NM != '' ) cls_value = cls_value + value.FUND_CLS1_NM;
+						 if ( value.FUND_CLS2_NM != '' ) cls_value = cls_value + ' - ' + value.FUND_CLS2_NM;
+						 if ( value.FUND_CLS3_NM != '' ) cls_value = cls_value + ' - ' + value.FUND_CLS3_NM;
+						 //value.FUND_CLS1_NM +'-' + value.FUND_CLS2_NM + '-' + value.FUND_CLS3_NM;
+						 if ( cls_value == '' ) cls_value = '클래스 상세표기 대상 아님';
+						 PRVSN_HTML +='<td colspan="5"><strong style="font-size:14px;">'+value.FUND_ABBR_NM+'('+value.SALE_FUND_CD+')</strong></style><br />클래스 상세 : '+cls_value+'</td>';
+						 PRVSN_HTML +='</tr>';
+						 /* 10월 두줄펀드 이행 목록 */ 
+
+						 PRVSN_HTML +='<tr height="60px">'; 
+						 PRVSN_HTML +='<th scope="row"><ma3:message code="PMSPMT004109">총보수</ma3:message></th>';  
+						 if(value.FUND_GBNM =="역내"){
+						 	PRVSN_HTML +='<td data-name="FEE_RATE" >'+value.FEE_RATE +'%'+ '</td>';
+						 }else{
+							 PRVSN_HTML +='<td data-name="FEE_RATE" >'+'상품정보 수수료편 참조' + '</td>';  
+						 }
+						 PRVSN_HTML +='<th scope="row"><ma3:message code="PMSPMT004107">기준가</ma3:message></th>';
+						 PRVSN_HTML +='<td  data-name="BASE_PRC" >'+value.BASE_PRC +'원'+ '</td>';
+						 PRVSN_HTML +='<th scope="row"><ma3:message code="PMSPMT004108">선취판매수수료</ma3:message></th>';
+						 if(value.FUND_GBNM =="역내"){
+							 PRVSN_HTML +='<td data-name="PREOCCPY_SALE_FEE" >'+value.PREOCCPY_SALE_FEE +'%'+ '</td>';	 
+						 }else{
+							 PRVSN_HTML +='<td data-name="PREOCCPY_SALE_FEE" >'+'상품정보 수수료편 참조' + '</td>';
+						 }
+						 PRVSN_HTML +='</tr>';
+
+
+						 PRVSN_HTML +='<tr>'; 
+						 PRVSN_HTML +='<th scope="row">설정일</th>';  
+						 PRVSN_HTML +='<td data-name="INIT_DT' + idx + '" >' + value.INIT_DT + '</td>';
+/* 						 PRVSN_HTML +='<td data-name="INIT_DT' + idx + '" ><input type="date" class="date" name="INIT_DT' + idx + '" size="10" id="INIT_DT' + idx + '" title="설정일" value="'+value.INIT_DT+'" disabled></td>'; */
+						 PRVSN_HTML +='<th scope="row">최초가입금액</th>';
+						 // 최초 등록일 경우
+						 if(PRDCT_DATA.length < 1 && sel_flag =="1") {
+							 if(value.FUND_GBNM == "역내") {
+								 // IB승인이 'Y'이면 1만원이상 ELSE 10만원이상
+								 if (value.INET_NEW_PSSBL_FLG == "Y") {
+									 PRVSN_HTML +='<td data-name="LOWST_AMT_EXPLN' + idx + '" ><input type="text" name="LOWST_AMT_EXPLN' + idx + '" size="10" id="LOWST_AMT_EXPLN' + idx + '" title="최초가입금액" value="1만원이상"></td>';
+								 } else {
+									 PRVSN_HTML +='<td data-name="LOWST_AMT_EXPLN' + idx + '" ><input type="text" name="LOWST_AMT_EXPLN' + idx + '" size="10" id="LOWST_AMT_EXPLN' + idx + '" title="최초가입금액" value="10만원이상"></td>';
+								 }
+							 } else {
+								 PRVSN_HTML +='<td data-name="LOWST_AMT_EXPLN' + idx + '" ><input type="text" name="LOWST_AMT_EXPLN' + idx + '" size="25" id="LOWST_AMT_EXPLN' + idx + '" title="최초가입금액" value="임의식USD2500,적립식USD100"></td>';
+	/* 							 // 임의식일 경우 USD2500 (펀드코드 6번째자리가 1이면 임의식 2,3이면 적립식)
+								 if(value.SALE_FUND_CD.trim().substring(6,5) == "1") {
+									 PRVSN_HTML +='<td data-name="LOWST_AMT_EXPLN' + idx + '" ><input type="text" name="LOWST_AMT_EXPLN' + idx + '" size="10" id="LOWST_AMT_EXPLN' + idx + '" title="최초가입금액" value="USD2500"></td>';
+								 } else { // 적립식일 경우 USD100
+									 PRVSN_HTML +='<td data-name="LOWST_AMT_EXPLN' + idx + '" ><input type="text" name="LOWST_AMT_EXPLN' + idx + '" size="10" id="LOWST_AMT_EXPLN' + idx + '" title="최초가입금액" value="USD100"></td>';
+								 } */
+							 }
+						 } else {
+							 PRVSN_HTML +='<td data-name="LOWST_AMT_EXPLN' + idx + '" ><input type="text" name="LOWST_AMT_EXPLN' + idx + '" size="10" id="LOWST_AMT_EXPLN' + idx + '" title="최초가입금액" value="'+value.LOWST_AMT_EXPLN+'"></td>';
+						 }
+						 PRVSN_HTML +='<th scope="row">개인신규금액</th>';
+						// 최초 등록일 경우
+						 if(PRDCT_DATA.length < 1 && sel_flag =="1") {
+							 if(value.FUND_GBNM == "역내") {
+								 if (value.INET_NEW_PSSBL_FLG == "Y") {
+									 PRVSN_HTML +='<td data-name="INDI_NEW_AMT_EXPLN' + idx + '" ><input type="text" name="INDI_NEW_AMT_EXPLN' + idx + '" id="INDI_NEW_AMT_EXPLN' + idx + '" title="최초가입금액" value="10000"  maxlength="15" size="10"> (최소금액 1만원)<input type="hidden" id="H_INDI_NEW_AMT_EXPLN" name="H_INDI_NEW_AMT_EXPLN' + idx + '"" value="10000" /></td>';
+								 } else {
+									 PRVSN_HTML +='<td data-name="INDI_NEW_AMT_EXPLN' + idx + '" ><input type="text" name="INDI_NEW_AMT_EXPLN' + idx + '" id="INDI_NEW_AMT_EXPLN' + idx + '" title="최초가입금액" value="100000"  maxlength="15" size="10"> (최소금액 10만원)<input type="hidden" id="H_INDI_NEW_AMT_EXPLN" name="H_INDI_NEW_AMT_EXPLN' + idx + '"" value="100000" /></td>';
+								 }
+							 } else {
+								 PRVSN_HTML +='<td data-name="INDI_NEW_AMT_EXPLN' + idx + '" ><input type="text" name="INDI_NEW_AMT_EXPLN' + idx + '" id="INDI_NEW_AMT_EXPLN' + idx + '" title="최초가입금액" value="USD2500,USD100" maxlength="15" size="15"> (USD2500,USD100)<input type="hidden" id="H_INDI_NEW_AMT_EXPLN" name="H_INDI_NEW_AMT_EXPLN' + idx + '"" value="USD2500,USD100" /></td>';
+							 }
+						 } else {
+							 if (value.INET_NEW_PSSBL_FLG == "Y") {
+								 PRVSN_HTML +='<td data-name="INDI_NEW_AMT_EXPLN' + idx + '" ><input type="text" name="INDI_NEW_AMT_EXPLN' + idx + '" id="INDI_NEW_AMT_EXPLN' + idx + '" title="최초가입금액" value="'+value.INDI_NEW_AMT_EXPLN+'"  maxlength="15" size="10"> (최소금액 1만원)<input type="hidden" id="H_INDI_NEW_AMT_EXPLN" name="H_INDI_NEW_AMT_EXPLN' + idx + '"" value="10000" /></td>';
+							 } else {
+								 PRVSN_HTML +='<td data-name="INDI_NEW_AMT_EXPLN' + idx + '" ><input type="text" name="INDI_NEW_AMT_EXPLN' + idx + '" id="INDI_NEW_AMT_EXPLN' + idx + '" title="최초가입금액" value="'+value.INDI_NEW_AMT_EXPLN+'"  maxlength="15" size="10"> (최소금액 10만원)<input type="hidden" id="H_INDI_NEW_AMT_EXPLN" name="H_INDI_NEW_AMT_EXPLN' + idx + '"" value="100000" /></td>';
+							 }
+						 }
+						 PRVSN_HTML +='</tr>';
+
+						 PRVSN_HTML +='<tr>';
+						 PRVSN_HTML +='<th scope="row">가입대상</th>';  
+						 PRVSN_HTML +='<td data-name="ENTRNC_OBJ' + idx + '" >';
+						 if (value.ENTRNC_OBJ == "개인") {
+							 PRVSN_HTML +='<span class="form-radio"><input type="radio" name="ENTRNC_OBJ' + idx + '" id="ENTRNC_OBJ' + idx + '" value="개인" checked><label>개인</label></span><span class="form-radio"><input type="radio" name="ENTRNC_OBJ' + idx + '" id="ENTRNC_OBJ' + idx + '" value="법인"><label>법인</label></span><span class="form-radio"><input type="radio" name="ENTRNC_OBJ' + idx + '" id="ENTRNC_OBJ' + idx + '" value="개인/법인"><label>개인/법인</label></span>';
+						 } else if (value.ENTRNC_OBJ == "법인") {
+							 PRVSN_HTML +='<span class="form-radio"><input type="radio" name="ENTRNC_OBJ' + idx + '" id="ENTRNC_OBJ' + idx + '" value="개인"><label>개인</label></span><span class="form-radio"><input type="radio" name="ENTRNC_OBJ' + idx + '" id="ENTRNC_OBJ' + idx + '" value="법인" checked><label>법인</label></span><span class="form-radio"><input type="radio" name="ENTRNC_OBJ' + idx + '" id="ENTRNC_OBJ' + idx + '" value="개인/법인"><label>개인/법인</label></span>';
+						 } else {
+							 PRVSN_HTML +='<span class="form-radio"><input type="radio" name="ENTRNC_OBJ' + idx + '" id="ENTRNC_OBJ' + idx + '" value="개인"><label>개인</label></span><span class="form-radio"><input type="radio" name="ENTRNC_OBJ' + idx + '" id="ENTRNC_OBJ' + idx + '" value="법인"><label>법인</label></span><span class="form-radio"><input type="radio" name="ENTRNC_OBJ' + idx + '" id="ENTRNC_OBJ' + idx + '" value="개인/법인" checked><label>개인/법인</label></span>';
+						 }
+						 PRVSN_HTML +='</td>';
+						 PRVSN_HTML +='<th scope="row">모집방식</th>';
+						 PRVSN_HTML +='<td data-name="CLLCT_WAY' + idx + '" >';
+						 /*
+						 if (value.CLLCT_WAY == "1") {
+							 PRVSN_HTML +='<span class="form-radio"><input type="radio" name="CLLCT_WAY' + idx + '" id="CLLCT_WAY' + idx + '" value="1" checked><label>개방형</label></span><span class="form-radio"><input type="radio" name="CLLCT_WAY' + idx + '" id="CLLCT_WAY' + idx + '" value="2"><label>폐쇄형</label></span><span class="form-radio"><input type="radio" name="CLLCT_WAY' + idx + '" id="CLLCT_WAY' + idx + '" value="3"><label>단위개방형</label></span>';
+						 } else if (value.CLLCT_WAY == "2") {
+							 PRVSN_HTML +='<span class="form-radio"><input type="radio" name="CLLCT_WAY' + idx + '" id="CLLCT_WAY' + idx + '" value="1"><label>개방형</label></span><span class="form-radio"><input type="radio" name="CLLCT_WAY' + idx + '" id="CLLCT_WAY' + idx + '" value="2" checked><label>폐쇄형</label></span><span class="form-radio"><input type="radio" name="CLLCT_WAY' + idx + '" id="CLLCT_WAY' + idx + '" value="3"><label>단위개방형</label></span>';
+						 } else {
+							 PRVSN_HTML +='<span class="form-radio"><input type="radio" name="CLLCT_WAY' + idx + '" id="CLLCT_WAY' + idx + '" value="1"><label>개방형</label></span><span class="form-radio"><input type="radio" name="CLLCT_WAY' + idx + '" id="CLLCT_WAY' + idx + '" value="2"><label>폐쇄형</label></span><span class="form-radio"><input type="radio" name="CLLCT_WAY' + idx + '" id="CLLCT_WAY' + idx + '" value="3" checked><label>단위개방형</label></span>';
+						 }
+						 */
+						 if (value.CLLCT_WAY == "1") {
+							 PRVSN_HTML +='개방형';
+						 } else if (value.CLLCT_WAY == "2") {
+							 PRVSN_HTML +='폐쇄형';
+						 } else {
+							 PRVSN_HTML +='단위개방형';
+						 }
+						 PRVSN_HTML +='</td>';
+						 PRVSN_HTML +='<th scope="row">신규가능여부</th>';
+						 PRVSN_HTML +='<td data-name="SALE_FLG' + idx + '" >';
+						 if (value.SALE_FLG == "Y") {
+							PRVSN_HTML +='<span class="form-radio"><input type="radio" name="SALE_FLG' + idx + '" id="SALE_FLG' + idx + '" value="N" disabled><label>판매종료</label></span><span class="form-radio"><input type="radio" name="SALE_FLG' + idx + '" id="SALE_FLG' + idx + '" value="Y" disabled checked><label>판매가능</label></span>';
+						 } else {
+							PRVSN_HTML +='<span class="form-radio"><input type="radio" name="SALE_FLG' + idx + '" id="SALE_FLG' + idx + '" value="N" disabled checked><label>판매종료</label></span><span class="form-radio"><input type="radio" name="SALE_FLG' + idx + '" id="SALE_FLG' + idx + '" value="Y" disabled><label>판매가능</label></span>';
+						 }
+						 PRVSN_HTML +='</td>';
+						 PRVSN_HTML +='</tr>';
+
+						 PRVSN_HTML +='<tr>';
+						 PRVSN_HTML +='<th scope="row"><ma3:message code="PMSPMT004111">가입채널</ma3:message></th>';
+						 PRVSN_HTML +='<td colspan="5" data-name="ENTRNC_TYPE_CD1_'+idx+'"  >';
+						 
+						 //채널 생성
+						 for (var i=0;i<chnInfo.length;i++) {
+								var checkCHN = '';
+								// 최초등록 상품일경우
+								if(PRDCT_DATA.length < 1 && sel_flag =="1") {
+									PRVSN_HTML += '<span class="form-checkbox">';
+									if(value.FUND_GBNM =="역내") {
+										// 상품코드가 '역내'이고 'IB승인'이면 [모뱅,인뱅] 고정체크
+										if (value.INET_NEW_PSSBL_FLG == "Y") {
+											if (chnInfo[i].CTGRY_CD.trim() == "CHN001" || chnInfo[i].CTGRY_CD.trim() == "CHN002") {
+												// 상품유형이 구조화펀드(09,10) 일 경우 인뱅 제외
+												if (chnInfo[i].CTGRY_CD.trim() == "CHN002") {
+													if(value.PRDCT_TYPE == '09' || value.PRDCT_TYPE == '10') {
+														PRVSN_HTML += '<input type="checkbox" id="CHN' + idx + '" value="' + chnInfo[i].CTGRY_CD.trim() + '">';
+													} else {
+														PRVSN_HTML += '<input type="checkbox" id="CHN' + idx + '" value="' + chnInfo[i].CTGRY_CD.trim() + '" checked>';
+													}
+												} else {
+													PRVSN_HTML += '<input type="checkbox" id="CHN' + idx + '" value="' + chnInfo[i].CTGRY_CD.trim() + '" checked>';
+												}
+											} else {
+												PRVSN_HTML += '<input type="checkbox" id="CHN' + idx + '" value="' + chnInfo[i].CTGRY_CD.trim() + '">';
+											}
+										// 상품코드가 '역내'이고 'IB미승인'이면 [영업점,MP] 고정체크
+										} else {
+											if (chnInfo[i].CTGRY_CD.trim() == "CHN005" || chnInfo[i].CTGRY_CD.trim() == "CHN006") {
+												PRVSN_HTML += '<input type="checkbox" id="CHN' + idx + '" value="' + chnInfo[i].CTGRY_CD.trim() + '" checked>';
+											} else {
+												PRVSN_HTML += '<input type="checkbox" id="CHN' + idx + '" value="' + chnInfo[i].CTGRY_CD.trim() + '">';
+											}
+										}
+									} else {
+										// 상품코드가 '역외'이고 'IB승인'이면 [모뱅,영업점,MP] 고정체크
+										if (value.INET_NEW_PSSBL_FLG == "Y") {
+											if (chnInfo[i].CTGRY_CD.trim() == "CHN001" || chnInfo[i].CTGRY_CD.trim() == "CHN005" || chnInfo[i].CTGRY_CD.trim() == "CHN006") {
+												PRVSN_HTML += '<input type="checkbox" id="CHN' + idx + '" value="' + chnInfo[i].CTGRY_CD.trim() + '" checked>';
+											} else {
+												PRVSN_HTML += '<input type="checkbox" id="CHN' + idx + '" value="' + chnInfo[i].CTGRY_CD.trim() + '">';
+											}
+										// 상품코드가 '역외'이고 'IB미승인'이면 [영업점,MP] 고정체크
+										} else {
+											if (chnInfo[i].CTGRY_CD.trim() == "CHN005" || chnInfo[i].CTGRY_CD.trim() == "CHN006") {
+												PRVSN_HTML += '<input type="checkbox" id="CHN' + idx + '" value="' + chnInfo[i].CTGRY_CD.trim() + '" checked>';
+											} else {
+												PRVSN_HTML += '<input type="checkbox" id="CHN' + idx + '" value="' + chnInfo[i].CTGRY_CD.trim() + '">';
+											}
+										}
+									}
+									PRVSN_HTML += '<label for="CHN' + chnInfo[i].CTGRY_CD.trim() + idx + '">' + chnInfo[i].CD_NM + '</label>'; 
+									PRVSN_HTML += '</span>';
+								// 기존 상품 수정일 경우
+								} else {
+									 if(value.ENTRNC_TYPE_CD != "" || value.ENTRNC_TYPE_CD != null )
+									 {
+										 var TMP_ENTRNC_TYPE_CD = value.ENTRNC_TYPE_CD;
+										 var rt_array = TMP_ENTRNC_TYPE_CD.split('|');
+										//채널 생성 
+										 for ( var i=0;i<chnInfo.length;i++ ) {
+												var checkCHN = '';
+												if ( DTLCHN.indexOf(chnInfo[i].CTGRY_CD.trim()) > -1 ) checkCHN = 'checked';
+												PRVSN_HTML += '<span class="form-checkbox">';
+			 									//PRVSN_HTML += '<span class="form-checkbox m-l0">';
+												PRVSN_HTML += '<input type="checkbox" id="CHN' + idx + '" value="' + chnInfo[i].CTGRY_CD.trim() + '"' + checkCHN  ;
+												 
+												if(rt_array.length > 0)
+											    {
+											       for(j = 0; j< rt_array.length; j++){
+											    	  if(chnInfo[i].CTGRY_CD.trim() == rt_array[j] ){
+											    		  PRVSN_HTML += 'checked="true"' ;  
+											    	  }
+											      }  
+											    }  
+												PRVSN_HTML += '>' ;
+												//PRVSN_HTML += '<input type="checkbox" id="CHN' + chnInfo[i].CTGRY_CD.trim() + idx + '" data-name="CHN' + idx + '" value="' + chnInfo[i].CTGRY_CD.trim() + '"' + checkCHN + '>';
+												PRVSN_HTML += '<label for="CHN' + chnInfo[i].CTGRY_CD.trim() + idx + '">' + chnInfo[i].CD_NM + '</label>'; 
+												PRVSN_HTML += '</span>';
+											}
+									 }
+									 else{
+										 PRVSN_HTML += '<span class="form-checkbox">';
+			 							 //PRVSN_HTML += '<span class="form-checkbox m-l0">';
+										 PRVSN_HTML += '<input type="checkbox" id="CHN' + idx + '" value="' + chnInfo[i].CTGRY_CD.trim() + '"' + checkCHN + '>' ;
+										 PRVSN_HTML += '<label for="CHN' + chnInfo[i].CTGRY_CD.trim() + idx + '">' + chnInfo[i].CD_NM + '</label>'; 
+										 PRVSN_HTML += '</span>';
+									 }
+								}
+								
+						}
+						 PRVSN_HTML +='</td>';
+						 PRVSN_HTML +='</tr>';
+						 PRVSN_HTML +='</tbody></table></div>';
+						 
+						 // 각 클래스펀드 간 상품속성이 동일한지 체크
+						 if (checkAttrbValidation(prvsnList)) {
+							// 상품속성 > 펀드구분 세팅
+							var FUND_GUBUN = $(dom).find('[name=FR2]');
+							for (var i=0; i<FUND_GUBUN.length; i++) {
+								if (FUND_GUBUN[i].value.trim() == value.FUND_GUBUN) {
+									FUND_GUBUN[i].checked = true;
+								}
+							}
+							// 상품속성 > 상품유형 세팅
+							var PRDCT_TYPE = $(dom).find('[name=FR3]');
+							for (var i=0; i<PRDCT_TYPE.length; i++) {
+								if (PRDCT_TYPE[i].value.trim() == value.PRDCT_TYPE) {
+									PRDCT_TYPE[i].checked = true;
+								}
+							}
+							// 상품속성 > 납입유형 세팅
+							var CURCY_CD = $(dom).find('[name=FR4]');
+							if(value.CURCY_CD != '' && value.CURCY_CD != null) {
+								if(value.CURCY_CD == '999') {   	//원화
+									CURCY_CD[0].checked = true;
+								} else {							//외화
+									CURCY_CD[1].checked = true;
+								}
+							}
+							// 상품속성 > 투자지역 세팅
+							//var FND_LOCAL = $(dom).find('[name=247]');
+							var FND_LOCAL = $(dom).find('[name=FR6]');
+							for (var i=0; i<FND_LOCAL.length; i++) {
+								if (FND_LOCAL[i].value.trim() == value.FND_LOCAL) {
+									FND_LOCAL[i].checked = true;
+								}
+							}
+							// 상품속성 > 고난도여부 세팅
+							var HIGHDIFF_PRDCT = $(dom).find('[name=FR7]');
+							if (value.HIGHDIFF_PRDCT == '1') {
+								HIGHDIFF_PRDCT[0].checked = true;
+							} else {
+								HIGHDIFF_PRDCT[1].checked = true;
+							}
+ 							/* for (var i=0; i<HIGHDIFF_PRDCT.length; i++) {
+								if (HIGHDIFF_PRDCT[i].value.trim() == value.HIGHDIFF_PRDCT) {
+									HIGHDIFF_PRDCT[i].checked = true;
+								}
+							} */
+							// 상품속성 > 적정성원칙여부 세팅
+							var PRDCT_ATTR = $(dom).find('[name=FR8]');
+							if (value.PRDCT_ATTR == '1') {
+								PRDCT_ATTR[0].checked = true;
+							} else {
+								PRDCT_ATTR[1].checked = true;
+							}
+							
+						 }
+							
+						// 투자위험도 세팅
+						if (value.FUND_RISK_GRADE != null && value.FUND_RISK_GRADE != '') {
+							$(dom).find('[data-name=FUND_RISK_GRADE]').val(value.FUND_RISK_GRADE.trim());
+						}
+					});
+		
+					// 클래스펀드 간 상품속성이 다르면 알럿
+					if (validationMsg != "") {
+						alert(validationMsg);
+					}
+					
+					fund_info_add.empty().append(PRVSN_HTML);
+					
+					//$(dom).find('[data-name=fund_info_add]').empty().append(PRVSN_HTML);
+					
+					//$(dom).find('[data-name=PRVSN_SELDATA]').empty().append(PRVSN_HTML);
+					//$(dom).find('[data-name=PRVSN_SELDATA]').show(); 
+				}
+			});
+			//===============================펀드상품상세 동적 상세정보생성================end
+			
+			
+		}
+		
+		var checkAttrbValidation = function(dataList) {
+			for (var i=0; i<dataList.length-1; i++) {
+				if (dataList[i].FUND_GUBUN != dataList[i+1].FUND_GUBUN) {
+					validationMsg = "펀드구분 정보가 상충되어 불러올 수 없습니다.";
+					return false;
+				}
+				if (dataList[i].PRDCT_TYPE != dataList[i+1].PRDCT_TYPE) {
+					validationMsg = "상품유형 정보가 상충되어 불러올 수 없습니다.";
+					return false;
+				}
+				if (dataList[i].CURCY_CD != dataList[i+1].CURCY_CD) {
+					if(dataList[i].CURCY_CD == '999' || dataList[i+1].CURCY_CD == '999') { // 원화, 외화만 체크(외화 세부내역 체크안함)
+						validationMsg = "통화코드 정보가 상충되어 불러올 수 없습니다.";
+						return false;
+					}
+				}
+				if (dataList[i].FND_LOCAL != dataList[i+1].FND_LOCAL) {
+					validationMsg = "투자지역 정보가 상충되어 불러올 수 없습니다.";
+					return false;					
+				}
+				// 고난도금융상품여부 validation
+				if (dataList[i].HIGHDIFF_PRDCT != dataList[i+1].HIGHDIFF_PRDCT) {
+					var tmpHighdiff1 = dataList[i].HIGHDIFF_PRDCT.trim();
+					var tmpHighdiff2 = dataList[i+1].HIGHDIFF_PRDCT.trim();
+					if(tmpHighdiff1 == null || tmpHighdiff1 == '') tmpHighdiff1 = '2';
+					if(tmpHighdiff2 == null || tmpHighdiff2 == '') tmpHighdiff2 = '2';
+					
+					if (tmpHighdiff1 != tmpHighdiff2) {
+						validationMsg = "고난도금융상품여부 정보가 상충되어 불러올 수 없습니다.";
+						return false;
+					}
+				}
+				// 적정성원칙상품여부 validation
+				if (dataList[i].PRDCT_ATTR != dataList[i+1].PRDCT_ATTR) {
+					var tmpAttr1 = dataList[i].PRDCT_ATTR.trim();
+					var tmpAttr2 = dataList[i+1].PRDCT_ATTR.trim();
+					if(tmpAttr1 == null || tmpAttr1 == '') tmpAttr1 = '2';
+					if(tmpAttr2 == null || tmpAttr2 == '') tmpAttr2 = '2';
+					
+					if (tmpAttr1 != tmpAttr2) {
+						validationMsg = "적정성원칙상품여부 정보가 상충되어 불러올 수 없습니다.";
+						return false;
+					}
+				}
+			}
+			
+			return true;
+		}
+		
+		/* 펀드상품정보 들고오기 */
+		$('#modal_2').dialog({ // 클래스펀드관리 - 추가 버튼
+	        autoOpen: false,
+	        modal: true,
+	        resizable: false,
+	        height: 550,
+	        width: 800,
+	        buttons: {
+	            '확인': function(){
+	            	var PRVSN_CHECKED = PRVN_TB2.find('[data-name=SALE_FUND_CD]:checked');
+	            	var array = [];
+	            	
+	            	for (var i=0;i<PRVSN_CHECKED.length;i++) {
+	            		 array.push(PRVSN_CHECKED[i].value);
+	            	}
+	            	if (!PRVSN_CHECKED.length > 0) {
+	            		alert('<ma3:message code="PMSPMT004112">펀드정보를 선택해주세요.</ma3:message>');
+	            		return;
+	            	}
+	            	
+	            	//루프를 돌려서 체크된 로우의 정보를 가져온다.
+	            	
+	            	//가져온 정보로  HTML을 그려준다. 
+	            	//컬럼내용가져오기
+	            	sel_flag = "1";
+	            	selectPRVSN2(array);
+	            	
+	            	PRVN_TB2.empty().append("");
+	                $(this).dialog('close');
+	            },
+	            '취소': function(){
+	            	PRVN_TB2.empty().append("");
+	                $(this).dialog('close');
+	            },	            
+	        },
+	        open: function() {
+	            $('html').css({'overflow-y':'hidden'});
+	        },
+	        close: function() {
+	            $('html').css({'overflow-y':'auto'});
+	        }
+	        
+	    });
+		
+		
+		//================================펀드상품정보 모달2================end
+
+		//================================구코드조회  모달3================start
+		
+		var PRVN_TB3_LIST = $(dom).find("[data-name=PRVN_LIST3]");	
+		var listJson3 = {};	
+		
+		/* 구코드조회 */
+		$(dom).find("[data-name=PRODT_CD_SERCH]").bind("click", function() {
+			$('#modal_3').dialog('open');
+			//prsvnKeyWord = '';
+			
+		});
+		
+		
+		var PRDCT_NM1 = $(dom).find("[data-name=PRDCT_NM1]");
+		var schFlag   = $(dom).find("[data-name=schFlag]");
+		/* 구코드조회 검색버튼 클릭*/
+		$(dom).find("[data-name=PRDCT_BTN]").bind("click", function() {
+			
+			//상품코드 PRDCT_MK_CD
+			//조회구분 schFlag   C상품코드, N상품명
+			//검색어   PRDCT_NM
+			PRVN_TB3_LIST.empty().append("");
+			var paraJson = {
+					'PRDCT_MK_CD' :PRDCT_MK_CD    ,  
+					'keyword'     :PRDCT_NM1.val(),
+					'schFlag'     :schFlag.val()  ,
+					'PRDCT_ID'    :""
+			};
+			//상품리스트 조회 
+			loadAction(paraJson, dom,'/product/PMSPMTPTR001_214S.act', function(data) { 
+				
+				var PRDCT_LIST = data.result || {};
+				
+				PRVN_TB3_LIST.empty();
+				if ( PRDCT_LIST.length > 0 ) {
+					$(dom).find('[data-name=PRVN_LIST3]').hide();
+					var PRVSN_HTML = '';
+					$.each(PRDCT_LIST, function(idx, value) {
+							
+						PRVSN_HTML +='<tr>';
+						PRVSN_HTML +='<td>';
+						PRVSN_HTML +='    <span class="form-radio alone">';
+						PRVSN_HTML +='        <input type="radio" id="radio1_1" name="radio1" data-name="PRDCT_ID_1" value="'+value.PRDCT_ID+'"  >';
+						PRVSN_HTML +='        <label for="radio1_1"></label>';
+						PRVSN_HTML +='    </span>';
+						PRVSN_HTML +='</td>';
+						PRVSN_HTML +='<td>'+value.PRDCT_MK_CD_NM+'</td>';
+						PRVSN_HTML +='<td>'+value.PRDCT_NM+'</td>';
+						PRVSN_HTML +='<td>'+value.PRDCT_ID+'</td>';
+						PRVSN_HTML +='<td>'+value.PRDCT_CD+'</td>';
+						PRVSN_HTML +='<td>'+value.SALE_START_DT+'</td>';
+						PRVSN_HTML +='<td>'+value.SALE_FLG_CD+'</td>';
+						PRVSN_HTML +='<td>'+value.REGIST_DT+'</td>';
+						PRVSN_HTML +='</tr>';		        						
+					});			
+					PRVN_TB3_LIST.append(PRVSN_HTML);
+					PRVN_TB3_LIST.show();
+					
+				};
+				
+				
+			});
+			
+						
+		});
+		
+		//팝업선택값 가져와서 상세조회하기 
+		var selectPRVSN3 = function (data) {
+			
+			//상세조회 
+			var paraJson = {
+					'PRDCT_ID'    :data
+			};
+			//구코드상품 상세조회
+			loadAction(paraJson, dom,'/product/PMSPMTPTR001_214S.act', function(data) { 
+				var prdct_dtail = data.result || {};
+				//필요한컬럼 매핑해주면됨!!!!!
+				
+				//id 코드 히든생성!!!
+				var prdct_id_cd = prdct_dtail.PRDCT_CD+"("+prdct_dtail.PRDCT_ID+")" ;
+				
+				$(dom).find('[data-name=PRDCT_ID_CD]').text(prdct_id_cd);
+				
+				/*MA20 상품ID*/
+				$(dom).find('[data-name=PRDCT_ID]').val(prdct_dtail.PRDCT_ID);
+				/*MA20 상품코드*/
+				$(dom).find('[data-name=OLD_PRDCT_CD]').val(prdct_dtail.PRDCT_CD);
+				/*상품명*/
+				$(dom).find('[data-name=OLD_PRDCT_NM]').text(prdct_dtail.PRDCT_NM);
+				/*운용사*/
+				//$(dom).find("[data-name=ASST_TRTMNT_CO]").text(DPST_DATA.ASST_TRTMNT_CO);
+				/*상품개요 및 특징*/
+				//$(dom).find("[data-name=PRDCT_FTUR_KR]").val(DPST_DATA.PRDCT_OVVIW);
+				//시작일시 종료일시 
+				$(dom).find('[data-name=SALE_START_DT]').val(JUtilFormat.toDate(prdct_dtail.SALE_START_DT, '-'));
+				$(dom).find('[data-name=SALE_END_DT]').val(JUtilFormat.toDate(prdct_dtail.SALE_END_DT, '-'));
+				
+				/*상품판매설정*/				
+				var SALE_FLG = $(dom).find('[data-name=SALE_FLG_CD]');
+				for (var i=0;i<SALE_FLG.length;i++) {
+					if ( SALE_FLG[i].value == prdct_dtail.SALE_FLG_CD ) {
+						SALE_FLG[i].checked = true;
+					}
+				}
+				
+			});
+				
+				
+		};
+		
+		/* 구코드 들고오기 */
+		$('#modal_3').dialog({
+	        autoOpen: false,
+	        modal: true,
+	        resizable: false,
+	        height: 550,
+	        width: 800,
+	        buttons: {
+	            '확인': function(){
+	            	var PRVSN_CHECKED = PRVN_TB3_LIST.find('[data-name=PRDCT_ID_1]:checked');
+	            	var tmp_PRDCT_ID = "";
+	            	
+	            	for (var i=0;i<PRVSN_CHECKED.length;i++) {
+	            		tmp_PRDCT_ID = PRVSN_CHECKED[i].value ;
+	            	}
+	            	if (!PRVSN_CHECKED.length > 0) {
+	            		alert("구코드 펀드정보를 선택해주세요.");
+	            		return;
+	            	}
+	            	
+	            	//루프를 돌려서 체크된 로우의 정보를 가져온다.
+	            	
+	            	//가져온 정보로  HTML을 그려준다. 
+	            	//컬럼내용가져오기
+	            	sel_flag = "1";
+	            	selectPRVSN3(tmp_PRDCT_ID);
+	            	
+	            	PRVN_TB3_LIST.empty().append("");
+	                $(this).dialog('close');
+	            },
+	            '취소': function(){
+	            	PRVN_TB3_LIST.empty().append("");
+	                $(this).dialog('close');
+	            },	            
+	        },
+	        open: function() {
+	            $('html').css({'overflow-y':'hidden'});
+	        },
+	        close: function() {
+	            $('html').css({'overflow-y':'auto'});
+	        }
+	        
+	    });
+		
+		/* 이미지 미리보기 */
+		$('#modal_4').dialog({
+	        autoOpen: false,
+	        modal: true,
+	        resizable: false,
+	        height: 550,
+	        width: 800,
+	        buttons: {
+	            /* '삭제': function(){
+	                $(this).dialog('close');
+	            }, */
+	            '닫기': function(){
+	                $(this).dialog('close');
+	            },
+	        },
+	        open: function() {
+	            $('html').css({'overflow-y':'hidden'});
+	        },
+	        close: function() {
+	            $('html').css({'overflow-y':'auto'});
+	        }
+	    });
+		
+		//================================구코드조회  모달3=================end
+		
+		/* 이미지 미리보기 모달4 */
+		
+		/* 펀드요청으로 이미지 주석 
+		$('#modal_4').dialog({
+	        autoOpen: false,
+	        modal: true,
+	        resizable: false,
+	        height: 550,
+	        width: 800,
+	        buttons: {
+	            /* '삭제': function(){
+	                $(this).dialog('close');
+	            }, 
+	            '닫기': function(){
+	                $(this).dialog('close');
+	            },
+	        },
+	        open: function() {
+	            $('html').css({'overflow-y':'hidden'});
+	        },
+	        close: function() {
+	            $('html').css({'overflow-y':'auto'});
+	        }
+	    }); */
+		
+		/* 이미지 미리보기 모달4 */
+		
+		setPage();
+	});
+
+	function jsFormatNumberFund(s) {
+		if(s == null || s == "") return "";
+		var str  = s.replace(/\D/g,"");
+		var len  = str.length;
+		var tmp  = "";
+		var tm2  = "";
+		var i    = 0;
+
+		while(str.charAt(i) == '0') i++;
+		str = str.substring(i,len);
+		len = str.length;
+
+		if(len < 3) {
+			return str;
+		} else {
+			var sit = len % 3;
+			if(sit > 0) {
+				tmp = tmp + str.substring(0,sit) + ',';
+				len = len - sit;
+			}
+			while(len > 3) {
+				tmp = tmp + str.substring(sit,sit+3) + ',';
+				len = len - 3;
+				sit = sit + 3;
+			}
+			tmp = tmp + str.substring(sit,sit+3) + tm2;
+			str = tmp;
+		}
+		return str;
+	}	
+
+	function cateChk(){
+		var FST_FUND_YN = $("[data-name=FST_FUND_YN]");		//FST 추천펀드 여부
+		var FST_TYPE = $('input[name=252]');				//FST 자산유형
+		if (FST_FUND_YN[0].checked == true) {
+			$("[data-name=ATTRB_DTL_TR]").show();
+			FST_TYPE.attr('disabled', false);
+		} else {
+			$("[data-name=ATTRB_DTL_TR]").hide();
+			FST_TYPE.attr('disabled', true);
+			for(var i=0; i < FST_TYPE.length; i++){
+				if(FST_TYPE[i].checked){
+					FST_TYPE[i].checked = false;
+				}
+			}
+		}
+	}
+	//]]>
+</script>

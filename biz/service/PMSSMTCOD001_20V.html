@@ -1,0 +1,254 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 서비스관리 > 공통코드관리 > 엑셀 업로드 * 설 명 :
+공통코드관리 조회 & 수정 * 작 성 자 : 정연주 (935671) * 작 성 일 : 2021. 03. 26
+* 관련 서비스 : * Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2021. 03. 26/정연주)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSMTCOD001_20V">
+  <!-- #content -->
+
+  <div class="adm-table-write">
+    <table>
+      <caption>
+        공통코드 일괄 등록
+      </caption>
+      <colgroup>
+        <col style="width: 15%" />
+        <col style="width: 85%" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th scope="row">파일선택</th>
+          <td>
+            <div class="adm-form-img">
+              <div class="adm-notice">
+                <form id="frm2" name="frm2" method="POST">
+                  <p class="info">대문자만 등록해주세요.</p>
+                  <button type="button" id="excelBtn" class="adm-btn-preview">
+                    예시파일 다운로드
+                  </button>
+                  <iframe
+                    id="excelIframe"
+                    name="excelIframe"
+                    width="0"
+                    height="0"
+                  ></iframe>
+                </form>
+              </div>
+              <form
+                id="frm"
+                name="frm"
+                method="post"
+                enctype="multipart/form-data"
+                onSubmit="return false;"
+              >
+                <input
+                  type="file"
+                  id="fileSearch"
+                  name="fileSearch"
+                  data-name="fileSearch2"
+                  style="display: none"
+                />
+              </form>
+              <input
+                type="text"
+                data-name="uploadFile"
+                title="파일경로"
+                class="tit"
+                disabled="true"
+              />
+              <button
+                type="button"
+                data-name="fileSearch1"
+                class="adm-btn-search3"
+              >
+                찾아보기
+              </button>
+              <button type="button" id="excelApply" class="adm-btn-regist">
+                등록
+              </button>
+              <p class="info">xls만 업로드 가능</p>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div id="divUploadResult" style="display: none">
+    <div class="adm-list-top">
+      <span class="total">상품건수 : 총 <span id="totalCnt"></span> 건</span>
+    </div>
+
+    <div class="adm-list-paging">
+      <div class="btn">
+        <button type="button" id="btnReg" class="adm-btn-reg">일괄등록</button>
+      </div>
+    </div>
+
+    <div class="adm-table-list">
+      <table>
+        <caption>
+          상품리스트
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 15%" />
+          <col style="width: auto" />
+          <col style="width: 15%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">CODE_GRP</th>
+            <th scope="col">CODE</th>
+            `
+            <th scope="col">CODE_NM</th>
+            <th scope="col">USE_FLG</th>
+          </tr>
+        </thead>
+        <tbody id="listTr"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- // #content -->
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSSMTCOD001_20V", function (dom) {
+    var json = {};
+    /* 엑셀다운로드 */
+    $(dom)
+      .find("#excelBtn")
+      .bind("click", function () {
+        $("#frm2")
+          .attr({
+            target: "excelIframe",
+            action: "/service/PMSSMTCOD001_105S.act",
+          })
+          .submit();
+      });
+
+    $(dom)
+      .find("[data-name=fileSearch1]")
+      .bind("click", function () {
+        $(dom).find("[data-name=fileSearch2]").click();
+      });
+
+    $(dom)
+      .find("[data-name=fileSearch2]")
+      .bind("change", function (e) {
+        var uploadFile = $(dom).find("[data-name=fileSearch2]").val();
+        console.log(uploadFile + "-uploadFile ");
+        var fileExt = getExtension(uploadFile);
+
+        if (fileExt != "xls") {
+          alert("확장자가 xls인 파일만 업로드 가능 합니다");
+          return false;
+        }
+
+        $(dom).find("[data-name=uploadFile]").val(uploadFile);
+      });
+
+    function getExtension(filename) {
+      return filename.split(".").pop().toLowerCase();
+    }
+    /* 등록버튼 클릭 */
+    $(dom)
+      .find("#excelApply")
+      .bind("click", function () {
+        var excelFile = $(dom).find("#fileSearch").val();
+        if (!excelFile) {
+          alert("파일을 선택해서 다시해주세요.");
+          return false;
+        }
+        /* 파일업로드 */
+        doFileUpload(
+          $(dom).find("[name=frm]"),
+          "/service/PMSSMTCOD001_106S.act",
+          uploadCallbackSuc
+        );
+      });
+    function uploadCallbackSuc(data) {
+      $(dom).find("[name=frm]").empty();
+      var htmlStr = "";
+      json = {};
+      var CODE = "";
+      var CODE_GRP = "";
+      var CODE_NM = "";
+      var USE_FLG = "";
+      console.log(data.COD_PRDCT.length);
+      var totalCnt = data.COD_PRDCT.length;
+      for (var i = 1; i < totalCnt; i++) {
+        var resultData = data.COD_PRDCT[i];
+        CODE += data.COD_PRDCT[i].CODE;
+        CODE_GRP += data.COD_PRDCT[i].CODE_GRP;
+        CODE_NM += data.COD_PRDCT[i].CODE_NM;
+        USE_FLG += data.COD_PRDCT[i].USE_FLG;
+        if (CODE != "") CODE += ";";
+        if (CODE_GRP != "") CODE_GRP += ";";
+        if (CODE_NM != "") CODE_NM += ";";
+        /* if ( USE_FLG != "")  */ USE_FLG += ";";
+        htmlStr +=
+          "<tr>" +
+          "	<td>" +
+          resultData.CODE +
+          "</td>" +
+          "	<td>" +
+          resultData.CODE_NM +
+          "</td>" +
+          "	<td>" +
+          resultData.CODE_GRP +
+          "</td>" +
+          "	<td>" +
+          resultData.USE_FLG +
+          "</td>" +
+          "</tr>";
+      }
+      json.CODE = CODE;
+      json.CODE_GRP = CODE_GRP;
+      json.CODE_NM = CODE_NM;
+      json.USE_FLG = USE_FLG;
+      json.totalCnt = totalCnt;
+      //폼 초기화
+      //         $("form")[1].reset();
+      $(dom).find("[data-name=uploadFile]").val("");
+
+      $(dom).find("#listTr").empty().append(htmlStr);
+      $(dom)
+        .find("#totalCnt")
+        .empty()
+        .text(JUtilFormat.formatCommas(totalCnt - 1));
+      $(dom).find("#divUploadResult").show();
+    }
+
+    $(dom)
+      .find("#btnReg")
+      .bind("click", function () {
+        if (confirm("일괄 등록 하시겠습니까?")) {
+          loadAction(
+            json,
+            dom,
+            "/service/PMSSMTCOD001_108S.act",
+            function (data) {
+              alert("업데이트가 완료 되었습니다.");
+              loadView("/service/PMSSMTCOD001_10V.view", dom, json);
+            }
+          );
+        } else {
+          alert("취소가 완료 되었습니다.");
+          loadView("/service/PMSSMTCOD001_10V.view", dom, json);
+        }
+      });
+  });
+  //]]>
+</script>

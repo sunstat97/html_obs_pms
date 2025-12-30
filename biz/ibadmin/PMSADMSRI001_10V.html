@@ -1,0 +1,393 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > IB ADMIN > SSO 등록정보조회 * 설 명 : * 작 성 자 : 허자영
+(950403) * 작 성 일 : 2023. 02. 21 * 관련 서비스 : * * * Copyright ⓒ SC제일은행.
+All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2023. 02. 21/허자영)
+* </pre
+>
+********************************************************************************
+********************************************************************************
+********************************************************************************
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSADMSRI001_10V">
+  <form id="dumyForm">
+    <input type="hidden" name="tempUserID" />
+    <input type="hidden" name="tempPASS" />
+    <input type="hidden" name="tempCivilNumber" />
+    <input type="hidden" name="tempAuthType" />
+    <input type="hidden" name="tempFXPORTAL" />
+    <input type="hidden" name="tempUserType" />
+  </form>
+  <form id="dumySsoForm">
+    <input type="hidden" name="tempUserID" />
+    <input type="hidden" name="tempPASS" />
+    <input type="hidden" name="tempCivilNumber" />
+    <input type="hidden" name="tempAuthType" />
+    <input type="hidden" name="tempFXPORTAL" />
+    <input type="hidden" name="tempUserType" />
+  </form>
+
+  <div class="adm-top-search">
+    <div class="inner">
+      <span class="tit">이용자번호</span>
+      <input
+        type="text"
+        id="UserID"
+        name="UserID"
+        value=""
+        title="이용자번호 입력"
+        maxlength="13"
+      />
+    </div>
+  </div>
+
+  <div class="adm-list-paging">
+    <div class="btn">
+      <button type="button" class="adm-btn-search" id="searchBtn">조회</button>
+    </div>
+  </div>
+
+  <div id="resultDiv" style="display: none">
+    <h2 class="adm-tit">HOST 사용자 정보</h2>
+    <div class="adm-table-write">
+      <table>
+        <colgroup>
+          <col style="width: 140" />
+          <col style="width: 140" />
+          <col style="width: 140" />
+          <col style="width: 140" />
+          <col style="width: *" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>이용자번호</th>
+            <th>주민/사업자번호</th>
+            <th>사용자유형</th>
+            <th>권한정보</th>
+            <th>외환포탈 사용여부</th>
+          </tr>
+        </thead>
+        <tbody id="resultBodyHost"></tbody>
+      </table>
+    </div>
+    <br />
+    <br />
+    <h2 class="adm-tit">SSO 사용자 정보</h2>
+    <div class="adm-table-list">
+      <table>
+        <colgroup>
+          <col style="width: 120" />
+          <col style="width: 120" />
+          <col style="width: 120" />
+          <col style="width: 140" />
+          <col style="width: 120" />
+          <col style="width: *" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>이용자번호</th>
+            <th>주민/사업자번호</th>
+            <th>사용자유형</th>
+            <th>권한정보</th>
+            <th>외환포탈 사용여부</th>
+            <th>비고</th>
+          </tr>
+        </thead>
+        <tbody id="resultBodySso"></tbody>
+      </table>
+    </div>
+
+    <div class="adm-list-paging">
+      <div class="btn">
+        <button type="button" id="initBtn" class="adm-btn-search">
+          돌아가기
+        </button>
+      </div>
+    </div>
+    <br />
+    <ul class="adm-text-dot" id="synResult" style="display: none"></ul>
+  </div>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSADMSRI001_10V", function (dom) {
+    // 조회 버튼 클릭 이벤트
+    $(dom)
+      .find("#searchBtn")
+      .bind("click", function () {
+        fnInit();
+        searchSSOUser();
+      });
+
+    // 돌아가기 버튼 클릭 이벤트
+    $(dom)
+      .find("#initBtn")
+      .bind("click", function () {
+        $(dom).find("#UserID").val("");
+        $(dom).find("#UserID").focus();
+        fnInit();
+      });
+
+    function fnInit() {
+      $(dom).find("#resultDiv").find(":input").val("");
+      $(dom).find("#resultBodyHost").empty();
+      $(dom).find("#resultBodySso").empty();
+      $(dom).find("#resultDiv").hide();
+      $(dom).find("#synResult").empty();
+      $(dom).find("#synResult").hide();
+    }
+
+    function searchSSOUser() {
+      var UserID = $(dom).find("#UserID").val();
+      if (UserID == "") {
+        alert("검색할 사용자 아이디를 입력하여 주십시요.");
+        $(dom).find("#UserID").focus();
+        return;
+      }
+
+      $(dom).find("#UserID").val(UserID.toUpperCase());
+
+      var param = {};
+      param.UserID = $(dom).find("#UserID").val();
+
+      loadAction(
+        param,
+        dom,
+        "/ibadmin/PMSADMSRI001_101S.act",
+        function (data) {
+          var result = data.hostResult.bodyData;
+          if (result.Jumin != "") {
+            $(dom).find('#dumyForm [name="tempUserID"]').val(result.IniUserId);
+            $(dom).find('#dumyForm [name="tempCivilNumber"]').val(result.Jumin);
+            $(dom)
+              .find('#dumyForm [name="tempAuthType"]')
+              .val(result.trxAuthType);
+            $(dom)
+              .find('#dumyForm [name="tempFXPORTAL"]')
+              .val(result.trxFxGubun);
+            $(dom)
+              .find('#dumyForm [name="tempUserType"]')
+              .val(result.trxUserType);
+          } else {
+            $(dom).find('#dumyForm [name="tempUserID"]').val(result.IniUserId);
+            $(dom)
+              .find('#dumyForm [name="tempCivilNumber"]')
+              .val(result.IniUserIDNUM);
+            $(dom)
+              .find('#dumyForm [name="tempAuthType"]')
+              .val(result.realAuthType);
+            $(dom)
+              .find('#dumyForm [name="tempFXPORTAL"]')
+              .val(result.realFxGubun);
+            $(dom)
+              .find('#dumyForm [name="tempUserType"]')
+              .val(result.IniUserType);
+          }
+          $(dom).find('#dumySsoForm [name="tempUserID"]').val(result.IniUserId);
+          $(dom)
+            .find('#dumySsoForm [name="tempCivilNumber"]')
+            .val(result.IniUserIDNUM);
+          $(dom)
+            .find('#dumySsoForm [name="tempAuthType"]')
+            .val(result.realAuthType);
+          $(dom)
+            .find('#dumySsoForm [name="tempFXPORTAL"]')
+            .val(result.realFxGubun);
+          $(dom)
+            .find('#dumySsoForm [name="tempUserType"]')
+            .val(result.IniUserType);
+
+          drawHostTable(result);
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+          searchSSODBUser();
+          return;
+        }
+      );
+    }
+
+    function searchSSODBUser() {
+      var param = {};
+      param.UserID = $(dom).find("#UserID").val();
+
+      loadAction(
+        param,
+        dom,
+        "/ibadmin/PMSADMSRI001_102S.act",
+        function (data) {
+          var result = data.result;
+          $(dom).find('#dumySsoForm [name="tempUserID"]').val(result.IniUserId);
+          $(dom)
+            .find('#dumySsoForm [name="tempCivilNumber"]')
+            .val(result.IniUserIDNUM);
+          $(dom)
+            .find('#dumySsoForm [name="tempAuthType"]')
+            .val(result.realAuthType);
+          $(dom)
+            .find('#dumySsoForm [name="tempFXPORTAL"]')
+            .val(result.realFxGubun);
+          $(dom)
+            .find('#dumySsoForm [name="tempUserType"]')
+            .val(result.IniUserType);
+
+          drawSsoTable(result);
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+          return;
+        }
+      );
+    }
+
+    function drawHostTable(result) {
+      var hostHtml = "";
+      if (result.UserKind != "") {
+        var trxUserTpNm = "(" + result.trxUserType + ")";
+        if (result.trxUserType == "P") {
+          trxUserTpNm = "개인(" + result.trxUserType + ")";
+        } else if (result.trxUserType == "PC") {
+          trxUserTpNm = "개인사업자(" + result.trxUserType + ")";
+        } else if (result.trxUserType == "C") {
+          trxUserTpNm = "법인(" + result.trxUserType + ")";
+        }
+
+        hostHtml += "<tr>";
+        hostHtml +=
+          '	<td style="text-align:center"><a href="#;" onclick="userInfoModify()">' +
+          result.IniUserId +
+          "</a></td>";
+        hostHtml +=
+          '	<td style="text-align:center">' +
+          JUtilMask.maskData("06", result.Jumin) +
+          "</td>";
+        hostHtml += '	<td style="text-align:center">' + trxUserTpNm + "</td>";
+        hostHtml +=
+          '	<td style="text-align:center">' + result.trxAuthType + "</td>";
+        hostHtml +=
+          '	<td style="text-align:center">' + result.trxFxGubun + "</td>";
+        hostHtml += "</tr>";
+      } else {
+        hostHtml += "<tr>";
+        hostHtml +=
+          '	<td colspan="5" style="text-align:center">검색된 사용자 정보가 없습니다.</td>';
+        hostHtml += "</tr>";
+      }
+      $(dom).find("#resultBodyHost").html(hostHtml);
+      $(dom).find("#resultDiv").show();
+
+      drawSsoTable(result);
+    }
+
+    function drawSsoTable(result) {
+      var ssoHtml = "";
+      if (result.IniUserId != "" && result.IniUserId != undefined) {
+        var IniUserTpNm = "(" + result.IniUserType + ")";
+        if (result.IniUserType == "P") {
+          IniUserTpNm = "개인(" + result.IniUserType + ")";
+        } else if (result.IniUserType == "PC") {
+          IniUserTpNm = "개인사업자(" + result.IniUserType + ")";
+        } else if (result.IniUserType == "C") {
+          IniUserTpNm = "법인(" + result.IniUserType + ")";
+        }
+
+        ssoHtml += "<tr>";
+        ssoHtml +=
+          '	<td style="text-align:center"><a href="#;" onclick="userInfoModify()">' +
+          result.IniUserId +
+          "</a></td>";
+        ssoHtml +=
+          '	<td style="text-align:center">' +
+          JUtilMask.maskData("06", result.IniUserIDNUM) +
+          "</td>";
+        ssoHtml += '	<td style="text-align:center">' + IniUserTpNm + "</td>";
+        ssoHtml +=
+          '	<td style="text-align:center">' + result.realAuthType + "</td>";
+        ssoHtml +=
+          '	<td style="text-align:center">' + result.realFxGubun + "</td>";
+        ssoHtml += '	<td style="text-align:center">';
+        if (result.UserKind != "") {
+          ssoHtml +=
+            '	<button type="button" class="tag3" onclick="ssoSyncProcess()">동기화처리</button>';
+        }
+        ssoHtml += "	</td>";
+        ssoHtml += "</tr>";
+      } else {
+        ssoHtml += "<tr>";
+        ssoHtml +=
+          '	<td colspan="6" style="text-align:center">검색된 사용자 정보가 없습니다.</td>';
+        ssoHtml += "</tr>";
+      }
+      $(dom).find("#resultBodySso").html(ssoHtml);
+    }
+
+    userInfoModify = function () {
+      var json = {};
+      json.UserID = $(dom).find('#dumySsoForm [name="tempUserID"]').val();
+      json.PASS = $(dom).find('#dumySsoForm [name="tempPASS"]').val();
+      json.CivilNumber = $(dom)
+        .find('#dumySsoForm [name="tempCivilNumber"]')
+        .val();
+      json.AuthType = $(dom).find('#dumySsoForm [name="tempAuthType"]').val();
+      json.FXPORTAL = $(dom).find('#dumySsoForm [name="tempFXPORTAL"]').val();
+      json.UserType = $(dom).find('#dumySsoForm [name="tempUserType"]').val();
+
+      loadView("/ibadmin/PMSADMSRI001_20V.view", dom, json);
+    };
+
+    ssoSyncProcess = function () {
+      if ($(dom).find('#dumyForm [name="tempCivilNumber"]').val() == "") {
+        alert("검색된 사용자가 없습니다.");
+        return false;
+      }
+
+      var UserID = $(dom).find('#dumyForm [name="tempUserID"]').val();
+      var CivilNumber = $(dom).find('#dumyForm [name="tempCivilNumber"]').val();
+      var AuthType = $(dom).find('#dumyForm [name="tempAuthType"]').val();
+      var FXPORTAL = $(dom).find('#dumyForm [name="tempFXPORTAL"]').val();
+      var UserType = $(dom).find('#dumyForm [name="tempUserType"]').val();
+
+      var param = {};
+      param.UserID = UserID;
+      param.CivilNumber = CivilNumber;
+      param.UserType = UserType;
+      param.AuthType = AuthType;
+      param.FXPORTAL = FXPORTAL;
+
+      loadAction(
+        param,
+        dom,
+        "/ibadmin/PMSADMSRI001_103S.act",
+        function (data) {
+          var resultValue = data.result;
+          var html = "<li>작업처리중에 오류가 발생하였습니다.</li>";
+          if (resultValue == "true") {
+            html = "<li>정상적으로 동기화 처리 작업이 수행되었습니다.</li>";
+            searchSSOUser();
+          }
+          $(dom).find("#synResult").html(html);
+          $(dom).find("#synResult").show();
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+          return;
+        }
+      );
+    };
+  });
+
+  //]]>
+</script>

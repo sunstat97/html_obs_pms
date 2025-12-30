@@ -1,0 +1,567 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 제휴 > 전체 트렌드 * 설 명 : 전체 트렌드 리스트 화면 * 작 성
+자 : 송화준 (920046) * 작 성 일 : 2021.11.08 * 관련 서비스 : PMSALCTRD001_101S
+(리스트 화면 진입) PMSALCTRD001_102S (리스트 검색) PMSALCTRD001_103S (엑셀
+다운로드) * Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* [변경내용요약] (1.0/20xx.xx.xx/홍길동)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSALCTRD001_10V">
+  <form id="frm" name="frm" method="POST">
+    <iframe id="excelIframe" name="excelIframe" width="0" height="0"></iframe>
+    <div class="adm-top-search">
+      <div class="inner">
+        <span class="tit">검색기간</span>
+        <input type="date" name="S_DATE" data-name="S_DATE" title="시작일" />
+        ~
+        <input type="date" name="E_DATE" data-name="E_DATE" title="종료일" />
+        <button type="button" id="admBtn01" class="adm-btn1">1주일</button>
+      </div>
+
+      <div class="inner">
+        <span class="tit">제휴은행명</span>
+        <select data-name="schFlag" id="schFlag" name="schFlag">
+          <option value="">전체</option>
+          <c:forEach
+            items="${ACTION_DATA.alcList}"
+            var="result"
+            varStatus="status"
+          >
+            <option value="${result.ALLINC_ORG_CODE}">
+              ( ${result.ALLINC_ORG_CODE} ) ${result.ALLINC_ORG_NM}
+            </option>
+          </c:forEach>
+        </select>
+      </div>
+      <div class="inner" data-name="allincList"></div>
+    </div>
+    <div class="adm-list-paging">
+      <div class="btn">
+        <button type="button" id="excelBt" class="adm-btn-search">
+          엑셀저장
+        </button>
+        <button type="button" id="admBtnSearch" class="adm-btn-search">
+          검색
+        </button>
+      </div>
+    </div>
+    <div class="adm-list-paging"></div>
+
+    <div class="adm-table-list">
+      <table>
+        <thead>
+          <tr>
+            <td>가심사 상담</td>
+            <td>대출 신청</td>
+          </tr>
+        </thead>
+      </table>
+      <table>
+        <caption>
+          제휴사 검색
+        </caption>
+        <colgroup>
+          <col style="width: 10%" />
+          <col style="width: 10%" />
+          <col style="width: 8%" />
+          <col style="width: 7%" />
+          <col style="width: 7%" />
+          <col style="width: 7%" />
+          <col style="width: 10%" />
+          <col style="width: 10%" />
+          <col style="width: 6%" />
+          <col style="width: 6%" />
+          <col style="width: 6%" />
+          <col style="width: 10%" />
+          <col style="width: 10%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">일자</th>
+            <th scope="col">제휴은행명</th>
+            <th scope="col">가심사 신청</th>
+            <th scope="col">승인</th>
+            <th scope="col">거절</th>
+            <th scope="col">오류</th>
+            <th scope="col">가심사한도</th>
+            <th scope="col">상품신청(업체연결)</th>
+            <th scope="col">정상연결</th>
+            <th scope="col">상품신규</th>
+            <th scope="col">상품거절</th>
+            <th scope="col">실행금액</th>
+            <th scope="col">실행수수료</th>
+          </tr>
+        </thead>
+        <tbody data-name="boardList">
+          <!--  제휴대출 리스트 
+	                <tr>
+	                	<!-- 제휴대출 가상담 
+						<td data-name="TRAD_DT"></td>		
+						<td data-name="ALLINC_NM"></td>		
+						<td data-name="CNSLT"></td>			
+	                    <td data-name="CNSLT_STS_CD_S"></td>	
+	                    <td data-name="CNSLT_STS_CD_N"></td>	
+	                    <td data-name="CNSLT_STS_CD_E"></td>	
+	                    <td data-name="LOAN_LIMIT"></td>	
+	                    <td data-name="LOAN_REQ_YN"></td>	
+	                    <!-- 제휴대출 대출상담 
+	                    <td data-name="SUCC_LINK_YN"></td>		
+	                    <td data-name="REQ_STS_CD_Y"></td>	
+	                    <td data-name="REQ_STS_CD_N"></td>	
+	                    <td data-name="EXEC_AMT"></td>			
+	                    <td data-name="EXEC_FEE"></td>			
+	                </tr>
+	            -->
+        </tbody>
+      </table>
+    </div>
+    <input
+      type="hidden"
+      name="SUM_CNSLT"
+      data-name="SUM_CNSLT"
+      title="SUM_CNSLT"
+      value="0"
+    />
+    <input
+      type="hidden"
+      name="SUM_CNSLT_STS_CD_S"
+      data-name="SUM_CNSLT_STS_CD_S"
+      title="SUM_CNSLT_STS_CD_S"
+      value="0"
+    />
+    <input
+      type="hidden"
+      name="SUM_CNSLT_STS_CD_N"
+      data-name="SUM_CNSLT_STS_CD_N"
+      title="SUM_CNSLT_STS_CD_N"
+      value="0"
+    />
+    <input
+      type="hidden"
+      name="SUM_CNSLT_STS_CD_E"
+      data-name="SUM_CNSLT_STS_CD_E"
+      title="SUM_CNSLT_STS_CD_E"
+      value="0"
+    />
+    <input
+      type="hidden"
+      name="SUM_LOAN_LIMIT"
+      data-name="SUM_LOAN_LIMIT"
+      title="SUM_LOAN_LIMIT"
+      value="0"
+    />
+    <input
+      type="hidden"
+      name="SUM_LOAN_REQ_YN_Y"
+      data-name="SUM_LOAN_REQ_YN_Y"
+      title="SUM_LOAN_REQ_YN_Y"
+      value="0"
+    />
+    <input
+      type="hidden"
+      name="SUM_SUCC_LINK_YN_Y"
+      data-name="SUM_SUCC_LINK_YN_Y"
+      title="SUM_SUCC_LINK_YN_Y"
+      value="0"
+    />
+    <input
+      type="hidden"
+      name="SUM_REQ_STS_CD_Y"
+      data-name="SUM_REQ_STS_CD_Y"
+      title="SUM_REQ_STS_CD_Y"
+      value="0"
+    />
+    <input
+      type="hidden"
+      name="SUM_REQ_STS_CD_N"
+      data-name="SUM_REQ_STS_CD_N"
+      title="SUM_REQ_STS_CD_N"
+      value="0"
+    />
+    <input
+      type="hidden"
+      name="SUM_EXEC_AMT"
+      data-name="SUM_EXEC_AMT"
+      title="SUM_EXEC_AMT"
+      value="0"
+    />
+    <input
+      type="hidden"
+      name="SUM_EXEC_FEE"
+      data-name="SUM_EXEC_FEE"
+      title="SUM_EXEC_FEE"
+      value="0"
+    />
+  </form>
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSALCTRD001_10V", function (dom) {
+    $(dom).find("[data-name='boardList']").empty(); // 화면 비우기
+    /* 날짜 기본 세팅 */
+    var sDate = $(dom).find("[data-name=S_DATE]").val();
+    var eDate = $(dom).find("[data-name=E_DATE]").val();
+
+    if (sDate.length < 10 || eDate.length < 10) {
+      var eDate =
+        JUtilDate.getYear() +
+        "-" +
+        JUtilDate.getMonth() +
+        "-" +
+        JUtilDate.getDay();
+      var sDate = JUtilDate.getAddDays(-7, JUtilDate.toDateString(eDate));
+      sDate = JUtilDate.toDate2String(sDate);
+    }
+    $(dom).find("[data-name=S_DATE]").val(sDate); //검색기간 시작일 - 일주일 전
+    $(dom).find("[data-name=E_DATE]").val(eDate); //검색기간 종료일 - 당일
+    $(dom).find("[data-name=schFlag]").val(""); //제휴사명 - 전체
+
+    /* 검색버튼 클릭 */
+    $(dom)
+      .find("#admBtnSearch")
+      .click(function () {
+        var startDate = $(dom).find("[data-name=S_DATE]").val();
+        var endDate = $(dom).find("[data-name=E_DATE]").val();
+        var schFlag = $(dom).find("[data-name=schFlag]").val();
+        sDate = startDate.replace(/-/gi, "");
+        eDate = endDate.replace(/-/gi, "");
+        $(dom).find("[data-name='boardList']").empty();
+
+        if (sDate.length < 8 || eDate.length < 8) {
+          alert("검색 날짜 형식이 올바르지 않습니다.");
+          return;
+        }
+
+        if (JUtilDate.getDaysBetween(sDate, eDate) <= -1) {
+          alert("시작일이 종료일보다 작을 수 없습니다.");
+          return false;
+        }
+
+        if (JUtilDate.getDaysBetween(sDate, eDate) > 7) {
+          alert("검색기간은 1주일을 초과할 수 없습니다.");
+          return false;
+        }
+
+        var json = {};
+        json.S_DATE = sDate;
+        json.E_DATE = eDate;
+        json.SCH_FLAG = schFlag;
+
+        loadAction(json, dom, "/allinc/PMSALCTRD001_102S.act", function (data) {
+          var trandList = data.result || "";
+          var trandHtml = "0";
+          var schFlag = $(dom).find("[data-name=schFlag]").val();
+
+          /* trandList 가져온거 화면에 그려주는 곳*/
+          if (trandList && trandList.length > 0) {
+            for (var i = 0; i < trandList.length; i++) {
+              var SUM_CNSLT = 0;
+              var SUM_CNSLT_STS_CD_S = 0;
+              var SUM_CNSLT_STS_CD_N = 0;
+              var SUM_CNSLT_STS_CD_E = 0;
+              var SUM_LOAN_LIMIT = 0;
+              var SUM_LOAN_REQ_YN_Y = 0;
+              var SUM_SUCC_LINK_YN_Y = 0;
+              var SUM_REQ_STS_CD_Y = 0;
+              var SUM_REQ_STS_CD_N = 0;
+              var SUM_EXEC_AMT = 0;
+              var SUM_EXEC_FEE = 0;
+              var excelJson = {};
+
+              trandHtml += "<tr>";
+              trandHtml += '<td id="TRAD_DT">' + trandList[i].TRAD_DT + "</td>";
+              trandHtml +=
+                '<td id="ALLINC_NM">' + trandList[i].ALLINC_NM + "</td>";
+              trandHtml += '<td id="CNSLT">' + trandList[i].CNSLT + "</td>";
+              trandHtml +=
+                '<td id="CNSLT_STS_CD_S">' +
+                trandList[i].CNSLT_STS_CD_S +
+                "</td>";
+              trandHtml +=
+                '<td id="CNSLT_STS_CD_N">' +
+                trandList[i].CNSLT_STS_CD_N +
+                "</td>";
+              trandHtml +=
+                '<td id="CNSLT_STS_CD_E">' +
+                trandList[i].CNSLT_STS_CD_E +
+                "</td>";
+              trandHtml +=
+                trandList[i].LOAN_LIMIT != "0"
+                  ? '<td id="LOAN_LIMIT">' +
+                    JUtilFormat.toMoney(trandList[i].LOAN_LIMIT) +
+                    "</td>"
+                  : '<td id="LOAN_LIMIT">' + trandList[i].LOAN_LIMIT + "</td>";
+              trandHtml +=
+                '<td id="LOAN_REQ_YN_Y">' +
+                trandList[i].LOAN_REQ_YN_Y +
+                "</td>";
+              trandHtml +=
+                '<td id="SUCC_LINK_YN_Y">' +
+                trandList[i].SUCC_LINK_YN_Y +
+                "</td>";
+              trandHtml +=
+                '<td id="REQ_STS_CD_Y">' + trandList[i].REQ_STS_CD_Y + "</td>";
+              trandHtml +=
+                '<td id="REQ_STS_CD_N">' + trandList[i].REQ_STS_CD_N + "</td>";
+              trandHtml +=
+                trandList[i].EXEC_AMT != "0"
+                  ? '<td id="EXEC_AMT">' +
+                    JUtilFormat.toMoney(trandList[i].EXEC_AMT) +
+                    "</td>"
+                  : '<td id="EXEC_AMT">' + trandList[i].EXEC_AMT + "</td>";
+              trandHtml +=
+                trandList[i].EXEC_FEE != "0"
+                  ? '<td id="EXEC_FEE">' +
+                    JUtilFormat.toMoney(trandList[i].EXEC_FEE) +
+                    "</td>"
+                  : '<td id="EXEC_FEE">' + trandList[i].EXEC_FEE + "</td>";
+              trandHtml += "</tr>";
+
+              //일자 합계
+              SUM_CNSLT =
+                Number($(dom).find("[data-name=SUM_CNSLT]").val()) +
+                Number(trandList[i].CNSLT);
+              SUM_CNSLT_STS_CD_S =
+                Number($(dom).find("[data-name=SUM_CNSLT_STS_CD_S]").val()) +
+                Number(trandList[i].CNSLT_STS_CD_S);
+              SUM_CNSLT_STS_CD_N =
+                Number($(dom).find("[data-name=SUM_CNSLT_STS_CD_N]").val()) +
+                Number(trandList[i].CNSLT_STS_CD_N);
+              SUM_CNSLT_STS_CD_E =
+                Number($(dom).find("[data-name=SUM_CNSLT_STS_CD_E]").val()) +
+                Number(trandList[i].CNSLT_STS_CD_E);
+              SUM_LOAN_LIMIT =
+                Number($(dom).find("[data-name=SUM_LOAN_LIMIT]").val()) +
+                Number(trandList[i].LOAN_LIMIT);
+              SUM_LOAN_REQ_YN_Y =
+                Number($(dom).find("[data-name=SUM_LOAN_REQ_YN_Y]").val()) +
+                Number(trandList[i].LOAN_REQ_YN_Y);
+              SUM_SUCC_LINK_YN_Y =
+                Number($(dom).find("[data-name=SUM_SUCC_LINK_YN_Y]").val()) +
+                Number(trandList[i].SUCC_LINK_YN_Y);
+              SUM_REQ_STS_CD_Y =
+                Number($(dom).find("[data-name=SUM_REQ_STS_CD_Y]").val()) +
+                Number(trandList[i].REQ_STS_CD_Y);
+              SUM_REQ_STS_CD_N =
+                Number($(dom).find("[data-name=SUM_REQ_STS_CD_N]").val()) +
+                Number(trandList[i].REQ_STS_CD_N);
+              SUM_EXEC_AMT =
+                Number($(dom).find("[data-name=SUM_EXEC_AMT]").val()) +
+                Number(trandList[i].EXEC_AMT);
+              SUM_EXEC_FEE =
+                Number($(dom).find("[data-name=SUM_EXEC_FEE]").val()) +
+                Number(trandList[i].EXEC_FEE);
+
+              $(dom).find("[data-name=SUM_CNSLT]").val(SUM_CNSLT);
+              $(dom)
+                .find("[data-name=SUM_CNSLT_STS_CD_S]")
+                .val(SUM_CNSLT_STS_CD_S);
+              $(dom)
+                .find("[data-name=SUM_CNSLT_STS_CD_N]")
+                .val(SUM_CNSLT_STS_CD_N);
+              $(dom)
+                .find("[data-name=SUM_CNSLT_STS_CD_E]")
+                .val(SUM_CNSLT_STS_CD_E);
+              $(dom).find("[data-name=SUM_LOAN_LIMIT]").val(SUM_LOAN_LIMIT);
+              $(dom)
+                .find("[data-name=SUM_LOAN_REQ_YN_Y]")
+                .val(SUM_LOAN_REQ_YN_Y);
+              $(dom)
+                .find("[data-name=SUM_SUCC_LINK_YN_Y]")
+                .val(SUM_SUCC_LINK_YN_Y);
+              $(dom).find("[data-name=SUM_REQ_STS_CD_Y]").val(SUM_REQ_STS_CD_Y);
+              $(dom).find("[data-name=SUM_REQ_STS_CD_N]").val(SUM_REQ_STS_CD_N);
+              $(dom).find("[data-name=SUM_EXEC_AMT]").val(SUM_EXEC_AMT);
+              $(dom).find("[data-name=SUM_EXEC_FEE]").val(SUM_EXEC_FEE);
+
+              //일자 변경 시 일 합계 노출
+              if (schFlag == "") {
+                if (trandList[i + 1] != undefined) {
+                  if (trandList[i].TRAD_DT != trandList[i + 1].TRAD_DT) {
+                    excelJson = {};
+                    trandHtml += '<tr class="trd_sum">';
+                    trandHtml +=
+                      '<td id="TRAD_DT">' + trandList[i].TRAD_DT + "</td>";
+                    trandHtml += "<td>일별 합계</td>";
+                    trandHtml += '<td id="SUM_CNSLT">' + SUM_CNSLT + "</td>";
+                    trandHtml +=
+                      '<td id="SUM_CNSLT_STS_CD_S">' +
+                      SUM_CNSLT_STS_CD_S +
+                      "</td>";
+                    trandHtml +=
+                      '<td id="SUM_CNSLT_STS_CD_N">' +
+                      SUM_CNSLT_STS_CD_N +
+                      "</td>";
+                    trandHtml +=
+                      '<td id="SUM_CNSLT_STS_CD_E">' +
+                      SUM_CNSLT_STS_CD_E +
+                      "</td>";
+                    trandHtml +=
+                      SUM_LOAN_LIMIT != "0"
+                        ? '<td id="SUM_LOAN_LIMIT">' +
+                          JUtilFormat.toMoney(SUM_LOAN_LIMIT) +
+                          "</td>"
+                        : '<td id="SUM_LOAN_LIMIT">' + SUM_LOAN_LIMIT + "</td>";
+                    trandHtml +=
+                      '<td id="SUM_LOAN_REQ_YN_Y">' +
+                      SUM_LOAN_REQ_YN_Y +
+                      "</td>";
+                    trandHtml +=
+                      '<td id="SUM_SUCC_LINK_YN_Y">' +
+                      SUM_SUCC_LINK_YN_Y +
+                      "</td>";
+                    trandHtml +=
+                      '<td id="SUM_REQ_STS_CD_Y">' + SUM_REQ_STS_CD_Y + "</td>";
+                    trandHtml +=
+                      '<td id="SUM_REQ_STS_CD_N">' + SUM_REQ_STS_CD_N + "</td>";
+                    trandHtml +=
+                      SUM_EXEC_AMT != "0"
+                        ? '<td id="SUM_EXEC_AMT">' +
+                          JUtilFormat.toMoney(SUM_EXEC_AMT) +
+                          "</td>"
+                        : '<td id="SUM_EXEC_AMT">' + SUM_EXEC_AMT + "</td>";
+                    trandHtml +=
+                      SUM_EXEC_FEE != "0"
+                        ? '<td id="SUM_EXEC_FEE">' +
+                          JUtilFormat.toMoney(SUM_EXEC_FEE) +
+                          "</td>"
+                        : '<td id="SUM_EXEC_FEE">' + SUM_EXEC_FEE + "</td>";
+                    trandHtml += "</tr>";
+
+                    sumInit();
+                  }
+                } else {
+                  excelJson = {};
+                  trandHtml += '<tr class="trd_sum">';
+                  trandHtml += "<td>" + trandList[i].TRAD_DT + "</td>";
+                  trandHtml += "<td>일별 합계</td>";
+                  trandHtml += "<td>" + SUM_CNSLT + "</td>";
+                  trandHtml += "<td>" + SUM_CNSLT_STS_CD_S + "</td>";
+                  trandHtml += "<td>" + SUM_CNSLT_STS_CD_N + "</td>";
+                  trandHtml += "<td>" + SUM_CNSLT_STS_CD_E + "</td>";
+                  trandHtml +=
+                    SUM_LOAN_LIMIT != "0"
+                      ? "<td>" + JUtilFormat.toMoney(SUM_LOAN_LIMIT) + "</td>"
+                      : "<td>" + SUM_LOAN_LIMIT + "</td>";
+                  trandHtml += "<td>" + SUM_LOAN_REQ_YN_Y + "</td>";
+                  trandHtml += "<td>" + SUM_SUCC_LINK_YN_Y + "</td>";
+                  trandHtml += "<td>" + SUM_REQ_STS_CD_Y + "</td>";
+                  trandHtml += "<td>" + SUM_REQ_STS_CD_N + "</td>";
+                  trandHtml +=
+                    SUM_EXEC_AMT != "0"
+                      ? "<td>" + JUtilFormat.toMoney(SUM_EXEC_AMT) + "</td>"
+                      : "<td>" + SUM_EXEC_AMT + "</td>";
+                  trandHtml +=
+                    SUM_EXEC_FEE != "0"
+                      ? "<td>" + JUtilFormat.toMoney(SUM_EXEC_FEE) + "</td>"
+                      : "<td>" + SUM_EXEC_FEE + "</td>";
+                  trandHtml += "</tr>";
+
+                  sumInit();
+                }
+              }
+            }
+          } else {
+            alert("데이터가 없습니다.");
+            return false;
+          }
+          $(dom).find("[data-name=boardList]").append(trandHtml);
+        });
+      });
+
+    /* 엑셀 저장버튼 클릭 */
+    $(dom)
+      .find("#excelBt")
+      .click(function () {
+        var startDate = $(dom).find("[data-name=S_DATE]").val();
+        var endDate = $(dom).find("[data-name=E_DATE]").val();
+        var schFlag = $(dom).find("[data-name=schFlag]").val();
+        sDate = startDate.replace(/-/gi, "");
+        eDate = endDate.replace(/-/gi, "");
+
+        if (sDate.length < 8 || eDate.length < 8) {
+          alert("검색 날짜 형식이 올바르지 않습니다.");
+          return false;
+        }
+
+        if (JUtilDate.getDaysBetween(sDate, eDate) <= -1) {
+          alert("시작일이 종료일보다 작을 수 없습니다.");
+          return false;
+        }
+
+        if (JUtilDate.getDaysBetween(sDate, eDate) > 7) {
+          alert("검색기간은 1주일을 초과할 수 없습니다.");
+          return false;
+        }
+
+        console.log(
+          "sDate : " + sDate + " eDate : " + eDate + " schFlag : " + schFlag
+        );
+        $("#frm")
+          .attr({
+            target: "excelIframe",
+            action:
+              "/allinc/PMSALCTRD001_103S.act?sDate=" +
+              sDate +
+              "&eDate=" +
+              eDate +
+              "&schflag=" +
+              schFlag,
+          })
+          .submit();
+      });
+
+    /* 1주일 버튼 클릭 */
+    $(dom)
+      .find("#admBtn01")
+      .click(function () {
+        if ($(dom).find("[data-name=E_DATE]").val() == "") {
+          alert("종료기간을 선택해주세요");
+          $(dom).find("[data-name=E_DATE]").focus();
+          return false;
+        }
+        var endDate = JUtilDate.toDateString(
+          $(dom).find("[data-name=E_DATE]").val()
+        );
+        var oneWeekAgo = JUtilDate.getAddDays(-7, endDate);
+        $(dom)
+          .find("[data-name=S_DATE]")
+          .val(JUtilDate.toDate2String(oneWeekAgo));
+      });
+
+    /* 현재날짜 구하기 */
+    function nowDate() {
+      var StringDate =
+        JUtilDate.getYear() +
+        "-" +
+        JUtilDate.getMonth() +
+        "-" +
+        JUtilDate.getDay();
+      return StringDate;
+    }
+
+    function sumInit(tradDt) {
+      $(dom).find("[data-name=SUM_CNSLT]").val(0);
+      $(dom).find("[data-name=SUM_CNSLT_STS_CD_S]").val(0);
+      $(dom).find("[data-name=SUM_CNSLT_STS_CD_N]").val(0);
+      $(dom).find("[data-name=SUM_CNSLT_STS_CD_E]").val(0);
+      $(dom).find("[data-name=SUM_LOAN_LIMIT]").val(0);
+      $(dom).find("[data-name=SUM_LOAN_REQ_YN_Y]").val(0);
+      $(dom).find("[data-name=SUM_SUCC_LINK_YN_Y]").val(0);
+      $(dom).find("[data-name=SUM_REQ_STS_CD_Y]").val(0);
+      $(dom).find("[data-name=SUM_REQ_STS_CD_N]").val(0);
+      $(dom).find("[data-name=SUM_EXEC_AMT]").val(0);
+      $(dom).find("[data-name=SUM_EXEC_FEE]").val(0);
+      return;
+    }
+  });
+  //]]>
+</script>

@@ -1,0 +1,424 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 제휴 > 제휴대출 상담결과 * 설 명 : 제휴대출 상담결과 조회,
+엑셀 저장 * 작 성 자 : 구현정 (920041) * 작 성 일 : 2021.11.11 * 관련 서비스 :
+PMSALCLCR001_101S ( 제휴대출 상담결과 조회 ) PMSALCLCR001_102S ( 제휴대출
+상담결과 엑셀 다운로드 ) PMSALCLCR001_103S ( 제휴대출 상담결과 응답코드 API 로그
+상세조회 ) * Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2021.11.11/구현정)
+* [변경내용요약] (1.0/20xx.xx.xx/홍길동)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<style type="text/css">
+  .rResultMsgEm {
+    width: 30px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+</style>
+
+<div id="PMSALCLCR001_10V">
+  <!-- #content start-->
+  <div class="adm-top-search">
+    <form id="frm" name="frm" method="POST">
+      <!-- 엑셀 다운로드 form -->
+      <iframe id="excelIframe" name="excelIframe" width="0" height="0"></iframe>
+      <div class="inner">
+        <span class="tit">신청번호</span>
+        <input
+          type="text"
+          data-filter=":len[1,7]:num"
+          name="TRAD_NO"
+          data-name="TRAD_NO"
+          title="검색어입력"
+          maxlength="30"
+        />
+      </div>
+    </form>
+  </div>
+
+  <div class="adm-list-paging">
+    <div class="btn">
+      <button type="button" id="admBtnDownload" class="adm-btn-search">
+        엑셀저장
+      </button>
+      <button type="button" id="admBtnSearch" class="adm-btn-search">
+        검색
+      </button>
+    </div>
+  </div>
+
+  <div class="adm-table-list">
+    <table>
+      <caption>
+        제휴대출 상담결과
+      </caption>
+      <colgroup>
+        <col style="width: 5%" />
+        <!-- No -->
+        <col style="width: 7%" />
+        <!-- 신청번호 -->
+        <col style="width: 8%" />
+        <!-- 제휴사 -->
+        <col style="width: auto" />
+        <!-- 상품명 -->
+        <col style="width: 7%" />
+        <!-- 신청일 -->
+        <col style="width: 7%" />
+        <!-- 생년월일 -->
+        <col style="width: 7%" />
+        <!-- 가심사금리 -->
+        <col style="width: 10%" />
+        <!-- 가심사한도 -->
+        <col style="width: 7%" />
+        <!-- 상담결과 -->
+        <col style="width: 7%" />
+        <!-- 대출실행금리 -->
+        <col style="width: 10%" />
+        <!-- 대출실행금액 -->
+        <col style="width: 7%" />
+        <!-- 신청현황 -->
+        <col style="width: 5%" />
+        <!-- 상세조회 -->
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">No</th>
+          <th scope="col">신청번호</th>
+          <th scope="col">제휴은행</th>
+          <th scope="col">상품명</th>
+          <th scope="col">신청일</th>
+          <th scope="col">생년월일</th>
+          <th scope="col">가심사금리</th>
+          <th scope="col">가심사한도</th>
+          <th scope="col">상담결과</th>
+          <th scope="col">대출실행금리</th>
+          <th scope="col">대출실행금액</th>
+          <th scope="col">신청현황</th>
+          <th scope="col">상세조회</th>
+        </tr>
+      </thead>
+      <tbody data-name="ALLINC_LCR_LIST"></tbody>
+    </table>
+  </div>
+
+  <div class="pop-content" id="modal_1" title="상세조회">
+    <div class="adm-table-list">
+      <table>
+        <caption>
+          상세조회
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 15%" />
+          <col style="width: 20%" />
+          <col style="width: 20%" />
+          <col style="width: auto" />
+        </colgroup>
+        <thead>
+          <tr id="pop_allincOrgNm"></tr>
+          <tr>
+            <th scope="col">API 구분</th>
+            <th scope="col">전송구분</th>
+            <th scope="col">전송시간</th>
+            <th scope="col">응답코드</th>
+            <th scope="col">응답메세지</th>
+          </tr>
+        </thead>
+        <tbody data-name="API_LOG_LIST_POP"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- // #content end-->
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSALCLCR001_10V", function (dom) {
+    // 제휴대출 상담결과 검색 btn
+    $(dom)
+      .find("#admBtnSearch")
+      .on("click", function () {
+        var TRAD_NO = $(dom).find("[data-name='TRAD_NO']").val();
+
+        if (TRAD_NO == "" || TRAD_NO == null) {
+          alert("신청번호를 입력해 주세요.");
+          return false;
+        }
+        inqAlncloanCuslnResult(TRAD_NO);
+      });
+
+    // 제휴대출 상담결과 조회 - 엔터키 이벤트
+    $(dom)
+      .find("[data-name='TRAD_NO']")
+      .keydown(function (key) {
+        if (key.keyCode == 13) {
+          $(dom).find("#admBtnSearch").trigger("click");
+          return false; // 초기메뉴로넘어가는 이벤트 방지
+        }
+      });
+
+    // 제휴대출 상담결과 조회
+    function inqAlncloanCuslnResult(tradNo) {
+      $(dom).find("[data-name='ALLINC_LCR_LIST']").empty();
+
+      var paramJson = {};
+      paramJson.TRAD_NO = tradNo;
+
+      loadAction(
+        paramJson,
+        dom,
+        "/allinc/PMSALCLCR001_101S.act",
+        function (data) {
+          var LCR_RESULT = data.result;
+
+          if (LCR_RESULT.length > 0) {
+            var resultHTML = "";
+            for (var i = 0; i < LCR_RESULT.length; i++) {
+              var rnCnt = LCR_RESULT[i].RN; // No
+              var tradNo = LCR_RESULT[i].TRAD_NO; // 거래번호
+              var allincCd = LCR_RESULT[i].ALLINC_CD; // 제휴은행ID
+              var allincOrgNm = LCR_RESULT[i].ALLINC_ORG_NM; // 제휴은행사명
+              var prdctNm = noneToHypen(LCR_RESULT[i].PRDCT_NM); // 대출상품명
+              var tradDt = LCR_RESULT[i].TRAD_DT; // 거래일자
+              var custNo = LCR_RESULT[i].CUST_NO; // 고객번호
+              var userBday = LCR_RESULT[i].USER_BDAY; // 생년월일
+              var effctvInt = noneToHypen(LCR_RESULT[i].EFFCTV_INT); // 가심사금리
+              effctvInt = effctvInt != "-" ? effctvInt + " %" : "-";
+              var loanLimit = noneToHypen(
+                JUtilFormat.toMoney(LCR_RESULT[i].LOAN_LIMIT)
+              ); // 가심사한도
+              var cPrgsStsTxt = cnsLtPrgsStsCdToTxt(
+                LCR_RESULT[i].C_PRGS_STS_CD
+              ); // 가상담 진행상태
+              var execInt = noneToHypen(LCR_RESULT[i].EXEC_INT); // 대출실행금리
+              execInt = execInt != "-" ? execInt + " %" : "-";
+              var execAmt = noneToHypen(
+                JUtilFormat.toMoney(LCR_RESULT[i].EXEC_AMT)
+              ); // 대출실행금액
+              var rPrgsSts = LCR_RESULT[i].R_PRGS_STS_CD; // 대출신청 진행상태
+              var rPrgsStsTxt = reqPrgsStsCdToTxt(LCR_RESULT[i].R_PRGS_STS_CD); // 대출신청 진행상태 메시지
+
+              var cResultCd = LCR_RESULT[i].C_RESULT_CD; // 응답코드(CNSLT)
+              var rResultCd = LCR_RESULT[i].R_RESULT_CD; // 응답코드(REQ)
+              var rResultMsg = noneToHypen(LCR_RESULT[i].R_RESULT_MSG); // 응답메시지(REQ)
+
+              resultHTML += "<tr>";
+              resultHTML += "<td>" + rnCnt + "</td>";
+              resultHTML +=
+                "<td class='TRAD_NO' id='" + tradNo + "'>" + tradNo + "</td>";
+              resultHTML +=
+                "<td class='ALLINC_CD' id='" +
+                allincCd +
+                "' data-name='" +
+                allincOrgNm +
+                "'>" +
+                allincOrgNm +
+                "</td>";
+              resultHTML += "<td>" + prdctNm + "</td>";
+              resultHTML += "<td>" + tradDt + "</td>";
+              resultHTML +=
+                "<td class='CUST_NO' id='" + custNo + "'>" + userBday + "</td>";
+              resultHTML += "<td>" + effctvInt + "</td>";
+              resultHTML += "<td>" + loanLimit + "</td>";
+              resultHTML += "<td>" + cPrgsStsTxt + "</td>";
+              resultHTML += "<td>" + execInt + "</td>";
+              resultHTML += "<td>" + execAmt + "</td>";
+
+              if (rResultCd == "0000") {
+                resultHTML += "<td>" + rPrgsStsTxt + "</td>";
+              } else {
+                resultHTML +=
+                  "<td><em class='rResultMsgEm' title='" +
+                  rResultMsg +
+                  "'>" +
+                  rPrgsStsTxt +
+                  "</em></td>";
+              }
+              resultHTML += "<td data-name='INQ_API_LOG'>보기</td>";
+              resultHTML += "</tr>";
+            }
+            $(dom).find("[data-name='ALLINC_LCR_LIST']").append(resultHTML);
+          } else {
+            alert("해당 데이터가 없습니다.");
+          }
+        }
+      );
+    }
+
+    // undefiend, null, '', 0, '0' -> '-' 하이픈 변경 처리
+    function noneToHypen(chkValue) {
+      if (
+        chkValue == undefined ||
+        chkValue == null ||
+        chkValue == "" ||
+        chkValue == "0" ||
+        chkValue == 0
+      ) {
+        return "-";
+      } else {
+        return chkValue;
+      }
+    }
+
+    // 가상담 진행상태 (00:성공, 98:거절, 99:에러)
+    function cnsLtPrgsStsCdToTxt(prgsStsCd) {
+      if (prgsStsCd == "00") {
+        return "성공";
+      } else if (prgsStsCd == "98") {
+        return "거절";
+      } else if (prgsStsCd == "99") {
+        return "에러";
+      } else {
+        return "-";
+      }
+    }
+
+    // 대출신청 진행상태 - 신청현황 (01, 00, 10, 20, 30, 97, 98, 99)
+    function reqPrgsStsCdToTxt(prgsStsCd) {
+      if (prgsStsCd == "01") {
+        return "소개완료";
+      } else if (prgsStsCd == "00") {
+        return "미접수";
+      } else if (prgsStsCd == "10") {
+        return "접수완료";
+      } else if (prgsStsCd == "20") {
+        return "심사중";
+      } else if (prgsStsCd == "30") {
+        return "실행완료";
+      } else if (prgsStsCd == "97") {
+        return "거절";
+      } else if (prgsStsCd == "98") {
+        return "취소";
+      } else if (prgsStsCd == "99") {
+        return "오류";
+      } else {
+        return "-";
+      }
+    }
+
+    // 제휴대출 상담결과 - 엑셀 다운로드 저장
+    $(dom)
+      .find("#admBtnDownload")
+      .bind("click", function () {
+        var TRAD_NO = $(dom).find("[data-name='TRAD_NO']").val();
+        if (TRAD_NO == "") {
+          alert("엑셀로 다운받을 신청번호를 입력해주세요.");
+          return;
+        }
+        $("#frm")
+          .attr({
+            target: "excelIframe",
+            action: "/allinc/PMSALCLCR001_102S.act",
+          })
+          .submit();
+      });
+
+    // API LOG 상세조회 팝업 모달
+    var API_LOG_LIST_POP = $(dom).find("[data-name='API_LOG_LIST_POP']"); // API LOG 팝업 객체
+    var ALLINC_ORG_NM_POP = $(dom).find("#pop_allincOrgNm"); // API LOG 팝업 제휴은행명
+    // API LOG 상세조회 보기 클릭
+    $(dom).on("click", "[data-name='INQ_API_LOG']", function () {
+      API_LOG_LIST_POP.empty(); // 리스트 비우기
+      ALLINC_ORG_NM_POP.empty(); // 리스트 비우기
+
+      // 선택한 제휴은행명 나타나게하기
+      var allincOrgNm = $(this).siblings(".ALLINC_CD").attr("data-name");
+      ALLINC_ORG_NM_POP.append("<th colspan='5'>" + allincOrgNm + "</th>");
+
+      var tradNo = $(this).siblings(".TRAD_NO").attr("id"); // 신청번호
+      var allincCd = $(this).siblings(".ALLINC_CD").attr("id"); // 제휴은행ID
+      var custNo = $(this).siblings(".CUST_NO").attr("id"); // 고객번호
+
+      var paramJson = {};
+      paramJson.TRAD_NO = tradNo;
+      paramJson.ALLINC_CD = allincCd;
+      paramJson.CUST_NO = custNo;
+
+      loadAction(
+        paramJson,
+        dom,
+        "/allinc/PMSALCLCR001_103S.act",
+        function (data) {
+          var API_LOG_RESULT = data.result;
+
+          if (API_LOG_RESULT.length > 0) {
+            var resultHTML = "";
+            for (var i = 0; i < API_LOG_RESULT.length; i++) {
+              var apiCls = apiClsToTxt(API_LOG_RESULT[i].API_CLS); // API 구분
+              var tradCls = tradClsToTxt(API_LOG_RESULT[i].TRAD_CLS); // 전송구분
+              var registDt = API_LOG_RESULT[i].REGIST_DT; // 전송시간
+              var resCd = API_LOG_RESULT[i].RES_CD; // 응답코드
+              var resMsg = API_LOG_RESULT[i].RES_MSG; // 응답메시지
+
+              resCd = tradCls == "수신" ? resCd : noneToHypen(resCd); // 응답코드
+              resMsg = tradCls == "수신" ? resMsg : noneToHypen(resMsg); // 응답메시지
+
+              resultHTML += "<tr>";
+              resultHTML += "<td>" + apiCls + "</td>";
+              resultHTML += "<td>" + tradCls + "</td>";
+              resultHTML += "<td>" + registDt + "</td>";
+              resultHTML += "<td>" + resCd + "</td>";
+              resultHTML += "<td>" + resMsg + "</td>";
+              resultHTML += "</tr>";
+            }
+            API_LOG_LIST_POP.append(resultHTML);
+          }
+        }
+      );
+      $("#modal_1").dialog("open");
+    });
+
+    // 팝업 - 에러코드 상세보기
+    $("#modal_1").dialog({
+      autoOpen: false,
+      modal: true,
+      resizable: false,
+      height: 550,
+      width: 800,
+      buttons: {
+        닫기: function () {
+          $(this).dialog("close");
+        },
+      },
+      open: function () {
+        $("html").css({ "overflow-y": "hidden" });
+      },
+      close: function () {
+        $("html").css({ "overflow-y": "auto" });
+      },
+    });
+
+    // API 전송구분 (A, B, C)
+    function apiClsToTxt(apiCls) {
+      if (apiCls == "A") {
+        return "가상담";
+      } else if (apiCls == "B") {
+        return "신청현황";
+      } else if (apiCls == "C") {
+        return "Daily Batch";
+      } else {
+        return "-";
+      }
+    }
+
+    // 전송구분 (S, R)
+    function tradClsToTxt(tradCls) {
+      if (tradCls == "S") {
+        return "송신";
+      } else if (tradCls == "R") {
+        return "수신";
+      } else {
+        return "-";
+      }
+    }
+  });
+  //]]>
+</script>

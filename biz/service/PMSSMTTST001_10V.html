@@ -1,0 +1,1621 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 서비스관리 > LPC문서전송관리 * 설 명 : LPC문서전송관리 리스트
+조회 * 작 성 자 : 박명훈 (930776) * 작 성 일 : 2020. 04. 27 * 관련 서비스 : *
+PMSSMTLPC001_101S (페이지) * PMSSMTLPC001_102S (LPC 전송 상태 조회) *
+PMSSMTLPC001_103S (전자문서 목록 조회) * PMSSMTLPC001_104S (전자문서 다운로드) *
+PMSSMTLPC001_104S (전자문서 재전송 복구) * Copyright ⓒ SC제일은행. All Right
+Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2019. 04. 27/박명훈)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSMTTST001_10V" data-page-first="Y">
+  <div class="adm-top-search">
+    <div class="inner">
+      <span class="tit"
+        ><ma3:message code="PMSBMT005002">검색기간</ma3:message></span
+      >
+      <input
+        type="date"
+        name="S_DATE"
+        data-name="S_DATE"
+        title="<ma3:message code='PMSBMT005003'>시작일</ma3:message>"
+      />
+      ~
+      <input
+        type="date"
+        name="E_DATE"
+        data-name="E_DATE"
+        title="<ma3:message code='PMSBMT005004'>종료일</ma3:message>"
+      />
+    </div>
+    <div class="inner">
+      <span class="tit">검색조건</span>
+      <select data-name="schFlag" name="schFlag">
+        <option value="">
+          <ma3:message code="PMSPMT001007">전체</ma3:message>
+        </option>
+        <option value="PRDNM">
+          <ma3:message code="PMSPMT001011">상품명</ma3:message>
+        </option>
+        <option value="CUSTNM">이름</option>
+        <option value="APPLYNUM">신청번호</option>
+        <option value="CUSTJM">주민번호</option>
+        <!-- 2021.03.25 SHJ 검색조건 추가 -->
+        <option value="LOANNUM">접수번호</option>
+        <option value="TRADNUM">거래번호</option>
+      </select>
+      <select data-name="PRGRSS_STS_CD" name="PRGRSS_STS_CD">
+        <option value="DONE">완료</option>
+        <option value="PRGS">진행중</option>
+        <option value="RECT">거절</option>
+        <option value="CNCL">취소</option>
+        <option value="">전체</option>
+      </select>
+      <input
+        type="text"
+        name="keyword"
+        data-name="keyword"
+        title="<ma3:message code='PMSPMT001013'>검색어입력</ma3:message>"
+      />
+      <button type="button" id="searchBt" class="adm-btn-search">
+        <ma3:message code="PMSPMT001014">검색</ma3:message>
+      </button>
+    </div>
+  </div>
+  <div class="adm-list-top">
+    <span class="total">
+      * 전송시간이 5분 이상 소요되므로 이후에 확인하시기 바랍니다.<br />
+      * 고객이 신청한 신청서류만 재전송이 가능합니다.<br />
+      * 크롬이 아닐경우 정상적인 반응이 없을 수도 있습니다.
+    </span>
+  </div>
+  <div class="adm-table-list">
+    <table>
+      <caption>
+        LPC문서전송관리
+      </caption>
+      <colgroup>
+        <col style="width: 5%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: 10%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: 5%" />
+        <col style="width: 5%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">No</th>
+          <th scope="col">상품명</th>
+          <th scope="col">신청일</th>
+          <th scope="col">이름</th>
+          <th scope="col">주민번호</th>
+          <th scope="col">신청번호</th>
+          <th scope="col">LPC진행상태</th>
+          <th scope="col">TSA 문서생성</th>
+          <th scope="col">LPC문서전송</th>
+          <th scope="col">LPC META 전송</th>
+          <th scope="col">공전소 전송</th>
+          <th scope="col">전송</th>
+        </tr>
+      </thead>
+      <tbody id="boardList">
+        <td data-name="RNCNT"></td>
+        <td data-name="PRDCT_NM"></td>
+        <td data-name="INIT_REGIST_DT"></td>
+        <td data-name="USER_NM"></td>
+        <td data-name="SSN"></td>
+        <td><a href="javascript:void(0);" data-name="LOAN_REQ_NO"></a></td>
+        <td data-name="SND_STS"></td>
+        <!-- 2021.03.25 SHJ 단계별 전송기능 추가 -->
+        <td><a href="javascript:void(0);" data-name="TSAINFO"></a></td>
+        <td><a href="javascript:void(0);" data-name="LPCINFO"></a></td>
+        <td><a href="javascript:void(0);" data-name="METAINFO"></a></td>
+        <td><a href="javascript:void(0);" data-name="PLINFO"></a></td>
+        <td>
+          <button type="button" data-name="SEND_BTN" class="adm-btn-apply">
+            전송
+          </button>
+        </td>
+      </tbody>
+    </table>
+  </div>
+  <div class="adm-list-paging">
+    <div id="pagingDiv"></div>
+  </div>
+
+  <!--  dialog -->
+  <div class="pop-content" id="modal_1" title="LPC문서 전송 정보">
+    <div class="adm-table-list">
+      <div>
+        <table>
+          <colgroup>
+            <col style="width: 25%" />
+            <col style="width: 25%" />
+            <col style="width: 25%" />
+            <col style="width: 25%" />
+          </colgroup>
+          <tbody data-name="PDF_CUST"></tbody>
+        </table>
+      </div>
+    </div>
+    <div data-name="changeRCV" id="changeRCV" style="text-align: center"></div>
+    <div class="adm-table-list">
+      <table>
+        <caption>
+          LPC문서 전송 정보
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 15%" />
+          <col style="width: 18%" />
+          <col style="width: 10%" />
+          <col style="width: 10%" />
+          <col style="width: 10%" />
+          <col style="width: 10%" />
+          <col style="width: 10%" />
+          <col style="width: 10%" />
+          <col style="width: 10%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <td>문서명</td>
+            <td>ELEMENT_ORG_KEY</td>
+            <td>파일명</td>
+            <td>TSA여부</td>
+            <td>TSA상태</td>
+            <td>공전소여부</td>
+            <td>공전소상태</td>
+            <td>PDF문서 재생성</td>
+            <td>다운로드</td>
+            <td>단건전송</td>
+          </tr>
+        </thead>
+        <tbody data-name="PDF_LIST"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  var codeListTr = null;
+  documentReady("#PMSSMTTST001_10V", function (dom) {
+    var json = {};
+    var isSearch = true;
+    var pageSize = "10";
+    var paging = 1;
+
+    /* List 생성 */
+    codeListTr = $(dom).find("#boardList").lister();
+    codeListTr.ready().effect("fold", 10);
+
+    /* 페이지 생성 */
+    function setPage() {
+      qryBoardList(1);
+    }
+
+    //달력일자 컨트롤
+    function nowDate() {
+      var StringDate =
+        JUtilDate.getYear() +
+        "" +
+        JUtilDate.getMonth() +
+        "" +
+        JUtilDate.getDay();
+      return StringDate;
+    }
+
+    function getDate(strDate) {
+      var StringDate = "";
+
+      var year = Number(strDate.substring(0, 4));
+      var mon = Number(strDate.substring(4, 6));
+      var date = Number(strDate.substring(6, 8)) + 45;
+
+      var result = new Date(year, mon, date);
+
+      year = result.getFullYear();
+      mon = result.getMonth();
+      date = result.getDate();
+
+      StringDate =
+        year +
+        "" +
+        (mon < 10 ? "0" + mon : mon) +
+        (date < 10 ? "0" + date : date);
+      return StringDate;
+    }
+
+    /* 검색버튼 클릭 */
+    $(dom)
+      .find("#searchBt")
+      .bind("click", function () {
+        isSearch = true;
+        paging = 1;
+        ext.paging.nowPageNo = 1;
+        qryBoardList(1);
+      });
+
+    /* 팝업 */
+    var PDF_CUST = $(dom).find("[data-name=PDF_CUST]");
+    var PDF_LIST = $(dom).find("[data-name=PDF_LIST]");
+    var changeRCV = $(dom).find("[data-name=changeRCV]");
+    /* 게시판 정보 DB조회 */
+    function qryBoardList(cPage) {
+      if (isSearch == true) {
+        json = {};
+        $(dom).find("[data-name]").inputToJson(json); //검색조건, 검색어
+        isSearch = false;
+      }
+      json.paging = cPage || 1;
+
+      loadAction(json, dom, "/service/PMSSMTTST001_102S.act", function (data) {
+        codeListTr.empty();
+        var dataList = data.CODE_LIST;
+        var LOAN_ADD_LPC_TRAN = data.LOAN_ADD_LPC_TRAN;
+        var now = nowDate();
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (inx, value) {
+            // lister에 추가
+            codeListTr.add(value, function (row, item) {
+              var checkDate = item.INIT_REGIST_DT.replace(/-/gi, "");
+              checkDate = getDate(checkDate);
+              //item.SND_STS;
+              var SND_STS = item.SND_STS;
+              var action = "pdfTransferRecovery";
+              var isUpStatus = "N";
+              var isAdd = "Y";
+              var resultTSA = item.resultTSA || "";
+              var resultLPC = item.resultLPC || "";
+              var resultORG = item.resultORG || "";
+              var resultMETA = item.resultMETA || "";
+              var dreamChk = item.PRDCT_ID;
+
+              switch (SND_STS.trim()) {
+                case "LPC000":
+                  item.SND_STS = "PDF 생성";
+                  item.TSAINFO = "미처리";
+                  item.LPCINFO = "미처리";
+                  item.METAINFO = "미처리";
+                  item.PLINFO = "미처리";
+
+                  break;
+                case "ERR901":
+                  item.SND_STS = "TSA 발급 에러";
+                  item.TSAINFO = "미처리";
+                  item.LPCINFO = "미처리";
+                  item.METAINFO = "완료";
+                  item.PLINFO = "미처리";
+                  isUpStatus = "Y";
+                  isAdd = "N";
+
+                  break;
+                case "LPC003":
+                  item.SND_STS = "LPC 전송시작";
+                  item.TSAINFO = "미처리";
+                  item.LPCINFO = "미처리";
+                  item.METAINFO = "미처리";
+                  item.PLINFO = "미처리";
+                  isUpStatus = "Y";
+                  isAdd = "N";
+
+                  break;
+                case "ERR902":
+                  item.SND_STS = "LPC XVARM 에러";
+                  item.TSAINFO = "미처리";
+                  item.LPCINFO = "미처리";
+                  item.METAINFO = "미처리";
+                  item.PLINFO = "미처리";
+                  isUpStatus = "Y";
+                  isAdd = "N";
+
+                  break;
+                case "LPC004":
+                  item.SND_STS = "LPC 전송완료";
+                  item.TSAINFO = "완료";
+                  item.LPCINFO = "완료";
+                  item.METAINFO = "미처리";
+                  item.PLINFO = "미처리";
+                  isUpStatus = "Y";
+                  isAdd = "N";
+
+                  break;
+                case "LPC005":
+                  item.SND_STS = "LPC META 시작";
+                  item.TSAINFO = "완료";
+                  item.LPCINFO = "완료";
+                  item.METAINFO = "미처리";
+                  item.PLINFO = "미처리";
+                  isUpStatus = "Y";
+                  isAdd = "N";
+
+                  break;
+                case "ERR903":
+                  item.SND_STS = "LPC META 에러";
+                  item.TSAINFO = "완료";
+                  item.LPCINFO = "완료";
+                  item.METAINFO = "미처리";
+                  item.PLINFO = "미처리";
+                  isUpStatus = "Y";
+                  isAdd = "N";
+
+                  break;
+                case "LPC006":
+                  if (LOAN_ADD_LPC_TRAN.indexOf(item.BIZ_TYPE) > -1) {
+                    item.SND_STS = "문서 전송 준비";
+                  } else {
+                    item.SND_STS = "LPC META 완료";
+                  }
+                  item.TSAINFO = "완료";
+                  item.LPCINFO = "완료";
+                  item.METAINFO = "완료";
+                  item.PLINFO = "미처리";
+                  action = "officialRecovery";
+                  isUpStatus = "Y";
+
+                  break;
+                case "ERR904":
+                  item.SND_STS = "공전소 전송 에러";
+                  item.TSAINFO = "완료";
+                  item.LPCINFO = "완료";
+                  item.METAINFO = "완료";
+                  item.PLINFO = "미처리";
+                  action = "officialRecovery";
+                  isUpStatus = "Y";
+
+                  break;
+                case "LPC007":
+                  item.SND_STS = "공전소 전송 준비";
+                  item.TSAINFO = "완료";
+                  item.LPCINFO = "완료";
+                  item.METAINFO = "완료";
+                  item.PLINFO = "미처리";
+                  isUpStatus = "Y";
+
+                  break;
+                case "LPC008":
+                  item.SND_STS = "공전소 전송 완료";
+                  item.TSAINFO = "완료";
+                  item.LPCINFO = "완료";
+                  item.METAINFO = "완료";
+                  item.PLINFO = "완료";
+
+                  break;
+                case "LPC009":
+                  item.SND_STS = "이메일 전송 준비";
+                  item.TSAINFO = "완료";
+                  item.LPCINFO = "완료";
+                  item.METAINFO = "완료";
+                  item.PLINFO = "완료";
+
+                  break;
+                case "ERR905":
+                  item.SND_STS = "이메일 전송 에러";
+                  item.TSAINFO = "완료";
+                  item.LPCINFO = "완료";
+                  item.METAINFO = "완료";
+                  item.PLINFO = "완료";
+
+                  break;
+                case "LPC010":
+                  item.SND_STS = "이메일 전송 완료";
+                  item.TSAINFO = "완료";
+                  item.LPCINFO = "완료";
+                  item.METAINFO = "완료";
+                  item.PLINFO = "완료";
+
+                  break;
+                case "LPC011":
+                  item.SND_STS = "추가서류 전송시작";
+                  item.TSAINFO = "완료";
+                  item.LPCINFO = "완료";
+                  item.METAINFO = "완료";
+                  item.PLINFO = "완료";
+
+                  break;
+                case "LPC012":
+                  item.SND_STS = "추가서류 전송완료";
+                  item.TSAINFO = "완료";
+                  item.LPCINFO = "완료";
+                  item.METAINFO = "완료";
+                  item.PLINFO = "완료";
+
+                  break;
+                case "ERR906":
+                  item.SND_STS = "추가문서 LPC XVARM";
+                  item.TSAINFO = "완료";
+                  item.LPCINFO = "완료";
+                  item.METAINFO = "완료";
+                  item.PLINFO = "완료";
+
+                  break;
+                case "ERR907":
+                  item.SND_STS = "추가문서 LPC META";
+                  item.TSAINFO = "완료";
+                  item.LPCINFO = "완료";
+                  item.METAINFO = "완료";
+                  item.PLINFO = "완료";
+
+                  break;
+                default:
+                  break;
+              }
+
+              SND_STS = "";
+              //TSA 문서생성
+              if (resultTSA == "N") {
+                item.TSAINFO = "미완료";
+                SND_STS = "ERR901";
+              } else if (resultTSA == "") {
+                SND_STS = "ERR901";
+                item.TSAINFO = "-";
+              } else if (resultTSA == "Y") {
+                item.TSAINFO = "완료";
+              }
+
+              //LPC문서전송
+              if (resultLPC == "N") {
+                if (SND_STS == "") SND_STS = "LPC003";
+                isAdd = "N";
+                item.LPCINFO = "미완료";
+              } else if (resultLPC == "") {
+                if (SND_STS == "") SND_STS = "LPC003";
+                isAdd = "N";
+                item.LPCINFO = "-";
+              } else if (resultLPC == "Y") {
+                isAdd = "Y";
+                item.LPCINFO = "완료";
+              }
+
+              /* 2021.03.25 SHJ LPC전송 || LPC META전송 구분값 추가 */
+              if (resultMETA == "N") {
+                if (SND_STS == "") SND_STS = "LPC004";
+                isAdd = "Y";
+                item.METAINFO = "-";
+                if (dreamChk == "128 ") {
+                  item.METAINFO = "미완료";
+                }
+              } else if (resultMETA == "") {
+                if (SND_STS == "") SND_STS = "LPC004";
+                isAdd = "Y";
+                item.METAINFO = "-";
+              } else if (resultMETA == "Y") {
+                isAdd = "Y";
+                item.METAINFO = "-";
+                if (dreamChk == "128 ") {
+                  item.METAINFO = "완료";
+                }
+
+                //Lpc전송 완료가 아니라면 미완료로 출력
+                if (resultLPC == "N") {
+                  if (SND_STS == "") SND_STS = "LPC003";
+                  isAdd = "N";
+                  item.METAINFO = "미완료";
+                }
+              }
+
+              //공전소전송
+              if (resultORG == "N") {
+                if (SND_STS == "") SND_STS = "LPC006";
+                item.PLINFO = "미완료";
+              } else if (resultORG == "") {
+                if (SND_STS == "") SND_STS = "LPC006";
+                item.PLINFO = "-";
+              } else if (resultORG == "Y") {
+                if (SND_STS == "") SND_STS = "LPC008";
+                item.PLINFO = "완료";
+              }
+
+              var LOAN_REQ_NO = item.LOAN_REQ_NO;
+              var LOAN_ACCPT_NO = item.LOAN_ACCPT_NO;
+
+              /* 문서정보 조회 팝업 */
+              $(row)
+                .find("[data-name=LOAN_REQ_NO]")
+                .on("click", function () {
+                  var pdfJson = {};
+
+                  /* 데이터 세팅 */
+                  pdfJson.LOAN_REQ_NO = LOAN_REQ_NO;
+                  pdfJson.SSN = item.SSN;
+                  pdfJson.USER_NM = item.USER_NM;
+                  pdfJson.CUST_NO = item.CUST_NO;
+                  pdfJson.TRAD_NO = item.TRAD_NO;
+                  pdfJson.action = "pdfTransferRecovery";
+                  pdfJson.BIZ_TYPE = item.BIZ_TYPE;
+                  pdfJson.PRDCT_ID = item.PRDCT_ID;
+                  pdfJson.HEADER_RECEPTIONID = item.LOAN_ACCPT_NO;
+                  pdfJson.HEADER_APPLICATIONID = item.LOAN_REQ_NO;
+                  pdfJson.lpcStatus = "ALL";
+                  pdfJson.isUpStatus = isUpStatus;
+                  pdfJson.isAdd = isAdd;
+
+                  pdfList(pdfJson);
+                });
+              if (LOAN_REQ_NO == null || LOAN_REQ_NO == "") {
+                item.LOAN_REQ_NO = "PDF 문서확인";
+                $(row).find("[data-name=SEND_BTN]").remove();
+                //$(row).find('[data-name=SENDALL_BTN]').remove();
+              }
+
+              /* 단계별 전송기능 추가 */
+
+              //TSA 문서생성
+              $(row)
+                .find("[data-name=TSAINFO]")
+                .on("click", function () {
+                  var chkInfo = item.TSAINFO;
+                  if (chkInfo == "-") {
+                    return;
+                  }
+
+                  var rePrcJson = {};
+
+                  /* 데이터 세팅 */
+                  rePrcJson.CUST_NO = item.CUST_NO;
+                  rePrcJson.TRAD_NO = item.TRAD_NO;
+                  //action은 EdocCommonBizService의 분기점의 키값이된다.
+                  rePrcJson.action = "TSARecovery";
+                  rePrcJson.BIZ_TYPE = item.BIZ_TYPE;
+                  rePrcJson.PRDCT_ID = item.PRDCT_ID;
+                  rePrcJson.lpcStatus = "ALL";
+                  rePrcJson.HEADER_RECEPTIONID = item.LOAN_ACCPT_NO;
+                  rePrcJson.HEADER_APPLICATIONID = item.LOAN_REQ_NO;
+                  rePrcJson.isUpStatus = isUpStatus;
+                  rePrcJson.isAdd = isAdd;
+
+                  MessageDialog.confirm(
+                    "Alert",
+                    "TSA문서 생성을 하시겠습니까? (미 생성된 문서만 생성됩니다.)",
+                    function (checkResult) {
+                      if (checkResult) {
+                        loadAction(
+                          rePrcJson,
+                          dom,
+                          "/service/PMSSMTLPC001_105S.act",
+                          callBack_105S_result
+                        );
+                      } else {
+                        alert("TSA문서 생성을 취소하셨습니다.");
+                      }
+                    }
+                  );
+                });
+
+              //LPC 문서전송
+              $(row)
+                .find("[data-name=LPCINFO]")
+                .on("click", function () {
+                  var chkInfo = item.LPCINFO;
+                  if (chkInfo == "-") {
+                    return;
+                  }
+
+                  var rePrcJson = {};
+
+                  /* 데이터 세팅 */
+                  rePrcJson.CUST_NO = item.CUST_NO;
+                  rePrcJson.TRAD_NO = item.TRAD_NO;
+                  //action은 EdocCommonBizService의 분기점의 키값이된다.
+                  rePrcJson.action = "LPCImageTransfer";
+                  rePrcJson.BIZ_TYPE = item.BIZ_TYPE;
+                  rePrcJson.PRDCT_ID = item.PRDCT_ID;
+                  rePrcJson.lpcStatus = SND_STS;
+                  rePrcJson.HEADER_RECEPTIONID = item.LOAN_ACCPT_NO;
+                  rePrcJson.HEADER_APPLICATIONID = item.LOAN_REQ_NO;
+                  rePrcJson.isUpStatus = isUpStatus;
+                  rePrcJson.isAdd = isAdd;
+                  rePrcJson.recoveryFlag = "Y";
+
+                  alert("biztype : " + item.BIZ_TYPE);
+                  alert("isAdd : " + isAdd);
+                  alert("isUpStatus : " + isUpStatus);
+                  MessageDialog.confirm(
+                    "Alert",
+                    "LPC 문서 전송을 하시겠습니까? (미 전송된 문서만 전송됩니다.)",
+                    function (checkResult) {
+                      if (checkResult) {
+                        loadAction(
+                          rePrcJson,
+                          dom,
+                          "/service/PMSSMTLPC001_105S.act",
+                          callBack_105S_result
+                        );
+                      } else {
+                        alert("LPC 문서 전송을 취소하셨습니다.");
+                      }
+                    }
+                  );
+                });
+
+              //LPC META 문서전송
+              $(row)
+                .find("[data-name=METAINFO]")
+                .on("click", function () {
+                  alert(resultMETA);
+
+                  var chkInfo = item.METAINFO;
+                  if (chkInfo == "-") {
+                    return;
+                  }
+
+                  //	var chkLpcInfo = item.LPCINFO;
+                  //	if(chkLpcInfo == '미완료'){
+                  //		alert("LPC 문서전송 완료 시 LPC META 전송을 할 수 있습니다.");
+                  //		return;
+                  //	}
+
+                  var chkPrdct = item.PRDCT_NM;
+                  var chkList = "돌려드림론";
+                  if (chkPrdct.indexOf(chkList) > -1) {
+                  } else {
+                    alert("돌려드림론만 해당합니다.");
+                    return;
+                  }
+
+                  var rePrcJson = {};
+                  /* 데이터 세팅 */
+                  rePrcJson.CUST_NO = item.CUST_NO;
+                  rePrcJson.TRAD_NO = item.TRAD_NO;
+                  //action은 EdocCommonBizService의 분기점의 키값이된다.
+                  rePrcJson.action = "LPCImageMetaTransfer";
+                  rePrcJson.BIZ_TYPE = item.BIZ_TYPE;
+                  rePrcJson.PRDCT_ID = item.PRDCT_ID;
+                  rePrcJson.lpcStatus = SND_STS;
+                  rePrcJson.HEADER_RECEPTIONID = item.LOAN_ACCPT_NO;
+                  rePrcJson.HEADER_APPLICATIONID = item.LOAN_REQ_NO;
+                  rePrcJson.isUpStatus = isUpStatus;
+                  rePrcJson.isAdd = isAdd;
+                  rePrcJson.lpcMeta = "Y";
+                  rePrcJson.lpcMetaChk = "Y";
+
+                  MessageDialog.confirm(
+                    "Alert",
+                    "LPC META 전송을 하시겠습니까? (돌려드림론만 해당)",
+                    function (checkResult) {
+                      if (checkResult) {
+                        loadAction(
+                          rePrcJson,
+                          dom,
+                          "/service/PMSSMTLPC001_105S.act",
+                          callBack_105S_result
+                        );
+                      } else {
+                        alert("LPC META 전송을 취소하셨습니다.");
+                      }
+                    }
+                  );
+                });
+
+              //공전소 전송
+              $(row)
+                .find("[data-name=PLINFO]")
+                .on("click", function () {
+                  var chkInfo = item.PLINFO;
+                  if (chkInfo == "-") {
+                    return;
+                  }
+
+                  var rePrcJson = {};
+                  /* 데이터 세팅 */
+                  rePrcJson.CUST_NO = item.CUST_NO;
+                  rePrcJson.TRAD_NO = item.TRAD_NO;
+                  //action은 EdocCommonBizService의 분기점의 키값이된다.
+                  rePrcJson.action = "OfficialTransferRegist";
+                  rePrcJson.BIZ_TYPE = item.BIZ_TYPE;
+                  rePrcJson.PRDCT_ID = item.PRDCT_ID;
+                  rePrcJson.lpcStatus = SND_STS;
+                  rePrcJson.HEADER_RECEPTIONID = item.LOAN_ACCPT_NO;
+                  rePrcJson.HEADER_APPLICATIONID = item.LOAN_REQ_NO;
+                  rePrcJson.isUpStatus = isUpStatus;
+                  rePrcJson.isAdd = isAdd;
+
+                  MessageDialog.confirm(
+                    "Alert",
+                    "공전소에 문서전송을 하시겠습니까?",
+                    function (checkResult) {
+                      if (checkResult) {
+                        loadAction(
+                          rePrcJson,
+                          dom,
+                          "/service/PMSSMTLPC001_105S.act",
+                          callBack_105S_result
+                        );
+                      } else {
+                        alert("공전소 문서 전송을 취소하셨습니다.");
+                      }
+                    }
+                  );
+                });
+
+              /* 재전송 이벤트 처리 */
+              $(row)
+                .find("[data-name=SEND_BTN]")
+                .on("click", function () {
+                  var rePrcJson = {};
+
+                  /* 데이터 세팅 */
+                  rePrcJson.CUST_NO = item.CUST_NO;
+                  rePrcJson.TRAD_NO = item.TRAD_NO;
+                  //action은 EdocCommonBizService의 분기점의 키값이된다.
+                  rePrcJson.action = "pdfTransferRecovery";
+                  rePrcJson.BIZ_TYPE = item.BIZ_TYPE;
+                  rePrcJson.PRDCT_ID = item.PRDCT_ID;
+                  rePrcJson.lpcStatus = SND_STS.trim();
+                  rePrcJson.HEADER_RECEPTIONID = item.LOAN_ACCPT_NO;
+                  rePrcJson.HEADER_APPLICATIONID = item.LOAN_REQ_NO;
+                  rePrcJson.isUpStatus = isUpStatus;
+                  rePrcJson.isAdd = isAdd;
+
+                  alert("lpcStatus : " + SND_STS);
+                  alert("isAdd : " + isAdd);
+
+                  MessageDialog.confirm(
+                    "Alert",
+                    "문서 전체를 재전송하시겠습니까? 현재 만들어진 문서를 전송합니다.",
+                    function (checkResult) {
+                      if (checkResult) {
+                        loadAction(
+                          rePrcJson,
+                          dom,
+                          "/service/PMSSMTLPC001_105S.act",
+                          callBack_105S_result
+                        );
+                      } else {
+                        alert("전송을 취소하셨습니다.");
+                      }
+                    }
+                  );
+                });
+              /* 전체전송 이벤트 처리  	
+							
+							$(row).find('[data-name=SENDALL_BTN]').on('click', function() {
+								if ( SND_STS.trim() == "LPC000" ) alert("앱에서 LPC 문서 송부 진행 후 가능합니다.");
+								
+								var rePrcJson = {};
+								
+								/* 데이터 세팅 
+								rePrcJson.CUST_NO = item.CUST_NO;
+								rePrcJson.TRAD_NO = item.TRAD_NO;
+								rePrcJson.action = 'pdfTransferRecovery';
+								rePrcJson.BIZ_TYPE = item.BIZ_TYPE;
+								rePrcJson.PRDCT_ID = item.PRDCT_ID;
+								rePrcJson.HEADER_RECEPTIONID = item.LOAN_ACCPT_NO;
+								rePrcJson.HEADER_APPLICATIONID = item.LOAN_REQ_NO;
+								rePrcJson.lpcStatus = "ALL";
+								rePrcJson.isUpStatus = isUpStatus;
+								rePrcJson.isAdd = isAdd;
+								
+								MessageDialog.confirm("Alert", "문서 전체를 재전송하시겠습니까? 복구 데이터로 문서를 재생성하여 LPC전송, 공전소 테이블에 등록까지 이루어 집니다. 문서를 재생성하기 때문에 전자서명 PDF가 없어집니다. 미리 다운받아 주세요. 한 번 전송시 전자서명 PDF를 복구 할 수 없습니다.", function(checkResult) {
+									if ( checkResult ) {
+										loadAction(rePrcJson, dom, "/service/PMSSMTLPC001_105S.act", callBack_105S_result );
+									} else {
+										alert("전체전송을 취소하셨습니다.");
+									}
+								});
+							});
+							*/
+              if (!(checkDate - now > -1)) {
+                //$(row).find('[data-name=SEND_BTN]').remove();
+              }
+              //화면 테이블 반영
+              $(row).jsonToInput(item, "");
+            });
+          });
+        }
+        /* 목록, 취소 페이징 처리 */
+        ext.paging.nowPageNo = paging || 1;
+        /* 페이지 등록 */
+        ext.paging.create(
+          "#pagingDiv",
+          data.TOTAL_COUNT,
+          pageSize,
+          function (num) {
+            qryBoardList(num);
+            paging = num;
+          },
+          false
+        );
+        $(dom).find("#totalCnt").text(data.TOTAL_COUNT);
+      });
+    }
+    function pdfList(pdfJson) {
+      var custHtml = "";
+      custHtml += "<tr>";
+      custHtml += "<td>신청정보</td>";
+      custHtml += "<td>" + pdfJson.USER_NM + "</td>";
+      custHtml += "<td>" + pdfJson.SSN + "</td>";
+      if (pdfJson.LOAN_REQ_NO == null || pdfJson.LOAN_REQ_NO == "") {
+        pdfJson.LOAN_REQ_NO = "-";
+      }
+      custHtml += "<td>" + pdfJson.LOAN_REQ_NO + "</td>";
+      custHtml += "</tr>";
+      $(PDF_CUST).empty().append(custHtml);
+      $(PDF_LIST).empty();
+      loadAction(
+        pdfJson,
+        dom,
+        "/service/PMSSMTLPC001_103S.act",
+        function (resultData) {
+          var ListValue = resultData.result || {}; //LPC문서 전송정보 페이지 데이터 전부보유
+          var officeMaster = resultData.officeMaster || {}; //공전소 확인여부
+          var resultTSAOffice = resultData.resultTSAOffice || {}; //공전소 + TSA확인여부
+
+          if (ListValue && ListValue.length > 0) {
+            var listHtml = "";
+            $.each(ListValue, function (inx, value) {
+              listHtml += "<tr>";
+              listHtml += "<td>";
+              listHtml += value.EDOC_NM;
+              listHtml += "</td>";
+              //ELEMENT_ORG_KEY-- XVARM 파일 ID
+              listHtml += "<td>";
+              listHtml += value.ELEMENT_ORG_KEY;
+              listHtml += "</td>";
+              //DOC_FILE_NM -- 저장된 파일 문서명
+              listHtml += "<td>";
+              listHtml += value.DOC_FILE_NM;
+              listHtml += "</td>";
+              //TSA 여부
+              var isTSA = value.ISTSAYN || "N";
+              var strTsa = "미해당";
+              if (isTSA == "Y") {
+                strTsa = "해당";
+              }
+              listHtml += "<td>";
+              listHtml += strTsa;
+              listHtml += "</td>";
+              //TSA상태
+              listHtml += "<td>";
+
+              /* TSA상태를 그릴 때 TSA상태와 공전소상태도 같이 값을 구성하고 넘어감
+						
+						 TSA : (Edoc 정보)result // (Edoc TSA 및 공전소 확인 쿼리)resultTSAOffice 
+							 두 테이블을 for문으로 컬럼(전자문서코드)을 비교 후 일치하고
+							 resultTSAOffice (AUDEVENTDESC, AUDHASHVALUE)가 NULL값이 아닐경우 O // NULL이면 -
+							
+						 공전소	: (공전소 확인 쿼리)officeMaster // (Edoc TSA 및 공전소 확인 쿼리)resultTSAOffice 
+							 두 테이블을 for문으로 컬럼(공전소확인)을 비교 후 null값이 아니고 일치할경우 O // 불일치경우 -
+						*/
+              listHtml +=
+                '<a href="javascript:void(0);" data-name="ISTSAYN_' +
+                inx +
+                '">';
+
+              var drawTSA = true;
+              var drawOffice = false;
+              var listEdocCd = value.EDOC_CD;
+              for (var i = 0; i < resultTSAOffice.length; i++) {
+                var tsaOffice_cd = resultTSAOffice[i].EDOC_CD;
+                if (tsaOffice_cd != listEdocCd) continue;
+                var AUDEVENTDESC = resultTSAOffice[i].AUDEVENTDESC; //이벤트내용, TSA,공전소 모두 체크되었을 경우 '발급'
+                var AUDHASHVALUE = resultTSAOffice[i].AUDHASHVALUE; //감사기록해쉬값, TSA 체크
+                if (
+                  AUDHASHVALUE == null ||
+                  AUDHASHVALUE == "" ||
+                  AUDEVENTDESC == null ||
+                  AUDEVENTDESC != "발급"
+                )
+                  drawTSA = false;
+                var DOC_NO = resultTSAOffice[i].DOC_NO || ""; //공전소 체크
+                for (var j = 0; j < officeMaster.length; j++) {
+                  var msDOC_NO = officeMaster[j].DOC_NO || "";
+                  if (msDOC_NO == null || msDOC_NO == "") break;
+                  if (DOC_NO == msDOC_NO) {
+                    drawOffice = true;
+                    break;
+                  }
+                }
+              }
+              if (isTSA == "N") {
+                listHtml += "-";
+              } else {
+                if (drawTSA) {
+                  listHtml += "O";
+                } else {
+                  listHtml += "X";
+                }
+              }
+              listHtml += "</a>";
+              listHtml += "</td>";
+              //공전소여부
+              var isORG = value.ISORGYN || "N";
+              var strOrg = "미해당";
+              if (isORG == "Y") {
+                strOrg = "해당";
+              }
+              listHtml += "<td>";
+              listHtml += strOrg;
+              listHtml += "</td>";
+              //공전소상태
+              listHtml += "<td>";
+              if (isORG == "N") {
+                listHtml += "-";
+              } else {
+                if (drawOffice) {
+                  listHtml += "O";
+                } else {
+                  listHtml += "X";
+                }
+              }
+              listHtml += "</td>";
+              //문서 재생성
+              listHtml += "<td>";
+              listHtml +=
+                '<button type="button" data-name="' +
+                value.DOC_FILE_NM +
+                '_2" class="adm-btn-search">문서생성</button>';
+              listHtml += "</td>";
+              listHtml += "<td>";
+              //ELEMENT_ORG_KEY, DOC_FILE_NM
+              if (
+                value.ELEMENT_ORG_KEY != null &&
+                value.ELEMENT_ORG_KEY != ""
+              ) {
+                listHtml +=
+                  '<button type="button" data-name="' +
+                  value.DOC_FILE_NM +
+                  '" class="adm-btn-search">다운로드</button>';
+              }
+              listHtml += "</td>";
+              listHtml += "<td>";
+              if (
+                value.ELEMENT_ORG_KEY != null &&
+                value.ELEMENT_ORG_KEY != ""
+              ) {
+                listHtml +=
+                  '<button type="button" data-name="' +
+                  value.DOC_FILE_NM +
+                  '_1" class="adm-btn-search">단건전송</button>';
+              }
+              listHtml += "</td>";
+              listHtml += "</tr>";
+            });
+            $(PDF_LIST).empty().append(listHtml);
+            $.each(ListValue, function (inx, value) {
+              /* TSA 단건 서명 */
+              //TSA 단건 서명
+              PDF_LIST.find('[data-name="ISTSAYN_' + inx + '"]').on(
+                "click",
+                function () {
+                  var listEdocCd = value.EDOC_CD;
+                  var checkTSA = value.ISTSAYN || "N";
+                  var thisTSA = "";
+                  var drawTSA = true;
+
+                  //resultTSAoffice에서 EDOC_CD가 일치하는 항목을 찾는 for문
+                  for (var i = 0; i < resultTSAOffice.length; i++) {
+                    var tsaOffice_cd = resultTSAOffice[i].EDOC_CD;
+                    var AUDHASHVALUE = resultTSAOffice[i].AUDHASHVALUE; // TSA 체크
+                    var DOC_NO = resultTSAOffice[i].DOC_NO; // 공전소 전송체크
+                    if (tsaOffice_cd != listEdocCd) continue;
+
+                    if (AUDHASHVALUE == null || AUDHASHVALUE == "")
+                      drawTSA = false;
+
+                    if (checkTSA == "N") {
+                      thisTSA = "-";
+                    } else {
+                      if (drawTSA) {
+                        thisTSA = "O";
+                      } else {
+                        thisTSA = "X";
+                      }
+                    }
+                  }
+
+                  if (thisTSA == "X") {
+                    var lpcJson = {};
+                    /* 데이터 세팅 */
+                    lpcJson.CUST_NO = value.CUST_NO;
+                    lpcJson.TRAD_NO = value.TRAD_NO;
+                    lpcJson.action = "eachTSARecovery";
+                    lpcJson.BIZ_TYPE = value.BIZ_TYPE;
+                    lpcJson.PRDCT_ID = value.PRDCT_ID;
+                    lpcJson.HEADER_RECEPTIONID = value.HEADER_RECEPTIONID;
+                    lpcJson.HEADER_APPLICATIONID = value.HEADER_APPLICATIONID;
+                    lpcJson.lpcStatus = "ALL";
+                    lpcJson.isUpStatus = value.isUpStatus;
+                    lpcJson.isAdd = value.isAdd;
+                    lpcJson.EDOC_CD = value.EDOC_CD;
+                    var addTranEdocList = ["dummy", value.EDOC_CD];
+                    lpcJson.addTranEdocList = addTranEdocList;
+                    lpcJson.isOne = "Y";
+
+                    console.log("찍히는 데이터 값 체크 : " + lpcJson);
+
+                    MessageDialog.confirm(
+                      "Alert",
+                      "TSA서명을 진행합니다. 진행하시겠습니까?",
+                      function (checkResult) {
+                        if (checkResult) {
+                          loadAction(
+                            lpcJson,
+                            dom,
+                            "/service/PMSSMTLPC001_105S.act",
+                            callBack_105S_result2
+                          );
+                        } else {
+                          alert("TSA서명 진행을 취소하였습니다.");
+                        }
+                      }
+                    );
+                  }
+                }
+              );
+
+              /*문서 다운로드*/
+              $(PDF_LIST)
+                .find('[data-name="' + value.DOC_FILE_NM + '"]')
+                .on("click", function () {
+                  if (!IS_CROME) {
+                    alert(
+                      "크롬에서 다운로드가 가능합니다.. 크롬에서 진행해 주세요."
+                    );
+                    return;
+                  }
+                  var downJson = {};
+                  //이름이 _enc.pdf와 .tif인 것을 .pdf로 변환
+                  if (value.DOC_FILE_NM.indexOf("_enc.pdf") > -1) {
+                    downJson.DOC_FILE_NM = value.DOC_FILE_NM;
+                  } else {
+                    downJson.DOC_FILE_NM = value.DOC_FILE_NM.replace(
+                      ".tif",
+                      ".pdf"
+                    ).replace(".pdf", "_enc.pdf");
+                  }
+                  downJson.ELEMENT_ORG_KEY = value.ELEMENT_ORG_KEY;
+                  var pdfFileName = value.DOC_FILE_NM.replace(
+                    ".tif",
+                    ".pdf"
+                  ).replace("_enc.pdf", ".pdf");
+                  loadAction(
+                    downJson,
+                    dom,
+                    "/service/PMSSMTLPC001_104S.act",
+                    function (resultData) {
+                      //paramType = Base64String -> decode 후 Blob으로 URL 생성 다운로드 실행
+                      var base64String = resultData.pdfBase64;
+                      var binary = atob(base64String.replace(/\s/g, ""));
+                      //여기서 다시 byte[]로 변환
+                      var len = binary.length;
+                      var buffer = new ArrayBuffer(len);
+                      var view = new Uint8Array(buffer);
+
+                      for (var i = 0; i < len; i++) {
+                        view[i] = binary.charCodeAt(i);
+                      }
+
+                      var blob = new Blob([view], { type: "application/pdf" });
+                      var urllink = window.URL.createObjectURL(blob);
+                      var link = document.createElement("a");
+                      //window.open(urllink); WEB pdf뷰어로 오픈
+                      link.href = urllink;
+                      link.download = pdfFileName;
+                      link.click();
+                    }
+                  );
+                });
+
+              /* 2021.03.25 SHJ 문서 단건 전송 변경 */
+              //문서 단건 전송
+              $(PDF_LIST)
+                .find('[data-name="' + value.DOC_FILE_NM + '_1"]')
+                .on("click", function () {
+                  var lpcJson = {};
+                  /* 데이터 세팅 */
+                  lpcJson.CUST_NO = pdfJson.CUST_NO;
+                  lpcJson.TRAD_NO = pdfJson.TRAD_NO;
+                  lpcJson.action = "LPCImageTransfer";
+                  lpcJson.BIZ_TYPE = pdfJson.BIZ_TYPE;
+                  lpcJson.PRDCT_ID = pdfJson.PRDCT_ID;
+                  lpcJson.HEADER_RECEPTIONID = pdfJson.HEADER_RECEPTIONID;
+                  lpcJson.HEADER_APPLICATIONID = pdfJson.HEADER_APPLICATIONID;
+                  lpcJson.lpcStatus = "ALL";
+                  lpcJson.isUpStatus = pdfJson.isUpStatus;
+                  lpcJson.isAdd = pdfJson.isAdd;
+                  var addTranEdocList = ["dummy", value.EDOC_CD];
+                  lpcJson.addTranEdocList = addTranEdocList;
+                  lpcJson.recoveryFlag = "Y";
+                  console.log("찍히는 데이터 값 체크 : " + lpcJson);
+
+                  MessageDialog.confirm(
+                    "Alert",
+                    "문서 단건을 재전송하시겠습니까? 단건 문서를 문서생성부터 LPC전송까지 진행합니다. 문서에 추가되어 있던 전자서명이 삭제됩니다. 진행하시겠습니까?",
+                    function (checkResult) {
+                      if (checkResult) {
+                        loadAction(
+                          lpcJson,
+                          dom,
+                          "/service/PMSSMTLPC001_105S.act",
+                          callBack_105S_result2
+                        );
+                      } else {
+                        alert("문서 단건 전송을 취소하였습니다.");
+                      }
+                    }
+                  );
+                });
+              //문서 재생성
+              $(PDF_LIST)
+                .find('[data-name="' + value.DOC_FILE_NM + '_2"]')
+                .on("click", function () {
+                  var lpcJson = {};
+                  /* 데이터 세팅 */
+                  lpcJson.CUST_NO = pdfJson.CUST_NO;
+                  lpcJson.TRAD_NO = pdfJson.TRAD_NO;
+                  lpcJson.action = "pdfTransferRecovery";
+                  lpcJson.BIZ_TYPE = pdfJson.BIZ_TYPE;
+                  lpcJson.PRDCT_ID = pdfJson.PRDCT_ID;
+                  lpcJson.HEADER_RECEPTIONID = pdfJson.HEADER_RECEPTIONID;
+                  lpcJson.HEADER_APPLICATIONID = pdfJson.HEADER_APPLICATIONID;
+                  lpcJson.lpcStatus = "pdfCreate";
+                  lpcJson.isUpStatus = pdfJson.isUpStatus;
+                  lpcJson.isAdd = pdfJson.isAdd;
+                  var addTranEdocList = ["dummy", value.EDOC_CD];
+                  lpcJson.addTranEdocList = addTranEdocList;
+                  lpcJson.isOne = "Y";
+                  MessageDialog.confirm(
+                    "Alert",
+                    "문서 단건을 재생성합니다. 전자서명에 삭제됩니다. 진행하시겠습니까?",
+                    function (checkResult) {
+                      if (checkResult) {
+                        loadAction(
+                          lpcJson,
+                          dom,
+                          "/service/PMSSMTLPC001_105S.act",
+                          callBack_105S_result2
+                        );
+                      } else {
+                        alert("문서 생성을 취소하였습니다.");
+                      }
+                    }
+                  );
+                });
+            });
+          } else {
+            $(PDF_LIST)
+              .empty()
+              .append(
+                "<tr><td colspan='8'><ma3:message code='PMSAMT001016'>데이터가 없습니다.</ma3:message></td></tr>"
+              );
+          }
+
+          //추가 버튼
+          //21.04.16 SHJ data가 없는 상태에서도 문서생성할수 있도록 수정
+          var rcvHtml = "";
+
+          rcvHtml += '<select id="recoveryList" data-name="recoveryList">';
+          rcvHtml += '<option value="all">전자문서 필수</option>';
+          rcvHtml +=
+            '<option value="recoveryClipData">누락 복구 데이터 생성</option>';
+          rcvHtml +=
+            '<option value="pdfSignDataCheck">누락 서명 데이터 확인</option>';
+          rcvHtml +=
+            '<option value="pdfSignDataInsert">누락 서명 데이터 저장</option>';
+          rcvHtml += "</select>";
+
+          var edocHtml = "";
+          edocHtml += '<select id="edocList" data-name="edocList">';
+          edocHtml += '<option value="all">전자문서 전체</option>';
+          edocHtml += '<option value="UI_CRPL_R201">UI_CRPL_R201</option>';
+          edocHtml += '<option value="UI_CRPL_R203">UI_CRPL_R203</option>';
+          edocHtml += '<option value="UI_CRPL_R204">UI_CRPL_R204</option>';
+          edocHtml += '<option value="UI_CRPL_R206">UI_CRPL_R206</option>';
+          edocHtml += '<option value="UI_CRPL_R207">UI_CRPL_R207</option>';
+          edocHtml += '<option value="UI_CRPL_R208">UI_CRPL_R208</option>';
+          edocHtml += '<option value="UI_CRPL_R209">UI_CRPL_R209</option>';
+          edocHtml += "</select>";
+
+          //rcvHtml += '<button data-name="changeRCVDATA1" class="adm-btn-search">문서정보</button>&nbsp;';
+          //rcvHtml += '<button data-name="changeRCVDATA2" class="adm-btn-search">구스크래핑문서 삭제</button>&nbsp;';
+          //rcvHtml += '<button data-name="changeRCVDATA3" class="adm-btn-search">스크래핑복구데이터수정</button>';
+
+          //rcvHtml += '<button data-name="recoveryClipData" class="adm-btn-search">누락 복구 데이터 생성</button>&nbsp;';
+          //rcvHtml += '<button data-name="pdfSignDataCheck" class="adm-btn-search">누락 서명 데이터 확인</button>&nbsp;';
+          //rcvHtml += '<button data-name="pdfSignDataInsert" class="adm-btn-search">누락 서명 데이터 저장</button>&nbsp;';
+
+          $(changeRCV).empty().append(rcvHtml);
+          $(changeRCV).append(edocHtml);
+
+          var changeRCVHTML =
+            '<div class="adm-table-list" data-name="userSignDataGroup" style = "display:none">';
+          changeRCVHTML +=
+            '\n서명데이터 수동 입력 : <input type="text" data-name="userSignData">';
+          changeRCVHTML +=
+            '<button data-name="downloadSignPDFDelete" class="adm-btn-search">다운로드 파일 삭제</button>&nbsp;';
+          changeRCVHTML += "</div>";
+          $(changeRCV).append(changeRCVHTML);
+
+          //문서정보확인
+          /* 07/31 화면 수정 요청으로 주석처리 
+				$(changeRCV).find("[data-name=changeRCVDATA1]").on("click", function() {
+					loadAction(pdfJson, dom, "/service/PMSSMTLPC001_108S.act", function(edocDataList) {
+						var returnLPC001_108S = edocDataList.edocList || [];
+						if ( returnLPC001_108S.length > 0 ) {
+							var alertString = "";
+							for (var l=0; l<returnLPC001_108S.length; l++) {
+								var DOC_FILE = returnLPC001_108S[l].DOC_FILE_NM;
+								var XVARM_KEY = returnLPC001_108S[l].ELEMENT_ORG_KEY;
+								var DOC_NM = returnLPC001_108S[l].EDOC_NM;
+								alertString += DOC_FILE + " : " + XVARM_KEY + " : " + DOC_NM + "\n";
+							}
+							alert(alertString);
+						}
+						
+					});
+				});
+				//스크래핑복구데이터변경
+				$(changeRCV).find("[data-name=changeRCVDATA2]").on("click", function() {
+					MessageDialog.confirm("Alert", "구 스크래핑 문서를 삭제하시겠습니까?", function(checkResult) {
+						if ( checkResult ) {
+							loadAction(pdfJson, dom, "/service/PMSSMTLPC001_107S.act", function()  {
+								alert("삭제가 완료되었습니다. 팝업창을 닫은 후 다시 열어 주세요.");
+							});
+						}
+					});
+				});
+				//스크래핑문서수정
+				$(changeRCV).find("[data-name=changeRCVDATA3]").on("click", function() {
+					loadAction(pdfJson, dom, "/service/PMSSMTLPC001_106S.act", function()  {
+						alert(JSON.stringify(pdfJson));
+					});
+				});
+				*/
+
+          /* 2021.03.25 SHJ 문서 복구 업무 SELECT BOX 변경 */
+          /* 2021.04.13 SHJ 전자문서 개별 PDF 생성 추가 */
+          //문서 복구 업무 선택
+
+          //필수 전자문서 복구 업무
+          $("#changeRCV").find("[data-name=recoveryList]").off();
+          $("#changeRCV")
+            .find("[data-name=recoveryList]")
+            .on("click", function () {
+              thisValue = $("#recoveryList").val();
+              $("#edocList").find("option:eq(0)").prop("selected", true);
+
+              alert("thisVal test  : " + thisValue);
+
+              //누락된 CLIP 문서 데이터 복구(2020-12-29 전세론만 적용)
+              //누락된 데이터 복구해서 테이블에 넣기까지만함.
+              if (thisValue == "recoveryClipData") {
+                alert("누락 문서 복구 시작");
+                console.log(
+                  "####누락된 CLIP 문서 데이터 복구 진행!! : " +
+                    JSON.stringify(pdfJson)
+                );
+                //이하 NF_SCRN_INFO_MGT 데이터를 조회한다.
+                pdfJson.RCVRY_CHK = "Y";
+                loadAction(
+                  pdfJson,
+                  dom,
+                  "/service/PMSSMTLPC001_109S.act",
+                  function (data) {
+                    console.log(
+                      "####누락된 CLIP 문서 데이터 복구 진행!! 업무복구데이터 조회 SCRN_DATA_INFO: " +
+                        JSON.stringify(data.SCRN_DATA_INFO)
+                    );
+                    var requestRecoveryObjectList = [];
+
+                    var exceptionEdocList = data.exceptionEdocList;
+
+                    for (var i = 0; i < exceptionEdocList.length; i++) {
+                      var requestRecoveryObject = {};
+                      requestRecoveryObject.edocCode = exceptionEdocList[i];
+                      requestRecoveryObject.makePDFChk = "N";
+
+                      //data.SCRN_DATA_INFO의 데이터를 가지고 누락된 CLIP문서 PDF틀 생성
+                      requestRecoveryObject.mappingData =
+                        eDoc_Common_Recovery.eDocRecoveryCmmRequestWork(
+                          "MAKE_DATA",
+                          JSON.parse(data.SCRN_DATA_INFO),
+                          exceptionEdocList[i]
+                        );
+
+                      //LIST에 만들어진 틀을 넣는다
+                      requestRecoveryObjectList.push(requestRecoveryObject);
+                    }
+
+                    console.log(
+                      "####누락된 CLIP 문서 데이터 복구 진행!! 업무복구데이터 조회 requestRecoveryObjectList: " +
+                        JSON.stringify(requestRecoveryObjectList)
+                    );
+                    //이 함수에서 만들어진 PDF에 데이터 INSERT
+                    makeEdocRecoveryData(requestRecoveryObjectList);
+                  },
+                  false
+                );
+              }
+
+              //누락된 전자서명 대상 문서 확인
+              else if (thisValue == "pdfSignDataCheck") {
+                alert("누락 문서 확인 시작");
+                //var userSignData = $(changeRCV).find("[data-name=userSignData]").val();
+                //pdfJson.userSignData = userSignData;
+                loadAction(
+                  pdfJson,
+                  dom,
+                  "/service/PMSSMTLPC001_112S.act",
+                  function (data) {
+                    var emptySignDataList = data.emptySignDataList;
+
+                    if (emptySignDataList.length == 0) {
+                      alert("누락된 전자서명 대상 문서가 없습니다");
+                      return;
+                    } else {
+                      $(changeRCV).find("[data-name=userSignDataGroup]").show();
+                      alert(
+                        "누락된 서명 대상 문서가 존재합니다. : " +
+                          JSON.stringify(data)
+                      );
+                    }
+
+                    //여기서 전자서명 데이터 넣을수 있게 input 필드를 추가한다.
+                  }
+                );
+              }
+
+              //누락된 전자서명 대상 문서에 서명데이터 저장.
+              else if (thisValue == "pdfSignDataInsert") {
+                alert("누락 문서 서명데이터 저장");
+                var userSignData = $(changeRCV)
+                  .find("[data-name=userSignData]")
+                  .val();
+                if (userSignData == "")
+                  alert("서명데이터를 입력하여 주십시오.");
+                pdfJson.userSignData = userSignData;
+                loadAction(
+                  pdfJson,
+                  dom,
+                  "/service/PMSSMTLPC001_112S.act",
+                  function (data) {
+                    var emptySignDataList = data.emptySignDataList;
+
+                    if (emptySignDataList.length == 0) {
+                      alert("###누락된 전자서명 대상 문서가 없습니다.###");
+                      return;
+                    } else {
+                      alert(
+                        "###PMSSMTLPC001_112S data : " + JSON.stringify(data)
+                      );
+                    }
+                  }
+                );
+              }
+
+              //생성된 파일들 삭제
+              else if (thisValue == "pdfRecoveryDelete") {
+                alert("전자문서 복구시 서버에 생서된 파일 삭제");
+                alert("전자문서 복구시 서버에 생성된 파일들 삭제진행");
+                loadAction(
+                  pdfJson,
+                  dom,
+                  "/service/PMSSMTLPC001_114S.act",
+                  function (data) {
+                    alert("전자문서 복구시 서버에 생성된 파일들 삭제완료");
+                  }
+                );
+              } else {
+              }
+            });
+
+          //스크린 데이터로 전자문서 개별 PDF 생성 업무
+          $("#changeRCV").find("[data-name=edocList]").off();
+          $("#changeRCV")
+            .find("[data-name=edocList]")
+            .on("click", function () {
+              thisValue = $("#edocList").val();
+              $("#recoveryList").find("option:eq(0)").prop("selected", true);
+
+              alert("thisVal test  : " + thisValue);
+
+              var lpcJson = {};
+
+              // 데이터 세팅
+              lpcJson.CUST_NO = pdfJson.CUST_NO;
+              lpcJson.TRAD_NO = pdfJson.TRAD_NO;
+              lpcJson.BIZ_TYPE = pdfJson.BIZ_TYPE;
+              lpcJson.PRDCT_ID = pdfJson.PRDCT_ID;
+              lpcJson.EDOC_CD = thisValue;
+              lpcJson.RCVRY_CHK = "N";
+
+              //SCAN_DATA가져오기
+              if (thisValue == "all") {
+                return;
+              }
+
+              loadAction(
+                lpcJson,
+                dom,
+                "/service/PMSSMTLPC001_109S.act",
+                function (data) {
+                  console.log(
+                    "####PDF생성하기 SCRN_DATA_INFO: " +
+                      JSON.stringify(data.SCRN_DATA_INFO)
+                  );
+                  console.log(
+                    "####PDF생성하기 SCRPPNG_DATA : " +
+                      JSON.stringify(data.SCRPPNG_DATA)
+                  );
+
+                  var requestRecoveryObject = {};
+                  var requestRecoveryObjectList = [];
+                  //LIST에 만들어진 틀을 넣는다
+
+                  requestRecoveryObject.edocCode = data.EDOC_CD;
+                  requestRecoveryObject.makePDFChk = "Y";
+                  //data.SCRN_DATA_INFO의 데이터를 가지고 누락된 CLIP문서 PDF틀 생성
+
+                  requestRecoveryObject.mappingData =
+                    eDoc_Common_Recovery.eDocRecoveryCmmRequestWork(
+                      "MAKE_DATA",
+                      JSON.parse(data.SCRN_DATA_INFO),
+                      data.EDOC_CD,
+                      JSON.parse(data.SCRPPNG_DATA)
+                    );
+
+                  requestRecoveryObjectList.push(requestRecoveryObject);
+                  console.log(
+                    "####PDF 생성확인 : " +
+                      JSON.stringify(requestRecoveryObjectList)
+                  );
+
+                  makeEdocRecoveryData(requestRecoveryObjectList);
+                },
+                false
+              );
+            });
+
+          //ListValue에 해당 페이지 정보들 다있음 // 클릭된 idx값의 데이터만 가지고 dialog페이지 구성.
+          /* 21.04.01 SHJ LPC문서 전송 정보 창 새로고침 버튼 추가 */
+          var dialogData = JSON.stringify(pdfJson);
+          $("#modal_1").data("Dialog_Data", dialogData).dialog("open");
+        }
+      );
+    }
+
+    //21.03.30 SHJ PDF만들기 추가
+    function makeEdocRecoveryData(requestRecoveryObjectList) {
+      var edocRecoveryData = {};
+      //위에서 누락된 문서의 PDF를 만들 때의 값을 받아온다.
+      //누락된 문서가없다면 NULL값을 가질 것.
+      edocRecoveryData.custNo = eDoc_Common_Recovery.EDOC_USER_RECVY_CUST_NO;
+      edocRecoveryData.tradNo = eDoc_Common_Recovery.EDOC_USER_RECVY_TRAD_NO;
+      edocRecoveryData.bizType = eDoc_Common_Recovery.EDOC_USER_RECVY_BIZ_TYPE;
+      edocRecoveryData.prdctid = eDoc_Common_Recovery.EDOC_USER_RECVY_PRDCT_ID;
+      edocRecoveryData.recoveryList = JSON.stringify(requestRecoveryObjectList);
+      //			edocRecoveryData.edocCode 		= edocCode;
+      //			edocRecoveryData.mappingData		= JSON.stringify(mappingData);
+
+      loadAction(
+        edocRecoveryData,
+        dom,
+        "/service/PMSSMTLPC001_111S.act",
+        function (result) {
+          var recoveryFileList = result.recoveryFileList;
+
+          var successMessage = "";
+          for (var i = 0; i < recoveryFileList.length; i++) {
+            var subData = recoveryFileList[i];
+            var edocCode = subData.EDOC_CD;
+            var edocFileName = subData.DOC_FILE_NM;
+            var edocName = subData.EDOC_NM;
+            var pdfYN = subData.MAKE_PDF_YN;
+
+            if (pdfYN == "Y") {
+              successMessage +=
+                edocName +
+                "PDF 문서가 새로 생성 되었습니다. FileName:(" +
+                edocFileName +
+                ")" +
+                "\n";
+            } else {
+              successMessage +=
+                edocName +
+                "문서 정보 가 복구 완료 되었습니다. FileName:(" +
+                edocFileName +
+                ")" +
+                "\n";
+            }
+          }
+
+          successMessage += "LPC문서 전송 정보 팝업을 다시 열어 주십시오.";
+          alert(successMessage);
+        },
+        false
+      );
+    }
+
+    function callBack_105S_result(resultData) {
+      var resultObj = resultData.RESULT || {};
+      var _msg_ = resultObj._msg_ || {};
+      var _body_ = _msg_._body_ || {};
+      var successYN = _body_.successYN || "";
+      var errorMsg = _body_.errorMsg || {};
+      if (successYN != "Y") {
+        alert("실패 = " + decodeURIComponent(errorMsg));
+      } else {
+        alert("성공 = " + decodeURIComponent(errorMsg));
+        alert("새로고침을 진행해주세요.");
+      }
+    }
+
+    /* 2021.03.25 SHJ 문서정보 callback함수 결과창 추가 */
+    function callBack_105S_result2(resultData) {
+      var resultObj = resultData.RESULT || {};
+      var _msg_ = resultObj._msg_ || {};
+      var _body_ = _msg_._body_ || {};
+      var successYN = _body_.successYN || "";
+      var errorMsg = _body_.errorMsg || {};
+
+      if (successYN != "Y") {
+        alert("실패 = " + decodeURIComponent(errorMsg));
+      } else {
+        alert("성공 = " + decodeURIComponent(errorMsg));
+
+        var LPC_META_DOC_SCAN_LIST = _body_.LPC_META_DOC_SCAN_LIST || {};
+        var CUST_NO = LPC_META_DOC_SCAN_LIST[0].CUST_NO || "";
+        var TRAD_NO = LPC_META_DOC_SCAN_LIST[0].TRAD_NO || "";
+        var data = {};
+        data.CUST_NO = CUST_NO;
+        data.TRAD_NO = TRAD_NO;
+
+        loadAction(
+          data,
+          dom,
+          "/service/PMSSMTTST001_103S.act",
+          function (data) {
+            var pdfJson = {};
+            pdfJson = data.dialogInfoData;
+
+            pdfList(pdfJson);
+          }
+        );
+      }
+    }
+
+    /* 신청서류 다운로드 */
+    //위에서 dialog창에 있는 데이터들을 가지고온다
+    $("#modal_1").dialog({
+      autoOpen: false,
+      modal: true,
+      resizable: false,
+      height: 550,
+      width: 1600,
+      buttons: {
+        새로고침: function () {
+          var dialogData = $("#modal_1").data("Dialog_Data");
+          var Dialog_Data = JSON.parse(dialogData);
+
+          //화면 재구성
+          pdfList(Dialog_Data);
+        },
+        확인: function () {
+          $(this).dialog("close");
+        },
+      },
+      open: function () {
+        $("html").css({ "overflow-y": "hidden" });
+      },
+      close: function () {
+        $("html").css({ "overflow-y": "auto" });
+      },
+    });
+  }); //documentReady
+  //]]>
+</script>

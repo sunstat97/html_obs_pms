@@ -1,0 +1,253 @@
+<!-- 퍼블확인용(개발쪽에서 사용하시면 안되요)// -->
+<script src="../../resource/js/jquery/jquery-3.3.1.min.js"></script>
+<script src="../../resource/js/jquery/jquery-ui.min.js"></script>
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<!-- //퍼블확인용(개발쪽에서 사용하시면 안되요) -->
+
+
+<div id="PMSPMTMAM001_20V">
+	<!-- #content -->
+	<input type="hidden" data-name="successCode" value="02" /> 
+	<input type="hidden" data-name="prdctCd" />
+	<input type="hidden" data-name="fundClsCd" /> 
+	<input type="hidden" data-name="cmmCd" /> 
+	
+
+    <div class="adm-table-write">
+        <table>
+            <caption><ma3:message code='PMSPMT01319'>메인 및 추천상품관리</ma3:message></caption>
+            <colgroup>
+                <col style="width:15%;">
+                <col style="width:auto;">
+            </colgroup>
+            <tbody>
+             	<tr>
+                    <th scope="row"><ma3:message code='PMSPMT01320'>채널구분</ma3:message></th>
+                    <td colspan="3">
+                    <c:forEach items="${ ACTION_DATA.chnResult}"  var="chnResult" varStatus="status"  >
+	            		<span class="form-radio">
+                            <input type="radio" id="chnnlMkCd_${ status.count}" name=chnnlMkCd data-name="chnnlMkCd" value="${ chnResult.CMMN_CD}"  <c:if test="${ status.count eq 1}"> checked="checked" </c:if> />
+                            <label for="chnnlMkCd_${ status.count}">${ chnResult.CD_NM}</label>
+                        </span>
+					</c:forEach>
+                    </td>
+                </tr>
+             
+                <tr>
+                    <th scope="row"><ma3:message code='PMSPMT01321'>배너구분</ma3:message></th>
+                    <td colspan="3">
+                    <c:forEach items="${ ACTION_DATA.rcmResult}"  var="rcmResult" varStatus="status"  >
+	            		<span class="form-radio">
+                            <input type="radio" id="dtlType_${ status.count}" name=dtlType data-name="dtlType" value="${ rcmResult.CMMN_CD}" <c:if test="${ status.count eq 1}"> checked="checked" </c:if> />
+                            <label for="dtlType_${ status.count}">${ rcmResult.CD_NM}</label>
+                        </span>
+					</c:forEach>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <th scope="row"><ma3:message code='PMSPMT01322'>적용위치</ma3:message></th>
+                    <td colspan="3">
+                    <c:forEach items="${ ACTION_DATA.ps1Result}"  var="ps1Result" varStatus="status"  >
+                   		<span class="form-checkbox">
+                            <input type="checkbox" id="expsLoctn1_${ status.count}" name="expsLoctn" value="${ ps1Result.CMMN_CD}" />
+                            <label for="expsLoctn1_${ status.count}">${ ps1Result.CD_NM}</label>
+                        </span>
+                    </c:forEach>
+                </tr>
+                
+                <tr>
+                    <th scope="row"><ma3:message code='PMSPMT01323'>추천상품</ma3:message></th>
+                    <td colspan="3">
+                        <input type="text" id="prdctNm" data-name="prdctNm" title="추천상품" class="tit" />
+                        <button type="button" id="admBtnSearch" class="adm-btn-search"><ma3:message code='PMSPMT01324'>상품조회</ma3:message></button>
+                    </td>
+                </tr>
+                <tr>
+                	<th scope="row"><ma3:message code='PMSPMT01428'>상품개요및특징</ma3:message></th>
+	                <td colspan="3">
+	             	   <textarea name="prdctFturKr" id="prdctFturKr" title="상품개요및특징"></textarea>
+	                </td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code='PMSPMT01325'>게시여부</ma3:message></th>
+                    <td colspan="3">
+                        <span class="form-radio">
+                            <input type="radio" id="dFlag_1" name="dFlag" data-name="dFlag" value="Z00001" checked="true" />
+                            <label for="dFlag_1">게시</label>
+                        </span>
+                        <span class="form-radio">
+                            <input type="radio" id="dFlag_2" name="dFlag" data-name="dFlag" value="Z00002" />
+                            <label for="dFlag_2">비게시</label>
+                        </span>
+                        <input type="date" id="sDate" data-name="sDate" title="게시 시작일" />
+                        <select data-name="sTime" name="sTime" title="게시 시작시간">
+                        </select>
+                        ~
+                        <input type="date" id="eDate" data-name="eDate" title="게시 종료일" />
+                        <select data-name="eTime" name="eTime" title="게시 종료시간">
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code='PMSPMT01326'>링크</ma3:message></th>
+                    <td colspan="3">
+                        <span class="form-radio">
+                            <input type="radio" id="lnkType_1" name="lnkType" value="LNK001" checked="true" />
+                            <label for="lnkType_1"><ma3:message code='PMSPMT01327'>상품상세</ma3:message></label>
+                        </span>
+                        <span class="form-radio">
+                            <input type="radio" id="lnkType_2" name="lnkType" value="LNK002" />
+                            <label for="lnkType_2"><ma3:message code='PMSPMT01326'>외부링크</ma3:message></label>
+                        </span>
+                        <input type="text" id="lnkUrl" name="lnkUrl" title="링크" class="tit" />
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code='PMSPMT01328'>배너등록</ma3:message></th>
+                    <td colspan="3">
+                        <!-- Case2) 최초 등록 페이지 접근 > 이미지 등록 완료 -->
+                        <div class="adm-form-img">
+                            <div class="adm-notice" id="imgShowDt" >
+                                <em data-name="imgFileName"></em>
+                                <button type="button" data-name="imgView" class="adm-btn-preview"><ma3:message code='PMSPMT01329'>미리보기</ma3:message></button>
+                                <button type="button" data-name="imgDel" class="adm-btn-delete"><ma3:message code='PMSPMT01330'>삭제</ma3:message></button>
+                            </div>
+                            
+                            <form id="frm" name="frm" method="post" enctype="multipart/form-data" onSubmit="return false;" accept-charset="UTF-8">
+<!-- <form id="frm" name="frm" method="post" enctype="multipart/form-data" onSubmit="return false;"> -->
+                            	<input type="file" id="imgFile" name="imgFile" data-name="fileSearach2" style="display:none;">
+                            	<input type="hidden" data-name="bnnImg" />
+                            	<input type="hidden" data-name="bnnUrl" />
+                            	<input type="hidden" data-name="bnnSize" />
+                            </form>
+                           
+                            <input type="text" id="imgFileNmTxt" data-name="imgFileNmTxt" title="파일경로" class="tit" disabled="disabled">
+                            <button type="button" id="fileSerach1" data-name="fileSerach1" class="adm-btn-search3"><ma3:message code='PMSPMT01331'>찾아보기</ma3:message></button>
+                            <button type="button" id="admBtnRegist" class="adm-btn-regist"><ma3:message code='PMSPMT01333'>등록</ma3:message></button>
+                            <p class="info"><ma3:message code='PMSPMT01332'>상품이미지는 (W)232 x (H)195로 jpg, png, gif만 등록하셔야 최적화 된 이미지를 노출하실 수 있습니다.</ma3:message></p>
+                        </div>
+                        <!-- // Case2) 최초 등록 페이지 접근 > 이미지 등록 완료 -->
+
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <!-- <jsp:include page="/WEB-INF/views/pms/biz/common/PMSCMMSAM001_10V.jsp" /> -->
+        
+    </div>
+    
+    <div class="adm-list-paging"  data-name="APPR_REQ1" >
+        <div class="f-left">
+            <a href="javascript:void(0);" id="admBtnList" class="adm-btn-list"><ma3:message code='PMSPMT01334'>목록</ma3:message></a>
+        </div>
+        <div class="btn">		            
+            <button type="button" id="btnTmpSave" class="adm-btn-write" data-name="btnTmpSave" ><ma3:message code='PMSPMT01335'>임시저장</ma3:message></button>
+        </div>
+    </div>
+	
+	<!-- // #content -->
+	
+	
+	<div class="pop-content" id="modal_2" title=">이미지 미리보기">
+   		<div class="adm-image-preview"><img src="" id="imgViewer" /></div>
+	</div>
+	
+	
+	<!-- modal 이용권한 변경 요청 거절 -->
+<div class="pop-content" id="modal_1" title="상품조회">
+    <ul class="adm-text-dot">
+        <li><ma3:message code='PMSPMT01336'>상품명 또는 상품코드로 검색 가능합니다.</ma3:message></li>
+    </ul>
+
+    <div class="adm-top-search">
+        <select id="financialPrds" name="financialPrds" title="구분">
+	        <option value="">선택</option>
+		<c:forEach items="${ ACTION_DATA.prdResult}"  var="prdResult" varStatus="status"  >
+			<option value="${ prdResult.CMMN_CD}">${ prdResult.CD_NM}</option>
+		</c:forEach>
+        </select>
+       
+        <span class="tit"><ma3:message code='PMSPMT01337'>검색</ma3:message></span>
+        <select id="prdKeyword" name="prdKeyword" title="상품명">
+        	<option value=''>선택</option>
+        	<option value='fundCd'>상품코드</option>
+        	<option value='prdCd'>예탁원펀드코드</option>
+        	<option value='prdNm'>상품명</option>
+        </select>
+        
+        <input type="text" id="modalKeyword" name="modalKeyword" title="검색어입력" >
+        <button type="button" id="admModalBtnSearch" class="adm-btn-search">검색</button>
+    </div>
+
+    <div class="adm-table-list">
+        <table>
+            <caption><ma3:message code='PMSPMT01338'>상품조회</ma3:message></caption>
+            <colgroup>
+                <col style="width:5%;">
+                <col style="width:auto;">
+                <col style="width:15%">
+                <col style="width:15%">
+                <col style="width:15%">
+                <col style="width:15%">
+            </colgroup>
+            <thead>
+                <tr>
+                    <th scope="col"><ma3:message code='PMSPMT01339'>선택</ma3:message></th>
+                    <th scope="col"><ma3:message code='PMSPMT01340'>상품명</ma3:message></th>
+                    <th scope="col"><ma3:message code='PMSPMT01341'>예탁원펀드코드</ma3:message></th>
+                    <th scope="col"><ma3:message code='PMSPMT01342'>상품코드</ma3:message></th>
+                    <th scope="col"><ma3:message code='PMSPMT01343'>판매여부</ma3:message></th>
+                    <th scope="col"><ma3:message code='PMSPMT01344'>판매게시일</ma3:message></th>
+                </tr>
+            </thead>
+            <tbody id="modalPrdListBody">
+            </tbody>
+        </table>
+        
+        
+        
+    </div>
+</div>
+<!-- // modal 이용권한 변경 요청 거절 -->
+
+
+
+</div>
+
+
+
+
+<!-- 퍼블확인용(개발쪽에서 사용하시면 안되요)// -->
+<script type="text/javascript">
+  $(document).ready(function () {
+    var $modal = $("#modal_1");
+
+    $modal.dialog({
+      autoOpen: true,
+      modal: true,
+      resizable: false,
+      width: 850,
+      height: 600,
+      buttons: [
+        {
+          text: "확인",
+          class: "",
+          click: function () {
+            $(this).dialog("close");
+          },
+        },
+        {
+          text: "취소",
+          class: "",
+          click: function () {
+            $(this).dialog("close");
+          },
+        },
+      ],
+      open: function (event, ui) {},
+    });
+  });
+</script>
+<!-- //퍼블확인용(개발쪽에서 사용하시면 안되요) -->

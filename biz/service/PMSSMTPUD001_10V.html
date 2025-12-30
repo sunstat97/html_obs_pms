@@ -1,0 +1,198 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 서비스관리 > 인터넷뱅킹 공공꾸러미 KONG 토큰관리 * 설 명 :
+마이데이타 토큰관리 * 작 성 자 : * 작 성 일 : 2022.4.13 * 관련 서비스 : *
+Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (2022.4.13)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSMTPUD001_10V">
+  <!-- #content -->
+
+  <div class="adm-table-border">
+    <table>
+      <caption>
+        토큰 수동 발급
+      </caption>
+      <colgroup>
+        <col style="width: 20%" />
+        <col style="width: 20%" />
+        <col style="width: 20%" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th scope="row" rowspan="3">MyData(인터넷뱅킹) 토큰 수동 발급</th>
+          <th scope="row" align="left">발급일 : <a id="registTime"></a></th>
+          <th scope="row" align="left">만료일 : <a id="tokenDate"></a></th>
+          <td>
+            <a href="#" id="admTokBtn" class="adm-btn">재발급</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="adm-table-list">
+    <table>
+      <colgroup>
+        <col style="width: 15%" />
+        <col style="width: 15%" />
+        <col style="width: 15%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">발급일자</th>
+          <th scope="col">만료일자</th>
+          <th scope="col">상태</th>
+        </tr>
+      </thead>
+      <tbody id="listTr"></tbody>
+    </table>
+  </div>
+
+  <!-- paging -->
+  <div id="pagingDiv" class="adm-list-paging"></div>
+  <!-- //paging -->
+
+  <!-- // #content -->
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  var currDate = JUtilDate.getToday();
+
+  documentReady("#PMSSMTPUD001_10V", function (dom) {
+    var json = {};
+
+    /* 재발급 클릭 */
+    $(dom)
+      .find("#admTokBtn")
+      .bind("click", function () {
+        console.log("*************press reset button*************");
+
+        var tokenDate = $(dom).find("#registTime").text();
+
+        if (tokenDate.substring(0, 10).replace(/-/gi, "") != currDate) {
+          var elertMsg01 =
+            "마이데이타(인터넷뱅킹) 인증토큰을 재발급하시겠습니까?";
+          var elertMsg02 = "재발급을 취소하셨습니다";
+
+          if (confirm(elertMsg01) == true) {
+            loadAction(
+              json,
+              $(dom),
+              "/service/PMSSMTMYD001_105S.act",
+              function (data) {
+                loadView("/service/PMSSMTPUD001_10V.view", $(dom), json);
+                alert(data.MSG);
+              }
+            );
+          } else {
+            loadView("/service/PMSSMTPUD001_10V.view", $(dom), json);
+            alert(elertMsg02);
+          }
+        } else {
+          alert(
+            "오늘날짜로 인증토큰이 발행되어 있습니다. 내일 인증토큰을 재발급해 주세요!"
+          );
+        }
+      });
+
+    /* 전체 토큰 DB조회 */
+    function doList(cPage) {
+      json = {};
+      json.paging = cPage || 1;
+
+      loadAction(json, dom, "/service/PMSSMTMYD001_104S.act", function (data) {
+        /* 조회 결과 처리 */
+        var lhtml = "";
+        var dataList = data.result;
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (inx, value) {
+            console.log("************" + value.USE_YN + "**********");
+            if (value.USE_YN == "Y") {
+              $(dom).find("#registTime").text(value.REGISTTIME);
+              $(dom).find("#tokenDate").text(value.TOKEN_DATE);
+
+              lhtml +=
+                "<tr>" +
+                "	<td>" +
+                value.REGISTTIME +
+                "</td>" +
+                "	<td>" +
+                value.TOKEN_DATE +
+                "</td>" +
+                "	<td>정상</td>" +
+                "</tr>";
+            } else {
+              console.log(value.REGISTTIME + "-" + value.TOKEN_DATE);
+              lhtml +=
+                "<tr>" +
+                "	<td>" +
+                value.REGISTTIME +
+                "</td>" +
+                "	<td>" +
+                value.TOKEN_DATE +
+                "</td>" +
+                "	<td><button id='delTokBtn' class='adm-btn' data-tokendate='" +
+                value.TOKEN_DATE +
+                "'>삭제</button></td>" +
+                "</tr>";
+            }
+          });
+          $(dom).find("#listTr").empty().append(lhtml);
+
+          /* 삭제버튼 클릭 */
+          $(dom)
+            .find("#listTr tr td .adm-btn")
+            .off("click")
+            .on("click", function () {
+              console.log("*************press del button*************");
+              var alertMsg01 = "만료된 토큰을 삭제하시겠습니까?";
+
+              if (confirm(alertMsg01) == true) {
+                var token_date = $(this).data("tokendate");
+                json = {
+                  TOKEN_DATE: token_date,
+                };
+                loadAction(
+                  json,
+                  dom,
+                  "/service/PMSSMTMYD001_106S.act",
+                  function (data) {
+                    loadView("/service/PMSSMTPUD001_10V.view", $(dom), json);
+                  }
+                );
+              }
+            });
+        }
+
+        /* 페이지 등록 */
+        ext.paging.create(
+          "#pagingDiv",
+          data.totalCount,
+          10,
+          function (num) {
+            doList(num);
+          },
+          false
+        );
+
+        if (data.expiresDate < 30) {
+          alert("갱신 " + data.expiresDate + "일 전입니다 갱신진행바랍니다");
+        }
+      });
+    }
+
+    /* 최초 조회 */
+    doList(1);
+  });
+  //]]>
+</script>

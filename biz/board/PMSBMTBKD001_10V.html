@@ -1,0 +1,258 @@
+<!--
+********************************************************************************
+* 업   무   명 : HOME > 게시판관리 > 은행공시
+* 설		명 : 수시공시관리
+* 작   성   자 : 허자영 (950403)
+* 작   성   일 : 2023. 03. 13
+* 관련 서비스  : 
+*
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2023. 02. 21/허자영)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id='PMSBMTBKD001_10V'>
+	<div class="adm-top-search">
+		<c:choose>
+			<c:when test="${ACTION_DATA.boardId eq 'B10146' or ACTION_DATA.boardId eq 'B10148' or ACTION_DATA.boardId eq 'B10151'}">
+				<div class="inner">
+					<span class="tit">게시판 검색</span>
+					<select id="ADDTNL_CLMN_03" name="ADDTNL_CLMN_03">
+						<option value="Y">게시</option>
+						<option value="N">비게시</option>
+					</select> 
+					<input type="text" id="keyword" name="keyword" style="width:120px;" title="검색어 입력"/>
+					<button type="button" class="adm-btn-search" id="searchBtn">검색</button>
+				</div>
+			</c:when>
+			<c:otherwise>
+				<div class="inner">
+					<span class="tit">게시물검색</span>
+					<select id="ADDTNL_CLMN_03" name="ADDTNL_CLMN_03">
+						<option value="">전체</option>
+						<option value="Y">게시</option>
+						<option value="N">비게시</option>
+					</select> 
+					<input type="text" id="keyword" name="keyword" style="width:120px;" title="검색어 입력"/>
+					<button type="button" class="adm-btn-search" id="searchBtn">검색</button>
+				</div>
+				<c:if test="${ACTION_DATA.boardId ne 'B10057' and ACTION_DATA.boardId ne 'B10058' and ACTION_DATA.boardId ne 'B10059' and ACTION_DATA.boardId ne 'B10060' and ACTION_DATA.boardId ne 'B10061' and ACTION_DATA.boardId ne 'B10062' and ACTION_DATA.boardId ne 'B10063' and ACTION_DATA.boardId ne 'B10142' and ACTION_DATA.boardId ne 'B10158'}">
+					<div class="inner">
+						<span class="tit">상세위치 설명</span>
+						[개인(국문)] [개인(영문)] [기업] [세일즈전용앱]
+					</div>
+				</c:if>
+			</c:otherwise>
+		</c:choose>
+	</div>
+
+	<div id="resultDiv" style="display:none;">
+		<div class="adm-table-border top">
+			<table>
+				<colgroup>
+					<c:choose>
+						<c:when test="${ACTION_DATA.boardId eq 'B10146' or ACTION_DATA.boardId eq 'B10148' or ACTION_DATA.boardId eq 'B10151'}">
+							<col style="width:8%;">
+							<col style="width:10%;">
+							<col style="width:*;">
+							<col style="width:15%;">
+						</c:when>
+						<c:otherwise>
+							<col style="width:8%;">
+							<col style="width:10%;">
+							<col style="width:*;">
+							<col style="width:10%;">
+							<col style="width:10%;">
+							<col style="width:15%;">
+						</c:otherwise>
+					</c:choose>
+				</colgroup>
+				<thead>
+					<c:choose>
+						<c:when test="${ACTION_DATA.boardId eq 'B10146' or ACTION_DATA.boardId eq 'B10148' or ACTION_DATA.boardId eq 'B10151'}">
+							<tr>
+								<th scope="col">번호</th>
+								<th scope="col">승인상태</th>
+								<th scope="col">제목</th>
+								<th scope="col">작성일</th>
+							</tr>
+						</c:when>
+						<c:otherwise>
+							<tr>
+								<th scope="col">번호</th>
+								<th scope="col">승인상태</th>
+								<th scope="col">제목</th>
+								<th scope="col">게시여부</th>
+								<th scope="col">상세위치</th>
+								<th scope="col">작성일</th>
+							</tr>
+						</c:otherwise>
+					</c:choose>
+				</thead>
+				<tbody id="result">
+				</tbody>
+			</table>
+		</div>
+		
+		<div class="adm-list-paging">
+			<div class="btn">
+				<button type="button" class="adm-btn-search" onclick="viewEditForm();">등록</button>
+			</div>
+		</div>
+		
+		<div class="adm-list-paging"><!-- 페이징 -->
+			<div id="pagingDiv"></div>
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSBMTBKD001_10V", function(dom){
+	var URI			= '${ACTION_DATA.URI}';		// URI
+	var boardId		= '${ACTION_DATA.boardId}';	// 게시판ID
+	var boardType	= '';						// 게시판타입
+	
+	// 검색버튼 클릭 이벤트
+	$(dom).find('#searchBtn').bind('click', function(){
+		fnSearch();
+	});
+	
+	// 페이지 init
+	getBoard();
+	
+	// 게시판 정보조회 함수
+	function getBoard(){
+		loadAction({BULLTNBRD_ID : boardId}, dom, "/board/PMSBMTBKD001_102S.act", function(data){
+			if(data.result.length == 0){
+				alert("삭제되었거나 존재하지 않는 게시판입니다.");
+				return;
+			}
+			
+			boardType = data.result.BULLTNBRD_TYPE_CD;
+			fnSearch();
+			
+		}, function(data){
+			var errorCode = data["error.code"];
+			var errorMsg = data["error.message"];
+			alert(errorCode + "\n" + errorMsg);
+		});
+	}
+	
+	// 게시물 목록조회 함수
+	function fnSearch(num){
+		var param = {};
+		param.BULLTNBRD_ID	= boardId;
+		param.ADDTNL_CLMN_03= $(dom).find('#ADDTNL_CLMN_03 :selected').val();
+		param.keyword		= $(dom).find('#keyword').val();
+		param.PAGING		= num || 1;
+		
+		loadAction(param, dom, "/board/PMSBMTBKD001_103S.act", function(data){
+			var resultHtml = '<tr><td colspan="5">등록된 내용이 없습니다.</td></tr>';
+			if(data.result.length > 0){
+				resultHtml = '';
+				$.each(data.result, function(idx, obj){
+					var offAncInd = '';
+					if(obj.OFFCL_ANNUNCMNT_IND == 'Y'){offAncInd = '고정';}
+
+					var openInd = '';
+					if(obj.OPEN_IND == 'Y'){openInd = '게시';}
+					else if(obj.OPEN_IND == 'N'){openInd = '비게시';}
+					
+					var ctgry = '';
+					if(obj.CTGRY_ID0 == 'Y'){ctgry = '■';}
+					else if(obj.CTGRY_ID1 == 'Y'){ctgry = '■';}
+					else if(obj.CTGRY_ID0 == 'N'){ctgry = '□';}
+					else if(obj.CTGRY_ID1 == 'N'){ctgry = '□';}
+					else{ctgry = '□';}
+					
+					if(obj.CTGRY_ID2 == 'Y'){ctgry += '■';}
+					else if(obj.CTGRY_ID2 == 'N'){ctgry += '□';}
+					if(obj.CTGRY_ID3 == 'Y'){ctgry += '■';}
+					else if(obj.CTGRY_ID3 == 'N'){ctgry += '□';}
+					if(obj.CTGRY_ID4 == 'Y'){ctgry += '■';}
+					else if(obj.CTGRY_ID4 == 'N'){ctgry += '□';}
+					
+					
+					resultHtml += '<tr>';
+					resultHtml += '	<td style="text-align:center" class="tdListNo">'+offAncInd+'</td>';
+					resultHtml += '	<td style="text-align:center">'+obj.APP_STATUS_NM+'</td>';
+					resultHtml += '	<td style="text-align:left"><a href="#;" onclick="editBulltn(\''+obj.BULLTN_ID+'\');">'+obj.BULLTN_SBJCT+'</a>'
+					if(obj.NEW_DNMNTD_IND == 'Y' && obj.DISP_NEW == 'Y'){
+						resultHtml += '	<input type="text" style="background-color:#FF0000; width:25px; color:#FFFFFF" value="new"/>';
+					}
+					resultHtml += '	</td>';
+					if(boardId != 'B10146' && boardId != 'B10148' && boardId != 'B10151'){
+						resultHtml += '	<td style="text-align:center">'+openInd+'</td>';
+						resultHtml += '	<td style="text-align:center">'+ctgry+'</td>';
+					}
+					resultHtml += '	<td style="text-align:center">'+obj.REGIST_DT+'</td>';
+					resultHtml += '</tr>';
+				});
+				
+			}
+			$(dom).find("#result").html(resultHtml);
+			$(dom).find("#resultDiv").show();
+			
+			// 목록번호 출력
+			var listNo = data.totCnt - (param.PAGING - 1) * 10;
+			var $el = $('.tdListNo');
+			if($el.length){
+				for(var i=0; i<$el.length; i++){
+					if(i>0) listNo--;
+					if($el.eq(i).html() == "") $el.eq(i).html(listNo);
+				}
+			}else{
+				$el.html(listNo);
+			}
+			
+			// 페이징
+			ext.paging.create("#pagingDiv", data.totCnt, 10, function(num){
+				fnSearch(num)
+			}, false);
+			
+		}, function(data){
+			var errorCode = data["error.code"];
+			var errorMsg = data["error.message"];
+			alert(errorCode + "\n" + errorMsg);
+		});
+	}
+	
+	// 등록화면 이동 함수
+	viewEditForm = function(){
+		var param = {};
+		param.URI = URI;
+		param.GUBN = 'I';
+		param.boardId = boardId;
+		loadView(getTargetId(boardType), dom, param);
+	}
+
+	// 상세화면 이동 함수
+	editBulltn = function(id){
+		var param = {};
+		param.URI = URI;
+		param.GUBN = 'U';
+		param.boardId	= boardId;
+		param.BULLTN_ID	= id;
+		loadView(getTargetId(boardType), dom, param);
+	}
+	
+	// 게시판 ID에 따른 포워딩할 뷰 세팅
+	getTargetId = function(boardType){
+		var targetId = '';
+		if(boardId == 'B10151'){
+			targetId = '/board/PMSBMTBKD001_30V.view';
+		}else{
+			targetId = '/board/PMSBMTBKD001_20V.view';
+		}
+		return targetId;
+	}
+});
+
+//]]>
+</script>

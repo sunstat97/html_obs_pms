@@ -1,0 +1,90 @@
+<!--
+********************************************************************************
+* <pre>
+* 업   무   명 : HOME > 시스템관리 > 휴일관리 ( 수정팝업 )
+* 서브  업무명 : 휴일관리 수정 팝업
+* 설        명 : 
+* 작   성   자 : 송병상 (925781)
+* 작   성   일 : 2019. 02. 27
+* 관련 서비스  :
+				PMSSYMHOD001_201S ( 휴일관리 ( 수정팝업 ) )
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* 최초작성 (1.0/2019. 02. 27/송병상)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSYMHOD001_20P">
+	<div class="pop-content" title="<ma3:message code="PMSSYM001123">휴일관리 등록/수정</ma3:message>">
+	    <div class="adm-table-write">
+	        <table>
+	            <caption><ma3:message code="PMSSYM001123">휴일관리 등록/수정</ma3:message></caption>
+	            <colgroup>
+	                <col style="width:20%;">
+	                <col style="width:80%;">
+	            </colgroup>
+	            <tbody>
+	                <tr>
+	                    <th scope="row"><ma3:message code="PMSSYM001124">휴일일자</ma3:message></th>
+	                    <td>
+	                        <input type="text" title="<ma3:message code="PMSSYM001124">휴일일자</ma3:message>" data-name="date" data-filter="len[8]:num:require" value="${ACTION_DATA.DATE }">
+	                    </td>
+	                </tr>
+	                <tr>
+	                    <th scope="row"><ma3:message code="PMSSYM001009">설명</ma3:message></th>
+	                    <td>
+	                        <input type="text" title="<ma3:message code="PMSSYM001009">설명</ma3:message>" data-name="description" class="tit" value="${ACTION_DATA.DESCRIPTION }">
+	                    </td>
+	                </tr>	                
+	            </tbody>
+	        </table>
+	    </div>
+	    
+	</div>
+	<div class="ui-dialog-buttonpane">
+		<div class="ui-dialog-buttonset">
+			<button type="button" class="ui-button" id="doSubmit"><ma3:message code="PMSCMM001006">확인</ma3:message></button>
+			<button type="button" class="ui-button" id="doCancel"><ma3:message code="PMSCMM001005">취소</ma3:message></button>
+		</div>
+	</div>	    
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSSYMHOD001_20P", function(dom){
+	var updateFlag = "N";
+	$(dom).find(":input").bind("keyup change", function(){
+		updateFlag = "Y";
+	});
+	
+	// 확인
+	$(dom).find("#doSubmit").bind("click", function(){
+		if ( ExtValidation.validate($(dom)) ){
+			if ( updateFlag == "Y" ){
+				MessageDialog.confirm("confirm", "<ma3:message code="PMSSYM001036">저장하시겠습니까?</ma3:message>", function(rst){
+					if ( rst ){
+						var json 	= {};
+						$(dom).find('[data-name]').inputToJson(json);
+						json["saveFlag"] = updateFlag;
+						
+						closePopup(json);
+					}
+				});
+			}
+			else {
+				closePopup({"saveFlag" : "N"});
+			}
+		}
+	});
+	
+	// 취소
+	$(dom).find("#doCancel").bind("click", function(){
+		closePopup({"saveFlag" : "N"});
+	});
+});
+//]]>
+</script>

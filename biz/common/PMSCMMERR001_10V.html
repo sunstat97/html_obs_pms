@@ -1,0 +1,41 @@
+
+<%@page import="com.scbank.ma30.management.errorcode.ErrorCodeManager"%>
+<%@page import="com.scbank.ma30.common.constants.Ma30Constants"%>
+<!-- <%@include file="/WEB-INF/views/pms/cmm/layouts/front/resource.jsp"%> --><link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<meta http-equiv="Content-Type" 			content="text/html; charset=utf-8">
+<meta http-equiv="X-UA-Compatible" 			content="IE=edge,chrome=1">
+<meta name="format-detection" 				content="telephone=no">
+<meta name="viewport" 						content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+<meta name="format-detection" 				content="telephone=no">
+<meta name="apple-mobile-web-app-capable" 	content="yes">
+
+<%
+	//-----------------------------------------------
+	//에러페이지로 포워딩 되었을 경우 request 속성값으로 가져온다.
+	//-----------------------------------------------
+	String errorCode = (String) request.getAttribute(Ma30Constants.REQUEST_ATT_NAME_ERROR_CODE);
+// 	String errorMessage = (String) request.getAttribute(Ma30Constants.REQUEST_ATT_NAME_ERROR_MESSAGE);
+	String errorCustomerMessage = (String) request.getAttribute(Ma30Constants.REQUEST_ATT_NAME_ERROR_CUSTOMER_MESSAGE);
+// 	String errorCustomerGuideMessage = (String) request.getAttribute(Ma30Constants.REQUEST_ATT_NAME_ERROR_CUSTOMER_GUIDE_MESSAGE);
+// 	String errorLocation = (String) request.getAttribute(Ma30Constants.REQUEST_ATT_NAME_ERROR_LOCATION);
+// 	String errorModule = StringUtils.defaultIfEmpty((String) request.getAttribute(Ma30Constants.REQUEST_ATT_NAME_ERROR_MODULE), "");
+// 	Object errorMessageArgumentObj = request.getAttribute(Ma30Constants.REQUEST_ATT_NAME_ERROR_MESSAGE_ARGUMENTS);
+	
+%>
+
+<div id="PMSCMMERR001" class="adm-login">
+    <h1>Privilege Management System</h1>
+    <div class="adm-form">
+        <p class="adm-end"><%=errorCode %></br><%=errorCustomerMessage %></p>
+    </div>
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSCMMERR001", function(dom) {
+	
+	
+});
+//]]>
+</script>

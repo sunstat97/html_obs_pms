@@ -1,0 +1,555 @@
+<!--
+********************************************************************************
+* 업 무 명 : HOME > 권한 및 사용자관리> 사용자관리 * 설 명 : 사용자 관리 리스트
+목록 을 조회 한다. * 작 성 자 : 서홍민 (926876) * 작 성 일 : 2019. 02. 27 * 관련
+서비스 : * PMSUMTUSI001_101S ( 사용자 목록 조회 ) * * Copyright ⓒ SC제일은행.
+All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2019. 02. 27/서홍민)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSUMTUSI001_10V">
+  <!-- #content -->
+  <c:set var="L_SESSION" value="${ L_SESSION.LOGIN_DATA}" />
+
+  <form id="frm" name="frm" method="POST">
+    <iframe id="excelIframe" name="excelIframe" width="0" height="0"></iframe>
+  </form>
+
+  <div class="adm-top-search">
+    <span class="tit"><ma3:message code="PMSUMT001001">검색</ma3:message></span>
+    <select
+      id="schFlag"
+      data-name="schFlag"
+      title="<ma3:message code='PMSUMT001002'>게시여부</ma3:message>"
+    >
+      <option value="">
+        <ma3:message code="PMSUMT001003">전체</ma3:message>
+      </option>
+      <option value="I">
+        <ma3:message code="PMSUMT001004">아이디</ma3:message>
+      </option>
+      <option value="N">
+        <ma3:message code="PMSUMT001005">이름</ma3:message>
+      </option>
+    </select>
+    <select
+      id="idsCd"
+      data-name="idsCd"
+      title="<ma3:message code='PMSUMT001006'>구분</ma3:message>"
+    >
+      <option value="">
+        <ma3:message code="PMSUMT001003">전체</ma3:message>
+      </option>
+      <option value="PUS001">
+        <ma3:message code="PMSUMT001007">정상</ma3:message>
+      </option>
+      <option value="PUS002">
+        <ma3:message code="PMSUMT001008">사용중지</ma3:message>
+      </option>
+      <option value="PUS005">
+        <ma3:message code="PMSUMT001026">권한등록대기</ma3:message>
+      </option>
+      <option value="PUS006">
+        <ma3:message code="PMSUMT001027">승인요청중</ma3:message>
+      </option>
+      <option value="PUS007">
+        <ma3:message code="PMSUMT001028">반려</ma3:message>
+      </option>
+    </select>
+    <input
+      type="text"
+      name="keyword"
+      data-name="keyword"
+      title="<ma3:message code='PMSUMT001010'>검색어입력</ma3:message>"
+      onkeyup="enterkey();"
+    />
+    <button type="button" id="admBtnSearch" class="adm-btn-search">
+      <ma3:message code="PMSUMT001001">검색</ma3:message>
+    </button>
+  </div>
+
+  <div class="adm-list-top">
+    <div>
+      <p id="totalCnt" class="total"></p>
+    </div>
+    <div class="btn" style="text-align: right">
+      <a href="javascript:void(0);" id="userExcelBt" class="adm-btn-write"
+        >사용자 엑셀 다운로드</a
+      >
+      <a href="javascript:void(0);" id="menuExcelBt" class="adm-btn-write"
+        >권한 엑셀 다운로드</a
+      >
+      <a href="javascript:void(0);" id="deleteBt" class="adm-btn-write"
+        >휴면계정 초기화</a
+      >
+    </div>
+  </div>
+
+  <div class="adm-table-list">
+    <table>
+      <caption>
+        <ma3:message code="PMSUMT001011">사용자 관리</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 5%" />
+        <col style="width: 7%" />
+        <col style="width: 8%" />
+        <col style="width: 8%" />
+        <col style="width: 20%" />
+        <col style="width: 22%" />
+        <col style="width: 10%" />
+        <col style="width: 10%" />
+        <col style="width: 10%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">
+            <ma3:message code="PMSMMT001071">선택</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSUMT001012">번호</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSUMT001013">아이디</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSUMT001014">이름</ma3:message>
+          </th>
+          <th scope="col">직책</th>
+          <th scope="col">
+            <ma3:message code="PMSUMT001016">부서명</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSUMT001018">사용자등급</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSUMT001019">등록일</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSUMT001029">승인상태</ma3:message>
+          </th>
+        </tr>
+      </thead>
+      <tbody id="bodyTr"></tbody>
+    </table>
+  </div>
+
+  <!-- paging -->
+  <div class="adm-list-paging">
+    <div id="pagingDiv"></div>
+    <div class="btn">
+      <a href="javascript:void(0);" id="admBtnEdit" class="adm-btn-write"
+        ><ma3:message code="PMSUMT001030">등록</ma3:message></a
+      >
+    </div>
+  </div>
+  <!-- //paging -->
+
+  <!-- // #content -->
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  var bodyList = null;
+  documentReady("#PMSUMTUSI001_10V", function (dom) {
+    //사용자가 아니면 등록/수정 버튼 숨김처리
+    // 	var sessUserLvl = "${ L_SESSION.LOGIN_DATA.USER_LVL}" ;
+    // 	if ( sessUserLvl != "PUL003") {
+    // 		$(dom).find("#admBtnEdit").hide();
+    // 	}
+
+    var json = {};
+
+    //검색 조건여부
+    var doSearch = false;
+
+    //List생성
+    bodyList = $(dom).find("#bodyTr");
+
+    /* 검색버튼 클릭 */
+    $(dom)
+      .find("#admBtnSearch")
+      .bind("click", function () {
+        doSearch = true;
+        doList(1);
+      });
+
+    /* 등록 */
+    $(dom)
+      .find("#admBtnEdit")
+      .bind("click", function () {
+        json = {};
+        json.type = "doSave";
+        loadView("/user/PMSUMTUSI001_20V.view", dom, json);
+      });
+
+    /* 사용자 엑셀 다운로드 */
+    $(dom)
+      .find("#userExcelBt")
+      .bind("click", function () {
+        $("#frm")
+          .attr({
+            target: "excelIframe",
+            action: "/user/PMSUMTUSI001_104S.act",
+          })
+          .submit();
+      });
+
+    /* 권한 엑셀 다운로드 */
+    $(dom)
+      .find("#menuExcelBt")
+      .bind("click", function () {
+        $("#frm")
+          .attr({
+            target: "excelIframe",
+            action: "/user/PMSUMTUSI001_105S.act",
+          })
+          .submit();
+      });
+
+    /* 휴면계장 초기화 */
+    $(dom)
+      .find("#deleteBt")
+      .on("click", function (evt) {
+        var checkList = $($(dom).find("#bodyTr")).find(
+          "td > span > input[type=checkBox]"
+        );
+        var checkLength = 0;
+        var checkArray = [];
+        var checkType = [];
+        for (var i = 0; i < checkList.length; i++) {
+          if (checkList[i].checked == true) {
+            checkArray.push(checkList[i].value);
+            checkType.push(checkList[i].id);
+            checkLength++;
+          }
+        }
+
+        /* 선택 1건이상일시 */
+        if (!checkLength > 0) {
+          alert(
+            "<ma3:message code='PMSMMT000019'>1건 이상 선택해 주세요.</ma3:message>"
+          );
+          return;
+        }
+
+        /* 선택 ArrayList */
+        var deleteJson = {
+          checkArray: checkArray,
+          checkType: checkType,
+          checkLength: checkLength,
+        };
+        MessageDialog.confirm(
+          "Alert",
+          "휴면계정을 초기화하시겠습니까?",
+          function (result) {
+            /* 선택 아이템 삭제 */
+            loadAction(
+              deleteJson,
+              dom,
+              "/user/PMSUMTUSI001_103S.act",
+              function (data) {
+                alert("초기화되었습니다.");
+                paging = 1;
+                ext.paging.nowPageNo = 1;
+                doList(1);
+              }
+            );
+          }
+        );
+      });
+
+    enterkey = function () {
+      if (window.event.keyCode == 13) {
+        doSearch = true;
+        doList(1);
+      }
+    };
+
+    /* 게시판 정보 DB조회 */
+    function doList(cPage) {
+      // lister 영역 초기화
+      bodyList.empty();
+
+      if (doSearch) {
+        json = {};
+        $(dom).find("[data-name]").inputToJson(json);
+        doSearch = false;
+      }
+
+      json.paging = cPage || 1;
+      loadAction(json, dom, "/user/PMSUMTUSI001_101S.act", function (data) {
+        // 조회 결과 처리
+        var html = "";
+        var dataList = data.result;
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (idx, value) {
+            var rcnt = value.RCNT;
+            var userId = value.USER_ID;
+            var userNm = value.USER_NM;
+            var userPst = value.USER_PST;
+            var userDept = value.USER_DEPT;
+            var userLvlNm = value.USER_LVL_NM;
+            var registDt = value.REGIST_DT;
+            var userIdStatusNm = value.USER_ID_STATUS_NM;
+            var userIdStatus = value.USER_ID_STATUS;
+
+            var sessionUserId = "${ L_SESSION.USER_ID}"; //로그인 사용자 ID
+            var registId = value.REGIST_ID; //등록자 아이디
+
+            html +=
+              "<tr>" +
+              "	<td>" +
+              "		<span class='form-checkbox alone'>" +
+              "			<input type='checkbox' id='checkBox' value='" +
+              userId +
+              "'>" +
+              "		</span>" +
+              "	</td>" +
+              "	<td>" +
+              rcnt +
+              "</td>";
+
+            if (userIdStatus == "PUS006") {
+              //승인요청중
+              if (sessionUserId != registId) {
+                //CHEKER만 확인가능
+                html +=
+                  "	<td><em class='tag4'onclick='doModifyView(\"" +
+                  userId +
+                  "\");'>" +
+                  userId +
+                  "</em></td>";
+              } else {
+                html += "	<td>" + userId + "</td>";
+              }
+            } else {
+              html += "	<td>" + userId + "</td>";
+            }
+
+            html +=
+              "	<td>" +
+              userNm +
+              "</td>" +
+              "	<td>" +
+              userPst +
+              "</td>" +
+              "	<td>" +
+              userDept +
+              "</td>" +
+              "	<td>" +
+              userLvlNm +
+              "</td>" +
+              "	<td>" +
+              registDt +
+              "</td>";
+
+            if (userIdStatus == "PUS005") {
+              //권한등록대기
+              if (sessionUserId == registId) {
+                //MAKER만 수정 가능
+                html +=
+                  "<td><em class='tag4' onclick='fncWaitingForApproval(\"" +
+                  userId +
+                  '", "' +
+                  registId +
+                  "\");'>" +
+                  userIdStatusNm +
+                  "</em></td>";
+              } else {
+                //그외 관리자는 수정 불가
+                html +=
+                  "<td><em class='tag4' onclick='fncWaitingForApproval(\"" +
+                  sessionUserId +
+                  '", "' +
+                  registId +
+                  "\");'>" +
+                  userIdStatusNm +
+                  "</em></td>";
+              }
+            } else if (userIdStatus == "PUS006") {
+              //승인요청중
+              if (sessionUserId != registId) {
+                //CHEKER만 승인 가능
+                html +=
+                  "<td><em class='tag4'onclick='fncCreditingApproval(\"" +
+                  userId +
+                  '", "PUS006", "' +
+                  registId +
+                  "\");'>승인</em> <em class='tag4'onclick='fncCreditingApproval(\"" +
+                  userId +
+                  '", "PUS007", "' +
+                  registId +
+                  "\");'>반려</em></td>";
+              } else {
+                //MAKER는 승인 불가
+                html +=
+                  "<td><em class='tag4' onclick='fncCreditingApproval(\"" +
+                  sessionUserId +
+                  '", "PUS006", "' +
+                  registId +
+                  "\");'>승인</em> <em class='tag4' onclick='fncCreditingApproval(\"" +
+                  sessionUserId +
+                  '", "PUS007", "' +
+                  registId +
+                  "\");'>반려</em></td>";
+              }
+            } else if (userIdStatus == "PUS007") {
+              //반려
+              if (sessionUserId == registId) {
+                //MAKER만 수정 가능
+                html +=
+                  "<td><em class='tag4' onclick='fncWaitingForApproval(\"" +
+                  userId +
+                  '", "' +
+                  registId +
+                  "\");'>" +
+                  userIdStatusNm +
+                  "</em></td>";
+              } else {
+                //그외 관리자는 수정 불가
+                html +=
+                  "<td><em class='tag4' onclick='fncWaitingForApproval(\"" +
+                  sessionUserId +
+                  '", "' +
+                  registId +
+                  "\");'>" +
+                  userIdStatusNm +
+                  "</em></td>";
+              }
+            } else {
+              //승인 후 모든 관리자 수정 가능
+              html +=
+                "<td><em class='tag3' onclick='doModify(\"" +
+                userId +
+                "\");'>" +
+                userIdStatusNm +
+                "</em></td>";
+            }
+            html += "</tr>";
+          });
+
+          bodyList.empty().append(html);
+        }
+
+        /* 페이지 등록 */
+        ext.paging.create(
+          "#pagingDiv",
+          data.totalCount,
+          20,
+          function (num) {
+            doList(num);
+          },
+          false
+        );
+
+        $(dom)
+          .find("#totalCnt")
+          .text(
+            "<ma3:message code='PMSUMT001024'>검색결과 : 총</ma3:message>" +
+              " " +
+              data.totalCount +
+              " " +
+              "<ma3:message code='PMSUMT001025'>건</ma3:message>"
+          );
+      });
+    }
+
+    /* 권한등록대기 :  MAKER만 처리 가능 */
+    fncWaitingForApproval = function (sUserId, registId) {
+      var sessionUserId = "${ L_SESSION.USER_ID}"; //로그인 사용자 ID
+      if (sessionUserId == sUserId) {
+        alert(
+          "<ma3:message code='PMSUMT001031'>사용자 등록 수정권한이 없습니다.</ma3:message>"
+        );
+      } else {
+        json = {};
+        json.userId = sUserId;
+        loadView("/user/PMSUMTUSI001_30V.view", null, json);
+      }
+    };
+
+    /* 승인요청중 : CHEKER 만 처리 가능*/
+    fncCreditingApproval = function (sUserId, status, registId) {
+      var sessionUserId = "${ L_SESSION.USER_ID}"; //로그인 사용자 ID
+      var msg =
+        status == "PUS007"
+          ? "<ma3:message code='PMSUMT001032'>반려 권한이 없습니다.</ma3:message>"
+          : "<ma3:message code='PMSUMT001033'>승인권한이 없습니다.</ma3:message>";
+
+      if (sessionUserId == sUserId) {
+        alert(msg);
+      } else {
+        if (status == "PUS007") {
+          if (
+            confirm(
+              "<ma3:message code='PMSUMT001034'>사용자를 반려 하시겠습니까?</ma3:message>"
+            )
+          ) {
+            json = {};
+            json.userId = sUserId; //사용자 ID
+            json.chekerUserId = sessionUserId; //로그인 사용자(승인자)
+            loadAction(
+              json,
+              dom,
+              "/user/PMSUMTUSI001_402S.act",
+              function (data) {
+                alert(
+                  "<ma3:message code='PMSUMT001035'>정상적으로 반려되었습니다.</ma3:message>"
+                );
+                json = {};
+                loadView("/user/PMSUMTUSI001_10V.view", null, json);
+              }
+            );
+          }
+        } else if (status == "PUS006") {
+          if (
+            confirm(
+              "<ma3:message code='PMSUMT001036'>사용자를 승인 하시겠습니까?</ma3:message>"
+            )
+          ) {
+            json = {};
+            json.userId = sUserId; //사용자 ID
+            json.chekerUserId = sessionUserId; //로그인 사용자(승인자)
+            loadAction(
+              json,
+              dom,
+              "/user/PMSUMTUSI001_401S.act",
+              function (data) {
+                alert(
+                  "<ma3:message code='PMSUMT001037'>정상적으로 승인되었습니다.</ma3:message>"
+                );
+                json = {};
+                loadView("/user/PMSUMTUSI001_10V.view", null, json);
+              }
+            );
+          }
+        }
+      }
+    };
+
+    /* 수정 클릭 모든 관리자 처리 가능*/
+    doModify = function (userId) {
+      json = {};
+      json.userId = userId;
+      loadView("/user/PMSUMTUSI001_30V.view", null, json);
+    };
+
+    /* CHECKER 만 확인 가능한 수정화면 */
+    doModifyView = function (userId) {
+      json = {};
+      json.userId = userId;
+      loadView("/user/PMSUMTUSI001_40V.view", null, json);
+    };
+
+    doList(1);
+  });
+  //]]>
+</script>

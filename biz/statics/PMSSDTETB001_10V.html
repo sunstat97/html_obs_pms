@@ -1,0 +1,493 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 통계 > 카드론 소개자행번 통계 * 설 명 : 상품별 실적 통계 >
+카드론 소개자행번 통계 조회(기간별 , 월별 조회) * 작 성 자 : 손상수 (925420) *
+작 성 일 : 2019.05.13 * 관련 서비스 : PMSSDTETB001_101S (기간별 , 월별 조회) *
+Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* [변경내용요약] (1.0/20xx.xx.xx/홍길동)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSDTETB001_10V">
+  <!-- #content -->
+  <form id="frm" name="frm" method="POST">
+    <iframe id="excelIframe" name="excelIframe" width="0" height="0"></iframe>
+
+    <div class="adm-table-write">
+      <table>
+        <caption>
+          <ma3:message code="PMSSDT006003">카드론 소개자행번 통계</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 85%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSSDT003002">검색기간</ma3:message>
+            </th>
+            <td>
+              <!-- 
+                        <span class="form-radio">
+                            <input type="radio" name="radio1" id="radio1_1" value="1" checked="checked" />
+                            <label for="radio1_1"><ma3:message code='PMSSDT003003'>기간별</ma3:message></label>
+                        </span>
+                         -->
+              <input
+                type="date"
+                id="sDate"
+                data-name="sDate"
+                title="<ma3:message code='PMSSDT003004'>시작일</ma3:message>"
+              />
+              ~
+              <input
+                type="date"
+                id="eDate"
+                data-name="eDate"
+                title="<ma3:message code='PMSSDT003005'>종료일</ma3:message>"
+              />
+              <!-- 
+                        <button type="button" id="admBtn01" class="adm-btn1"><ma3:message code='PMSSDT003006'>1개월</ma3:message></button>
+                        <button type="button" id="admBtn02" class="adm-btn1"><ma3:message code='PMSSDT003007'>3개월</ma3:message></button>
+                        <button type="button" id="admBtn03" class="adm-btn1"><ma3:message code='PMSSDT003008'>6개월</ma3:message></button>
+                         -->
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">검색기간(엑셀)</th>
+            <td>
+              <!-- 
+                        <span class="form-radio">
+                            <input type="radio" name="radio1" id="radio1_1" value="1" checked="checked" />
+                            <label for="radio1_1"><ma3:message code='PMSSDT003003'>기간별</ma3:message></label>
+                        </span>
+                         -->
+              <input
+                type="date"
+                id="sDate2"
+                data-name="sDate2"
+                title="<ma3:message code='PMSSDT003004'>시작일</ma3:message>"
+              />
+              ~
+              <input
+                type="date"
+                id="eDate2"
+                data-name="eDate2"
+                title="<ma3:message code='PMSSDT003005'>종료일</ma3:message>"
+              />
+              <!-- 
+                        <button type="button" id="admBtn01" class="adm-btn1"><ma3:message code='PMSSDT003006'>1개월</ma3:message></button>
+                        <button type="button" id="admBtn02" class="adm-btn1"><ma3:message code='PMSSDT003007'>3개월</ma3:message></button>
+                        <button type="button" id="admBtn03" class="adm-btn1"><ma3:message code='PMSSDT003008'>6개월</ma3:message></button>
+                         -->
+            </td>
+          </tr>
+          <tr id="trId1">
+            <th scope="row">뱅킹ID</th>
+            <td>
+              <input
+                type="text"
+                id="USR_NO"
+                data-name="USR_NO"
+                title="뱅킹ID"
+              />
+            </td>
+          </tr>
+          <tr id="trId2">
+            <th scope="row">검색조건</th>
+            <td>
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  name="QUEST_RPLY_1"
+                  id="QUEST_RPLY_1"
+                  value="Y"
+                />
+                <label for="QUEST_RPLY_1">설문답변1</label>
+              </span>
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  name="QUEST_RPLY_2"
+                  id="QUEST_RPLY_2"
+                  value="Y"
+                />
+                <label for="QUEST_RPLY_2">설문답변2</label>
+              </span>
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  name="QUEST_RPLY_3"
+                  id="QUEST_RPLY_3"
+                  value="Y"
+                />
+                <label for="QUEST_RPLY_3">설문답변3</label>
+              </span>
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  name="QUEST_RPLY_4"
+                  id="QUEST_RPLY_4"
+                  value="Y"
+                />
+                <label for="QUEST_RPLY_4">설문답변4</label>
+              </span>
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  name="QUEST_RPLY_5"
+                  id="QUEST_RPLY_5"
+                  value="Y"
+                />
+                <label for="QUEST_RPLY_5">설문답변5</label>
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">검색구분</th>
+            <td>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="STATUS"
+                  id="STATUS1"
+                  value="Y"
+                  checked
+                />
+                <label for="STATUS">일자별리스트</label>
+              </span>
+              <span class="form-radio">
+                <input type="radio" name="STATUS" id="STATUS2" value="N" />
+                <label for="STATUS">일자별통계</label>
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="adm-list-paging">
+      <div class="btn">
+        <button type="button" id="admBtnSearch" class="adm-btn-search">
+          <ma3:message code="PMSSDT003020">검색</ma3:message>
+        </button>
+      </div>
+    </div>
+
+    <dl class="adm-text-dot">
+      <dt><ma3:message code="PMSSDT003021">검색기간 :</ma3:message></dt>
+      <dd><span id="schDate"></span></dd>
+      <!-- 
+        <dt><ma3:message code='PMSSDT003022'>조회구분 :</ma3:message></dt>
+        <dd><span id="schWayTxt"></span></dd>
+         -->
+    </dl>
+
+    <div class="adm-list-top">
+      <div class="f-right">
+        <button type="button" id="admBtnDownload" class="adm-btn-search">
+          <ma3:message code="PMSSDT003024">엑셀저장 :</ma3:message>
+        </button>
+      </div>
+    </div>
+
+    <!-- 메인 -->
+    <div class="adm-table-list">
+      <table>
+        <caption>
+          <ma3:message code="PMSSDT006003">편한뱅킹 실적 통계</ma3:message>
+        </caption>
+        <thead>
+          <tr id="TrType">
+            <th scope="col">번호</th>
+            <th scope="col">뱅킹ID</th>
+            <th scope="col">등록일자</th>
+            <th scope="col">등록일시</th>
+            <th scope="col">설문답변1</th>
+            <th scope="col">설문답변2</th>
+            <th scope="col">설문답변3</th>
+            <th scope="col">설문답변4</th>
+            <th scope="col">설문답변5</th>
+            <th scope="col">기타정보1</th>
+            <th scope="col">기타정보2</th>
+          </tr>
+        </thead>
+
+        <tbody id="bodyTr"></tbody>
+      </table>
+    </div>
+  </form>
+  <!-- // #content -->
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSSDTETB001_10V", function (dom) {
+    $(dom).find("#admListTop").hide();
+
+    var json = {};
+
+    //Lister 생성
+    var bodyList = $(dom).find("#bodyTr");
+
+    var sDate = $(dom).find("[data-name=sDate]").val();
+    var eDate = $(dom).find("[data-name=eDate]").val();
+    var sDate2 = $(dom).find("[data-name=sDate2]").val();
+    var eDate2 = $(dom).find("[data-name=eDate2]").val();
+    var QUEST_RPLY_1 = $(dom).find("[data-name=QUEST_RPLY_1]").val();
+    var QUEST_RPLY_2 = $(dom).find("[data-name=QUEST_RPLY_2]").val();
+    var QUEST_RPLY_3 = $(dom).find("[data-name=QUEST_RPLY_3]").val();
+    var QUEST_RPLY_4 = $(dom).find("[data-name=QUEST_RPLY_4]").val();
+    var QUEST_RPLY_5 = $(dom).find("[data-name=QUEST_RPLY_5]").val();
+    var USR_NO = $(dom).find("[data-name=USR_NO]").val();
+    var STATUS = $(dom).find(":radio[name=STATUS]:checked").val();
+
+    /* 조회시작일, 종료일 세팅*/
+    if (sDate.length < 10 || eDate.length < 10) {
+      sDate = JUtilDate.getAddMonth(-1, "");
+      eDate =
+        JUtilDate.getYear() +
+        "-" +
+        JUtilDate.getMonth() +
+        "-" +
+        JUtilDate.getDay();
+    }
+
+    /* 조회시작일, 종료일 세팅(엑셀) */
+    if (sDate2.length < 10 || eDate2.length < 10) {
+      sDate2 = JUtilDate.getAddMonth(-1, "");
+      eDate2 =
+        JUtilDate.getYear() +
+        "-" +
+        JUtilDate.getMonth() +
+        "-" +
+        JUtilDate.getDay();
+    }
+
+    $(dom).find("[data-name=sDate]").val(sDate);
+    $(dom).find("[data-name=eDate]").val(eDate);
+    $(dom).find("[data-name=sDate2]").val(sDate2);
+    $(dom).find("[data-name=eDate2]").val(eDate2);
+
+    /* 엑셀 다운로드 */
+    $(dom)
+      .find("#admBtnDownload")
+      .bind("click", function () {
+        var sDate = "";
+        var eDate = "";
+
+        sDate = $(dom).find("[data-name=sDate]").val();
+        eDate = $(dom).find("[data-name=eDate]").val();
+        sDate2 = $(dom).find("[data-name=sDate2]").val();
+        eDate2 = $(dom).find("[data-name=eDate2]").val();
+        QUEST_RPLY_1 = $(dom)
+          .find(":checkbox[name=QUEST_RPLY_1]:checked")
+          .val();
+        QUEST_RPLY_2 = $(dom)
+          .find(":checkbox[name=QUEST_RPLY_2]:checked")
+          .val();
+        QUEST_RPLY_3 = $(dom)
+          .find(":checkbox[name=QUEST_RPLY_3]:checked")
+          .val();
+        QUEST_RPLY_4 = $(dom)
+          .find(":checkbox[name=QUEST_RPLY_4]:checked")
+          .val();
+        QUEST_RPLY_5 = $(dom)
+          .find(":checkbox[name=QUEST_RPLY_5]:checked")
+          .val();
+        USR_NO = $(dom).find("[data-name=USR_NO]").val();
+        STATUS = $(dom).find(":radio[name=STATUS]:checked").val();
+
+        $("#frm")
+          .attr({
+            target: "excelIframe",
+            action:
+              "/statics/PMSSDTETB001_102S.act?sDate=" +
+              sDate2 +
+              "&eDate=" +
+              eDate2,
+          })
+          .submit();
+      });
+
+    /* 검색 */
+    $(dom)
+      .find("[name=STATUS]")
+      .click(function () {
+        $(bodyList).empty();
+        if ($(dom).find(":radio[name=STATUS]:checked").val() == "Y") {
+          $("#trId1").show();
+          $("#trId2").show();
+          var html = "";
+          html += "	<th scope='col'>번호</th>";
+          html += "	<th scope='col'>뱅킹ID</th>";
+          html += "	<th scope='col'>등록일자</th>";
+          html += "	<th scope='col'>등록일시</th>";
+          html += "	<th scope='col'>설문답변1</th>";
+          html += "	<th scope='col'>설문답변2</th>";
+          html += "	<th scope='col'>설문답변3</th>";
+          html += "	<th scope='col'>설문답변4</th>";
+          html += "	<th scope='col'>설문답변5</th>";
+          html += "	<th scope='col'>기타정보1</th>";
+          html += "	<th scope='col'>기타정보2</th>";
+          $(TrType).empty().append(html);
+        } else {
+          $("#trId1").hide();
+          $("#trId2").hide();
+          html += "	<th scope='col'>실적일</th>";
+          html += "	<th scope='col'>수치</th>";
+          html += "	<th scope='col'>ON수치</th>";
+          html += "	<th scope='col'>OFF수치</th>";
+          html += "	<th scope='col'>총수치</th>";
+          $(TrType).empty().append(html);
+        }
+      });
+
+    $(dom)
+      .find("#admBtnSearch")
+      .click(function () {
+        var sDate = "";
+        var eDate = "";
+        var sDateTxt = "";
+        var eDateTxt = "";
+
+        sDateTxt = $(dom).find("[data-name=sDate]").val();
+        eDateTxt = $(dom).find("[data-name=eDate]").val();
+
+        if (JUtilDate.getDaysBetween(sDateTxt, eDateTxt) < 0) {
+          alert(
+            "<ma3:message code='PMSSDT003031'>시작일이 종료일보다 작을 수 없습니다.</ma3:message>"
+          );
+          return false;
+        }
+
+        if (JUtilDate.getDaysBetween(sDateTxt, eDateTxt) > 3) {
+          alert("검색기간은 한달(최대 3일) 이내만 가능합니다.");
+          return false;
+        }
+
+        doList(sDateTxt, eDateTxt);
+      });
+
+    function doList(sDateTxt, eDateTxt) {
+      json = {};
+
+      // lister 영역 초기화
+      $(bodyList).empty();
+
+      $(dom).find("#admListTop").hide();
+
+      var subData = "";
+
+      $(dom)
+        .find("#schDate")
+        .text(sDateTxt + " ~  " + eDateTxt);
+
+      json.isType = "doList";
+
+      json.sDate = sDateTxt;
+      json.eDate = eDateTxt;
+      json.QUEST_RPLY_1 = $(dom)
+        .find(":checkbox[name=QUEST_RPLY_1]:checked")
+        .val();
+      json.QUEST_RPLY_2 = $(dom)
+        .find(":checkbox[name=QUEST_RPLY_2]:checked")
+        .val();
+      json.QUEST_RPLY_3 = $(dom)
+        .find(":checkbox[name=QUEST_RPLY_3]:checked")
+        .val();
+      json.QUEST_RPLY_4 = $(dom)
+        .find(":checkbox[name=QUEST_RPLY_4]:checked")
+        .val();
+      json.QUEST_RPLY_5 = $(dom)
+        .find(":checkbox[name=QUEST_RPLY_5]:checked")
+        .val();
+      json.STATUS = $(dom).find(":radio[name=STATUS]:checked").val();
+
+      json.USR_NO = $(dom).find("[data-name=USR_NO]").val();
+
+      //json.schWay = $(dom).find("[data-name=schWay]").val();
+      //json.schStatus = $(dom).find("[data-name=schStatus]").val();
+
+      loadAction(json, dom, "/statics/PMSSDTETB001_101S.act", function (data) {
+        //상세화면에 필요한데이터
+        subData = sDateTxt + ":" + eDateTxt;
+
+        /* 조회 Data 출력  시작 */
+        var html = "";
+
+        // 조회 결과 처리
+        var dataList = data.result;
+        if (dataList && dataList.length > 0) {
+          if (json.STATUS == "Y") {
+            for (var i = 0; i < dataList.length; i++) {
+              var dataValue = dataList[i];
+              var SSN_OR_TAXID = dataValue.SSN_OR_TAXID;
+              var USR_NO = dataValue.USR_NO;
+              var REGIST_DT = dataValue.REGIST_DT;
+              var REGIST_TM = dataValue.REGIST_TM;
+              var QUEST_RPLY_1 = dataValue.QUEST_RPLY_1;
+              var QUEST_RPLY_2 = dataValue.QUEST_RPLY_2;
+              var QUEST_RPLY_3 = dataValue.QUEST_RPLY_3;
+              var QUEST_RPLY_4 = dataValue.QUEST_RPLY_4;
+              var QUEST_RPLY_5 = dataValue.QUEST_RPLY_5;
+              var OTHR_INFO_1 = dataValue.OTHR_INFO_1;
+              var OTHR_INFO_2 = dataValue.OTHR_INFO_2;
+              //var totCnt =  dataValue.TOT_CNT;
+
+              html += "<tr>";
+              html += "	<td>" + SSN_OR_TAXID + "</td>";
+              html += "	<td>" + USR_NO + "</td>";
+              html += "	<td>" + REGIST_DT + "</td>";
+              html += "	<td>" + REGIST_TM + "</td>";
+              html += "	<td>" + QUEST_RPLY_1 + "</td>";
+              html += "	<td>" + QUEST_RPLY_2 + "</td>";
+              html += "	<td>" + QUEST_RPLY_3 + "</td>";
+              html += "	<td>" + QUEST_RPLY_4 + "</td>";
+              html += "	<td>" + QUEST_RPLY_5 + "</td>";
+              html += "	<td>" + OTHR_INFO_1 + "</td>";
+              html += "	<td>" + OTHR_INFO_2 + "</td>";
+              html += "</tr>";
+              bodyList.empty().append(html);
+            }
+          } else {
+            for (var i = 0; i < dataList.length; i++) {
+              var dataValue = dataList[i];
+              var REGIST_DT = dataValue.REGIST_DT;
+              var CNT3 = dataValue.CNT3;
+              var CNT1 = dataValue.CNT1;
+              var CNT2 = dataValue.CNT2;
+              var TOT = dataValue.TOT;
+              //var totCnt =  dataValue.TOT_CNT;
+
+              html += "<tr>";
+              html += "	<td>" + REGIST_DT + "</td>";
+              html += "	<td>" + CNT3 + "</td>";
+              html += "	<td>" + CNT1 + "</td>";
+              html += "	<td>" + CNT2 + "</td>";
+              html += "	<td>" + TOT + "</td>";
+              html += "</tr>";
+              bodyList.empty().append(html);
+            }
+          }
+          /* 조회 Data 출력  끝 */
+        } else {
+          $(bodyList)
+            .empty()
+            .append(
+              "<tr><td colspan='11'>" +
+                "<ma3:message code='PMSSDT002007'>데이터가 없습니다</ma3:message>" +
+                "</td></tr>"
+            );
+        }
+      });
+    }
+  });
+  //]]>
+</script>

@@ -1,0 +1,315 @@
+<!--
+********************************************************************************
+* 업   무   명 : PMS > IB ADMIN > 암호화 전자서명 리스트 조회
+* 설        명 : 
+* 작   성   자 : 신정선 (920120)
+* 작   성   일 : 2023. 03. 06
+* 관련 서비스  : 
+
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2023. 03. 06/신정선)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id='PMSADMSGN001_10V'>
+	<form id="frm" name="frm" method="POST">
+		<iframe id="excelIframe" name="excelIframe" width="0" height="0"></iframe>
+		<div id="param">
+		</div>
+	</form>
+
+   <div class="adm-top-search">
+        <div class="inner">
+            <span class="tit">검색조건</span>
+			 <select id="searchType" name="searchType">
+				<option value="1" selected="true">사용자ID</option>
+				<option value="2">등록사이트</option>
+			</select>
+			
+			<span class="tit">검색어</span>
+			<input type="text" id="USERID" name="USERID" maxlength="20" />
+        </div>
+        <div class="inner">
+        	<span class="tit">검색일자</span>
+			<input type="text" id="STARTDATE" name="STARTDATE" maxlength="8" />
+			 - 
+			<input type="text" id="ENDDATE" name="ENDDATE" maxlength="8" />
+        </div>
+	</div>
+	<div class="adm-list-paging">
+		<div class="btn">
+			<button type="button"  id="search" class="adm-btn-search">조회</button>
+		</div>
+	</div>
+	
+	 <div id="result" style="display:none">
+    	<h2 class="adm-tit">검색결과</h2>
+     	<div class="adm-table-border top">
+	        <table >
+	            <thead>
+	            	<tr>
+	            		<th>날짜</th>
+	            		<th>회원ID</th>
+	            		<th>업무코드</th>
+	            		<th>등록URL</th>
+	            		<th>주민등록번호</th>
+	            		<th>시스템IP</th>
+	            		<th>시스템이름</th>
+	            		<th>서명자</th>
+	            		<th>서명값</th>
+	            	</tr>
+	            </thead>
+	            <tbody id="resultBody">
+	            
+	            </tbody>
+	        </table>
+	    </div>
+	    
+	    <div class="adm-list-paging"><!-- 페이징 -->
+	    	<div id="pagingDiv"></div>
+	    </div>
+	</div>
+	<br>
+	
+	 <div id="detailResult" style="display:none">
+    	<h2 class="adm-tit">상세결과</h2>
+    	<div class="adm-list-paging">
+			<div class="btn">
+				<button type="button"  id="excelDownload" class="adm-btn-search">엑셀 다운로드</button>
+				<button type="button"  id="derDownload" class="adm-btn-search">der 다운로드</button>
+			</div>
+		</div>
+     	<div class="adm-table-border top">
+	       <table>
+					<tr>
+						<th>고객명</th>
+						<td id="detailResult_USERNAME" /></td>
+						<th>사업자(주민)번호</th>
+						<td id="detailResult_JUMINNO" /></td>
+					</tr>
+					<tr>
+						<th>이용자번호</th>
+						<td id="detailResult_USERID" /></td>
+						<th>업무코드</th>
+						<td id="detailResult_TXCODE" /></td>
+					</tr>
+					<tr>
+						<th>언어</th>
+						<td id="detailResult_PAGELANG" /></td>
+						<th>등록일시</th>
+						<td id="detailResult_REGDATE">
+						</td>
+					</tr>
+					<tr>
+						<th>시스템 IP</th>
+						<td id="detailResult_SYSIP" /></td>
+						<th>시스템 명</th>
+						<td id="detailResult_SYSNAME" /></td>
+					</tr>
+					<tr>
+						<th>구분 코드</th>
+						<td id="detailResult_GUBUNCODE" /></td>
+						<th>등록사이트</th>
+						<td id="detailResult_REGSITE" /></td>
+					</tr>
+					<tr>
+						<th>삭제플래그</th>
+						<td id="detailResult_DELFLAG" /></td>
+						<th>삭제일자</th>
+						<td id="detailResult_DELDATE" /></td>
+					</tr>
+					
+					<!-- 전자서명 발행정보 -->
+					<tr>
+						<th>서명시간</th>
+						<td id="detailResult_signTime" /></td>
+						<th>인증서 유효기간</th>
+						<td id="detailResult_signAuthdate" /></td>
+					</tr>
+					<tr>
+						<th>인증서번호</th>
+						<td id="detailResult_signSNumber" /></td>
+						<th>인증서발행정보 (IssuerDN)</th>
+						<td id="detailResult_issuerDN" /></td>
+					</tr>
+					<tr>
+						<th>인증서발행정보 (SubjectDN)</th>
+						<td id="detailResult_subjectDN" /></td>
+						<th>PKCS#7검증</th>
+						<td id="detailResult_PKCS7" /></td>
+					</tr>
+					
+					<tr>
+						<th>전자서명데이터(암호화)</th>
+						<td colspan="4" id="detailResult_ENCSIGN" /></td>
+					</tr>
+					<tr>
+						<th>전자서명데이터(contents)</th>
+						<td colspan="4" id="detailResult_client_sign_data" /></td>
+					</tr>
+			</table>
+	    </div>
+	</div>
+	<br>
+	
+	
+</div>
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSADMSGN001_10V", function(dom){
+	
+	function init() {
+		var today = JUtilDate.getToday();
+		
+		$(dom).find("#STARTDATE").val(today);
+		$(dom).find("#ENDDATE").val(today);
+		
+	}
+	
+	init();
+	
+	$(dom).find("#search").bind("click", function() {
+		inquiryList("1");
+	})
+	
+	function inquiryList(num) {
+		$(dom).find("#detailResult").hide();
+		var param = {
+			"tranType":"1",
+			"searchType":$(dom).find("#searchType").val(),
+			"startDate":$(dom).find("#STARTDATE").val(),
+			"endDate":$(dom).find("#ENDDATE").val(),
+			"paging":num
+		}
+		
+		if(param["startDate"].length < 8) {
+			alert('시작일을 정확히 입력하신 후 다시 실행하여 주십시요.');
+			return;
+		}
+		
+		if(param["endDate"].length < 8) {
+			alert('종료일을 정확히 입력하신 후 다시 실행하여 주십시요.');
+			return;
+		}
+		
+		if(JUtilDate.getDaysBetween(param["startDate"], param["endDate"]) > 30) {
+			alert("조회 기간은 한달 이내 해주시기 바랍니다.");
+			return ;
+		}
+		
+		if(JUtilDate.getDaysBetween(param["startDate"], param["endDate"]) < 0) {
+			alert("시작일은 종료일을 추가할 수 없습니다.");
+			return ;
+		}
+		
+		
+		if(param.searchType == "1") {
+			var userId = $(dom).find("#USERID").val();
+			param["userId"] = userId.toUpperCase();
+			
+		} else {
+			param["regSite"] = $(dom).find("#USERID").val();
+		}
+		
+		loadAction(param, dom, "/ibadmin/PMSADMSGN001_101S.act", function(data) {
+			var resultHtml = "";
+			var result = data.result
+			var totcount = data.totalCount;
+			$(dom).find("#resultBody").html("");
+			if(result.length > 0) { 
+				$.each(data.result, function(k,v) {
+					resultHtml += "<tr>";
+					resultHtml += '<td>' + JUtilFormat.toDateTime(v.REGDATE, "-"); + '</td>';
+					resultHtml += '<td>' + v.USERID + '</td>';
+					resultHtml += '<td>' + v.TXCODE + '</td>';
+					resultHtml += '<td>' + v.REGSITE + '</td>';
+					resultHtml += '<td>' + v.JUMINNO + '</td>';
+					resultHtml += '<td>' + v.SYSIP + '</td>';
+					resultHtml += '<td>' + v.SYSNAME + '</td>';
+					resultHtml += '<td>' + v.USERNAME + '</td>';
+					resultHtml += '<td><button type="button" class="adm-btn-search detail" data-userid="' + v.USERID + '" data-regsite="' + v.REGSITE + '" data-regdate="' + v.REGDATE + '">서명확인</button></td>';
+					resultHtml += "</tr>";
+				})
+				
+				$(dom).find("#resultBody").html(resultHtml);
+				
+				$(dom).find(".detail").bind("click", function() {
+					
+					param["tranType"] = "2";
+					param["userId"] = $(this).data("userid");
+					param["regSite"] = $(this).data("regsite");
+					param["regDate"] = $(this).data("regdate");
+					
+					loadAction(param, dom, "/ibadmin/PMSADMSGN001_101S.act", function(data) {
+						$.each(data.result, function(k, v){
+							$.each(v, function(k2, v2){
+								if(k2 == "REGDATE") {
+									$(dom).find("#detailResult_" + k2).html(JUtilFormat.toDateTime(v2, "-"));
+								} else {
+									$(dom).find("#detailResult_" + k2).html(v2);
+								}
+								
+							})
+						})
+					});
+					
+					$(dom).find("#detailResult").show();
+				})
+				
+				ext.paging.create ("#pagingDiv", totcount, 15, function(num){
+					inquiryList(num);
+				}, false);
+			}
+			$(dom).find("#result").show();
+			
+		})
+	}
+
+	$(dom).find("#derDownload").bind("click", function() {
+		var param = {
+			"trnType":"2",
+			"fileName":"CMS"
+		}
+		
+		downTranRequest(param)
+		
+	})
+	
+	$(dom).find("#excelDownload").bind("click", function() {
+		
+		var dateStr = JUtilDate.toTimeString(new Date());
+		
+		var param = {
+			"trnType":"1",
+			"fileName":"SIGN_" + dateStr + ".xls"
+		}
+		
+		downTranRequest(param)
+	})
+	
+	
+	function downTranRequest(param) {
+		var paramHtml = "";
+		param["ENCSIGN"] = $(dom).find("#detailResult_ENCSIGN").html();
+		
+		$.each(param, function(k ,v) {
+			console.log("k : " + k + " || " + "v : " + v);
+			paramHtml += '<input type="hidden" name="' + k + '" value="' + v + '">'
+		})
+		
+		$(dom).find("#param").html(paramHtml);
+		
+		$("#frm").attr( {target:"excelIframe", action:"/ibadmin/PMSADMSGN001_102S.act" }).submit();
+	}
+	
+
+});
+//]]>
+</script>
+

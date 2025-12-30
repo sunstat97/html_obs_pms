@@ -1,0 +1,358 @@
+<link
+  rel="stylesheet"
+  href="../../resource/css/admin.css"
+/><!-- 퍼블리셔 확인용(기존 include 파일 사용하시면 css 적용됩니다.) -->
+
+<!-- <%@include file="/product/smartEditor/SmartEditor2.jsp"%> -->
+<div id="PMSREDSED022_10V">
+  <form onSubmit="return false;">
+    <div data-name="admTit" class="adm-table-write">
+      <table>
+        <caption>
+          주기성 발송 상세1
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">발송 주기</th>
+            <td colspan="3">
+              <strong
+                >매월 25일 14:00&nbsp;&nbsp;or&nbsp;&nbsp;매주 화요일
+                13:30&nbsp;&nbsp;or&nbsp;&nbsp;매일 10:00</strong
+              >
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">대상자</th>
+            <td>고객군 $고객군명$&nbsp;&nbsp;or&nbsp;&nbsp;직접업로드</td>
+            <th scope="row">(결재시점) 대상자수</th>
+            <td>64005</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 주기성 발송 상세2// -->
+    <div data-name="admTit" class="adm-table-write">
+      <table>
+        <caption>
+          주기성 발송 상세2
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 85%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">메시지 타입</th>
+            <td>혜택&nbsp;>&nbsp;혜택서브02</td>
+          </tr>
+          <tr>
+            <th scope="row">등록자</th>
+            <td>홍길동</td>
+          </tr>
+          <tr>
+            <th scope="row">발송 부서</th>
+            <td>디지털사업부</td>
+          </tr>
+          <tr>
+            <th scope="row">발송빈도</th>
+            <td>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio2"
+                  id="radio2_1"
+                  data-name=""
+                  value=""
+                />
+                <label for="radio2_1"
+                  ><ma3:message code="">매일 - 시</ma3:message></label
+                >
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio2"
+                  id="radio2_2"
+                  data-name=""
+                  value=""
+                />
+                <label for="radio2_2"
+                  ><ma3:message code="">매주 - 요일</ma3:message></label
+                >
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio2"
+                  id="radio2_3"
+                  data-name=""
+                  checked="true"
+                  value=""
+                />
+                <label for="radio2_3"
+                  ><ma3:message code="">매월 - 일</ma3:message></label
+                >
+              </span>
+
+              <!-- 매월 - 일 의 경우// -->
+              <span class="form-wrap m-l40">
+                <select
+                  name="S_DAY"
+                  id="S_DAY"
+                  data-name="S_DAY"
+                  title="발송일"
+                  disabled
+                >
+                  <option>25</option>
+                  <option>26</option>
+                  <option>27</option>
+                </select>
+                <label for="S_DAY" class="p-l0">일</label>
+              </span>
+              <!-- //매월 - 일 의 경우 -->
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">발송시간</th>
+            <td>
+              <select name="S_HH" data-name="S_HH" title="발송 시간">
+                <option>12</option>
+              </select>
+              <select name="S_MM" data-name="S_MM" title="발송 분">
+                <option>30</option>
+              </select>
+
+              <span class="form-wrap m-l40">
+                <span class="form-checkbox">
+                  <input
+                    type="checkbox"
+                    name="WEEKEND_SEND"
+                    id="WEEKEND_SEND"
+                    data-name="WEEKEND_SEND"
+                    checked="true"
+                    value="Y"
+                  />
+                  <label for="WEEKEND_SEND">휴일에도 발송</label>
+                </span>
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">제목</th>
+            <td>
+              <input
+                type="text"
+                id=""
+                data-name=""
+                style="width: 882px"
+                value="$cust_name$님, $newprod_name$ 어떠세요?"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">미리보기</th>
+            <td>
+              <textarea
+                style="width: 882px; height: 82px"
+                title="미리보기"
+                data-name=""
+              >
+$cust_name$님, $newprod_name$ 어떠세요? 지금 확인하시면 커피쿠폰 드려요.</textarea
+              >
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">목적지</th>
+            <td>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio3"
+                  id="radio3_1"
+                  data-name=""
+                  checked="true"
+                  value=""
+                />
+                <label for="radio3_1"
+                  ><ma3:message code="">URL</ma3:message></label
+                >
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio3"
+                  id="radio3_2"
+                  data-name=""
+                  value=""
+                />
+                <label for="radio3_2"
+                  ><ma3:message code="">내소식</ma3:message></label
+                >
+              </span>
+            </td>
+          </tr>
+
+          <!-- 목적지가 URL일 경우// -->
+          <tr>
+            <th scope="row">WEB URL</th>
+            <td>
+              <textarea
+                style="width: 882px; height: 82px"
+                title="WEB URL"
+                data-name=""
+                placeholder="100자까지 입력가능합니다."
+              >
+/mysc/MA3MSCENT000.mnu
+</textarea
+              >
+            </td>
+          </tr>
+          <!-- //목적지가 URL일 경우 -->
+
+          <!-- 목적지가 내소식일 경우// -->
+          <tr>
+            <th scope="row">푸시 내용</th>
+            <td>
+              <textarea
+                id="txtContent"
+                rows="10"
+                cols="100"
+                style="width: 100%; height: 412px; display: none"
+              ></textarea>
+            </td>
+          </tr>
+          <!-- //목적지가 내소식일 경우 -->
+        </tbody>
+      </table>
+      <!-- //주기성 발송 상세2 -->
+    </div>
+
+    <div class="adm-list-paging" data-name="">
+      <div class="f-left">
+        <a href="#none;" class="adm-btn-send"
+          ><ma3:message code="">테스트 발송</ma3:message></a
+        >
+      </div>
+      <div class="btn">
+        <a href="#none;" class="adm-btn-save" data-name=""
+          ><ma3:message code="">임시저장</ma3:message></a
+        >
+        <a href="#none;" class="adm-btn-list" data-name=""
+          ><ma3:message code="">목록</ma3:message></a
+        >
+      </div>
+    </div>
+
+    <h2 class="adm-tit">결재자 정보</h2>
+    <div data-name="admTit" class="adm-table-write">
+      <!-- 임시저장 후 뜨는 테이블// -->
+      <table>
+        <caption>
+          <ma3:message code="PMSBMT003001">결재자 정보</ma3:message>
+          <ma3:message code="PMSBMT003030">등록</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <ma3:message code="">결재자ID</ma3:message>
+            </th>
+            <td>
+              <input
+                type="text"
+                class="tit"
+                data-name="BUSINESS_NM"
+                title="<ma3:message code=''>결재자ID</ma3:message>"
+                value=""
+                readonly="readonly"
+              />
+              <button type="button" id="" class="adm-btn-edit">
+                <ma3:message code="">조회</ma3:message>
+              </button>
+            </td>
+            <th scope="row">
+              <ma3:message code="">결재자명</ma3:message>
+            </th>
+            <td>
+              <input
+                type="text"
+                class="tit"
+                data-name="BUSINESS_NM"
+                title="<ma3:message code=''>결재자명</ma3:message>"
+                value=""
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="">직책</ma3:message>
+            </th>
+            <td>
+              <input
+                type="text"
+                class="tit"
+                data-name="BUSINESS_NM"
+                title="<ma3:message code=''>직책</ma3:message>"
+                value=""
+              />
+            </td>
+            <th scope="row">
+              <ma3:message code="">부서</ma3:message>
+            </th>
+            <td>
+              <input
+                type="text"
+                class="tit"
+                data-name="BUSINESS_NM"
+                title="<ma3:message code=''>부서</ma3:message>"
+                value=""
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="">승인요청내용</ma3:message>
+            </th>
+            <td colspan="3">
+              <textarea
+                cols="100"
+                rows="5"
+                title="<ma3:message code=''>승인요청내용</ma3:message>"
+                data-name="APPR_SIGN_TXT"
+              ></textarea>
+              <p class="info">
+                <ma3:message code="">승인 요청사항을 등록합니다. </ma3:message>
+              </p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="adm-list-paging" data-name="APPR_SIGN">
+      <div class="btn">
+        <a href="#none;" class="adm-btn-cancel" data-name=""
+          ><ma3:message code="">임시저장</ma3:message></a
+        >
+        <a href="#none;" class="adm-btn-cancel" data-name=""
+          ><ma3:message code="">승인요청 </ma3:message></a
+        >
+        <a href="#none;" class="adm-btn-cancel" data-name=""
+          ><ma3:message code="">목록</ma3:message></a
+        >
+      </div>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,249 @@
+<!-- 퍼블확인용(개발쪽에서 사용하시면 안되요)// -->
+<script src="../../resource/js/jquery/jquery-3.3.1.min.js"></script>
+<script src="../../resource/js/jquery/jquery-ui.min.js"></script>
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<!-- //퍼블확인용(개발쪽에서 사용하시면 안되요) -->
+
+<style>
+input[readonly='readonly']{border-color:#bdbec1;background:#eceff3;}
+.adm-table-list .tag5{background:#8A0808;}
+
+*[class^="form"] input[type="checkbox"]:checked:disabled {filter: brightness(.7);}  
+
+*[class^="form"] input[type="checkbox"]:disabled {filter: brightness(.8);}  
+*[class^="form"] input[type="radio"]:disabled {filter: brightness(.8);}  
+*[class^="form"] input[type="text"]:disabled {filter: brightness(.8);}  
+</style>
+
+<div id="PMSPMTRPS001_30V">
+	<!-- #content -->
+	<c:set var="result" value="${ACTION_DATA.result}" />
+	<input type="hidden" data-name="successCode" value="02" /> 
+	
+	<input type="hidden" data-name="apprCd" value="${ ACTION_DATA.apprCd}" />
+	<input type="hidden" data-name="appStatusHist" value="${ result.APP_STATUS_HIST}" />
+	
+	<input type="hidden" data-name="cmmCd" /> 
+	
+
+    <div class="adm-table-write">
+        <table>
+            <caption><ma3:message code='PMSPMT01359'>회원가입 입출금상품관리</ma3:message></caption>
+            <colgroup>
+                <col style="width:21%;">
+                <col style="width:auto;">
+            </colgroup>
+            <tbody>
+                  <tr>
+                    <th scope="row">입출금 지정코드 입력</th>
+                    <td colspan="3">
+                        <input type="text" style="width:603px;" id="registCd" data-name="registCd" title="입출금 지정코드" class="tit" value="${ result.REGIST_CD}" readonly="readonly" />
+                        <!--<button type="button" id="admBtnCheck" class="adm-btn-search">중복조회</button>-->
+                    </td>
+                </tr>
+                
+                <tr>
+                    <th scope="row">입출금 지정상품 선택(상품코드/종별코드/상품명)</th>
+                    <td colspan="3">
+                        <input type="text" style="width:198px;" id="prdctCd" data-name="prdctCd" title="상품코드" class="tit" value="${ result.PRDCT_CD}" readonly="readonly" />
+						<input type="text" style="width:80px;" id="sbjctCd" data-name="sbjctCd" title="종별코드" class="tit" value="${ result.SBJCT_CD}" readonly="readonly" />
+						<input type="text" style="width:300px;" id="prdctNm" data-name="prdctNm" title="상품명" class="tit" value="${ result.PRDCT_NM}" readonly="readonly" placeholder="상품명" />
+                        <button type="button" id="admBtnSearch" class="adm-btn-search"><ma3:message code='PMSPMT01324'>상품조회</ma3:message></button>
+                    </td>
+                </tr>
+                <tr>
+                	<th scope="row">사용목적/메모</th>
+	                <td colspan="3">
+	             	   <textarea name="registConts" id="registConts" title="사용목적/메모">${ result.REGIST_CONTS}</textarea>
+	                </td>
+                </tr>
+                
+                <tr>
+                    <th scope="row"><ma3:message code='PMSPMT01376'>게시여부</ma3:message></th>
+                    <td colspan="3">
+                        <span class="form-radio">
+                            <input type="radio" id="dFlag_1" name="dFlag" data-name="dFlag" value="Z00001" <c:if test="${ result.D_FLAG eq 'Z00001'}"> checked="checked" </c:if> />
+                            <label for="dFlag_1"><ma3:message code='PMSPMT01377'>게시</ma3:message></label>
+                        </span>
+                        <span class="form-radio">
+                            <input type="radio" id="dFlag_2" name="dFlag" data-name="dFlag" value="Z00002" <c:if test="${ result.D_FLAG eq 'Z00002'}"> checked="checked" </c:if> />
+                            <label for="dFlag_2"><ma3:message code='PMSPMT01378'>비게시</ma3:message></label>
+                        </span>
+                        <input type="date" id="sDate" data-name="sDate" value="${ result.S_DATE}" title="게시 시작일" />
+                        <select id="sTime" data-name="sTime" title="게시 시작시간">
+                        <c:forEach begin="0" step="1" end="23" var="item">
+							<c:set var="tm" value="${item < 10 ? '0' : '' }${item }" />
+							<option value="${tm }" ${ result.S_TIME eq tm ? "selected='selected'" : "" }>${tm }시</option>
+						</c:forEach>
+                        </select>
+                        ~
+                        <input type="date" id="eDate" data-name="eDate" value="${ result.E_DATE}" title="게시 종료일" />
+                        <select id="eTime" data-name="eTime" title="게시 종료시간">
+                        <c:forEach begin="0" step="1" end="23" var="item">
+							<c:set var="tm" value="${item < 10 ? '0' : '' }${item }" />
+							<option value="${tm }" ${ result.E_TIME eq tm ? "selected='selected'" : "" }>${tm }시</option>
+						</c:forEach>
+                        </select>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+ 
+	 <!-- 승인 요청 프로세스 시작 -->
+	<div id="apprReq" class="adm-table-write">
+		<jsp:include page="/WEB-INF/views/pms/biz/common/PMSCMMSAM001_10V.jsp" />
+		        <table>
+		            <caption><ma3:message code='PMSPMT01387'>승인요청내용 입력</ma3:message></caption>
+		            <colgroup>
+		                <col style="width:15%;">
+		                <col style="width:35%;">
+		                <col style="width:15%;">
+		                <col style="width:35%;">
+		            </colgroup>
+		            <tbody>
+		                <tr>
+		                    <th scope="row"><ma3:message code='PMSPMT01388'>승인요청내용</ma3:message></th>
+		                    <td colspan="3">
+		                        <textarea cols="100" rows="5" title="승인요청내용 입력" data-name="apprReqTxt"  ></textarea>
+		                        <p class="info"><ma3:message code='PMSPMT01389'>승인 요청사항을 등록합니다.</ma3:message></p>
+		                        <input type="hidden" data-name="appStatus"  value="${ result.APP_STATUS}"  > 
+		                    </td>
+		                </tr>
+		            </tbody>
+		        </table>
+		    </div>
+		
+		    <div id="apprReq1" class="adm-list-paging">
+		        <div class="f-left">
+		            <a href="javascript:void(0);" data-name="admBtnList" class="adm-btn-list"><ma3:message code='PMSPMT01390'>목록</ma3:message></a>
+		        </div>
+		        <div class="btn">
+		            <button type="button" id="btnTmpSave"  class="adm-btn-write"><ma3:message code='PMSPMT01391'>임시저장</ma3:message></button>
+		            <a href="javascript:void(0);" id="btnApprReqSave"  class="adm-btn-write"><ma3:message code='PMSPMT01392'>승인요청</ma3:message></a>
+		            <a href="javascript:void(0);" id="btnApprReqSaveRe" class="adm-btn-write"><ma3:message code='PMSPMT01393'>재승인요청</ma3:message></a>
+		            <a href="javascript:void(0);" id="btnCancelReaReq" class="adm-btn-cancel"><ma3:message code='PMSPMT01394'>승인요청 취소</ma3:message></a>		            
+		        </div>
+		    </div>
+		
+		    <div id="apprSign" class="adm-table-write">
+		        <table>
+		            <caption><ma3:message code='PMSPMT01395'>결재내용입력</ma3:message></caption>
+		            <colgroup>
+		                <col style="width:15%;">
+		                <col style="width:35%;">
+		                <col style="width:15%;">
+		                <col style="width:35%;">
+		            </colgroup>
+		            <tbody>
+		                <tr>
+		                    <th scope="row"><ma3:message code='PMSPMT01395'>결재내용입력</ma3:message></th>
+		                    <td colspan="3">
+		                        <textarea cols="100" rows="5" title="결재내용입력" data-name="apprSignTxt"  ></textarea>
+		                        <p class="info"><ma3:message code='PMSPMT01396'>결재 내용을 등록합니다.</ma3:message></p>
+		                    </td>
+		                </tr>
+		            </tbody>
+		        </table>
+		    </div>
+		
+		    <div id="apprSign1" class="adm-list-paging">
+		        <div class="f-left">
+		            <a href="javascript:void(0);" data-name="admBtnList" class="adm-btn-list"><ma3:message code='PMSPMT01397'>목록</ma3:message></a>
+		        </div>
+		        <div class="btn">
+		            <a href="javascript:void(0);" id="btnApprSignSave" class="adm-btn-cancel"><ma3:message code='PMSPMT01398'>승인</ma3:message></a>
+		            <a href="javascript:void(0);" id="btnApprSignReturn" class="adm-btn-cancel"><ma3:message code='PMSPMT01399'>반려</ma3:message></a>
+		            		           
+		        </div>
+		    </div>
+	
+	<!-- // #content -->
+	
+	
+	<div class="pop-content" id="modal_2" title=">이미지 미리보기">
+   		<div class="adm-image-preview"><img src="" id="imgViewer" /></div>
+	</div>
+	
+	
+	<!-- modal 이용권한 변경 요청 거절 -->
+<div class="pop-content" id="modal_1" title="상품조회">
+    <ul class="adm-text-dot">
+        <li><ma3:message code='PMSPMT01400'>상품명 또는 상품코드로 검색 가능합니다.</ma3:message></li>
+    </ul>
+
+    <div class="adm-top-search">
+       
+        <span class="tit"><ma3:message code='PMSPMT01401'>검색</ma3:message></span>
+        <select id="prdKeyword" name="prdKeyword" title="상품명">
+        	<option value=''>선택</option>
+        	<option value='prdCd'>상품코드</option>
+        	<option value='prdNm'>상품명</option>
+        </select>
+        
+        <input type="text" id="modalKeyword" name="modalKeyword" title="검색어입력" >
+        <button type="button" id="admModalBtnSearch" class="adm-btn-search"><ma3:message code='PMSPMT01401'>검색</ma3:message></button>
+    </div>
+
+    <div class="adm-table-list">
+        <table>
+            <caption><ma3:message code='PMSPMT01402'>상품조회</ma3:message></caption>
+            <colgroup>
+                <col style="width:5%;">
+                <col style="width:auto;">
+                <col style="width:15%">
+                <col style="width:15%">
+                <col style="width:15%">
+                <col style="width:15%">
+            </colgroup>
+            <thead>
+                <tr>
+                    <th scope="col"><ma3:message code='PMSPMT01403'>선택</ma3:message></th>
+                    <th scope="col"><ma3:message code='PMSPMT01404'>상품명</ma3:message></th>
+                    <th scope="col"><ma3:message code='PMSPMT01406'>상품코드</ma3:message></th>
+                    <th scope="col">종별코드</th>
+                    <th scope="col"><ma3:message code='PMSPMT01407'>판매여부</ma3:message></th>
+                    <th scope="col"><ma3:message code='PMSPMT01408'>판매게시일</ma3:message></th>
+                </tr>
+            </thead>
+            <tbody id="modalPrdListBody">
+            </tbody>
+        </table>
+    </div>
+</div>
+<!-- // modal 이용권한 변경 요청 거절 -->
+
+</div>
+
+<!-- 퍼블확인용(개발쪽에서 사용하시면 안되요)// -->
+<script type="text/javascript">
+  $(document).ready(function () {
+    var $modal = $("#modal_1");
+
+    $modal.dialog({
+      autoOpen: true,
+      modal: true,
+      resizable: false,
+      width: 850,
+      height: 600,
+      buttons: [
+        {
+          text: "확인",
+          class: "",
+          click: function () {
+            $(this).dialog("close");
+          },
+        },
+        {
+          text: "취소",
+          class: "",
+          click: function () {
+            $(this).dialog("close");
+          },
+        },
+      ],
+      open: function (event, ui) {},
+    });
+  });
+</script>
+<!-- //퍼블확인용(개발쪽에서 사용하시면 안되요) -->

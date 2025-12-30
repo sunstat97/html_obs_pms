@@ -1,0 +1,174 @@
+<!-- 퍼블확인용(개발쪽에서 사용하시면 안되요)// -->
+<script src="../../resource/js/jquery/jquery-3.3.1.min.js"></script>
+<script src="../../resource/js/jquery/jquery-ui.min.js"></script>
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<!-- //퍼블확인용(개발쪽에서 사용하시면 안되요) -->
+
+<div id="PMSSO201_01P">
+  <!-- #content -->
+  <!-- // #content -->
+
+  <!-- modal pop-->
+  <div class="pop-content" id="modal_1" title="고객 데이터 선택">
+    <ul class="adm-text-dot">
+      <li>
+        <ma3:message code="PMSUMT002038"
+          >컬럼명과 구분값으로 검색 가능합니다.</ma3:message
+        >
+      </li>
+    </ul>
+
+    <div class="adm-list-top">
+      <div class="f-right">
+        <label for="search"
+          ><ma3:message code="PMSUMT002039">검색</ma3:message></label
+        >
+
+        <select
+          id="schFlag"
+          data-name="schFlag"
+          title="<ma3:message code='PMSUMT002040'>고객 데이터 선택값</ma3:message>"
+        >
+          <option value="">
+            <ma3:message code="">전체</ma3:message>
+          </option>
+          <option value="">
+            <ma3:message code="">컬럼명</ma3:message>
+          </option>
+          <option value="">
+            <ma3:message code="">타입</ma3:message>
+          </option>
+          <option value="">
+            <ma3:message code="">구분값</ma3:message>
+          </option>
+        </select>
+
+        <input
+          type="text"
+          id="keyword"
+          name="keyword"
+          data-name="keyword"
+          title="<ma3:message code='PMSUMT002044'>검색어입력</ma3:message>"
+        />
+        <button type="button" id="admMdBtnSearch" class="adm-btn-search">
+          <ma3:message code="PMSUMT002045">검색</ma3:message>
+        </button>
+      </div>
+    </div>
+
+    <div class="adm-table-list">
+      <table>
+        <caption>
+          <ma3:message code="PMSUMT002046">고객 데이터</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: auto" />
+          <col style="width: 28%" />
+          <col style="width: 37%" />
+          <col style="width: 28%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">
+              <span class="form-checkbox alone" style="padding: 0">
+                <input
+                  type="checkbox"
+                  name=""
+                  id="ALL_CHECK"
+                  data-name=""
+                  value=""
+                />
+                <label for="ALL_CHECK" class="hidden">전체선택</label>
+              </span>
+            </th>
+            <th scope="col">
+              <ma3:message code="">컬럼명</ma3:message>
+            </th>
+            <th scope="col">
+              <ma3:message code="">타입</ma3:message>
+            </th>
+            <th scope="col">
+              <ma3:message code="">구분값</ma3:message>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="form-checkbox alone">
+                <input
+                  type="checkbox"
+                  name=""
+                  id="CHECK_1"
+                  data-name=""
+                  value=""
+                />
+                <label for="CHECK_1" class="hidden">1</label>
+              </span>
+            </td>
+            <td>FX_EXCHNG</td>
+            <td>CHAR(1) NULL DEFAULT NULL</td>
+            <td>6개월 이내 외화 환전 이력</td>
+          </tr>
+
+          <tr>
+            <td>
+              <span class="form-checkbox alone">
+                <input
+                  type="checkbox"
+                  name=""
+                  id="CHECK_2"
+                  data-name=""
+                  value=""
+                />
+                <label for="CHECK_2" class="hidden">2</label>
+              </span>
+            </td>
+            <td>JOB_CD</td>
+            <td>CHAR(1) NULL DEFAULT NULL</td>
+            <td>직업구분</td>
+          </tr>
+
+          <!-- 테이더가 없을 경우 -->
+          <tr>
+            <td colspan="4">데이터가 없습니다.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- //modal pop-->
+</div>
+
+<!-- 퍼블확인용(개발쪽에서 사용하시면 안되요)// -->
+<script type="text/javascript">
+  $(document).ready(function () {
+    var $modal = $("#modal_1");
+
+    $modal.dialog({
+      autoOpen: true,
+      modal: true,
+      resizable: false,
+      width: 600,
+      height: 500,
+      buttons: [
+        {
+          text: "확인",
+          class: "",
+          click: function () {
+            $(this).dialog("close");
+          },
+        },
+        {
+          text: "취소",
+          class: "",
+          click: function () {
+            $(this).dialog("close");
+          },
+        },
+      ],
+      open: function (event, ui) {},
+    });
+  });
+</script>
+<!-- //퍼블확인용(개발쪽에서 사용하시면 안되요) -->

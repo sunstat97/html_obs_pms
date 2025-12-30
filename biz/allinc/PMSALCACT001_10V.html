@@ -1,0 +1,263 @@
+<!--
+********************************************************************************
+* 업   무   명 : PMS > 제휴 > 제휴대출 정산
+* 설        명 : 제휴대출 정산 화면
+* 작   성   자 : 송화준 (920046)
+* 작   성   일 : 2021.11.10
+* 관련 서비스  : 
+				PMSALCACT001_101S (리스트 화면 진입)
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* [변경내용요약] (1.0/20xx.xx.xx/홍길동)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSALCACT001_10V">
+<form id="frm" name="frm" method="POST">
+<iframe id="excelIframe" name="excelIframe" width="0" height="0" ></iframe>
+	<div class="adm-tab">
+	        <a href="javascript:void(0);" id="feeTab" class="active">수수료 정산</a>
+	        <a href="javascript:void(0);" id="listTab">정산내역 목록</a>
+	</div>
+	<div class="adm-top-search">
+		<div class="inner">
+            <span class="tit">검색기간</span>
+            <select data-name="schDate" id="schDate" name="schDate">
+			</select>
+        </div>
+        <div class="inner">
+            <span class="tit">제휴은행명</span>
+            <select data-name="schFlag" id="schFlag" name="schFlag">
+                <c:forEach items="${ACTION_DATA.alcList}"  var="result" varStatus="status"  >	
+            		<option value="${result.ALLINC_ORG_CODE}">( ${result.ALLINC_ORG_CODE} ) ${result.ALLINC_ORG_NM}</option>
+            	</c:forEach>
+            </select>
+        </div>
+	</div>
+	<div class="adm-list-paging">
+		<div class="btn">
+			<button type="button" id="excelBt" class="adm-btn-search">엑셀저장</button>
+			<button type="button"  id="searchBtn" class="adm-btn-search">검색</button>
+		</div>
+    </div>
+	    <div class="adm-table-list">
+	    <div data-ui-name="transfer-multi-account" class="btn">
+	    <div class="form-wrap transfer">
+	    	<table>
+	    		<thead>
+	            	<tr><td>수수료 정산</td></tr>
+	            </thead>
+	    	</table>
+	        <table>
+	            <caption>수수료 정산 내역</caption>
+	            <colgroup>
+	                <col style="width:7%;">
+	                <col style="width:13%;">
+	                <col style="width:7%;">
+	                <col style="width:auto;">
+	                <col style="width:7%;">
+	                <col style="width:auto;">
+	                <col style="width:auto;">
+	                <col style="width:auto;">
+	            </colgroup>
+	            <thead>
+	                <tr>
+	                    <th scope="col">정산년월</th>
+	                    <th scope="col">제휴은행</th>
+	                    <th scope="col">상품신청</br>(업체연결)</th>
+	                    <th scope="col">연결수수료</br>(단위 : 원)</th>
+	                    <th scope="col">실행</th>
+	                    <th scope="col">신청금액 합계</br>(단위 : 원)</th>
+	                    <th scope="col">신규수수료</br>(단위 : 원)</th>
+	                    <th scope="col">수수료 합계</br>(부가세 미포함)</th>
+	                </tr>
+	            </thead>
+	            <tbody data-name="boardList">
+	            </tbody>
+	        </table>
+	    </div>
+	    </div>
+	    </div>
+	    <div class="adm-list-paging">
+	        <div class="btn">
+	            <a href="javascript:void(0);" id="saveBtn" class="adm-btn-write">저장</a>
+	        </div>
+	    </div>
+	    <input type="hidden" name="nowValue" id="nowValue" data-name="nowValue" title="nowValue" value="">
+	   </form>
+</div>	    
+<script type="text/javascript">
+//<![CDATA[
+	documentReady("#PMSALCACT001_10V", function(dom) {
+		
+		var json = {};
+		$(dom).find("[data-name=schFlag]").val("");
+		
+		/* 이전 월 구하기*/
+		var today = nowDate().replace(/-/gi,'');
+		var preDate = JUtilDate.getAddMonth(-1, today).replace(/-/gi,'');
+		var preMonth = preDate.substring(0,4) + "년 " + preDate.substring(4,6) + "월";
+		var optionHtml = ""
+			optionHtml += "<option value='" + preDate.substring(0,6) + "'>" + preMonth + "</option>"
+		$(dom).find("[data-name=schDate]").append(optionHtml);
+		
+		/* 승인 내역 */
+		$(dom).find("#listTab").click( function (){
+			json = {};
+			json.isType = "feeTab";
+			loadView("/allinc/PMSALCACT001_11V.view", dom, json);
+		});
+		
+		/* 검색 */
+		$(dom).find("#searchBtn").click(function() {
+			$(dom).find("[data-name=boardList]").empty();
+			json.schDate = $(dom).find("[data-name=schDate]").val();
+			json.schFlag = $(dom).find("[data-name=schFlag]").val();
+			json.isType = "feeTab";
+			
+			if ( json.schFlag == null ) {
+				alert("제휴은행을 선택해주세요.");
+				return false;
+			}
+			
+			loadAction(json, dom, "/allinc/PMSALCACT001_102S.act", function(data) {
+				var acctList = data.result || "";
+				var acctHtml = "";
+				console.log(acctList);
+				if(!(acctList=="")){
+						var TOT_BRDC_FEE = (acctList.TOT_BRDC_FEE != "0") ? JUtilFormat.toMoney(acctList.TOT_BRDC_FEE) : "0";
+						var TOT_AMT = (acctList.TOT_AMT != "0") ? JUtilFormat.toMoney(acctList.TOT_AMT) : "0";
+						var TOT_FEE = (acctList.TOT_FEE != "0") ? JUtilFormat.toMoney(acctList.TOT_FEE) : "0";
+						var SUM_FEE = (acctList.SUM_FEE != "0") ? JUtilFormat.toMoney(acctList.SUM_FEE) : "0";
+					
+						acctHtml +='<tr>';
+						acctHtml +='<td><input type="hidden" id="acctList" data-name="STD_YYMM" value="' + acctList.STD_YYMM + '">' + (acctList.STD_YYMM).substring(0,4) + "년 " + (acctList.STD_YYMM).substring(4,6) + "월" + '</td>';
+						acctHtml +='<td><input type="hidden" id="acctList" data-name="ALLINC_NM" value="' + acctList.ALLINC_NM + '">' + acctList.ALLINC_NM + '</td>';
+						acctHtml +='<input type="hidden" id="acctList" data-name="ALLINC_CD" value="' + acctList.ALLINC_CD + '">';
+						acctHtml +='<td><input type="text" id="moneyList" data-name="TOT_REQ_CNT" value="' + acctList.TOT_REQ_CNT + '"class="short" maxlength="9"></td>';
+						acctHtml +='<td><input type="text" id="moneyList" data-name="TOT_BRDC_FEE" value="' + TOT_BRDC_FEE + '" maxlength="15"></td>';
+						acctHtml +='<td><input type="text" id="moneyList" data-name="TOT_EXEC_CNT" value="' + acctList.TOT_EXEC_CNT + '"class="short" maxlength="9"></td>';
+						acctHtml +='<td><input type="text" id="moneyList" data-name="TOT_AMT" value="' + TOT_AMT + '" maxlength="15"></td>';
+						acctHtml +='<td><input type="text" id="moneyList" data-name="TOT_FEE" value="' + TOT_FEE + '" maxlength="15"></td>';
+						acctHtml +='<td><input type="text" id="sumAmtFee" data-name="SUM_FEE" disabled value="' + SUM_FEE + '"></td>'
+						acctHtml +='</tr>';
+				} else {
+					alert("데이터가 없습니다.");
+					return false;
+				}
+				$(dom).find("[data-name=boardList]").append(acctHtml);
+			});
+			
+		});
+		
+		//금액부분 변경 시작 시 ,제거
+		$(dom).on("focusin", "#moneyList", function(e){
+			var nowMoney = $(this).val();
+			$(dom).find("#nowValue").val(nowMoney);
+
+			var changeMoney = Number(nowMoney.replace(/,/gi,''));
+			$(this).val(changeMoney);
+			return;	
+		});
+		
+		//금액부분 변경 완료 시 ,생성
+		//숫자만 입력가능, 문자 입력시 검색 값으로 변경
+		$(dom).on("focusout", "#moneyList", function(e){
+			var nowMoney = $(this).val();
+			var nowValue = $(dom).find("#nowValue").val();
+			
+			var check = /[^0-9]/;
+			if(check.test(nowMoney)){
+				$(this).val(nowValue);
+				alert("숫자만 입력가능합니다")
+				return;
+			}
+			
+			if(nowMoney == ""){
+				$(this).val(nowValue);
+				return;
+			}
+			
+			var changeMoney = JUtilFormat.toMoney(nowMoney);
+			$(this).val(changeMoney);
+			
+			var brdc = $(dom).find("[data-name='TOT_BRDC_FEE']").val();
+			var fee = $(dom).find("[data-name='TOT_FEE']").val();
+			var changeBRDC = Number(brdc.replace(/,/gi,''));
+			var changeFEE = Number(fee.replace(/,/gi,''));
+			var sum = (changeBRDC+changeFEE != "0") ? JUtilFormat.toMoney(changeBRDC+changeFEE) : "0";
+			$(dom).find("[data-name='SUM_FEE']").val(sum);
+			
+			return;
+		});
+		
+		//금액부분 변경 시 숫자만 가능
+		$(dom).on("keyup", "#moneyList", function(e){
+			$(this).val($(this).val().replace(/^0-9/g,""));
+		});	
+		
+		/* 엑셀 다운로드 */
+		$(dom).find("#excelBt").click(function(){
+			var schDate = $(dom).find("[data-name=schDate]").val();
+			var schFlag = $(dom).find("[data-name=schFlag]").val();
+
+			if ( schFlag == null ) {
+				alert("제휴은행을 선택해주세요.");
+				return false;
+			}
+			
+			console.log("schDate : " + schDate + " schFlag : "+ schFlag);
+			$("#frm").attr({target:"excelIframe", action:"/allinc/PMSALCACT001_103S.act"}).submit();
+
+		})
+		
+		/* 저장 버튼 */
+		$(dom).find("#saveBtn").click( function (){
+			MessageDialog.confirm("confirm", "저장 하시겠습니까?", function(rst){
+				if ( rst ){
+					
+					if($(dom).find("[data-name=STD_YYMM]").val() == undefined){
+						alert("저장할 데이터가 없습니다.");
+						return;
+					}
+					
+					var TOT_REQ_CNT = $(dom).find("[data-name=TOT_REQ_CNT]").val().replace(/,/gi,'');
+					var TOT_BRDC_FEE = $(dom).find("[data-name=TOT_BRDC_FEE]").val().replace(/,/gi,'');
+					var TOT_EXEC_CNT = $(dom).find("[data-name=TOT_EXEC_CNT]").val().replace(/,/gi,'');
+					var TOT_AMT = $(dom).find("[data-name=TOT_AMT]").val().replace(/,/gi,'');
+					var TOT_FEE = $(dom).find("[data-name=TOT_FEE]").val().replace(/,/gi,'');
+					
+					var inputJson = {
+							"STD_YYMM" : $(dom).find("[data-name=STD_YYMM]").val()
+							,"ALLINC_CD" : $(dom).find("[data-name=ALLINC_CD]").val()
+							,"TOT_REQ_CNT" : Number(TOT_REQ_CNT)
+							,"TOT_BRDC_FEE" : Number(TOT_BRDC_FEE)
+							,"TOT_EXEC_CNT" : Number(TOT_EXEC_CNT)
+							,"TOT_AMT" : Number(TOT_AMT)
+							,"TOT_FEE" : Number(TOT_FEE)
+						};
+					
+					loadAction(inputJson, dom, "/allinc/PMSALCACT001_104S.act", function(data) {
+						alert("저장이 완료되었습니다.");
+						closePopup;
+					});
+				}else{
+					closePopup(json);
+				}
+			});
+		});
+		
+		/* 현재날짜 구하기 */
+		function nowDate(){
+			var StringDate = JUtilDate.getYear() + JUtilDate.getMonth() + JUtilDate.getDay();
+			return StringDate;
+		}
+	});		
+//]]>
+</script>
+

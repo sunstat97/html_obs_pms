@@ -1,0 +1,43 @@
+
+<%@ taglib prefix="tiles" uri="http://tiles.apache.org/tags-tiles" %>
+
+<!DOCTYPE html>
+<html>
+ <head>
+	<meta charset="UTF-8">
+	<!-- 퍼블제공 meta -->
+	<meta http-equiv="Content-Type" 			content="text/html; charset=utf-8">
+	<meta http-equiv="X-UA-Compatible" 			content="IE=edge,chrome=1">
+	<meta name="format-detection" 				content="telephone=no">
+	<meta name="viewport" 						content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+	<meta name="format-detection" 				content="telephone=no">
+	<meta name="apple-mobile-web-app-capable" 	content="yes">
+	<!-- 퍼블제공 meta -->
+    <title>${headerTitle}</title>
+
+	<tiles:insertAttribute name="common_header" />
+</head>
+<body>
+	<div id="container" >
+	
+		<!-- Header -->
+		<tiles:insertAttribute name="header" />
+		
+		<!-- LNB -->
+		<tiles:insertAttribute name="snb" />
+		
+		<div id="contents">
+			<!-- Navi Top -->
+<!-- 			<tiles:insertAttribute name="contentTop" /> -->
+			<tiles:insertAttribute name="navi" />
+			
+			<div id="bodyContents">
+				<tiles:insertAttribute name="center" />
+			</div>
+		</div>
+		
+		<!-- Footer -->
+<!-- 		<tiles:insertAttribute name="footer" /> -->
+	</div>		
+</body>
+</html>

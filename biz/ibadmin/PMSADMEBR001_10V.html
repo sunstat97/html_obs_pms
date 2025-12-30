@@ -1,0 +1,227 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > IB ADMIN > 전자금융대외비트해제 * 설 명 : * 작 성 자 : 허자영
+(950403) * 작 성 일 : 2023. 02. 21 * 관련 서비스 : * * * Copyright ⓒ SC제일은행.
+All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2023. 02. 21/허자영)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSADMEBR001_10V">
+  <div class="adm-top-search">
+    <div class="inner">
+      <span class="tit">계좌번호 입력</span>
+      <input
+        type="text"
+        id="AcctNo"
+        name="AcctNo"
+        value=""
+        title="계좌번호 입력"
+        maxlength="11"
+      />
+    </div>
+    <div class="inner">* 계좌번호 입력시 (-)없이 입력하시기 바랍니다.</div>
+  </div>
+
+  <div class="adm-list-paging">
+    <div class="btn">
+      <button type="button" class="adm-btn-search" id="searchBtn">확인</button>
+    </div>
+  </div>
+
+  <br />
+
+  <div id="resultDiv" style="display: none">
+    <div class="adm-table-write">
+      <table>
+        <colgroup>
+          <col style="width: 120" />
+          <col style="width: *" />
+          <col style="width: 120" />
+          <col style="width: 120" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>대외비트코드</th>
+            <th>대외비트명</th>
+            <th>등록여부</th>
+            <th>작업구분</th>
+          </tr>
+        </thead>
+        <tbody id="resultBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSADMEBR001_10V", function (dom) {
+    var tempBit = "";
+    var tempBitName = "";
+    var tempBitGubun = "";
+
+    $(dom)
+      .find("#searchBtn")
+      .bind("click", function () {
+        searchRequest();
+      });
+
+    function searchRequest() {
+      var param = {};
+      param.AcctNo = $(dom).find("#AcctNo").val();
+
+      loadAction(
+        param,
+        dom,
+        "/ibadmin/PMSADMEBR001_101S.act",
+        function (data) {
+          var rcount1 = "OFF";
+          var rcount2 = "OFF";
+          var rcount3 = "OFF";
+          $.each(data.hostResult.bodyData.ELBitRecData, function (idx, obj) {
+            if (obj.ElectBit == "3-1") {
+              rcount1 = "ON";
+            } else if (obj.ElectBit == "4-3") {
+              rcount2 = "ON";
+            } else if (obj.ElectBit == "6-7") {
+              rcount3 = "ON";
+            }
+          });
+          data.hostResult.bodyData.rcount1 = rcount1;
+          data.hostResult.bodyData.rcount2 = rcount2;
+          data.hostResult.bodyData.rcount3 = rcount3;
+
+          drawListData(data);
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    }
+
+    function drawListData(data) {
+      var resData = data.hostResult.bodyData;
+      var html = "";
+      $.each(resData.ELBitRecData, function (idx, obj) {
+        var ElectBitTxt = "";
+        if (
+          obj.ElectBit == "3-1" ||
+          obj.ElectBit == "4-3" ||
+          obj.ElectBit == "6-7"
+        ) {
+          ElectBitTxt = "등록해제";
+        }
+
+        html += "<tr>";
+        html += '	<td style="text-align:center">' + obj.ElectBit + "</td>";
+        html += '	<td style="text-align:center">' + obj.ELBitName + "</td>";
+        html += '	<td style="text-align:center">ON</td>';
+        html += '	<td style="text-align:center">';
+        if (ElectBitTxt != "") {
+          html +=
+            '	<a href="#;" onclick="doSubmit(\'' +
+            obj.ElectBit +
+            "','" +
+            obj.ELBitName +
+            "'," +
+            "'3')\">" +
+            ElectBitTxt +
+            "</a>";
+        }
+        html += "	</td>";
+        html += "</tr>";
+      });
+
+      if (resData.rcount1 == "OFF") {
+        html += "<tr>";
+        html += '	<td style="text-align:center">3-1</td>';
+        html +=
+          '	<td style="text-align:center">3-1: PC종합서비스수수료 출금계좌</td>';
+        html += '	<td style="text-align:center">OFF</td>';
+        html += '	<td style="text-align:center">';
+        html +=
+          "		<a href=\"#;\" onclick=\"doSubmit('3-1','3-1:PC종합서비스수수료출금계좌','2')\">재등록</a>";
+        html += "	</td>";
+        html += "</tr>";
+      }
+
+      if (resData.rcount2 == "OFF") {
+        html += "<tr>";
+        html += '	<td style="text-align:center">4-3</td>';
+        html += '	<td style="text-align:center">4-3: 텔레뱅킹 이용계좌</td>';
+        html += '	<td style="text-align:center">OFF</td>';
+        html += '	<td style="text-align:center">';
+        html +=
+          "		<a href=\"#;\" onclick=\"doSubmit('4-3','4-3: 텔레뱅킹 이용계좌','2')\">재등록</a>";
+        html += "	</td>";
+        html += "</tr>";
+      }
+
+      if (resData.rcount3 == "OFF") {
+        html += "<tr>";
+        html += '	<td style="text-align:center">6-7</td>';
+        html += '	<td style="text-align:center">6-7: Push서비스 등록계좌</td>';
+        html += '	<td style="text-align:center">OFF</td>';
+        html += '	<td style="text-align:center">';
+        html +=
+          "		<a href=\"#; onclick=\"doSubmit('6-7','6-7: Push서비스 등록계좌','2')\">재등록</a>";
+        html += "	</td>";
+        html += "</tr>";
+      }
+
+      $(dom).find("#resultBody").html(html);
+      $(dom).find("#resultDiv").show();
+    }
+
+    doSubmit = function (bit, bitname, gubun) {
+      tempBit = bit;
+      tempBitName = bitname;
+      tempBitGubun = gubun;
+
+      var param = {
+        Gubun: gubun,
+        ELBit: bit,
+        ELBitName: bitname,
+        AcctNo: $(dom).find("#AcctNo").val(),
+      };
+
+      loadAction(
+        param,
+        dom,
+        "/ibadmin/PMSADMEBR001_101S.act",
+        function (data) {
+          if (tempBitGubun == "2") {
+            alert(
+              "[" + tempBitName + "] 에 대해서 정상적으로 재등록이 되었습니다."
+            );
+          } else if (tempBitGubun == "3") {
+            alert(
+              "[" +
+                tempBitName +
+                "] 에 대해서 정상적으로 등록해제가 되었습니다."
+            );
+          }
+
+          searchRequest();
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    };
+  });
+
+  //]]>
+</script>

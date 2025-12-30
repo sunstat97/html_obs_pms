@@ -1,0 +1,78 @@
+<!-- 퍼블확인용(개발쪽에서 사용하시면 안되요)// -->
+<script src="../../resource/js/jquery/jquery-3.3.1.min.js"></script>
+<script src="../../resource/js/jquery/jquery-ui.min.js"></script>
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<!-- //퍼블확인용(개발쪽에서 사용하시면 안되요) -->
+
+<div id="PMSREDSED023_10P">
+  <!-- #content -->
+  <!-- // #content -->
+
+  <!-- modal pop-->
+  <div class="pop-content" id="modal_1" title="발송 내역">
+    <div class="adm-table-border">
+      <table>
+        <caption>
+          발송 내역(발송 일시, 제목, 내용)
+        </caption>
+        <colgroup>
+          <col style="width: 30%" />
+          <col style="width: 70%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row" class="t-left">발송 일시</th>
+            <td class="t-left"><strong>2026-05-02 14:00</strong></td>
+          </tr>
+          <tr>
+            <th scope="row" class="t-left">제목</th>
+            <td class="t-left">제목</td>
+          </tr>
+          <tr>
+            <th scope="row" class="t-left">내용</th>
+            <td class="t-left">
+              <div style="overflow-y: auto; height: 270px">
+                메시지 상세 내용<br />메시지 상세 내용<br />메시지 상세 내용<br />메시지
+                상세 내용<br />메시지 상세 내용<br />메시지 상세 내용<br />메시지
+                상세 내용<br />메시지 상세 내용<br />메시지 상세 내용<br />메시지
+                상세 내용<br />메시지 상세 내용<br />메시지 상세 내용<br />메시지
+                상세 내용<br />메시지 상세 내용<br />메시지 상세 내용<br />메시지
+                상세 내용<br />메시지 상세 내용<br />메시지 상세 내용<br />메시지
+                상세 내용<br />메시지 상세 내용<br />메시지 상세 내용<br />메시지
+                상세 내용<br />메시지 상세 내용<br />메시지 상세 내용<br />메시지
+                상세 내용<br />메시지 상세 내용<br />메시지 상세 내용<br />
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- //modal pop-->
+</div>
+
+<!-- 퍼블확인용(개발쪽에서 사용하시면 안되요)// -->
+<script type="text/javascript">
+  $(document).ready(function () {
+    var $modal = $("#modal_1");
+
+    $modal.dialog({
+      autoOpen: true,
+      modal: true,
+      resizable: false,
+      width: 450,
+      height: 500,
+      buttons: [
+        {
+          text: "확인",
+          class: "",
+          click: function () {
+            $(this).dialog("close");
+          },
+        },
+      ],
+      open: function (event, ui) {},
+    });
+  });
+</script>
+<!-- //퍼블확인용(개발쪽에서 사용하시면 안되요) -->

@@ -1,0 +1,242 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 서비스관리 > WM Lounge > 금융시장정보(이관) * 설 명 :
+금융시장정보 이관 화면 * 작 성 자 : 서홍석 (935221) * 작 성 일 : 2021.01.06 *
+관련 서비스 : PMSWMLIMV001_103S (MA30_WMLOUNGE_INFO_MGT) PMSWMLIMV001_104S
+(MA30_WMLOUNGE_INFO_MGTHIST) * Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* [변경내용요약] (1.0/20xx.xx.xx/홍길동)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSWMLTRS001_10V">
+  <!-- #content start-->
+  <div class="adm-table-write">
+    <table>
+      <caption>
+        금융시장정보 업로드
+      </caption>
+      <colgroup>
+        <col style="width: 20%" />
+        <col style="width: 80%" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th scope="row">금융시장정보 업로드<br />(WM 프로젝트용)</th>
+          <td>
+            <div class="adm-form-img">
+              <form
+                id="frm2"
+                name="frm2"
+                method="post"
+                enctype="multipart/form-data"
+                onSubmit="return false;"
+              >
+                <input
+                  type="file"
+                  id="fileSearch"
+                  name="fileSearch"
+                  data-name="fileSearach2"
+                  style="display: none"
+                />
+              </form>
+              <input
+                type="text"
+                data-name="uploadFile"
+                title="<ma3:message code='PMSPMT011039'>파일경로</ma3:message>"
+                class="tit"
+                disabled="true"
+              />
+              <button
+                type="button"
+                data-name="fileSerach1"
+                class="adm-btn-search3"
+              >
+                <ma3:message code="PMSPMT011040">찾아보기</ma3:message>
+              </button>
+              <button type="button" id="excelApply" class="adm-btn-regist">
+                <ma3:message code="PMSPMT011041">등록</ma3:message>
+              </button>
+              <p class="info">파일 업로드 확장자 명 xls만 업로드 가능</p>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="adm-table-write">
+    <table>
+      <caption>
+        금융시장정보HIST 업로드
+      </caption>
+      <colgroup>
+        <col style="width: 20%" />
+        <col style="width: 80%" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th scope="row">금융시장정보HIST 업로드<br />(WM 프로젝트용)</th>
+          <td>
+            <div class="adm-form-img">
+              <form
+                id="frm3"
+                name="frm3"
+                method="post"
+                enctype="multipart/form-data"
+                onSubmit="return false;"
+              >
+                <input
+                  type="file"
+                  id="histfileSearch"
+                  name="histfileSearch"
+                  data-name="histfileSearach2"
+                  style="display: none"
+                />
+              </form>
+              <input
+                type="text"
+                data-name="histuploadFile"
+                title="<ma3:message code='PMSPMT011039'>파일경로</ma3:message>"
+                class="tit"
+                disabled="true"
+              />
+              <button
+                type="button"
+                data-name="histfileSerach1"
+                class="adm-btn-search3"
+              >
+                <ma3:message code="PMSPMT011040">찾아보기</ma3:message>
+              </button>
+              <button type="button" id="histexcelApply" class="adm-btn-regist">
+                <ma3:message code="PMSPMT011041">등록</ma3:message>
+              </button>
+              <p class="info">파일 업로드 확장자 명 xls만 업로드 가능</p>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- // #content end-->
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  var codeListTr = null;
+  documentReady("#PMSWMLTRS001_10V", function (dom) {
+    // 금융시장 정보 임시 업로드 기능
+    $(dom)
+      .find("#excelApply")
+      .bind("click", function () {
+        var excelFile = $(dom).find("#fileSearch").val();
+        if (!excelFile) {
+          alert("파일을 선택해서 다시해주세요.");
+          return false;
+        }
+
+        /* 파일업로드 */
+        doFileUpload(
+          $(dom).find("[name=frm2]"),
+          "/wmlounge/PMSWMLIMV001_103S.act",
+          uploadCallbackSuc,
+          uploadCallbackErr
+        );
+      });
+
+    $(dom)
+      .find("[data-name=fileSerach1]")
+      .bind("click", function () {
+        $(dom).find("[data-name=fileSearach2]").click();
+      });
+
+    $(dom)
+      .find("[data-name=fileSearach2]")
+      .bind("change", function (e) {
+        var uploadFile = $(dom).find("[data-name=fileSearach2]").val();
+        var fileExt = getExtension(uploadFile);
+
+        if (fileExt != "xls") {
+          alert("확장자가 xls인 파일만 업로드 가능 합니다");
+          return false;
+        }
+
+        $(dom).find("[data-name=uploadFile]").val(uploadFile);
+      });
+
+    /* 확장자체크 */
+    function getExtension(filename) {
+      return filename.split(".").pop().toLowerCase();
+    }
+
+    // 금융시장 HIST 정보 임시 업로드 기능
+    $(dom)
+      .find("#histexcelApply")
+      .bind("click", function () {
+        var excelFile = $(dom).find("#histfileSearch").val();
+        if (!excelFile) {
+          alert("파일을 선택해서 다시해주세요.");
+          return false;
+        }
+
+        /* 파일업로드 */
+        doFileUpload(
+          $(dom).find("[name=frm3]"),
+          "/wmlounge/PMSWMLIMV001_104S.act",
+          uploadCallbackSuc,
+          uploadCallbackErr
+        );
+      });
+
+    $(dom)
+      .find("[data-name=histfileSerach1]")
+      .bind("click", function () {
+        $(dom).find("[data-name=histfileSearach2]").click();
+      });
+
+    $(dom)
+      .find("[data-name=histfileSearach2]")
+      .bind("change", function (e) {
+        var uploadFile = $(dom).find("[data-name=histfileSearach2]").val();
+        var fileExt = getExtension(uploadFile);
+
+        if (fileExt != "xls") {
+          alert("확장자가 xls인 파일만 업로드 가능 합니다");
+          return false;
+        }
+
+        $(dom).find("[data-name=histuploadFile]").val(uploadFile);
+      });
+
+    function uploadCallbackSuc(data) {
+      //폼 초기화
+      $("form").each(function () {
+        this.reset();
+      });
+
+      $(dom).find("[data-name=uploadFile]").val("");
+      $(dom).find("[data-name=histuploadFile]").val("");
+
+      alert(
+        "<ma3:message code='PMSUMT005022'>정상적으로 등록 되었습니다.</ma3:message>"
+      );
+    }
+
+    function uploadCallbackErr(data) {
+      //폼 초기화
+      $("form").each(function () {
+        this.reset();
+      });
+
+      $(dom).find("[data-name=uploadFile]").val("");
+      $(dom).find("[data-name=histuploadFile]").val("");
+
+      alert("업로드시 에러가 발생했습니다.");
+    }
+  });
+  //]]>
+</script>

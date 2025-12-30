@@ -1,0 +1,246 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 상품정보관리 > 온라인설명의무 * 설 명 : 온라인설명의무
+리스트를 조회합니다. * 작 성 자 : 김성민 (950459) * 작 성 일 : 2023.08.24 * 관련
+서비스 : PMSPMTOGT001_101S (화면) PMSPMTOGT001_102S (리스트 조회) * Copyright ⓒ
+SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2023.08.24/김성민)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSPMTOGT00110V" data-page-first="Y">
+  <div class="adm-top-search">
+    <form id="frm" name="frm" method="POST">
+      <div class="inner">
+        <span class="tit">상품카테고리</span>
+        <select
+          name="DTL_INFO_CHANNEL"
+          data-name="DTL_INFO_CHANNEL"
+          title="<ma3:message code='PMSPMT001034'>채널</ma3:message>"
+        >
+          <option value="000">
+            <ma3:message code="PMSPMT001007">전체</ma3:message>
+          </option>
+          <option value="001">입출금</option>
+          <option value="002">예금적금</option>
+          <option value="003">신용대출</option>
+          <option value="004">전세대출</option>
+          <option value="005">담보대출</option>
+          <option value="006">펀드</option>
+          <option value="007">방카슈랑스</option>
+          <option value="008">기타</option>
+        </select>
+        <span class="tit"> </span>
+        <span class="tit">등록자</span>
+        <input
+          type="text"
+          name="keyword"
+          data-name="keyword"
+          title="<ma3:message code='PMSPMT001013'>검색어입력</ma3:message>"
+        />
+        <button type="button" id="searchBt" class="adm-btn-search">
+          <ma3:message code="PMSPMT001014">검색</ma3:message>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="adm-list-top">
+    <span class="total"
+      ><ma3:message code="PMSPMT001015">상품건수 : </ma3:message
+      ><ma3:message code="PMSPMT001016">총 </ma3:message
+      ><span id="totalCnt"></span
+      ><ma3:message code="PMSPMT001017"> 건</ma3:message></span
+    >
+    <select
+      data-name="pageSize"
+      title="<ma3:message code=''>리스트</ma3:message> <ma3:message code=''>출력수</ma3:message>"
+    >
+      <option value="10">
+        <ma3:message code="PMSPMT001018">10개</ma3:message>
+      </option>
+      <option value="30">
+        <ma3:message code="PMSPMT001019">30개</ma3:message>
+      </option>
+      <option value="50">
+        <ma3:message code="PMSPMT001020">50개</ma3:message>
+      </option>
+      <option value="100">
+        <ma3:message code="PMSPMT001021">100개</ma3:message>
+      </option>
+      <option value="200">
+        <ma3:message code="PMSPMT001022">200개</ma3:message>
+      </option>
+    </select>
+  </div>
+
+  <div class="adm-table-list">
+    <table>
+      <caption>
+        <ma3:message code="PMSPMT001010">상품</ma3:message>
+        <ma3:message code="PMSPMT001023">리스트</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 5%" />
+        <col style="width: auto" />
+        <col style="width: 15%" />
+        <col style="width: 8%" />
+        <col style="width: 25%" />
+        <col style="width: 15%" />
+        <col style="width: 8%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col"><ma3:message code="PMSPMT001024">No</ma3:message></th>
+          <th scope="col">온라인콘텐츠명</th>
+          <th scope="col">상품카테고리</th>
+          <th scope="col">게시여부</th>
+          <th scope="col">콘텐츠</th>
+          <th scope="col">등록일시</th>
+          <th scope="col">등록자</th>
+        </tr>
+      </thead>
+      <tbody id="boardList">
+        <td data-name="SEQNO"></td>
+        <td data-name="ON_CONT_NM"></td>
+        <td data-name="PRDCT_CTGRY"></td>
+        <td data-name="D_FLAG"></td>
+        <td data-name="CONT_TYPE"></td>
+        <td data-name="REGIST_DT"></td>
+        <td data-name="USER_NM"></td>
+      </tbody>
+    </table>
+  </div>
+  <div class="adm-list-paging">
+    <div id="pagingDiv"></div>
+    <div class="btn" data-name="BTN_ADD_OPEN">
+      <a href="javascript:void(0);" id="applyBt" class="adm-btn-write">등록</a>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  var codeListTr = null;
+  var TOT_CONT = "";
+
+  documentReady("#PMSPMTOGT00110V", function (dom) {
+    var json = {};
+    var isSearch = true;
+    var pageSize = "10";
+    var paging = "1";
+    var PRDCT_MK_CD = "BP1006";
+    var ProductKind = "BP1006";
+    var userLvl = "${ L_SESSION.LOGIN_DATA.USER_LVL  }";
+
+    /* List 생성 */
+    codeListTr = $(dom).find("#boardList").lister();
+    codeListTr.ready().effect("fold", 10);
+
+    /* 페이지 생성 */
+    function setPage() {
+      if (userLvl != "PUL003") {
+        $(dom).find("[data-name=BTN_ADD_OPEN]").hide();
+      }
+      paging = "${ACTION_DATA.paging}";
+      pageSize = "${ACTION_DATA.pageSize}";
+      var keyword = "${ACTION_DATA.keyword}";
+      var DTL_INFO_CHANNEL = "${ACTION_DATA.DTL_INFO_CHANNEL}";
+
+      $(dom).find("[data-name=keyword]").val(keyword);
+      $(dom).find("[data-name=pageSize]").val(pageSize);
+
+      qryBoardList(paging);
+    }
+
+    /* pageSize 변경 */
+    $(dom)
+      .find("[data-name=pageSize]")
+      .bind("change", function () {
+        pageSize = $(this).val();
+        isSearch = true;
+        paging = 1;
+        ext.paging.nowPageNo = 1;
+        qryBoardList(1);
+      });
+
+    /* 검색버튼 클릭 */
+    $(dom)
+      .find("#searchBt")
+      .bind("click", function () {
+        isSearch = true;
+        paging = 1;
+        ext.paging.nowPageNo = 1;
+        qryBoardList(1);
+      });
+
+    /* 페이지 신규상품등록 */
+    $(dom)
+      .find("#applyBt")
+      .on("click", function (evt) {
+        var moveURL = (moveURL = "/product/PMSPMTOGT001_20V.view");
+        loadView(moveURL, dom, {});
+      });
+
+    /* 온라인설명의무 목록 DB조회 */
+    function qryBoardList(cPage) {
+      if (isSearch == true) {
+        json = {};
+        $(dom).find("[data-name]").inputToJson(json);
+        isSearch = false;
+      }
+      json.paging = cPage || 1;
+      var infoURL = "";
+
+      loadAction(json, dom, "/product/PMSPMTOGT001_102S.act", function (data) {
+        codeListTr.empty();
+        var dataList = data.ONLINE_LIST;
+
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (inx, value) {
+            // lister에 추가
+            codeListTr.add(value, function (row, item) {
+              $(row).jsonToInput(item, "");
+
+              $(row).bind("click", function () {
+                json.ONLINE_SEQ = dataList[inx].SEQNO; // 온라인 SEQNO
+                json.ON_CONT_NM = dataList[inx].ON_CONT_NM; // 온라인 컨텐츠명
+                json.PRDCT_CTGRY = dataList[inx].PRDCT_CTGRY; // 온라인 카테고리
+                json.PRDCT_CD = dataList[inx].PRDCT_CD; // 온라인 상품코드
+                json.D_FLAG = dataList[inx].D_FLAG; // 온라인 게시여부
+                json.TOT_CONT = dataList[inx].TOT_CONT; // 온라인 CLOB
+                json.APP_STATUS = dataList[inx].APP_STATUS; // 온라인 승인상태
+
+                infoURL = "/product/PMSPMTOGT001_20V.view";
+                loadView(infoURL, dom, json);
+              });
+            });
+          });
+        }
+
+        /* 목록, 취소 페이징 처리 */
+        ext.paging.nowPageNo = paging || 1;
+
+        /* 페이지 등록 */
+        ext.paging.create(
+          "#pagingDiv",
+          data.TOTAL_COUNT,
+          pageSize,
+          function (num) {
+            qryBoardList(num);
+            paging = num;
+          },
+          false
+        );
+        $(dom).find("#totalCnt").text(data.TOTAL_COUNT);
+      });
+    }
+
+    setPage();
+  });
+  //]]>
+</script>

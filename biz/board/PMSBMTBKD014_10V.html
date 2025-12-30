@@ -1,0 +1,168 @@
+<!--
+********************************************************************************
+* 업 무 명 : HOME > 게시판관리 > 은행공시 * 설 명 : IR 문의 * 작 성 자 : 허자영
+(950403) * 작 성 일 : 2023. 03. 13 * 관련 서비스 : * * Copyright ⓒ SC제일은행.
+All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2023. 02. 21/허자영)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSBMTBKD014_10V">
+  <div class="adm-top-search">
+    <div class="inner">
+      <select id="cateList" name="cateList">
+        <option value="">전체</option>
+        <c:forEach items="${ACTION_DATA.cateList}" var="cateList">
+          <option value="${cateList.CMMN_CD}${cateList.SUB_CD}">
+            ${cateList.CD_NM}
+          </option>
+        </c:forEach>
+      </select>
+      <select id="O_FLAG" name="O_FLAG">
+        <option value="Y">게시</option>
+        <option value="N">비게시</option>
+      </select>
+      <select id="schFlag" name="schFlag">
+        <option value="">전체목록</option>
+        <option value="C">내용</option>
+        <option value="T">제목</option>
+      </select>
+      <input
+        type="text"
+        id="keyword"
+        name="keyword"
+        style="width: 400px"
+        title="검색어 입력"
+      />
+      <button type="button" class="adm-btn-search" id="searchBtn">검색</button>
+    </div>
+  </div>
+
+  <div id="resultDiv" style="display: none">
+    <div class="adm-table-border top">
+      <table>
+        <colgroup>
+          <col style="width: 10%" />
+          <col style="width: 10%" />
+          <col style="width: *" />
+          <col style="width: 15%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">번호</th>
+            <th scope="col">분류</th>
+            <th scope="col">제목</th>
+            <th scope="col">게시여부</th>
+          </tr>
+        </thead>
+        <tbody id="result"></tbody>
+      </table>
+    </div>
+
+    <div class="adm-list-paging">
+      <!-- 페이징 -->
+      <div id="pagingDiv"></div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSBMTBKD014_10V", function (dom) {
+    // 검색버튼 클릭 이벤트
+    $(dom)
+      .find("#searchBtn")
+      .bind("click", function () {
+        fnSearch();
+      });
+
+    fnSearch();
+
+    // 게시물 목록조회 함수
+    function fnSearch(num) {
+      var param = {};
+      param.GUBN = "R";
+      param.cateList = $(dom).find("#cateList :selected").val();
+      param.O_FLAG = $(dom).find("#O_FLAG :selected").val();
+      param.schFlag = $(dom).find("#schFlag :selected").val();
+      param.keyword = $(dom).find("#keyword").val();
+      param.PAGING = num || 1;
+
+      loadAction(
+        param,
+        dom,
+        "/board/PMSBMTBKD014_101S.act",
+        function (data) {
+          var resultHtml =
+            '<tr><td colspan="4">조회된 게시물이 없습니다.</td></tr>';
+          if (data.result.length > 0) {
+            resultHtml = "";
+            $.each(data.result, function (idx, obj) {
+              resultHtml += "<tr>";
+              resultHtml +=
+                '	<td class="tdListNo" style="text-align:center"></td>';
+              resultHtml +=
+                '	<td style="text-align:center">' + obj.CD_NM + "</td>";
+              resultHtml +=
+                '	<td style="text-align:center"><a href="#;" onclick="doFrm(\'' +
+                obj.SEQNO +
+                "');\">" +
+                obj.TITLE +
+                "</a>";
+              resultHtml +=
+                '	<td style="text-align:center">' + obj.O_FLAG + "</td>";
+              resultHtml += "</tr>";
+            });
+          }
+
+          $(dom).find("#result").html(resultHtml);
+          $(dom).find("#resultDiv").show();
+
+          // 목록번호 출력
+          var listNo = data.totCnt - (param.PAGING - 1) * 10;
+          var $el = $(".tdListNo");
+          if ($el.length) {
+            for (var i = 0; i < $el.length; i++) {
+              if (i > 0) listNo--;
+              if ($el.eq(i).html() == "") $el.eq(i).html(listNo);
+            }
+          } else {
+            $el.html(listNo);
+          }
+
+          // 페이징
+          ext.paging.create(
+            "#pagingDiv",
+            data.totCnt,
+            10,
+            function (num) {
+              fnSearch(num);
+            },
+            false
+          );
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    }
+
+    // 상세화면 이동 함수
+    doFrm = function (id) {
+      if (typeof id == "undefined" || id == "") {
+        alert("잘못된 접근입니다.");
+        return false;
+      }
+      loadView("/board/PMSBMTBKD014_20V.view", dom, { SEQNO: id });
+    };
+  });
+
+  //]]>
+</script>

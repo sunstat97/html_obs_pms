@@ -1,0 +1,226 @@
+<!--
+********************************************************************************
+* 업   무   명 : PMS > 서비스관리 > PMS코드관리
+* 설        명 :  PMS코드관리 상세 조회 & 수정
+* 작   성   자 : 서홍민 (926876)
+* 작   성   일 : 2019. 02. 27
+* 관련 서비스  : 
+*				PMSSMTPCM001_201S ( 서비스 목록 조회 )
+*				PMSSMTPCM001_202S ( 중복체크 조회 )
+*				PMSSMTPCM001_203S ( 등록 수정 )
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2019. 02. 27/서홍민)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<style>
+input[readonly='readonly']{border-color:#bdbec1;background:#eceff3;}
+.adm-table-list .tag5{background:#8A0808;}
+
+*[class^="form"] input[type="checkbox"]:checked:disabled {filter: brightness(.7);}  
+
+*[class^="form"] input[type="checkbox"]:disabled {filter: brightness(.8);}  
+*[class^="form"] input[type="radio"]:disabled {filter: brightness(.8);}  
+*[class^="form"] input[type="text"]:disabled {filter: brightness(.8);}  
+</style>
+
+<div id="PMSSYMHOD001_10V">
+	<!-- #content -->
+	
+	<form id="frm" name="frm" method="POST">
+	<iframe id="excelIframe" name="excelIframe" width="0" height="0" ></iframe>
+
+	<input type="hidden" id="isType" data-name="isType"  />
+
+	<div class="adm-top-search" style="width:880px;">
+		<p class="total inner">
+           	<span class="tit">휴일년도선택</span>&nbsp;
+   	        <select id="REST_YEAR" data-name="REST_YEAR" name="REST_YEAR">
+				<c:forEach items="${ACTION_DATA.selectYearList}"  var="result" varStatus="status"  >	
+		            <option value="${result.REST_DT}" ${result.REST_DT eq ACTION_DATA.REST_YEAR ? "selected='selected'" : "" }>${result.REST_DT}년</option>
+				</c:forEach>
+           	</select>
+			<button type="button" onClick="doSearch();" id="admBtnSearch" class="adm-btn-search"> <ma3:message code='PMSSMT11308'>검색</ma3:message></button>
+			<button type="button"  id="admBtnDownload" class="adm-btn-search"><ma3:message code='PMSSMT11319'>엑셀다운로드</ma3:message></button>
+		</p>
+    </div>
+	</form>
+
+    <div class="adm-table-list">
+        <table style="width:880px;">
+            <caption><ma3:message code="PMSSMT012011">상품리스트</ma3:message></caption>
+            <colgroup>
+                <col style="width:10%;">
+                <col style="width:20%;">
+                <col style="width:20%;">
+                <col style="width:20%;">
+                <col style="width:20%;">
+                <col style="width:10%;">
+            </colgroup>
+            <thead>
+                <tr>
+                    <th scope="col"><ma3:message code="PMSSMT012012">번호</ma3:message></th>
+                    <th scope="col">휴일일자</th>
+                    <th scope="col"><ma3:message code="PMSSMT012016">사용여부</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSSMT012018">등록일</ma3:message></th>
+                    <th scope="col">등록자</th>
+                    <th scope="col"><ma3:message code="PMSSMT012019">수정</ma3:message></th>
+                </tr>
+            </thead>
+            <tbody>
+				<c:forEach items="${ACTION_DATA.restList}"  var="result" varStatus="status"  >	
+					<c:set var="rCnt" value="${status.index + 1}" />
+					<tr>
+						<td>${result.SEQNO}</td>
+						<td>${result.REST_DT}</td>
+						<c:if test="${ fn:trim(result.REST_FLG) eq 'Y'}">
+							<td><em class="tag3">사용</em></td>
+						</c:if>
+						<c:if test="${ fn:trim(result.REST_FLG) eq 'N'}">
+							<td><em class="tag4">미사용</em></td>
+						</c:if>
+						<td>${result.UPD_DT}</td>
+						<td>${result.UPD_ID}</td>
+						<td><em onclick="doModify('${result.SEQNO}','${result.REST_DT}','${fn:trim(result.REST_FLG)}','${result.REGIST_DT}')" class="tag4 delItem" style="padding:0px;cursor:pointer;">수정</em> <em onclick="doDelete('${result.SEQNO}')" class="tag5 delItem" style="padding:0px;cursor:pointer;">삭제</em></td>
+					</tr>
+				</c:forEach>
+				<tr height="1px;"><td colspan="6"></td></tr>
+				 <tr>
+                    <td><input type="text" name="SEQNO" data-name="SEQNO" readonly="readonly" style="width:30px;"></td>
+                    <td><input type="date" value="${ACTION_DATA.REST_YEAR}-01-01" name="REST_DT" data-name="REST_DT" title="휴일"></td>
+                    <td>
+						<span class="form-radio">
+							<input type="radio" name="radio1" id="radio1_1" data-name="REST_FLG" checked="true" value="Y">
+							<label for="radio1_1">사용</label>
+						</span>
+						<span class="form-radio">
+							<input type="radio" name="radio1" id="radio1_2" data-name="REST_FLG" value="N">
+							<label for="radio1_2">미사용</label>
+						</span>
+					</td>
+                    <td><input type="date"  title="<ma3:message code='PMSBMT003023'>작성일</ma3:message>"  name="REGIST_DT"  data-name="REGIST_DT" readonly="readonly"></td>
+                    <td>${ L_SESSION.LOGIN_DATA.USER_ID}</td>
+					<td><em class='tag2 delItem' id="admBtnWrite" style='padding:0px;width:82px;height:40px;cursor:pointer;'><p style="margin-top:6px;">휴일등록</p></em></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+	
+	<!-- // #content -->
+</div>
+
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSSYMHOD001_10V", function(dom){
+	
+	//사용자가 아니면 등록/수정 버튼 숨김처리
+	var sessUserLvl = "${ L_SESSION.LOGIN_DATA.USER_LVL}" ;
+	if ( sessUserLvl != "PUL003") {
+		$(dom).find("#admBtnWrite").hide();
+	}
+
+	$(dom).find('[data-name=REGIST_DT]').val(nowDate());	
+	
+	var json = {};
+
+	function nowDate(){
+		var StringDate = JUtilDate.getYear() + "-" + JUtilDate.getMonth()+ "-" + JUtilDate.getDay();
+		return StringDate;
+	}
+	
+	/* 등록버튼 클릭 */
+	$(dom).find('#admBtnWrite').bind("click", function(){
+		
+		if ( $(dom).find("[data-name=REST_DT]").val() == "") {
+			alert("휴일을 선택해주세요.");
+			$(dom).find("[data-name=REST_DT]").focus();
+			return false;
+		}
+
+		json = {};
+		$(dom).find('[data-name]').inputToJson(json);
+		
+		loadAction(json, $(dom), "/system/PMSSYMHOD001_201S.act", function(data){
+			if ( data.result != "Y" && $(dom).find("[data-name=isType]").val() != "doModify") {
+				alert("이미 등록된 휴일입니다.");
+				return false;
+			} else {
+				var alertMsg01 = "<ma3:message code='PMSSMT011023'>등록 하시겠습니까?</ma3:message>";
+				var alertMsg02 = "<ma3:message code='PMSSMT011022'>정상적으로 등록 되었습니다.</ma3:message>";
+				if ( $(dom).find("[data-name=isType]").val() == "doModify") {
+					alertMsg01 = "<ma3:message code='PMSSMT011024'>수정 하시겠습니까?</ma3:message>";
+					alertMsg02 = "<ma3:message code='PMSSMT011025'>정상적으로 수정 되었습니다.</ma3:message>";
+				}
+				
+				if ( confirm(alertMsg01)) {
+					loadAction(json, $(dom), "/system/PMSSYMHOD001_202S.act", function(){
+						alert(alertMsg02);
+						json.REST_YEAR = $(dom).find("[data-name=REST_DT]").val().substring(0,4);
+						loadView("/system/PMSSYMHOD001_10V.view", $(dom), json);
+					});
+				}
+			}
+		});
+	});
+	
+	/* 수정버튼 클릭 */
+	doModify = function (SEQNO, REST_DT, REST_FLG, REGIST_DT) {
+		$(dom).find("#admBtnWrite").html("<p style='margin-top:6px;'>휴일수정</p>");
+		$(dom).find("[data-name=isType]").val("doModify");
+		$(dom).find("[data-name=SEQNO]").val(SEQNO);
+		$(dom).find("[data-name=REST_DT]").val(REST_DT);
+
+		if (REST_FLG == "Y") {
+			$(dom).find("#radio1_1").prop("checked", true);
+		} else {
+			$(dom).find("#radio1_2 ").prop("checked", true);
+		}
+		
+		$(dom).find("[data-name=REGIST_DT]").val(REGIST_DT);
+		$(dom).find("[data-name=REST_DT]").focus();
+	}
+
+	/* 삭제버튼 클릭 */
+	doDelete = function (SEQNO) {
+		$(dom).find("[data-name=isType]").val("doDelete");
+
+			$(dom).find("[data-name=SEQNO]").val(SEQNO);
+
+			var alertMsg01 = "삭제 하시겠습니까?";
+			var alertMsg02 = "정상적으로 삭제 되었습니다.";
+			
+			if ( confirm(alertMsg01)) {
+
+				json = {};
+				$(dom).find('[data-name]').inputToJson(json);
+
+				loadAction(json, $(dom), "/system/PMSSYMHOD001_202S.act", function(){
+					alert(alertMsg02);
+					json.REST_DT = "${ ACTION_DATA.REST_DT}";
+					loadView("/system/PMSSYMHOD001_10V.view", $(dom), json);
+				});
+			}
+	}
+
+	/* 수정버튼 클릭 */
+	doSearch = function () {
+		json = {};
+		json.REST_YEAR = $(dom).find("[data-name=REST_YEAR]").val();
+		loadView("/system/PMSSYMHOD001_10V.view", $(dom), json);
+	}
+
+	/* 엑셀 다운로드 */
+	$(dom).find("#admBtnDownload").bind("click", function(){
+		$("#frm").attr( {target:"excelIframe", action:"/system/PMSSYMHOD001_203S.act" }).submit();
+	});
+});
+//]]>
+</script>  

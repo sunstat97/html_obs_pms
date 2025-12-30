@@ -1,0 +1,370 @@
+<!--
+********************************************************************************
+* 업   무   명 : PMS > 상품관리 > 본부 우대금리 등록/관리
+* 설        명 : 본부 우대금리 등록/관리 리스트 조회
+* 작   성   자 : 최정수(834645)
+* 작   성   일 : 2023. 03. 30
+* 관련 서비스  : 
+				PMSBMTNTC001_206S 공통코드조회
+				PMSPMTHDO001_102S 아이템 조회
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2023. 03. 30/최정수)
+* </pre>
+********************************************************************************
+-->
+
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+	<div id="PMSPMTHDO00110V">
+		<div class="adm-top-search" style="text-align:left">
+	        <span class="tit"><ma3:message code='PMSMMT003002'>적용상품군</ma3:message></span>
+	        <select name="APP_PRDCT_GRP" data-name="APP_PRDCT_GRP" title="<ma3:message code='PMSMMT003004'>게시여부</ma3:message>" >
+	            <option value=""><ma3:message code='PMSMMT003003'>전체</ma3:message></option>
+	        </select>
+	        <button type="button" class="adm-btn-search"><ma3:message code='PMSMMT003009'>검색</ma3:message></button>
+	    </div>
+	
+	    <div class="adm-list-top">
+	        <a href="#" class="adm-btn-list"><ma3:message code='PMSMMT003013'>전체목록</ma3:message></a>
+	        <p class="total"><ma3:message code='PMSMMT003014'>검색결과 : </ma3:message><ma3:message code='PMSMMT003015'>총 </ma3:message><span id="totalCnt"></span><ma3:message code='PMSMMT003016'> 건</ma3:message></p>
+	    </div>
+	
+	    <div class="adm-table-list">
+	        <table>
+	            <caption><ma3:message code='PMSMMT003001'>아이템</ma3:message> <ma3:message code='PMSMMT003017'>리스트</ma3:message></caption>
+	            <colgroup>
+	                <col style="width:5%;">
+	            	<col style="width:5%;">
+	                <col style="width:10%;">
+	                <col style="width:25%;">
+	                <col style="width:10%;">
+	                <col style="width:auto;">
+	                <col style="width:10%;">
+	                <col style="width:10%;">
+	            </colgroup>
+	            <thead>
+	                <tr>
+	                	<th scope="col"><ma3:message code='PMSMMT001071'>선택</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSMMT003018'>번호</ma3:message></th>
+						<th scope="col">등록일시</th>
+						<th scope="col">적용조건</th>
+						<th scope="col">우대금리 코드</th>
+						<th scope="col">적용일시</th>
+						<th scope="col">적용여부</th>
+						<th scope="col">우선순위<button type="button" id="admBtnUp" class="adm-btn-down" value="DESC">down</button></th>
+	                    
+	                    <!-- <th scope="col"><ma3:message code='PMSMMT003065'>당첨처리</ma3:message></th> -->	                    
+	                </tr>
+	            </thead>
+	            <tbody id="boardList">
+	            	<!-- E11 DB 세팅 키값 -->
+	            	<td>
+                        <span class="form-checkbox alone">
+                            <input type="checkbox" id="checkBox">
+                        </span>
+	                </td>
+	                <td data-name="SEQNO"></td>
+	                <td data-name="REGIST_DT"></td>
+	                <td data-name="APP_CND"></td>
+	                <td><a href="#none;" data-name="PRMRATE_CD"></td>
+	                <td data-name="APP_DT"></td>					
+	                <td data-name="APP_FLAG"></td>
+					<td>
+						<input class="short" title="노출순서"  data-name="PRFRNC_RANK" placeholder="0" >  <!-- placeholder="5"> -->
+						<button type="button" data-name="SORD_BTN" class="adm-btn-apply"><ma3:message code='PMSSMT081018'>적용</ma3:message></button>
+					</td>
+	            </tbody>
+	        </table>
+	    </div>
+	    
+	    <div class="adm-list-paging" >
+	        <div id="pagingDiv"></div>     		
+		    <div class="btn" data-name="BTN_ADD_OPEN" >
+		    	<a href="javascript:void(0);" id="deleteBt" class="adm-btn-cancel"><ma3:message code='PMSMMT001072'>삭제</ma3:message></a>
+		    	<a href="#none;" class="adm-btn-write" ><ma3:message code="PMSMMT003030">등록></ma3:message> </a>
+		    	<!-- <button type="button" id="admBtnEdit" class="adm-btn-edit">등록</button> -->
+		    </div>
+	    </div>
+	</div>
+<!-- <head>
+<title>PMS > <ma3:message code='PMSMMT003001'>이벤트</ma3:message> > <ma3:message code='PMSMMT003017'>리스트</ma3:message></title>
+</head> -->
+<script type="text/javascript">
+//<![CDATA[
+	var codeListTr 	= null;
+	documentReady("#PMSPMTHDO00110V", function(dom) {
+		var SEQNO = "${ ACTION_DATA.SEQDATA }";
+		var userLvl = "${ L_SESSION.LOGIN_DATA.USER_LVL  }" ;
+		var json = {};
+		var paging = "";
+		var isSearch = true;
+		var PRFRNC_RANK = false;
+		var userId  = "${ L_SESSION.LOGIN_DATA.USER_ID   }" ;
+		var textJson = {
+				'btnConfirm' : '<ma3:message code="PMSMMT003030">등록</ma3:message>',
+				
+		};
+		/* List 생성 */
+		codeListTr = $(dom).find('#boardList').lister();
+		codeListTr.ready().effect('fold', 10);
+	
+		function setPage () {
+			
+			if(userLvl != "PUL003" ){
+				$(dom).find("[data-name=BTN_ADD_OPEN]").hide();
+			}
+			
+			paging = "${ACTION_DATA.paging}";
+			var pageSize = "${ACTION_DATA.pageSize}";
+			var APP_PRDCT_GRP = "${ACTION_DATA.APP_PRDCT_GRP}";
+			var keyword = "${ACTION_DATA.keyword}";
+			var schFlag = "${ACTION_DATA.schFlag}";
+			var ITEM_FLAG = "${ACTION_DATA.ITEM_FLAG}";
+//			var APP_PRDCT_GRP = "${ACTION_DATA.APP_PRDCT_GRP}";
+			var ITEM_FLAG = "${ACTION_DATA.ITEM_FLAG}";
+	
+			$(dom).find("[data-name=APP_PRDCT_GRP]").val(APP_PRDCT_GRP);
+			$(dom).find("[data-name=keyword]").val(keyword);
+			$(dom).find("[data-name=schFlag]").val(schFlag);
+			$(dom).find("[data-name=ITEM_FLAG]").val(ITEM_FLAG);
+//			$(dom).find("[data-name=APP_PRDCT_GRP]").val(APP_PRDCT_GRP);
+			
+			//공통코드 조회해야함! 
+			var CMMN_CD = {
+				'smKind_CD' : "PRD",
+			};
+			loadAction(CMMN_CD,dom,'/board/PMSBMTNTC001_206S.act',	function(data) {
+						
+						//================================
+						var tmpList =  data.smKind_DATA || {};
+						var APP_PRDCT_GRP = 'APP_PRDCT_GRP'; 
+						var size = parseInt(tmpList.length);
+					 	
+						delSelectAllOptions(APP_PRDCT_GRP);
+						addSelectOptions(APP_PRDCT_GRP , "<ma3:message code='PMSMMT003003'>전체</ma3:message>", "");
+			
+						if ( size > 0 ) {
+							for(var i = 0; i < size; i ++) {
+								var doc = tmpList[i];
+								var strOptionValue = doc.CTGRY_CD;								
+									addSelectOptions(APP_PRDCT_GRP , doc.CD_NM, strOptionValue);	
+							}
+						}
+						qryBoardList(1);
+					});			
+					qryBoardList(1);
+		}
+	
+		/* 전체목록 */
+		$(dom).find(".adm-list-top > a").bind("click", function() {
+			json = {
+					"APP_PRDCT_GRP" : "",
+					"ITEM_FLAG" : "",
+					"keyword" : "",
+					"schFlag" : "",
+					"COMP_CD" : ""
+			};
+			ext.paging.nowPageNo = 1;
+			qryBoardList(1);
+		});
+		/* 검색버튼 클릭 */
+		$(dom).find('.adm-btn-search').bind("click", function(){
+			isSearch = true;
+			ext.paging.nowPageNo = 1;
+//			$(dom).find("[data-name=APP_PRDCT_GRP]").val(APP_PRDCT_GRP);
+			qryBoardList(1);
+		});
+		
+		
+		/* 약관 선택삭제 */
+		$(dom).find('#deleteBt').on("click", function(evt) {			
+			var checkList = $($(dom).find("#boardList")).find("td > span > input[type=checkBox]");
+			var checkLength = 0;
+			var checkArray = [];
+			var checkType = [];
+			for ( var i=0;i<checkList.length;i++ ) {
+				if ( checkList[i].checked == true ) {
+					checkArray.push(checkList[i].value);
+					checkType.push(checkList[i].id);
+					checkLength++;
+				}
+			}
+
+			/* 선택 1건이상일시 */
+			if ( !checkLength > 0 ) {
+				alert("<ma3:message code='PMSMMT000019'>1건 이상 선택해 주세요.</ma3:message>");
+				return;
+			}
+
+			/* 선택 ArrayList */
+			var deleteJson = {
+					"checkArray" : checkArray,
+					"checkType" : checkType,
+					"checkLength" : checkLength
+			}
+			MessageDialog.confirm("Alert", "<ma3:message code='PMSMMT000020'>아이템을 삭제하시겠습니까?</ma3:message>", function(result) {
+				/* 선택 아이템 삭제 */
+				loadAction(deleteJson, dom, "/product/PMSPMTHDO001_103S.act", function(data) {
+					alert("<ma3:message code='PMSMMT000021'>삭제되었습니다.</ma3:message>");
+					paging = 1;
+					ext.paging.nowPageNo = 1;
+					qryBoardList(1);
+				});	
+			});
+		});		
+
+		/* 정렬 */
+		$(dom).find('#admBtnUp').bind("click", function() {
+			json = {};
+			var attrClass = $(this).attr("class");
+			if ( attrClass.indexOf('down') > -1 ) {
+				$(this).removeClass("adm-btn-down");
+				$(this).addClass("adm-btn-up");
+				json.sortOrd = "ASC";
+			} else {
+				$(this).removeClass("adm-btn-up");
+				$(this).addClass("adm-btn-down");
+				json.sortOrd = "DESC";
+			}
+			qryBoardList(1);
+		});
+		
+		
+		/* 페이지 등록 */
+		$(dom).find('.adm-btn-write').on("click", function(evt) {		
+			loadView("/product/PMSPMTHDO001_20V.view", dom, json);
+		});
+		/* 게시판 정보 DB조회 */
+		function qryBoardList(cPage) {
+			if ( isSearch == true ){
+				json = {};
+				$(dom).find('[data-name]').inputToJson(json);
+				isSearch = false;
+			}
+			json.paging = cPage || 1;
+			loadAction(json, dom, "/product/PMSPMTHDO001_102S.act", function(data) {
+				codeListTr.empty();
+				var dataList = data.CODE_LIST;
+				if ( dataList && dataList.length > 0 ) { 
+					
+					$.each(dataList, function(inx, value) {
+						
+						// lister에 추가
+						codeListTr.add(value, function(row, item){							
+/*							
+							//진행여부
+							var tmpEvtFlag = item.ITEM_FLAG.substring(0,1) ;
+							var tmpEvtFlag2 = item.ITEM_FLAG.substring(1,item.ITEM_FLAG.length) ;
+							if(tmpEvtFlag =='Y'){
+								item.ITEM_FLAG = '<ma3:message code="PMSMMT003024">진행중</ma3:message>' +tmpEvtFlag2 ;
+							}else if(tmpEvtFlag =='N'){
+								item.ITEM_FLAG = '<ma3:message code="PMSMMT003025">종료</ma3:message>'+tmpEvtFlag2 ;
+							}
+							//게시여부
+							if(tmpEvtFlag =='Y'){
+								item.D_FLAG = '<ma3:message code="PMSMMT003010">게시</ma3:message>' ;
+								$(row).find("[data-name=D_FLAG]").addClass("tag3");
+							}else if(tmpEvtFlag =='N'){
+								item.D_FLAG = '<ma3:message code="PMSMMT003011">비게시</ma3:message>';
+								$(row).find("[data-name=D_FLAG]").addClass("tag4");
+							}
+*/
+
+							// 각 Row의 이벤트는 여기서 처리
+							$(row).find('[data-name=SORD_BTN]').on('click', function() {
+								PRFRNC_RANK = true;
+								var sordJson = {};
+								/* E11 펀드, 카드사에 따라서 수정 가능성 있음. 조건 추가 가능성  */
+								sordJson.PRFRNC_RANK = $(row).find('[data-name=PRFRNC_RANK]').val();
+								sordJson.SEQNO = item.SEQNO;							
+								sordJson.REGIST_ID = userId ;
+								loadAction(sordJson, dom,'/product/PMSPMTHDO001_104S.act',function (resultData) {
+									var cnt = resultData.Cnt;
+									if(cnt == 1){
+										alert('동일한 숫자가 있습니다.');
+										$(row).find('[data-name=PRFRNC_RANK]').val(0);
+									}else{										
+										/* 적용성공 */
+										alert('우선순위가가 적용되었습니다.');
+									}									
+								});
+								return;
+							});
+
+							var APP_CND = '';
+							if(item.APP_CND1 =='Y'){
+								if(APP_CND.length > 0){
+									APP_CND = APP_CND + ", 신용등급";
+								}else{
+									APP_CND = APP_CND + "신용등급";
+								}
+							}
+							if(item.APP_CND2 =='Y'){
+								if(APP_CND.length > 0){
+									APP_CND = APP_CND + ", 대출한도";
+								}else{
+									APP_CND = APP_CND + "대출한도";
+								}
+							}
+							if(item.APP_CND3 =='Y'){
+								if(APP_CND.length > 0){
+									APP_CND = APP_CND + ", 고객등급";
+								}else{
+									APP_CND = APP_CND + "고객등급";
+								}
+							}
+							if(item.APP_CND4 =='Y'){
+								if(APP_CND.length > 0){
+									APP_CND = APP_CND + ", 이벤트";
+								}else{
+									APP_CND = APP_CND + "이벤트";
+								}
+							}
+							if(item.APP_CND5 =='Y'){
+								if(APP_CND.length > 0){
+									APP_CND = APP_CND + ", 제휴코드";
+								}else{
+									APP_CND = APP_CND + "제휴코드";
+								}
+							}
+							item.APP_CND = APP_CND;
+
+							if(item.APP_FLAG == "Y"){
+								item.APP_FLAG = "적용";
+							}else{
+								item.APP_FLAG = "미적용";
+							}
+							
+							$(row).jsonToInput(item, "");/* E11 */
+							
+							$(row).find("input[type=checkBox]").val(item.SEQNO);
+							$(row).find("input[type=checkBox]").attr("id",item.SEQNO);
+							$(row).find("input[type=checkBox]").on("click", function() {
+								isCheck = true;
+								return;
+							});							
+							
+							// 각 Row의 이벤트는 여기서 처리
+							$(row).find("[data-name=PRMRATE_CD]").bind("click", function(){								
+								json.SEQNO = item.SEQNO;							
+								loadView("/product/PMSPMTHDO001_20V.view", dom, json);
+							});
+						});
+					});
+				}
+				/* 페이지 등록 */
+				ext.paging.create ("#pagingDiv", data.TOTAL_COUNT, 20, function(num){
+					qryBoardList(num);
+					paging = num;
+				}, false );
+				$(dom).find("#totalCnt").text(data.TOTAL_COUNT);
+			});
+		}
+		setPage();
+	});
+//]]>
+</script>

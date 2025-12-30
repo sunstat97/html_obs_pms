@@ -1,0 +1,297 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 상품정보관리 > 상품관리 > 아이콘 관리 * 설 명 : 아이콘 관리
+리스트를 조회합니다. * 작 성 자 : 박명훈 (926639) * 작 성 일 : 2019. 02. 01 *
+관련 서비스 : PMSPMTICM001_101S (화면) PMSPMTICM001_102S (아이콘 리스트 조회)
+PMSPMTICM001_103S (검색조건 상품속성구분 조회) PMSPMTPTR001_103S (SUB_CD(TB)
+상품공통) * Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최처작상저 (1.0/2019.02.01/박명훈)
+* [변경내용요약] (1.0/2018. 12.11/홍길동)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSPMTICM00110V">
+  <h2 class="adm-tit">
+    <ma3:message code="PMSPMT011001">아이콘검색</ma3:message>
+  </h2>
+  <div class="adm-top-search">
+    <div class="inner">
+      <span class="tit"
+        ><ma3:message code="PMSPMT011002">적용채널</ma3:message></span
+      >
+      <select
+        name="chnnlMkCd"
+        id="chnnlMkCd"
+        data-name="chnnlMkCd"
+        title="<ma3:message code='PMSPMT011002'>적용채널</ma3:message>"
+      ></select>
+    </div>
+    <div class="inner">
+      <span class="tit"
+        ><ma3:message code="PMSPMT011003">속성선택</ma3:message></span
+      >
+      <select
+        name="prdctAttrbId"
+        id="prdctAttrbId"
+        data-name="prdctAttrbId"
+        title="<ma3:message code='PMSPMT011004'>속성구분</ma3:message>"
+      ></select>
+      <select
+        data-name="schFalg"
+        name="schFalg"
+        id="schFalg"
+        title="<ma3:message code='PMSPMT011005'>속성명</ma3:message>"
+      >
+        <option value="">
+          <ma3:message code="PMSPMT011007">전체</ma3:message>
+        </option>
+        <option value="T">
+          <ma3:message code="PMSPMT011005">속성명</ma3:message>
+        </option>
+        <option value="C">
+          <ma3:message code="PMSPMT011006">속성코드</ma3:message>
+        </option>
+      </select>
+      <input
+        type="text"
+        id="keyWord"
+        name="keyWord"
+        data-name="keyWord"
+        title="<ma3:message code='PMSPMT011008'>검색어입력</ma3:message>"
+      />
+      <button type="button" id="searchBt" class="adm-btn-search">
+        <ma3:message code="PMSPMT011009">검색</ma3:message>
+      </button>
+    </div>
+  </div>
+
+  <h2 class="adm-tit">
+    <ma3:message code="PMSPMT011010">속성검색</ma3:message>
+  </h2>
+
+  <!-- 2019-03-28 '사용여부' 컬럼 추가  -->
+  <div class="adm-table-list">
+    <table>
+      <caption>
+        <ma3:message code="PMSPMT011010">속성검색</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 5%" />
+        <col style="width: 10%" />
+        <col style="width: auto" />
+        <col style="width: auto" />
+        <col style="width: auto" />
+        <col style="width: 10%" />
+        <col style="width: 10%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">
+            <ma3:message code="PMSPMT011011">번호</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSPMT011012">채널</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSPMT011013">속성구분(코드)</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSPMT011014">속성명(코드)</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSPMT011015">아이콘</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSPMT011016">사용여부</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSPMT011017">수정</ma3:message>
+          </th>
+        </tr>
+      </thead>
+      <tbody id="boardList">
+        <tr>
+          <td data-name="RNCNT"></td>
+          <td data-name="CHN_NM"></td>
+          <td data-name="ATTRB_NM_CD"></td>
+          <td data-name="ICON_NM"></td>
+          <td>
+            <div class="adm-img-icon">
+              <img data-name="ICON_PT" src="" />
+            </div>
+          </td>
+          <td data-name="USE_IND"></td>
+          <td>
+            <button type="button" class="adm-btn-change1">
+              <ma3:message code="PMSPMT011017">수정</ma3:message>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="adm-list-paging">
+    <div id="pagingDiv"></div>
+    <div class="btn">
+      <a href="javascript:void(0);" id="applyBt" class="adm-btn-write"
+        ><ma3:message code="PMSPMT011018">등록</ma3:message></a
+      >
+    </div>
+  </div>
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  var codeListTr = null;
+  documentReady("#PMSPMTICM00110V", function (dom) {
+    /* 검색유무 */
+    var isSearch = true;
+    var paging = "1";
+    var json = {};
+    /* Table List 생성 */
+    codeListTr = $(dom).find("#boardList").lister();
+    codeListTr.ready().effect("fold", 10);
+
+    /* 화면 로드 */
+    function setPage() {
+      var chnnlMkCd = "${ACTION_DATA.chnnlMkCd}";
+      var prdctAttrbId = "${ACTION_DATA.prdctAttrbId}";
+      var keyWord = "${ACTION_DATA.keyWord}" || "";
+      var schFalg = "${ACTION_DATA.schFalg}";
+
+      $(dom).find("#keyWord").val(keyWord);
+      $(dom).find("#schFalg").val(schFalg);
+      var pageData = {
+        chnnlMkCd: chnnlMkCd,
+        prdctAttrbId: prdctAttrbId,
+      };
+      qryChn(pageData);
+    }
+
+    /* 채널정보 */
+    function qryChn(pageData) {
+      var chnData = {
+        cmmnCd: "CHN",
+      };
+      loadAction(
+        chnData,
+        dom,
+        "/product/PMSPMTPTR001_103S.act",
+        function (data) {
+          var chnJson = data.CMMN_LIST || {};
+          if (chnJson.length > 0) {
+            delSelectAllOptions("chnnlMkCd");
+            for (var i = 0; i < chnJson.length; i++) {
+              addSelectOptions(
+                "chnnlMkCd",
+                chnJson[i].CD_NM,
+                chnJson[i].CTGRY_CD
+              );
+            }
+            if (pageData.chnnlMkCd != null && pageData.chnnlMkCd != "") {
+              $(dom).find("#chnnlMkCd").val(pageData.chnnlMkCd);
+            }
+          }
+          qryAttrb(pageData);
+        }
+      );
+    }
+
+    /* 속성구분정보 */
+    function qryAttrb(pageData) {
+      loadAction({}, dom, "/product/PMSPMTICM001_103S.act", function (data) {
+        var ATTRB_LIST = data.ATTRB_LIST || [];
+        if (ATTRB_LIST.length > 0) {
+          delSelectAllOptions("prdctAttrbId");
+          addSelectOptions(
+            "prdctAttrbId",
+            "<ma3:message code='PMSPMT011007'>전체</ma3:message>",
+            ""
+          );
+          for (var i = 0; i < ATTRB_LIST.length; i++) {
+            addSelectOptions(
+              "prdctAttrbId",
+              ATTRB_LIST[i].ATTRB_NM,
+              ATTRB_LIST[i].PRDCT_ATTRB_ID
+            );
+          }
+          if (pageData.prdctAttrbId != null && pageData.prdctAttrbId != "") {
+            $(dom).find("#prdctAttrbId").val(pageData.prdctAttrbId);
+          }
+          qryBoardList(1);
+        }
+      });
+    }
+
+    /* 게시판 정보 DB조회 */
+    function qryBoardList(cPage) {
+      if (isSearch == true) {
+        json = {};
+        $(dom).find("[data-name]").inputToJson(json);
+        isSearch = false;
+      }
+      json.paging = cPage || 1;
+
+      loadAction(json, dom, "/product/PMSPMTICM001_102S.act", function (data) {
+        codeListTr.empty();
+        var dataList = data.ICON_LIST;
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (inx, value) {
+            codeListTr.add(value, function (row, item) {
+              $(row).jsonToInput(item, "");
+              /* E11 이미지 추가수정필요 */
+              $(row)
+                .find("[data-name=ICON_PT]")
+                .attr("src", SERVER_URL + item.ICON_PT);
+              $(row)
+                .find(".adm-btn-change1")
+                .bind("click", function () {
+                  json.icnCd = item.ICN_CD;
+                  loadView("/product/PMSPMTICM001_20V.view", dom, json);
+                });
+            });
+          });
+        }
+
+        /* 페이지 등록 */
+        ext.paging.create(
+          "#pagingDiv",
+          data.TOTAL_COUNT,
+          "10",
+          function (num) {
+            qryBoardList(num);
+            paging = num;
+          },
+          false
+        );
+      });
+    }
+
+    /* 버튼 */
+
+    /* 검색 */
+    $(dom)
+      .find("#searchBt")
+      .bind("click", function () {
+        isSearch = true;
+        ext.paging.nowPageNo = 1;
+        qryBoardList(1);
+        return;
+      });
+
+    /* 등록버튼 */
+    $(dom)
+      .find("#applyBt")
+      .bind("click", function () {
+        loadView("/product/PMSPMTICM001_20V.view", dom, {});
+        return;
+      });
+
+    setPage();
+  });
+  //]]>
+</script>

@@ -1,0 +1,384 @@
+<!--
+********************************************************************************
+* 업   무   명 : PMS > 서비스관리 > 나만의 맞춤공지관리 > 등록/수정
+* 설        명 : 나만의 맞춤공지관리 > 등록/수정
+* 작   성   자 : 손상수 (925420)
+* 작   성   일 : 2019.06.11
+* 관련 서비스  : 
+				PMSSMTCSM001_201S (진입)
+				PMSSMTSCM001_202S (상세조회)
+				PMSSMTSCM001_203S (등록/수정 분기)
+				PMSSMTSCM001_204S (등록)
+				PMSSMTSCM001_205S (수정)
+				
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* [변경내용요약] (1.0/20xx.xx.xx/홍길동)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<!-- <%@include file="/product/smartEditor/SmartEditor2.jsp"%> -->
+<div id="PMSSMTCSM001_20V" >
+<!-- #content start-->
+	    <form>
+		    <div class="adm-table-write">
+		        <table>
+		            <caption><ma3:message code="PMSSMT11400">나만의 맞춤공지관리</ma3:message></caption>
+		            <colgroup>
+		                <col style="width:15%;">
+		                <col style="width:%;">
+		            </colgroup>
+		            <tbody>
+						<tr> 
+						    <th scope="row"><ma3:message code="PMSSMT11402">DB연동</ma3:message></th>	
+							<td>
+	                            <input type="text"  style="width:100px;" data-name="CTGRY"  name="CTGRY"  title="<ma3:message code='PMSSMT11402'>DB연동</ma3:message>" data-filter=":len[1,2]:num">
+	                            <c:if test="${ACTION_DATA.req_CTGRY eq '' or empty ACTION_DATA.req_CTGRY}">
+	                            	<a href="#" id="admBtnSearch" class="adm-btn"><ma3:message code="PMSSMT011003">중복조회</ma3:message></a>
+	                            </c:if>
+								<input type="hidden" id="codeDupCheck" data-name="codeDupCheck" value="N" />
+							</td>
+						</tr>		            		            	
+		                <tr>
+		                    <th scpoe="row"><ma3:message code="PMSSMT11410">등록일</ma3:message></th>
+		                    <td data-name="UPD_DT"  readonly></td>
+		                </tr>
+		                <tr>
+		                    <th scope="row"><ma3:message code="PMSSMT11403">구분(국문)</ma3:message></th>
+		                    <td>
+	                            <input type="text" style="width:200px;"  data-name="MK_KRN"  name="MK_KRN" title="<ma3:message code='PMSSMT11403'>구분(국문)</ma3:message>" data-filter=":len[1,10]" >
+		                    </td>
+		                </tr>
+		                <tr>
+		                    <th scope="row"><ma3:message code="PMSSMT11406">구분(영문)</ma3:message></th>
+		                    <td>
+	                            <input type="text" style="width:200px;"  data-name="MK_ENG"  name="MK_ENG" title="<ma3:message code='PMSSMT11406'>구분(영문)</ma3:message>" data-filter=":len[1,15]" >
+		                    </td>
+		                </tr>
+		                <tr>
+		                    <th scpoe="row"><ma3:message code="PMSSMT11404">제목(국문)</ma3:message></th>
+		                    <td>
+		                    	<input type="text" style="width:100%;"  data-name="KRN_GUIDE_CMMNT"  name="KRN_GUIDE_CMMNT" title="<ma3:message code='PMSSMT11404'>제목(국문)</ma3:message>" data-filter=":len[1,75]" placeholder="<ma3:message code="PMSSMT11437">한글 75자까지 입력가능합니다.</ma3:message>">		                        
+		                    </td>
+		                </tr>
+		                <tr>
+		                    <th scpoe="row"><ma3:message code="PMSSMT11407">제목(영문)</ma3:message></th>
+		                    <td>
+		                    	<input type="text" style="width:100%;"  data-name="ENG_GUIDE_CMMNT"  name="ENG_GUIDE_CMMNT" title="<ma3:message code='PMSSMT11407'>제목(영문)</ma3:message>" data-filter=":len[1,150]" placeholder="<ma3:message code="PMSSMT11438">영문 150자까지 입력가능합니다.</ma3:message>">		                        
+		                    </td>
+		                </tr>
+		                <tr>
+		                    <th scpoe="row"><ma3:message code="PMSSMT11414">URL(국문)</ma3:message></th>
+		                    <td>
+		                    	<input type="text" style="width:100%;"  data-name="KRN_LNK"  name="KRN_LNK" title="<ma3:message code='PMSSMT11316'>URL(국문)</ma3:message>" data-filter=":len[1,150]" placeholder="<ma3:message code="PMSSMT11439">150자까지 입력가능합니다.</ma3:message>">		                        
+		                    </td>
+		                </tr>
+		                <tr>
+		                    <th scpoe="row"><ma3:message code="PMSSMT11415">URL(영문)</ma3:message></th>
+		                    <td>
+		                    	<input type="text" style="width:100%;"  data-name="ENG_LNK"  name="ENG_LNK" title="<ma3:message code='PMSSMT11316'>URL(영문)</ma3:message>" data-filter=":len[1,150]" placeholder="<ma3:message code="PMSSMT11439">150자까지 입력가능합니다.</ma3:message>">		                        
+		                    </td>
+		                </tr>
+						<tr> 
+						    <th scope="row"><ma3:message code="PMSSMT11409">노출순서</ma3:message></th>	
+							<td>
+	                            <input type="text"  style="width:100px;" data-name="PRFRNC_RANK"  name="PRFRNC_RANK"  title="<ma3:message code='PMSSMT11402'>노출순서</ma3:message>" data-filter=":len[1,3]:num">
+							</td>
+						</tr>		            		            	
+						<tr> 
+						    <th scope="row"><ma3:message code="PMSSMT11416">모바일 게시여부(국문)</ma3:message></th>	
+							<td>
+			                        <span class="form-radio">
+			                            <input type="radio" name="radio1"  id="radio1_1" value="Y" data-name="MB_KR_EXPS_FLG"  checked="true">
+			                            <label for="radio1_1"><ma3:message code='PMSSMT11418'>게시</ma3:message></label>
+			                        </span>
+			                        <span class="form-radio">
+			                            <input type="radio" name="radio1"  id="radio1_2" value="N" data-name="MB_KR_EXPS_FLG" >
+			                            <label for="radio1_2"><ma3:message code='PMSSMT11419'>비게시</ma3:message></label>
+			                        </span>
+							</td>
+						</tr>		            		            	
+						<tr> 
+						    <th scope="row"><ma3:message code="PMSSMT11417">모바일 게시여부(영문)</ma3:message></th>	
+							<td>
+			                        <span class="form-radio">
+			                            <input type="radio" name="radio2"  id="radio2_1" value="Y" data-name="MB_EN_EXPS_FLG"  checked="true">
+			                            <label for="radio2_1"><ma3:message code='PMSSMT11418'>게시</ma3:message></label>
+			                        </span>
+			                        <span class="form-radio">
+			                            <input type="radio" name="radio2"  id="radio2_2" value="N" data-name="MB_EN_EXPS_FLG">
+			                            <label for="radio2_2"><ma3:message code='PMSSMT11419'>비게시</ma3:message></label>
+			                        </span>
+							</td>
+						</tr>		            		            	
+		                <tr>
+		                    <th scope="row"><ma3:message code="PMSSMT11420">내용(국문)</ma3:message></th>
+		                    <td>
+		                    	<textarea style="width:766px; height:362px;" title="<ma3:message code="PMSSMT11420">내용(국문)</ma3:message>" data-name="CTGRY_CNTNT_KRN" name="CTGRY_CNTNT_KRN" id="CTGRY_CNTNT_KRN"></textarea>
+		                    </td>
+		                </tr>
+		                <tr>
+		                    <th scope="row"><ma3:message code="PMSSMT11421">내용(영문)</ma3:message></th>
+		                    <td>
+		                    	<textarea style="width:766px; height:362px;" title="<ma3:message code="PMSSMT11421">내용(영문)</ma3:message>" data-name="CTGRY_CNTNT_ENG"  name="CTGRY_CNTNT_ENG" id="CTGRY_CNTNT_ENG"></textarea>
+		                    </td>
+		                </tr>
+		            </tbody>
+		        </table>
+		    </div>
+	        <div class="adm-list-paging">
+	            <div class="f-left">
+	                <a href="#none;" id="btnList" class="adm-btn-list"><ma3:message code='PMSSMT11318'>목록</ma3:message></a>
+	            </div>
+	            <div class="btn">
+	                <button type="button" class="adm-btn-write"><ma3:message code="PMSSMT11335">저장</ma3:message></button>
+	                <a href="#none;" id="btnCancel"  class="adm-btn-cancel"><ma3:message code="PMSSMT11336">취소</ma3:message></a>
+	            </div>
+	        </div>
+	    </form>
+	</div>
+
+<script type="text/javascript">
+	//<![CDATA[
+	documentReady("#PMSSMTCSM001_20V", function(dom) {
+		var req_CTGRY = "${ ACTION_DATA.req_CTGRY }";
+		var isModify = false;
+		var userId  = "${ L_SESSION.LOGIN_DATA.USER_ID   }" ;		
+		var userLvl = "${ L_SESSION.LOGIN_DATA.USER_LVL  }" ; 
+
+		/* 입력 화면 구성, DB 조회 */
+		function setPage() {
+			utilDate();
+			$(dom).find('[data-name=UPD_DT]').text(nowDate());
+
+				/* 등록버튼으로 진입시 발생 */
+ 				if (req_CTGRY == null || req_CTGRY == "") {
+					makeEditor('CTGRY_CNTNT_KRN');
+					makeEditor('CTGRY_CNTNT_ENG');
+ 					return;
+				}else{
+	 				var seqParam = {};
+	 				seqParam.codeDupCheck = "N";
+					seqParam.CTGRY = req_CTGRY;
+				
+					//상세조회
+					loadAction(seqParam, dom, "/service/PMSSMTCSM001_202S.act", success_loadData);
+				}
+		}
+
+		/* 조회내역 화면에 출력 */
+		function success_loadData(result) {
+
+			var resultJson = result.DATA_INFO || {};
+
+			//DB연동 코드
+			$(dom).find("[data-name='CTGRY']").val(resultJson.CTGRY);
+			//등록일			
+			$(dom).find("[data-name='UPD_DT']").text(resultJson.UPD_DT);
+			//구분(국문)				
+			$(dom).find("[data-name='MK_KRN']").val(resultJson.MK_KRN);
+			//구분(영문)				
+			$(dom).find("[data-name='MK_ENG']").val(resultJson.MK_ENG);
+			//제목(국문)				
+			$(dom).find("[data-name='KRN_GUIDE_CMMNT']").val(resultJson.KRN_GUIDE_CMMNT);
+			//제목(영문)				
+			$(dom).find("[data-name='ENG_GUIDE_CMMNT']").val(resultJson.ENG_GUIDE_CMMNT);
+			//URL(국문) 
+			$(dom).find("[data-name='KRN_LNK']").val(resultJson.KRN_LNK);
+			//URL(영문) 
+			$(dom).find("[data-name='ENG_LNK']").val(resultJson.ENG_LNK);
+			//노출순서 
+			$(dom).find("[data-name='PRFRNC_RANK']").val(resultJson.PRFRNC_RANK);
+			//모바일 게시여부(국문) 
+			var MB_KR_EXPS_FLG = $(dom).find("[data-name=MB_KR_EXPS_FLG]");
+			for (var i=0;i<MB_KR_EXPS_FLG.length;i++) {
+				if ( MB_KR_EXPS_FLG[i].value == resultJson.MB_KR_EXPS_FLG ) {
+					MB_KR_EXPS_FLG[i].checked = true;
+				}
+			}
+			//모바일 게시여부(영문) 
+			var MB_EN_EXPS_FLG = $(dom).find("[data-name=MB_EN_EXPS_FLG]");
+			for (var i=0;i<MB_EN_EXPS_FLG.length;i++) {
+				if ( MB_EN_EXPS_FLG[i].value == resultJson.MB_EN_EXPS_FLG ) {
+					MB_EN_EXPS_FLG[i].checked = true;
+				}
+			}
+			//내용(국문) 
+			var CTGRY_CNTNT_KRN = resultJson.CTGRY_CNTNT_KRN.replace(/&#39;/gi,"\'");
+			makeEditor('CTGRY_CNTNT_KRN', CTGRY_CNTNT_KRN);
+			//내용(영문) 
+			var CTGRY_CNTNT_ENG = resultJson.CTGRY_CNTNT_ENG.replace(/&#39;/gi,"\'");
+			makeEditor('CTGRY_CNTNT_ENG', CTGRY_CNTNT_ENG);
+
+			$(dom).find("[data-name='CTGRY']").attr("readonly", true).attr("disabled", false).css("background-color","#eeeeee");
+		}
+		
+		/* 목록 버튼 클릭시 */
+		$(dom).find('#btnList').bind("click", function() {
+			var json = {};
+			json.paging = "${ACTION_DATA.paging}";
+			json.pageSize = "${ACTION_DATA.pageSize}";
+			loadView("/service/PMSSMTCSM001_10V.view", dom, json);
+			return;
+		});
+
+		/* 취소버튼 클릭 */
+		$(dom).find("#btnCancel").bind("click", function() {
+			if(confirm('<ma3:message code="PMSSMT11337">취소하시겠습니까?</ma3:message>') ==true){
+				var json = {};
+				json.paging = "${ACTION_DATA.paging}";
+				json.pageSize = "${ACTION_DATA.pageSize}";
+				loadView("/service/PMSSMTCSM001_10V.view", dom, json);
+				return;
+			}
+			return;
+		});
+		
+		/* 중복조회 클릭 */
+		$(dom).find('#admBtnSearch').bind("click", function(){
+			
+			if ( $.trim($(dom).find("[data-name='CTGRY']").val()) == "") {
+				alert("<ma3:message code='PMSSMT11426'>DB연동 코드를 입력해 주세요.</ma3:message>");
+				$(dom).find("[data-name='CTGRY']").focus();
+				return false;
+			}
+			
+			json = {};
+			json.codeDupCheck = "Y";
+			json.CTGRY = $(dom).find("[data-name='CTGRY']").val();
+			loadAction(json, $(dom), "/service/PMSSMTCSM001_202S.act", function(result){
+				if ( result.CODE_INFO != "Y") {
+					alert("<ma3:message code='PMSSMT11423'>이미 등록된 코드입니다. 다른 코드를 입력해 주세요.</ma3:message>");
+					return false;
+				} else {
+					alert("<ma3:message code='PMSSMT11424'>사용 가능한 코드 입니다.</ma3:message>");
+					$(dom).find("[data-name='codeDupCheck']").val("Y");
+					$(dom).find("[data-name='MK_KRN']").focus();
+					return false;
+				}
+			});
+		});
+
+		//코드 변경시 중복체크변수 초기화
+		$(dom).find("[data-name='CTGRY']").bind('change',function() {
+			$(dom).find("[data-name='codeDupCheck']").val("N");
+			return false;
+		});
+		
+		/* 저장 버튼 클릭시 */
+		$(dom).find(".adm-list-paging .btn > button").bind("click", function() {
+			var inputParam = {};
+			$(dom).find('[data-name]').inputToJson(inputParam);
+			
+			//UPDATE시 셋팅
+			if ( req_CTGRY != null && req_CTGRY != '' ) {
+				isModify = true;
+				inputParam.paging = "${ACTION_DATA.paging}";
+				inputParam.pageSize = "${ACTION_DATA.pageSize}";
+			} else {
+				if ( $(dom).find("[data-name=codeDupCheck]").val() != "Y") {
+					alert("<ma3:message code='PMSSMT11425'>DB연동 코드를 입력 후 중복조회를 해주세요.</ma3:message>");
+					$(dom).find("[data-name=CTGRY]").focus();
+					return false;
+				}
+			}
+			inputParam.isModify = isModify;
+
+			var CTGRY_len = $(dom).find("[data-name='CTGRY']").val();
+			if(CTGRY_len.length == 0 ){
+				alert('<ma3:message code="PMSSMT11426">DB연동 코드를 입력해 주세요.</ma3:message>');
+				$(dom).find("[data-name='CTGRY']").focus();
+				return;
+			}
+			var MK_KRN_len = $(dom).find("[data-name='MK_KRN']").val();
+			if(MK_KRN_len.length == 0 ){
+				alert('<ma3:message code="PMSSMT11427">구분(국문)을 입력해 주세요.</ma3:message>');
+				$(dom).find("[data-name='MK_KRN']").focus();
+				return;
+			}
+			var MK_ENG_len = $(dom).find("[data-name='MK_ENG']").val();
+			if(MK_ENG_len.length == 0 ){
+				alert('<ma3:message code="PMSSMT11428">구분(영문)을 입력해 주세요.</ma3:message>');
+				$(dom).find("[data-name='MK_ENG']").focus();
+				return;
+			}
+			var MK_ENG_txt = $(dom).find("[data-name='MK_ENG']").val();
+			if ( JUtilInput.isHangul(MK_ENG_txt) ) {
+				alert("<ma3:message code='PMSSMT11435'>구분(영문)에는 한글을 입력할 수 없습니다.</ma3:message>")
+				$(dom).find("[data-name='MK_ENG']").focus();
+				return;
+			}
+			var KRN_GUIDE_CMMNT_len = $(dom).find("[data-name='KRN_GUIDE_CMMNT']").val();
+			if(KRN_GUIDE_CMMNT_len.length == 0 ){
+				alert('<ma3:message code="PMSSMT11429">제목(국문)을 입력해 주세요.</ma3:message>');
+				$(dom).find("[data-name='KRN_GUIDE_CMMNT']").focus();
+				return;
+			}
+			var ENG_GUIDE_CMMNT_txt = $(dom).find("[data-name='ENG_GUIDE_CMMNT']").val();
+			if ( JUtilInput.isHangul(ENG_GUIDE_CMMNT_txt) ) {
+				alert("<ma3:message code='PMSSMT11436'>제목(영문)에는 한글을 입력할 수 없습니다.</ma3:message>")
+				$(dom).find("[data-name='ENG_GUIDE_CMMNT']").focus();
+				return;
+			}
+			var KRN_LNK_txt = $(dom).find("[data-name='KRN_LNK']").val();
+			if ( JUtilInput.isHangul(KRN_LNK_txt) ) {
+				alert("<ma3:message code='PMSSMT11440'>URL에는 한글을 입력할 수 없습니다.</ma3:message>")
+				$(dom).find("[data-name='KRN_LNK']").focus();
+				return;
+			}
+			var ENG_LNK_txt = $(dom).find("[data-name='ENG_LNK']").val();
+			if ( JUtilInput.isHangul(ENG_LNK_txt) ) {
+				alert("<ma3:message code='PMSSMT11440'>URL에는 한글을 입력할 수 없습니다.</ma3:message>")
+				$(dom).find("[data-name='ENG_LNK']").focus();
+				return;
+			}
+
+			var PRFRNC_RANK_len = $(dom).find("[data-name='PRFRNC_RANK']").val();
+			if(PRFRNC_RANK_len.length == 0 ){
+				alert('<ma3:message code="PMSSMT11430">노출순서를 입력해 주세요.</ma3:message>');
+				$(dom).find("[data-name='PRFRNC_RANK']").focus();
+				return;
+			}
+			if (getTextArea("CTGRY_CNTNT_KRN").trim() == "" || getTextArea("CTGRY_CNTNT_ENG").trim() == ""){
+				alert('<ma3:message code="PMSSMT11441">내용(국문) 또는 내용(영문)  중 하나를 입력해 주세요.</ma3:message>');
+				return;
+			}
+			inputParam.CTGRY_CNTNT_KRN = getTextArea("CTGRY_CNTNT_KRN");
+			inputParam.CTGRY_CNTNT_ENG = getTextArea("CTGRY_CNTNT_ENG");
+			
+			if(confirm('<ma3:message code="PMSSMT11347">저장하시겠습니까?</ma3:message>') == true){
+				loadAction(inputParam, dom, "/service/PMSSMTCSM001_203S.act", success_insResult);
+			}
+		});
+
+		/* 등록/변경 성공시 */
+		function success_insResult() {
+			var json = {};
+			json.paging = "${ACTION_DATA.paging}";
+			json.pageSize = "${ACTION_DATA.pageSize}";
+
+			if (isModify){
+				alert('<ma3:message code="PMSSMT11348">정상적으로 수정되었습니다.</ma3:message>' );
+				loadView("/service/PMSSMTCSM001_10V.view", dom, json);
+			} else {
+				alert('<ma3:message code="PMSSMT11348">정상적으로 등록되었습니다.</ma3:message>' );
+				loadView("/service/PMSSMTCSM001_10V.view", dom, {});
+			}
+			return;
+		}
+
+		function nowDate() {
+			var StringDate = JUtilDate.getYear() + "-"
+					+ JUtilDate.getMonth() + "-" + JUtilDate.getDay();
+			return StringDate;
+		}
+
+		setPage();
+		
+	});
+	//]]>
+</script>

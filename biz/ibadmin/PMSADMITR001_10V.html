@@ -1,0 +1,377 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > IB ADMIN > 이체불능 명세 조회 * 설 명 : * 작 성 자 : 신정선
+(920120) * 작 성 일 : 2023. 02. 17 * 관련 서비스 : * Copyright ⓒ SC제일은행. All
+Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2023. 02. 17/신정선)
+* </pre
+>
+********************************************************************************
+********************************************************************************
+********************************************************************************
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSADMITR001_10V">
+  <h2 class="adm-tit">검색조건</h2>
+
+  <div class="adm-top-search">
+    <div class="inner">
+      <span class="tit">조회기간</span>
+      <input type="date" name="ReferSTIL" data-name="ReferSTIL" value="" />
+      ~
+      <input type="date" name="ReferENIL" data-name="ReferENIL" value="" />
+    </div>
+    <div class="inner">
+      <span class="tit">고객전화번호</span>
+      <span class="form-radio">
+        <input
+          type="radio"
+          name="radio4"
+          id="radio4_1"
+          data-name="ReferGubun"
+          value="1"
+          checked="true"
+        />
+        <label for="radio4_1">휴대폰 통지명세</label>
+      </span>
+      <span class="form-radio">
+        <input
+          type="radio"
+          name="radio4"
+          id="radio4_2"
+          data-name="ReferGubun"
+          value="2"
+        />
+        <label for="radio4_2">국선 통지명세</label>
+      </span>
+      <span class="form-radio">
+        <input
+          type="radio"
+          name="radio4"
+          id="radio4_3"
+          data-name="ReferGubun"
+          value="3"
+        />
+        <label for="radio4_3">휴대폰/국선 통지명세</label>
+      </span>
+    </div>
+  </div>
+
+  <div class="adm-list-paging">
+    <div class="btn">
+      <button type="button" id="search" class="adm-btn-search">조회</button>
+    </div>
+  </div>
+
+  <div id="resultDiv" style="display: none">
+    <h2 class="adm-tit">검색결과</h2>
+    <div class="adm-table-border top">
+      <table>
+        <colgroup>
+          <col style="width: 5%" />
+          <col style="width: 5%" />
+          <col style="width: 5%" />
+          <col style="width: 5%" />
+          <col style="width: 5%" />
+          <col style="width: 5%" />
+          <col style="width: 7%" />
+          <col style="width: 5%" />
+          <col style="width: 5%" />
+          <col style="width: auto" />
+          <col style="width: 5%" />
+          <col style="width: 5%" />
+          <col style="width: 5%" />
+          <col style="width: 5%" />
+          <col style="width: 5%" />
+          <col style="width: 5%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <td colspan="4">조회기간</td>
+            <td colspan="17" id="resultDate"></td>
+          </tr>
+          <tr>
+            <th scope="col" rowspan="2">이용자번호</th>
+            <th scope="col" colspan="2">출금인성명</th>
+            <th scope="col" rowspan="2">전문번호</th>
+            <th scope="col" colspan="2">이체일자</th>
+            <th scope="col" colspan="2">구분</th>
+            <th scope="col" colspan="2">출금계좌</th>
+            <th scope="col" colspan="2">이체금액</th>
+            <th scope="col" colspan="2">입금계좌</th>
+            <th scope="col" rowspan="2">전화번호</th>
+            <th scope="col" colspan="2">에러<br />코드</th>
+            <th scope="col" rowspan="2">통보인</th>
+            <th scope="col" colspan="2">통보<br />날짜</th>
+            <th scope="col" rowspan="2">통보</th>
+          </tr>
+          <tr>
+            <th colspan="2" style="border-left: solid 1px #ddd">비고</th>
+            <th colspan="2">이체시간</th>
+            <th colspan="2">망구분</th>
+            <th colspan="2">이체구분</th>
+            <th colspan="2">수수료</th>
+            <th colspan="2">[은행]<br />[성명]</th>
+            <th colspan="2">에러<br />내용</th>
+            <th colspan="2">통보<br />시간</th>
+          </tr>
+        </thead>
+        <tbody id="result"></tbody>
+      </table>
+    </div>
+
+    <br />
+
+    <div id="btnList" style="text-align: center; display: none">
+      <!-- 페이징 -->
+      <button type="button" id="nextSearch" class="adm-btn-search">다음</button>
+      <button type="button" id="noticeInput" class="adm-btn-search">
+        통보인입력
+      </button>
+      <button type="button" id="retrySearch" class="adm-btn-search">
+        다시조회
+      </button>
+    </div>
+  </div>
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSADMITR001_10V", function (dom) {
+    var PROCESSTP = "F";
+    var keyYSTIL = 0;
+    var keyYSEQ = 0;
+    var referSTIL = "";
+    var referENIL = "";
+    var userId = "${ L_SESSION.userId}";
+
+    function init() {
+      var today = JUtilDate.getToday();
+      today = JUtilFormat.format("date", today);
+
+      $(dom).find("[data-name='ReferSTIL']").val(today);
+      $(dom).find("[data-name='ReferENIL']").val(today);
+    }
+
+    init();
+
+    function search() {
+      var param = {};
+
+      $(dom).find("[data-name]").inputToJson(param);
+      param["ReferSTIL"] = param["ReferSTIL"].replaceAll("-", "");
+      param["ReferENIL"] = param["ReferENIL"].replaceAll("-", "");
+      param["PROCESS_TYPE"] = PROCESSTP;
+      param["KeyYSTIL"] = keyYSTIL;
+      param["keyYSEQ"] = keyYSEQ;
+
+      loadAction(
+        param,
+        dom,
+        "/ibadmin/PMSADMITR001_101S.act",
+        function (data) {
+          var resultHtml = "";
+          var rec = data.TR983Rec1;
+          $(dom)
+            .find("#resultDate")
+            .html(
+              JUtilFormat.format("date", data.ReferSTIL) +
+                " ~ " +
+                JUtilFormat.format("date", data.ReferENIL)
+            );
+
+          $.each(rec, function (idx, obj) {
+            resultHtml += "<tr>";
+            resultHtml += '<td rowspan="2">' + obj.RecUSID + "</td>";
+            resultHtml += '<td colspan="2">' + obj.RecCustName + "</td>";
+            resultHtml += '<td rowspan="2">' + obj.RecJMNO + "</td>";
+            resultHtml +=
+              '<td colspan="2">' +
+              JUtilFormat.format("date", obj.RecIILJA) +
+              "</td>";
+
+            resultHtml += '<td colspan="2">';
+            if (obj.RecSVCD == "1") {
+              resultHtml += "PC";
+            } else if (obj.RecSVCD == "2") {
+              resultHtml += "TELE";
+            }
+            resultHtml += "</td>";
+
+            var recOGJNO = ""; //출금계좌
+            recOGJNO = JUtilFormat.toAccount("23", obj.RecOGJNO, "-");
+
+            resultHtml +=
+              '<td colspan="2">' + JUtilMask.maskData("04", recOGJNO) + "</td>";
+            resultHtml +=
+              '<td colspan="2">' + JUtilFormat.toMoney(obj.RecICGM) + "</td>";
+            resultHtml +=
+              '<td colspan="2">' +
+              JUtilMask.maskData("05", obj.RecIGJNO) +
+              "</td>";
+            resultHtml +=
+              '<td rowspan="2">' +
+              JUtilFormat.toPhone(obj.RecTEL, "-") +
+              "</td>";
+            resultHtml += '<td colspan="2">' + obj.RecHERR + "</td>";
+            resultHtml += '<td rowspan="2">' + obj.RecAGNO + "</td>";
+            resultHtml +=
+              '<td colspan="2">' +
+              JUtilFormat.format("date", obj.RecRDATE) +
+              "</td>";
+
+            if (obj.RecRYB == "Y") {
+              resultHtml += '<td rowspan="2">완료</td>';
+            } else {
+              resultHtml +=
+                '<td rowspan="2"><span class="form-checkbox" style="padding-left:0px"><input type="checkbox" data-recRKICIL=' +
+                obj.RecRKICIL +
+                " data-recRKSEQ=" +
+                obj.RecRKSEQ +
+                ' style="position:inherit" name="RYBNO"/></span></td>';
+            }
+
+            resultHtml += "</tr>";
+
+            resultHtml += "<tr>";
+            resultHtml +=
+              '<td colspan="2" style="border-left:solid 1px #ddd">' +
+              obj.RecBIGO +
+              "</td>";
+            resultHtml +=
+              '<td colspan="2">' +
+              JUtilFormat.toTime(obj.RecITIME, ":") +
+              "</td>";
+
+            resultHtml += '<td colspan="2">';
+            if (obj.RecCTGB == "1") {
+              resultHtml += "타행환";
+            } else if (obj.RecCTGB == "2") {
+              resultHtml += "CD망";
+            } else if (obj.RecCTGB == "3") {
+              resultHtml += "전자망";
+            }
+
+            resultHtml += "</td>";
+
+            resultHtml += '<td colspan="2">';
+            if (obj.RecICGB == "J") {
+              resultHtml += "즉시";
+            } else if (obj.RecICGB == "Y") {
+              resultHtml += "예약";
+            }
+            resultHtml += "</td>";
+
+            resultHtml +=
+              '<td colspan="2">' + JUtilFormat.toMoney(obj.RecISSR) + "</td>";
+            resultHtml +=
+              '<td colspan="2">[' +
+              obj.RecBKNM +
+              "]<br>[" +
+              obj.RecINAME +
+              "]</td>";
+            resultHtml += '<td colspan="2">' + obj.RecERRMSG + "</td>";
+            resultHtml +=
+              '<td colspan="2">' +
+              JUtilFormat.toTime(obj.RecRTIME, ":") +
+              "</td>";
+            resultHtml += "</tr>";
+          });
+
+          PROCESSTP = data.header.ScfbHeader.PROCESSTP;
+          keyYSTIL = data.KeyYSTIL;
+          keyYSEQ = data.KeyYSEQ;
+          referSTIL = data.ReferSTIL;
+          referENIL = data.ReferENIL;
+
+          if (PROCESSTP == "N") {
+            $(dom).find("#nextSearch").show();
+          } else {
+            $(dom).find("#nextSearch").hide();
+          }
+
+          $(dom).find("#btnList").show();
+
+          $(dom).find("#result").html(resultHtml);
+          $(dom).find("#resultDiv").show();
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    }
+
+    function initSearch() {
+      PROCESSTP = "F";
+      keyYSTIL = 0;
+      keyYSEQ = 0;
+
+      $(dom).find("#btnList").hide();
+      $(dom).find("#nextSearch").hide();
+      $(dom).find("#result").html("");
+      $(dom).find("#resultDiv").hide();
+    }
+
+    $(dom)
+      .find("#search")
+      .bind("click", function () {
+        initSearch();
+        search();
+      });
+
+    $(dom)
+      .find("#retrySearch")
+      .bind("click", function () {
+        initSearch();
+        search();
+      });
+
+    $(dom)
+      .find("#nextSearch")
+      .bind("click", function () {
+        search();
+      });
+
+    $(dom)
+      .find("#noticeInput")
+      .bind("click", function () {
+        var paramList = [];
+
+        $(dom)
+          .find("[name='RYBNO']")
+          .each(function () {
+            if ($(dom).find(this).prop("checked") == true) {
+              var param = {
+                KeyYSTIL: keyYSTIL,
+                KeyYSEQ: keyYSEQ,
+                ReportAGNO: userId,
+                ReferSTIL: referSTIL,
+                ReferENIL: referENIL,
+                RecRKICIL: $(dom).find(this).data("recrkicil"),
+                RecRKSEQ: $(dom).find(this).data("recrkseq"),
+              };
+
+              paramList.push(param);
+            }
+          });
+        console.log(JSON.stringify(paramList));
+
+        loadAction(
+          { paramList: JSON.stringify(paramList) },
+          dom,
+          "/ibadmin/PMSADMITR001_102S.act",
+          function (data) {
+            alert(data.successCnt + "건 통보완료.");
+          }
+        );
+      });
+  });
+  //]]>
+</script>

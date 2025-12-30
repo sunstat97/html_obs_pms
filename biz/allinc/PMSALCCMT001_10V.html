@@ -1,0 +1,237 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 제휴 > 제휴대출 노출고객 * 설 명 : 제휴대출 노출고객 리스트
+화면 * 작 성 자 : 송화준 (920046) * 작 성 일 : 2021.11.05 * 관련 서비스 :
+PMSALCCMT001_101S (리스트 화면 진입) PMSALCCMT001_S (제휴대출 대상고객 리스트
+조회) PMSALCCMT001_S (제휴대출 대상고객 수정) * Copyright ⓒ SC제일은행. All
+Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* [변경내용요약] (1.0/20xx.xx.xx/홍길동)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSALCCMT001_10V">
+  <!-- #content start-->
+  <form id="frm" name="frm" method="post">
+    <div class="adm-top-search" data-name="adm-top-search"></div>
+    <div class="adm-table-write">
+      <table>
+        <caption>
+          제휴대출 대상고객
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: auto%" />
+        </colgroup>
+        <tbody data-name="SUB_CD_LIST"></tbody>
+      </table>
+    </div>
+    <div class="adm-list-paging">
+      <div class="btn">
+        <a href="javascript:void(0);" id="saveBtn" class="adm-btn-write"
+          >저장</a
+        >
+      </div>
+    </div>
+  </form>
+  <!-- // #content end-->
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSALCCMT001_10V", function (dom) {
+    var json = {};
+    var prdCd = "ALP";
+    var allowCd = "ALC";
+    var custList = [];
+
+    var setPage = function () {
+      /* 기존 미허용 보유상품 + 제휴코드 보유 value를 가져와서 다시 화면을 그린다. */
+      $(dom).find("[data-name=SUB_CD_LIST]").empty();
+      $(dom).find("[data-name=adm-top-search]").empty();
+      custList = [];
+      drawList();
+    };
+
+    var drawList = function () {
+      json = {
+        prdCd: prdCd,
+        allowCd: allowCd,
+      };
+      loadAction(json, dom, "/allinc/PMSALCCMT001_102S.act", success_listDraw);
+    };
+
+    function success_listDraw(data) {
+      var List = data.result || {};
+      var checkboxNum = "1";
+      var prdListHtml = "";
+      var allowListHtml = "";
+      var totListHtml = "";
+
+      var param = {};
+
+      /* ALP, ALC 리스트 나누기*/
+      if (List.length > 0) {
+        prdListHtml += "<tr>";
+        prdListHtml += '<th scope="row">미허용 보유상품</th>';
+        prdListHtml += '<td colspan="3">';
+
+        allowListHtml += "<tr>";
+        allowListHtml += '<th scope="row">미허용 제휴사 그룹코드</th>';
+        allowListHtml += '<td colspan="3">';
+
+        for (var i = 0; i < List.length; i++) {
+          var valChk = "";
+          var param = {};
+
+          if (List[i].CHK_FLG == "Y") {
+            valChk = "checked";
+          }
+          switch (List[i].CMMN_CD.trim()) {
+            case "ALP":
+              prdListHtml += '<span class="form-checkbox">';
+              prdListHtml +=
+                '<input type="checkbox" name="ALP" id="ALP_checkbox_' +
+                checkboxNum +
+                '" data-name="SUB_CD_LIST" value="ALP' +
+                List[i].SUB_CD.trim() +
+                '" ' +
+                valChk +
+                " >";
+              prdListHtml +=
+                '<label for="ALP_checkbox_' +
+                checkboxNum +
+                '">' +
+                List[i].CD_NM +
+                "</label>";
+              prdListHtml += "</span>";
+              checkboxNum++;
+
+              if (valChk != "checked") {
+                param.CODE = "ALP" + List[i].SUB_CD.trim();
+                param.NAME = List[i].CD_NM;
+                param.CHK = "N";
+              } else {
+                param.CODE = "ALP" + List[i].SUB_CD.trim();
+                param.NAME = List[i].CD_NM;
+                param.CHK = "Y";
+              }
+              break;
+            case "ALC":
+              allowListHtml += '<span class="form-checkbox">';
+              allowListHtml +=
+                '<input type="checkbox" name="ALC" id="ALC_checkbox_' +
+                checkboxNum +
+                '" data-name="SUB_CD_LIST" value="ALC' +
+                List[i].SUB_CD.trim() +
+                '" ' +
+                valChk +
+                " >";
+              allowListHtml +=
+                '<label for="ALC_checkbox_' +
+                checkboxNum +
+                '">' +
+                "(ALC" +
+                List[i].SUB_CD.trim() +
+                ")  " +
+                List[i].CD_NM +
+                "</label>";
+              allowListHtml += "</span>";
+              checkboxNum++;
+
+              if (valChk != "checked") {
+                param.CODE = "ALC" + List[i].SUB_CD.trim();
+                param.NAME = List[i].CD_NM;
+                param.CHK = "N";
+              } else {
+                param.CODE = "ALC" + List[i].SUB_CD.trim();
+                param.NAME = List[i].CD_NM;
+                param.CHK = "Y";
+              }
+              break;
+          }
+          custList.push(param);
+        }
+        prdListHtml +=
+          '<p class="info">체크된 상품을 보유한 고객에게는 제휴대출 배너를 노출하지 않습니다.</p>';
+        prdListHtml += "</td>";
+        prdListHtml += "</tr>";
+
+        allowListHtml +=
+          '<p class="info">체크된 제휴사 그룹코드로 유입된 고객에게는 제휴대출 배너를 노출하지 않습니다.</p>';
+        allowListHtml += "</td>";
+        allowListHtml += "</tr>";
+
+        totListHtml += prdListHtml;
+        totListHtml += allowListHtml;
+
+        $(dom).find("[data-name=SUB_CD_LIST]").append(totListHtml);
+      }
+      drawCustList(custList);
+    }
+
+    /* 변경사항 저장 */
+    $(dom)
+      .find("#saveBtn")
+      .on("click", function (evt) {
+        var nowChkData = {};
+        $(dom).find("[data-name=SUB_CD_LIST]").inputToJson(nowChkData);
+
+        var arr = [];
+        arr.push(nowChkData);
+        var inputJson = {};
+        inputJson.changeData = JSON.stringify(arr);
+
+        loadAction(
+          inputJson,
+          dom,
+          "/allinc/PMSALCCMT001_103S.act",
+          function (data) {
+            alert("저장이 완료되었습니다.");
+            setPage();
+          }
+        );
+      });
+
+    function drawCustList(data) {
+      console.log();
+      var prdHtml = "";
+      var allowHtml = "";
+      var totHtml = "";
+      prdHtml += '<div class="inner">';
+      prdHtml += '<span class="tit">미허용 보유상품 : </span>';
+
+      allowHtml += '<div class="inner">';
+      allowHtml += '<span class="tit">미허용 제휴사 그룹코드 : </span>';
+
+      for (var i = 0; i < data.length; i++) {
+        console.log(data[i].CODE + " / " + data[i].NAME + " / " + data[i].CHK);
+
+        var dataCd = data[i].CODE;
+
+        if (data[i].CHK == "Y" && dataCd.substring(0, 3) == "ALP") {
+          prdHtml += "<label>" + data[i].NAME + "</label>";
+        }
+
+        if (data[i].CHK == "Y" && dataCd.substring(0, 3) == "ALC") {
+          allowHtml +=
+            "<label>(" + data[i].CODE + ") " + data[i].NAME + "</label>";
+        }
+      }
+      prdHtml += "</div>";
+      allowHtml += "</div>";
+
+      totHtml += prdHtml;
+      totHtml += allowHtml;
+
+      $(dom).find("[data-name=adm-top-search]").append(totHtml);
+    }
+
+    setPage();
+  });
+  //]]>
+</script>

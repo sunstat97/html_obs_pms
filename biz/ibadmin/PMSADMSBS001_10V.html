@@ -1,0 +1,317 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > IB ADMIN > 스마트폰 고객정보조회 및 거래중지 * 설 명 : * 작
+성 자 : 허자영 (950403) * 작 성 일 : 2023. 02. 21 * 관련 서비스 : * * Copyright
+ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2023. 02. 21/허자영)
+* </pre
+>
+********************************************************************************
+********************************************************************************
+********************************************************************************
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSADMSBS001_10V">
+  <div class="adm-top-search">
+    <div class="inner">
+      <span class="tit">주민/사업자번호</span>
+      <input
+        type="text"
+        id="PerNo"
+        name="PerNo"
+        value=""
+        title="주민번호 입력"
+        maxlength="13"
+      />
+    </div>
+    <div class="inner">* 주민번호를 입력하여 주시기 바랍니다.</div>
+  </div>
+
+  <div class="adm-list-paging">
+    <div class="btn">
+      <button type="button" class="adm-btn-search" id="searchBtn">확인</button>
+    </div>
+  </div>
+
+  <br />
+
+  <div id="resultDiv" style="display: none">
+    <div class="adm-table-list">
+      <table>
+        <colgroup>
+          <col style="width: 40" />
+          <col style="width: 105" />
+          <col style="width: 100" />
+          <col style="width: 100" />
+          <col style="width: *" />
+          <col style="width: 100" />
+          <col style="width: 105" />
+          <col style="width: 70" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>주민등록번호</th>
+            <th>이용자번호</th>
+            <th>인터넷뱅킹 상태</th>
+            <th>스마트폰뱅킹 상태</th>
+            <th>다수폰 허용여부</th>
+            <th>스마트폰 번호</th>
+            <th>비고</th>
+          </tr>
+        </thead>
+        <tbody>
+          <td style="text-align: center">1</td>
+          <td id="perNo" style="text-align: center"></td>
+          <td id="smsUserId" style="text-align: center"></td>
+          <td id="inbankState" style="text-align: center"></td>
+          <td id="sbankState" style="text-align: center"></td>
+          <td id="sbankManyYn" style="text-align: center"></td>
+          <td id="sbankPhone" style="text-align: center"></td>
+          <td id="sbankstate" style="text-align: center">
+            <button type="button" class="tag3" id="D852" style="display: none">
+              중지
+            </button>
+            <!--
+            <button type="button" class="tag3" id="D85A" style="display: none">
+              해지
+            </button>
+            <button type="button" class="tag3" id="D85B" style="display: none">
+              재개시
+            </button>
+            -->
+          </td>
+        </tbody>
+      </table>
+    </div>
+    <br />
+    <ul class="adm-text-dot">
+      <li>스마트폰뱅킹을 정지하시러면 정지버튼을 클릭하여 주시기 바랍니다.</li>
+    </ul>
+  </div>
+
+  <div id="pauseResultDiv" style="display: none">
+    <ul class="adm-text-dot">
+      <li>스마트폰 뱅킹 사용상태가 정상적으로 중지 되었습니다.</li>
+    </ul>
+  </div>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSADMSBS001_10V", function (dom) {
+    var UserID = "";
+    var SbankPhone = "";
+    var SbankManyYN = "";
+
+    $(dom)
+      .find("#searchBtn")
+      .bind("click", function () {
+        searchRequest();
+      });
+
+    $(dom)
+      .find("#D852")
+      .bind("click", function () {
+        D852();
+      });
+
+    function searchRequest() {
+      if (checkValidation() == false) return false;
+
+      var param = {};
+      param.PerNo = $(dom).find("#PerNo").val();
+
+      loadAction(
+        param,
+        dom,
+        "/ibadmin/PMSADMSBS001_101S.act",
+        function (data) {
+          var result = data.hostResult.bodyData;
+          UserID = result.SmUserID;
+          SbankPhone = result.SbankPhone;
+          SbankManyYN = result.SbankManyYN;
+
+          $(dom).find("#perNo").html(JUtilMask.maskData("06", result.PerNo));
+          $(dom).find("#smsUserId").html(result.SmUserID);
+          $(dom).find("#inbankState").html(getIbState(result.InbankState));
+          $(dom).find("#sbankState").html(getSbState(result.SbankState));
+          $(dom).find("#sbankManyYn").html(getSbManyYN(result.SbankManyYN));
+          $(dom).find("#sbankPhone").html(result.SbankPhone);
+          if (result.SbankState == "1") {
+            $(dom).find("#D852").show();
+          } else {
+            $(dom).find("#D852").hide();
+          }
+
+          $(dom).find("#resultDiv").show();
+          $(dom).find("#pauseResultDiv").hide();
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    }
+
+    function D852() {
+      var param = {};
+      param.UserID = UserID;
+      param.YIHPNO = SbankPhone;
+
+      loadAction(
+        param,
+        dom,
+        "/ibadmin/PMSADMSBS001_102S.act",
+        function (data) {
+          $(dom).find("#pauseResultDiv").show();
+          $(dom).find("#resultDiv").hide();
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+
+          console.log(errorCode + "\n" + errorMsg);
+          alert("스마트폰 뱅킹 중지중 에러가 발생하였습니다.");
+        }
+      );
+    }
+
+    function checkValidation() {
+      var $PerNo = $(dom).find("#PerNo");
+
+      if ($PerNo.val() == "") {
+        alert("주민번호를 입력하십시오.");
+        $PerNo.focus();
+        return false;
+      }
+      if ($PerNo.val().length < 13) {
+        alert("주민번호 13자리를 입력하십시오.");
+        $PerNo.focus();
+        return false;
+      }
+    }
+
+    function getIbState(ibStateCd) {
+      var ibState = "거래중지고객";
+      if (ibStateCd == "0") {
+        ibState = "신규후 미사용";
+      } else if (ibStateCd == "1") {
+        ibState = "정상 거래중";
+      } else if (ibStateCd == "2") {
+        ibState = "초기 미사용";
+      } else if (ibStateCd == "3") {
+        ibState = "장기 미사용";
+      } else if (ibStateCd == "4") {
+        ibState = "비밀번호 오류";
+      } else if (ibStateCd == "5") {
+        ibState = "수수료 연체";
+      } else if (ibStateCd == "6") {
+        ibState = "이체사전등록";
+      } else if (ibStateCd == "7") {
+        ibState = "이체승인마감";
+      } else if (ibStateCd == "8") {
+        ibState = "고객해지처리";
+      } else if (ibStateCd == "9") {
+        ibState = "영업점 해지";
+      }
+
+      return ibState;
+    }
+
+    function getSbState(sbStateCd) {
+      var sbState = "미등록";
+      if (sbStateCd == "1") {
+        sbState = "등록/재등록";
+      } else if (sbStateCd == "4") {
+        sbState = "중지";
+      } else if (sbStateCd == "8") {
+        sbState = "해지";
+      } else if (sbStateCd == "9") {
+        sbState = "인터넷뱅킹해지";
+      }
+
+      return sbState;
+    }
+
+    function getSbManyYN(sbManyYn) {
+      var sbMany = "";
+      if (sbManyYn == "Y") {
+        sbMany = "모든번호 가능";
+      } else if (sbManyYn == "N") {
+        sbMany = "1번호만 가능";
+      }
+
+      return sbMany;
+    }
+
+    <!--
+    // 스마트폰 뱅킹 해지
+    function D85A() {
+      var xmlDoc = getDocument("Ti1ibk01_D85A_IN");
+      setServiceID(xmlDoc, "<%=ServiceConstants.CMM0002%>");
+
+      setString(xmlDoc, "UserID", UserID);
+      setString(xmlDoc, "IMS_TRAN_CODE", "Ti1ibk01");
+      setString(xmlDoc, "IN_CLASS_CODE", "D85A");
+      setString(xmlDoc, "SERVICE_CODE", "85A");
+      setString(xmlDoc, "SCFB_MESSAGE_ID", "Ti1ibk01_D85A_IN");
+      setString(xmlDoc, "YIPASS", "111111");
+      setString(xmlDoc, "YIHPNO", SmbankPhoneNum);
+      setString(xmlDoc, "YIGUBN", "1");
+      setString(xmlDoc, "DealPart", "F");
+      callSFilterXMLService(
+        "sync:false; callback:D85ACallback; exceptionCallback:D85Acall_COMMON_EXCEPTION; debug:false; cursorFix:true; processMsg:처리중;",
+        "/common/ib/jsp/callNotSessionService.jsp",
+        xmlDoc
+      );
+    }
+
+    function D85ACallback(result) {
+      SEARCH_RESULT.innerHTML =
+        "스마트폰 뱅킹 사용상태가 정상적으로 정지 되었습니다.";
+    }
+    function D85Acall_COMMON_EXCEPTION(result) {
+      alert("스마트폰 뱅킹 해지중 에러가 발생하였습니다.");
+    }
+    // 스마트폰 뱅킹 재개시
+    function D85B() {
+      var xmlDoc = getDocument("Ti1ibk01_D85B_IN");
+      setServiceID(xmlDoc, "<%=ServiceConstants.CMM0002%>");
+
+      setString(xmlDoc, "UserID", UserID);
+      setString(xmlDoc, "IMS_TRAN_CODE", "Ti1ibk01");
+      setString(xmlDoc, "IN_CLASS_CODE", "D85B");
+      setString(xmlDoc, "SERVICE_CODE", "85B");
+      setString(xmlDoc, "SCFB_MESSAGE_ID", "Ti1ibk01_D85B_IN");
+      setString(xmlDoc, "YIPASS", "111111");
+      setString(xmlDoc, "YIHPNO", SbankPhone);
+      setString(xmlDoc, "YISMHP", SbankManyYN);
+      setString(xmlDoc, "YIGUBN", "1");
+      setString(xmlDoc, "DealPart", "F");
+      callSFilterXMLService(
+        "sync:false; callback:D85BCallback; exceptionCallback:D85Bcall_COMMON_EXCEPTION; debug:false; cursorFix:true; processMsg:처리중;",
+        "/common/ib/jsp/callNotSessionService.jsp",
+        xmlDoc
+      );
+    }
+
+    function D85BCallback(result) {
+      SEARCH_RESULT.innerHTML =
+        "스마트폰 뱅킹 사용상태가 정상적으로 재개시 되었습니다.";
+    }
+
+    function D85Bcall_COMMON_EXCEPTION(result) {
+      alert("스마트폰 뱅킹 재가입중 에러가 발생하였습니다.");
+    }
+    -->
+  });
+
+  //]]>
+</script>

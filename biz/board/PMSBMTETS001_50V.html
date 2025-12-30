@@ -1,0 +1,1048 @@
+<!--
+********************************************************************************
+* 업   무   명 : PMS > 게시판 관리 > 이벤트
+* 설        명 : 이벤트 등록/변경
+* 작   성   자 : 조성준(927074)
+* 작   성   일 : 2019. 03. 20
+* 관련 서비스  :
+				PMSBMTNTC001_206S 공통코드
+				PMSPMTPTR001_213S 이미지등록
+				PMSBMTETS001_402S 이벤트 등록
+				PMSBMTETS001_403S 이벤트 변경
+				PMSBMTETS001_404S 이벤트 정보조회
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+********************************************************************************
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2019. 03. 20/조성준)
+* </pre>
+********************************************************************************
+********************************************************************************
+********************************************************************************
+-->
+
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+
+
+<%@ page import="java.io.BufferedReader" %>
+<%@ page import="java.io.File" %>
+<%@ page import="java.io.FileReader" %>
+<%@ page import="java.io.IOException" %>
+<%@ page import="java.io.StringReader" %>
+<%@ page import="java.io.UnsupportedEncodingException" %>
+<%@ page import="java.util.HashMap" %>
+<%@ page import="java.util.List" %>
+<%@ page import="java.util.Map" %>
+<%@ page import="java.util.StringTokenizer" %>
+<%
+	int cTot = 10;
+	for (int cCnt = 1; cCnt < cTot ; cCnt++) {
+		switch (cCnt) {
+			case 1:	/** 서브타이틀 **/
+%>
+				<c:if test="${ ACTION_DATA.SEQDATA eq '' or fn:length(ACTION_DATA.evtItemList1) == 0}">
+					<tr>
+						<th scope="row">서브타이틀</th>
+						<td colspan="3">
+						   <textarea cols="100" rows="2" style="width:810px;height:80px;" data-name="EVT_TITLE<%=cCnt%>_1" name="EVT_TITLE<%=cCnt%>_1" id="EVT_TITLE<%=cCnt%>_1" maxlength="100" ></textarea>
+						</td>
+					</tr>
+				</c:if>
+				<c:if test="${ ACTION_DATA.SEQDATA ne ''}">
+					<c:forEach items="${ACTION_DATA.evtItemList1}"  var="result" varStatus="status"  >	
+
+						<c:set var="rCnt" value="${status.index + 1}" />
+						<tr>
+							<c:if test="${ status.index == 0}">
+								<th scope="row" <c:if test="${ fn:length(ACTION_DATA.evtItemList1) > 1}">rowspan="${fn:length(ACTION_DATA.evtItemList1)}"</c:if>>서브타이틀</th>
+							</c:if>
+							<td colspan="3">
+							   <textarea cols="100" rows="2" style="width:810px;height:80px;" data-name="EVT_TITLE<%=cCnt%>_${rCnt}" name="EVT_TITLE<%=cCnt%>_${rCnt}" id="EVT_TITLE<%=cCnt%>_${rCnt}" maxlength="100" >${result.EVT_TITLE}</textarea>
+							</td>
+						</tr>
+					</c:forEach>
+				</c:if>
+<%
+				break;
+			case 2:	/** 이벤트대상 **/
+%>
+				<c:if test="${ ACTION_DATA.SEQDATA eq '' or fn:length(ACTION_DATA.evtItemList2) == 0}">
+					<tr>
+						<th scope="row" rowspan="2">이벤트 대상<!--&nbsp;&nbsp;<span style="color:red;font-weight:bold" data-qtip="Required">* </span>--></th>
+						<td colspan="3">
+						   <textarea cols="100" rows="2" style="width:810px;height:80px;" data-name="EVT_MAIN_TITLE<%=cCnt%>_1" name="EVT_MAIN_TITLE<%=cCnt%>_1" id="EVT_MAIN_TITLE<%=cCnt%>_1" placeholder="메인 텍스트" maxlength="1000">${result.EVT_MAIN_TITLE}</textarea>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3">
+						   <textarea cols="100" rows="2" style="width:810px;height:80px;" data-name="EVT_SUB_TITLE<%=cCnt%>_1" name="EVT_SUB_TITLE<%=cCnt%>_1" id="EVT_SUB_TITLE<%=cCnt%>_1" placeholder="서브 텍스트" maxlength="1000"></textarea>
+						</td>
+					</tr>
+				</c:if>
+				<c:if test="${ ACTION_DATA.SEQDATA ne ''}">
+					<c:forEach items="${ACTION_DATA.evtItemList2}"  var="result" varStatus="status"  >	
+
+						<c:set var="rCnt" value="${status.index + 1}" />
+
+						<tr>
+							<c:if test="${ status.index == 0}">
+								<th scope="row" rowspan="${fn:length(ACTION_DATA.evtItemList2) * 2}">이벤트 대상<!--&nbsp;&nbsp;<span style="color:red;font-weight:bold" data-qtip="Required">* </span>--></th>
+							</c:if>
+							<td colspan="3">
+							   <textarea cols="100" rows="2" style="width:810px;height:80px;" data-name="EVT_MAIN_TITLE<%=cCnt%>_${rCnt}" name="EVT_MAIN_TITLE<%=cCnt%>_${rCnt}" id="EVT_MAIN_TITLE<%=cCnt%>_${rCnt}" placeholder="메인 텍스트" maxlength="1000">${result.EVT_MAIN_TITLE}</textarea>
+							</td>
+						</tr>
+						<tr>
+							<td colspan="3">
+							   <textarea cols="100" rows="2" style="width:810px;height:80px;" data-name="EVT_SUB_TITLE<%=cCnt%>_${rCnt}" name="EVT_SUB_TITLE<%=cCnt%>_${rCnt}" id="EVT_SUB_TITLE<%=cCnt%>_${rCnt}" placeholder="서브 텍스트" maxlength="1000">${result.EVT_SUB_TITLE}</textarea>
+							</td>
+						</tr>
+					</c:forEach>
+				</c:if>
+<%
+				break;
+			case 3:	/** 경품 **/
+%>
+				<tr>
+					<th scope="row">경품</th>
+					<td colspan="3">
+						<div class="adm-table-list pmsParent" id="EVT_TABLE<%=cCnt%>_1">
+							<table id="EVT_TABLE<%=cCnt%>" name="EVT_TABLE<%=cCnt%>" border="0">
+								<colgroup>
+									<col style="width:210px;">
+									<col style="width:210px;">
+									<col style="width:680px;">
+									<col>
+								</colgroup>
+
+								<c:set var="modalVal" value="1" />
+
+								<c:if test="${ ACTION_DATA.SEQDATA eq '' or fn:length(ACTION_DATA.evtItemList3) == 0}">
+
+									<c:set var="rCnt" value="1" />
+
+									<c:set var="modalVal" value="1" />
+
+									<tr bgcolor="#EAEAEA">
+										<td style="text-align:left"><strong>경품이미지</strong></td>
+										<td style="text-align:left">
+
+											<!--선물모델 START-->
+											<span data-name="EVT_DIV<%=cCnt%>_1_N">
+												<strong>선물모델 선택</strong>
+											<!--선물모델 END-->
+											</span>
+
+											<!--직접업로드 START-->
+											<span data-name="EVT_DIV<%=cCnt%>_1_Y" style="display:none;">
+												<strong>이미지 타입</strong>
+											</span>
+											<!--직접업로드 END-->
+
+										</td>
+										<td style="text-align:left">
+
+											<!--선물모델 START-->
+											<span data-name="EVT_DIV<%=cCnt%>_1_N">
+												<strong>선물함으로 쿠폰 즉시 지급</strong>
+											<!--선물모델 END-->
+											</span>
+
+											<!--직접업로드 START-->
+											<span data-name="EVT_DIV<%=cCnt%>_1_Y" style="display:none;">
+												<strong>이미지 업로드</strong>
+											</span>
+											<!--직접업로드 END-->
+
+										</td>
+										<td style="text-align:right"><em class="tag3 addItem<%=cCnt%>">추가</em></td>
+									</tr>
+									<tr>
+										<td style="text-align:left">
+										   <select name="EVT_CATE1<%=cCnt%>_1" data-name="EVT_CATE1<%=cCnt%>_1" title="1차분류" style="width:200px;">
+												<option value="Y">선물모델</option>
+												<option value="N">직접업로드</option>
+										   </select>
+										 </td>
+										 <td style="text-align:left">
+
+											<!--선물모델 START-->
+											<span data-name="EVT_DIV<%=cCnt%>_1_N">
+												<input type="text" class="tit" data-name="EVT_TITLE<%=cCnt%>_1" name="EVT_TITLE<%=cCnt%>_1" id="EVT_TITLE<%=cCnt%>_1" placeholder="경품모델" readonly="readonly" />
+												<button type="button" id="ATTFILE_EVT_SCH<%=cCnt%>_1" data-name="ATTFILE_EVT_SCH<%=cCnt%>_1" class="tag2">조회</button>
+											</span>
+											<!--선물모델 END-->
+
+											<!--직접업로드 START-->
+											<span data-name="EVT_DIV<%=cCnt%>_1_Y" style="display:none;">
+												<span class="form-radio">
+													<input type="radio" name="EVT_CATE2<%=cCnt%>_1" id="EVT_CATE2<%=cCnt%>_1_1" data-name="EVT_CATE2<%=cCnt%>_1" checked="true" value="Y">
+													<label for="EVT_CATE2<%=cCnt%>_1_1">A타입</label>
+												</span>
+												<span class="form-radio">
+													<input type="radio" name="EVT_CATE2<%=cCnt%>_1" id="EVT_CATE2<%=cCnt%>_1_2" data-name="EVT_CATE2<%=cCnt%>_1" value="N">
+													<label for="EVT_CATE2<%=cCnt%>_1_2">B타입</label>
+												</span>
+												<img src="/resource/images/pms/ic_help.gif" data-name="colHelp_<%=cCnt%>" style="margin-top:7px;cursor:pointer;" border="0">
+											</span>
+											<!--직접업로드 END-->
+
+										</td>
+										<td style="text-align:left;" colspan="2">
+
+											<!--선물모델 START-->
+											<span data-name="EVT_DIV<%=cCnt%>_1_N">
+												<span class="form-radio">
+													<input type="radio" name="EVT_CATE3<%=cCnt%>_1" id="EVT_CATE3<%=cCnt%>_1_1" data-name="EVT_CATE3<%=cCnt%>_1" checked="true" value="Y">
+													<label for="EVT_CATE3<%=cCnt%>_1_1">사용</label>
+												</span>
+												<span class="form-radio">
+													<input type="radio" name="EVT_CATE3<%=cCnt%>_1" id="EVT_CATE3<%=cCnt%>_1_2" data-name="EVT_CATE3<%=cCnt%>_1" value="N">
+													<label for="EVT_CATE3<%=cCnt%>_1_2">미사용</label>
+												</span>
+											</span>
+											<!--선물모델 END-->
+
+											<!--직접업로드 START-->
+											<span data-name="EVT_DIV<%=cCnt%>_1_Y" style="display:none;">
+
+												<input type="text" name="imgFileNmTxt<%=cCnt%>" style="width:240px" data-name="imgFileNmTxt<%=cCnt%>_1" title="파일경로" readonly="readonly" />
+												<button type="button" data-name="fileSerach<%=cCnt%>_1" id="fileSerach<%=cCnt%>_1" name="fileSerach<%=cCnt%>_1" class="tag1">찾아보기</button>
+												<button type="button" data-name="ATTFILE_EVT_ADD<%=cCnt%>_1" class="tag2">등록</button>
+
+												<span class="adm-notice" id="ATTFILE_EVT_MOVE<%=cCnt%>_1" data-name="ATTFILE_EVT_MOVE<%=cCnt%>_1"  style="display:none;">
+													<button type="button" id="imgView<%=cCnt%>_1" data-name="imgView<%=cCnt%>_1" class="tag1">미리보기</button>
+													<button type="button" id="imgDel<%=cCnt%>_1" data-name="imgDel<%=cCnt%>_1" class="tag2">삭제</button>
+												</span>
+											</span>
+											<!--직접업로드 END-->
+
+											<form id="ATTFILE_EVT<%=cCnt%>_1" name="ATTFILE_EVT<%=cCnt%>_1" method="post" enctype="multipart/form-data" onSubmit="return false;">
+												<input type="file" id="fileSearach<%=cCnt%>_1" name="imgFile" data-name="fileSearach<%=cCnt%>_1" style="display:none;" />
+												<input type="hidden" data-name="ATTFILE_EVT_IMG<%=cCnt%>_1" value="" />
+												<input type="hidden" data-name="ATTFILE_EVT_URL<%=cCnt%>_1" value="" />
+											</form>
+
+
+											<div class="pop-content" id="modal<%=cCnt%>_1" title="<ma3:message code='PMSPMT004088'>이미지 미리보기</ma3:message>">
+												<div class="adm-image-preview"><img src="" id="imgViewer<%=cCnt%>_1" /></div>
+											</div>
+										</td>
+									</tr>
+									<tr>
+										<td style="text-align:left;" colspan="2">
+										   <input type="text" style="width:385px;" class="tit" data-name="EVT_MAIN_TITLE<%=cCnt%>_1" name="EVT_MAIN_TITLE<%=cCnt%>_1" id="EVT_MAIN_TITLE<%=cCnt%>_1" placeholder="경품명" maxlength="30" />
+										</td>
+										<td style="text-align:left;">
+										   <input type="text" style="width:385px;" class="tit" data-name="EVT_SUB_TITLE<%=cCnt%>_1" name="EVT_SUB_TITLE<%=cCnt%>_1" id="EVT_SUB_TITLE<%=cCnt%>_1" placeholder="서브 텍스트" maxlength="50" />
+										</td>
+										<td><input type="hidden" data-name="EVT_ETC1<%=cCnt%>_1" name="EVT_ETC1<%=cCnt%>_1" id="EVT_ETC1<%=cCnt%>_1" /></td>
+									</tr>
+
+								</c:if>
+
+								<c:if test="${ ACTION_DATA.SEQDATA ne ''}">
+
+									<c:set var="modalVal" value="2" />
+
+									<c:forEach items="${ACTION_DATA.evtItemList3}"  var="result" varStatus="status"  >	
+
+										<c:set var="rCnt" value="${status.index + 1}" />
+
+										<c:if test="${ status.index > 0}">
+											<tr id="evtTr<%=cCnt%>_${rCnt}_1"><td colspan="4" style="padding:0px;"></td></tr>
+										</c:if>
+
+										<tr bgcolor="#EAEAEA" id="evtTr<%=cCnt%>_${rCnt}_2">
+											<td style="text-align:left"><strong>경품이미지</strong></td>
+											<td style="text-align:left">
+
+												<!--선물모델 START-->
+												<span data-name="EVT_DIV<%=cCnt%>_${rCnt}_N">
+													<strong>선물모델 선택</strong>
+												<!--선물모델 END-->
+												</span>
+
+												<!--직접업로드 START-->
+												<span data-name="EVT_DIV<%=cCnt%>_${rCnt}_Y" style="display:none;">
+													<strong>이미지 타입</strong>
+												</span>
+												<!--직접업로드 END-->
+
+											</td>
+											<td style="text-align:left">
+
+												<!--선물모델 START-->
+												<span data-name="EVT_DIV<%=cCnt%>_${rCnt}_N">
+													<strong>선물함으로 쿠폰 즉시 지급</strong>
+												<!--선물모델 END-->
+												</span>
+
+												<!--직접업로드 START-->
+												<span data-name="EVT_DIV<%=cCnt%>_${rCnt}_Y" style="display:none;">
+													<strong>이미지 업로드</strong>
+												</span>
+												<!--직접업로드 END-->
+
+											</td>
+											<c:if test="${ status.index == 0}">
+												<td style="text-align:right"><em class="tag3 addItem<%=cCnt%>">추가</em></td>
+											</c:if>
+											<c:if test="${ status.index != 0}">
+												<td style="text-align:right"><em class="tag5 delItem<%=cCnt%>_${rCnt}">삭제</em></td>
+											</c:if>
+										</tr>
+
+
+										<tr id="evtTr<%=cCnt%>_${rCnt}_3">
+											<td style="text-align:left">
+											   <select name="EVT_CATE1<%=cCnt%>_${rCnt}" data-name="EVT_CATE1<%=cCnt%>_${rCnt}" title="1차분류" style="width:200px;">
+													<option value="Y" <c:if test="${result.EVT_CATE1 eq 'Y'}">selected</c:if>>선물모델1</option>
+													<option value="N" <c:if test="${result.EVT_CATE1 eq 'N'}">selected</c:if>>직접업로드</option>
+											   </select>
+											 </td>
+											 <td style="text-align:left">
+
+												<!--선물모델 START-->
+												<span data-name="EVT_DIV<%=cCnt%>_${rCnt}_N" <c:if test="${result.EVT_CATE1 eq 'N'}">style="display:none;"</c:if>>
+													<input type="text" class="tit" data-name="EVT_TITLE<%=cCnt%>_${rCnt}" name="EVT_TITLE<%=cCnt%>_${rCnt}" id="EVT_TITLE<%=cCnt%>_${rCnt}" placeholder="경품모델" readonly="readonly" value="${result.EVT_TITLE}" />
+													<button type="button" id="ATTFILE_EVT_SCH<%=cCnt%>_${rCnt}" data-name="ATTFILE_EVT_SCH<%=cCnt%>_${rCnt}" class="tag2">조회</button>
+												</span>
+												<!--선물모델 END-->
+
+												<!--직접업로드 START-->
+												<span data-name="EVT_DIV<%=cCnt%>_${rCnt}_Y">
+													<span class="form-radio">
+														<input type="radio" name="EVT_CATE2<%=cCnt%>_${rCnt}" id="EVT_CATE2<%=cCnt%>_${rCnt}_1" data-name="EVT_CATE2<%=cCnt%>_${rCnt}" value="Y" <c:if test="${result.EVT_CATE2 eq 'Y'}">checked</c:if>>
+														<label for="EVT_CATE2<%=cCnt%>_${rCnt}_1">A타입</label>
+													</span>
+													<span class="form-radio">
+														<input type="radio" name="EVT_CATE2<%=cCnt%>_${rCnt}" id="EVT_CATE2<%=cCnt%>_${rCnt}_2" data-name="EVT_CATE2<%=cCnt%>_${rCnt}" value="N" <c:if test="${result.EVT_CATE2 eq 'N'}">checked</c:if>>
+														<label for="EVT_CATE2<%=cCnt%>_${rCnt}_2">B타입</label>
+													</span>
+													<img src="/resource/images/pms/ic_help.gif"  data-name="colHelp_<%=cCnt%>" style="margin-top:7px;cursor:pointer;" border="0">
+												</span>
+												<!--직접업로드 END-->
+
+											</td>
+											<td style="text-align:left;" colspan="2">
+
+												<!--선물모델 START-->
+												<span data-name="EVT_DIV<%=cCnt%>_${rCnt}_N">
+													<span class="form-radio">
+														<input type="radio" name="EVT_CATE3<%=cCnt%>_${rCnt}" id="EVT_CATE3<%=cCnt%>_${rCnt}_1" data-name="EVT_CATE3<%=cCnt%>_${rCnt}" checked="true" value="Y" <c:if test="${result.EVT_CATE3 eq 'Y'}">checked</c:if>>
+														<label for="EVT_CATE3<%=cCnt%>_${rCnt}_1">사용</label>
+													</span>
+													<span class="form-radio">
+														<input type="radio" name="EVT_CATE3<%=cCnt%>_${rCnt}" id="EVT_CATE3<%=cCnt%>_${rCnt}_2" data-name="EVT_CATE3<%=cCnt%>_${rCnt}" value="N" <c:if test="${result.EVT_CATE3 eq 'N'}">checked</c:if>>
+														<label for="EVT_CATE3<%=cCnt%>_${rCnt}_2">미사용</label>
+													</span>
+												</span>
+												<!--선물모델 END-->
+
+												<!--직접업로드 START-->
+												<span data-name="EVT_DIV<%=cCnt%>_${rCnt}_Y">
+
+													<input type="text" name="imgFileNmTxt<%=cCnt%>" style="width:240px" data-name="imgFileNmTxt<%=cCnt%>_${rCnt}" title="파일경로" readonly="readonly" />
+													<c:if test="${ result.ATTFILE_EVT_IMG ne ''}">
+														<!--
+														<em data-name="imgFileName<%=cCnt%>_${rCnt}">업로드:${result.ATTFILE_EVT_IMG}</em>
+														-->
+													</c:if>
+													<button type="button" data-name="fileSerach<%=cCnt%>_${rCnt}" class="tag1">찾아보기</button>
+													<button type="button" data-name="ATTFILE_EVT_ADD<%=cCnt%>_${rCnt}" class="tag2">등록</button>
+													
+													<span class="adm-notice" id="ATTFILE_EVT_MOVE<%=cCnt%>_${rCnt}" data-name="ATTFILE_EVT_MOVE<%=cCnt%>_${rCnt}" <c:if test="${ result.ATTFILE_EVT_IMG eq ''}">style="display:none;"</c:if>>
+														<button type="button" id="imgView<%=cCnt%>_${rCnt}" data-name="imgView<%=cCnt%>_${rCnt}" class="tag1">미리보기</button>
+														<button type="button" id="imgDel<%=cCnt%>_${rCnt}" data-name="imgDel<%=cCnt%>_${rCnt}" class="tag2">삭제</button>
+													</span>
+
+													<c:if test="${ result.ATTFILE_EVT_IMG ne ''}">
+														<span class="t-c-red" data-name="imgFileTName<%=cCnt%>_${rCnt}">업로드 : ${result.ATTFILE_EVT_IMG}</span>
+													</c:if>
+													
+												</span>
+												<!--직접업로드 END-->
+
+												<form id="ATTFILE_EVT<%=cCnt%>_${rCnt}" name="ATTFILE_EVT<%=cCnt%>_${rCnt}" method="post" enctype="multipart/form-data" onSubmit="return false;">
+													<input type="file" id="fileSearach<%=cCnt%>_${rCnt}" name="imgFile" data-name="fileSearach<%=cCnt%>_${rCnt}" style="display:none;" />
+													<input type="hidden" data-name="ATTFILE_EVT_IMG<%=cCnt%>_${rCnt}" value="${result.ATTFILE_EVT_IMG}" />
+													<input type="hidden" data-name="ATTFILE_EVT_URL<%=cCnt%>_${rCnt}" value="${result.ATTFILE_EVT_URL}" />
+												</form>
+
+												<div class="pop-content" id="modal<%=cCnt%>_${rCnt}" title="<ma3:message code='PMSPMT004088'>이미지 미리보기</ma3:message>">
+													<div class="adm-image-preview"><img src="${ACTION_DATA.SERVER_URL}${result.ATTFILE_EVT_URL}${result.ATTFILE_EVT_IMG}" id="imgViewer<%=cCnt%>_${rCnt}" /></div>
+												</div>
+
+											</td>
+										</tr>
+										<tr id="evtTr<%=cCnt%>_${rCnt}_4">
+											<td style="text-align:left;" colspan="2">
+											   <input type="text" style="width:385px;" class="tit" data-name="EVT_MAIN_TITLE<%=cCnt%>_${rCnt}" name="EVT_MAIN_TITLE<%=cCnt%>_${rCnt}" id="EVT_MAIN_TITLE<%=cCnt%>_${rCnt}" placeholder="경품명" value="${result.EVT_MAIN_TITLE}" maxlength="30" />
+											</td>
+											<td style="text-align:left;">
+											   <input type="text" style="width:385px;" class="tit" data-name="EVT_SUB_TITLE<%=cCnt%>_${rCnt}" name="EVT_SUB_TITLE<%=cCnt%>_${rCnt}" id="EVT_SUB_TITLE<%=cCnt%>_${rCnt}" placeholder="서브 텍스트" value="${result.EVT_SUB_TITLE}" maxlength="50" />
+											</td>
+											<td><input type="hidden" data-name="EVT_ETC1<%=cCnt%>_${rCnt}" name="EVT_ETC1<%=cCnt%>_${rCnt}" id="EVT_ETC1<%=cCnt%>_${rCnt}" value="${result.EVT_ETC1}" /></td>
+										</tr>
+									</c:forEach>
+								</c:if>
+							</table>
+
+
+							<c:forEach var="fCnt" begin="${rCnt + 1}" end="10" step="1">
+
+								<div class="pop-content" id="modal<%=cCnt%>_${fCnt}" title="<ma3:message code='PMSPMT004088'>이미지 미리보기</ma3:message>">
+									<div class="adm-image-preview"><img src="" id="imgViewer<%=cCnt%>_${fCnt}" /></div>
+								</div>
+							</c:forEach>
+
+						</div>
+					</td>
+				</tr>
+<%
+				break;
+			case 4:	/** 경품제공일 **/
+%>
+				<c:if test="${ ACTION_DATA.SEQDATA eq '' or fn:length(ACTION_DATA.evtItemList4) == 0}">
+					<tr>
+						<th scope="row">경품제공일</th>
+						<td colspan="3">
+							<input type="date"  title="<ma3:message code='PMSBMT003023'>작성일</ma3:message>"  name="EVT_TITLE<%=cCnt%>_1"  data-name="EVT_TITLE<%=cCnt%>_1"  id="EVT_TITLE<%=cCnt%>_1" >
+							<!--
+							<input type="text" class="tit" data-name="EVT_SUB_TITLE<%=cCnt%>_1" name="EVT_SUB_TITLE<%=cCnt%>_1" id="EVT_SUB_TITLE<%=cCnt%>_1" placeholder="서브 텍스트" style="width:673px;" maxlength="100" />
+							-->
+
+						   <textarea cols="100" rows="2" style="width:670px;height:60px;" data-name="EVT_SUB_TITLE<%=cCnt%>_1" name="EVT_SUB_TITLE<%=cCnt%>_1" id="EVT_SUB_TITLE<%=cCnt%>_1" placeholder="서브 텍스트" maxlength="1000"></textarea>
+						</td>
+					</tr>
+				</c:if>
+
+				<c:if test="${ ACTION_DATA.SEQDATA ne ''}">
+					<c:forEach items="${ACTION_DATA.evtItemList4}"  var="result" varStatus="status"  >	
+
+						<c:set var="rCnt" value="${status.index + 1}" />
+						<tr>
+							<c:if test="${ status.index == 0}">
+								<th scope="row" <c:if test="${ fn:length(ACTION_DATA.evtItemList4) > 1}">rowspan="${fn:length(ACTION_DATA.evtItemList4)}"</c:if>>경품제공일</th>
+							</c:if>
+							<td colspan="3">
+								<input type="date"  title="<ma3:message code='PMSBMT003023'>작성일</ma3:message>"  name="EVT_TITLE<%=cCnt%>_${rCnt}"  data-name="EVT_TITLE<%=cCnt%>_${rCnt}"  id="EVT_TITLE<%=cCnt%>_${rCnt}" value="${result.EVT_TITLE}" >
+								<!--
+								<input type="text" class="tit" data-name="EVT_SUB_TITLE<%=cCnt%>_${rCnt}" name="EVT_SUB_TITLE<%=cCnt%>_${rCnt}" id="EVT_SUB_TITLE<%=cCnt%>_${rCnt}" placeholder="서브 텍스트" style="width:673px;" maxlength="100" value="${result.EVT_SUB_TITLE}" />
+								-->
+
+								<textarea cols="100" rows="2" style="width:670px;height:60px;" data-name="EVT_SUB_TITLE<%=cCnt%>_${rCnt}" name="EVT_SUB_TITLE<%=cCnt%>_${rCnt}" id="EVT_SUB_TITLE<%=cCnt%>_${rCnt}" placeholder="서브 텍스트" maxlength="1000">${result.EVT_SUB_TITLE}</textarea>
+							</td>
+						</tr>
+					</c:forEach>
+				</c:if>
+<%
+				break;
+			case 5:	/** 추가항목 **/
+%>
+				<c:if test="${ ACTION_DATA.SEQDATA eq '' or fn:length(ACTION_DATA.evtItemList5) == 0}">
+					<tr>
+						<th scope="row">추가 항목</th>
+						<td colspan="3">
+							<div class="adm-table-list pmsParent" id="EVT_TABLE<%=cCnt%>_1">
+								<table id="EVT_TABLE<%=cCnt%>" name="EVT_TABLE<%=cCnt%>">
+									<colgroup>
+										<col style="width:1100px;">
+										<col>
+									</colgroup>
+									<tr>
+										<td style="text-align:left"><input type="text" class="tit" data-name="EVT_TITLE<%=cCnt%>_1" name="EVT_TITLE<%=cCnt%>_1" id="EVT_TITLE<%=cCnt%>_1" placeholder="타이틀" maxlength="100" /></td>
+										<td style="text-align:right"><em class="tag3 addItem<%=cCnt%>">추가</em></td>
+									</tr>
+									<tr>
+										<td style="text-align:left" colspan="2">
+										   <textarea cols="100" rows="3" style="width:810px;height:80px;" data-name="EVT_MAIN_TITLE<%=cCnt%>_1" name="EVT_MAIN_TITLE<%=cCnt%>_1" id="EVT_MAIN_TITLE<%=cCnt%>_1" placeholder="메인 텍스트" maxlength="1000"></textarea>
+										</td>
+									</tr>
+									<tr>
+										<td style="text-align:left" colspan="2">
+										   <textarea cols="100" rows="3" style="width:810px;height:80px;" data-name="EVT_SUB_TITLE<%=cCnt%>_1" name="EVT_SUB_TITLE<%=cCnt%>_1" id="EVT_SUB_TITLE<%=cCnt%>_1" placeholder="서브 텍스트 " maxlength="1000" data-filter=":len[1,1000]" ></textarea>
+										</td>
+									</tr>
+								</table>
+							</div>
+						</td>
+					</tr>
+				</c:if>
+
+				<c:if test="${ ACTION_DATA.SEQDATA ne ''}">
+					<tr>
+						<th scope="row">추가 항목</th>
+						<td colspan="3">
+							<div class="adm-table-list pmsParent" id="EVT_TABLE<%=cCnt%>_1">
+								<table id="EVT_TABLE<%=cCnt%>" name="EVT_TABLE<%=cCnt%>">
+									<colgroup>
+										<col style="width:1100px;">
+										<col>
+									</colgroup>
+									<c:forEach items="${ACTION_DATA.evtItemList5}"  var="result" varStatus="status"  >	
+
+										<c:set var="rCnt" value="${status.index + 1}" />
+
+										<c:if test="${ status.index > 0}">
+											<tr id="evtTr<%=cCnt%>_${rCnt}_1"><td colspan="2" style="padding:0px;"></td></tr>
+										</c:if>
+
+
+										<tr id="evtTr<%=cCnt%>_${rCnt}_2">
+											<td style="text-align:left"><input type="text" class="tit" data-name="EVT_TITLE<%=cCnt%>_${rCnt}" name="EVT_TITLE<%=cCnt%>_${rCnt}" id="EVT_TITLE<%=cCnt%>_${rCnt}" placeholder="타이틀" maxlength="100" value="${result.EVT_TITLE}" /></td>
+
+											<c:if test="${ status.index == 0}">
+												<td style="text-align:right"><em class="tag3 addItem<%=cCnt%>">추가</em></td>
+											</c:if>
+											<c:if test="${ status.index != 0}">
+												<td style="text-align:right"><em class="tag5 delItem<%=cCnt%>_${rCnt}">삭제</em></td>
+											</c:if>
+										</tr>
+										<tr id="evtTr<%=cCnt%>_${rCnt}_3">
+											<td style="text-align:left" colspan="2">
+											   <textarea cols="100" rows="3" style="width:810px;height:80px;" data-name="EVT_MAIN_TITLE<%=cCnt%>_${rCnt}" name="EVT_MAIN_TITLE<%=cCnt%>_${rCnt}" id="EVT_MAIN_TITLE<%=cCnt%>_${rCnt}" placeholder="메인 텍스트" maxlength="1000">${result.EVT_MAIN_TITLE}</textarea>
+											</td>
+										</tr>
+										<tr id="evtTr<%=cCnt%>_${rCnt}_4">
+											<td style="text-align:left" colspan="2">
+											   <textarea cols="100" rows="3" style="width:810px;height:80px;" data-name="EVT_SUB_TITLE<%=cCnt%>_${rCnt}" name="EVT_SUB_TITLE<%=cCnt%>_${rCnt}" id="EVT_SUB_TITLE<%=cCnt%>_${rCnt}" placeholder="서브 텍스트 " maxlength="1000" >${result.EVT_SUB_TITLE}</textarea>
+											</td>
+										</tr>
+									</c:forEach>
+								</table>
+							</div>
+						</td>
+					</tr>
+				</c:if>
+<%
+				break;
+			case 6:	/** 버튼 **/
+%>
+				<tr>
+					<th scope="row">버튼</th>
+					<td colspan="3">
+						<div class="adm-table-list pmsParent" id="EVT_TABLE<%=cCnt%>_1">
+							<table id="EVT_TABLE<%=cCnt%>" name="EVT_TABLE<%=cCnt%>" border="0">
+								<colgroup>
+									<col style="width:230px;">
+									<col style="width:240px;">
+									<col style="width:240px;">
+									<col style="width:380px;">
+									<col>
+								</colgroup>
+
+								<c:if test="${ ACTION_DATA.SEQDATA eq '' or fn:length(ACTION_DATA.evtItemList3) == 0}">
+
+									<c:set var="rCnt" value="1" />
+
+									<tr bgcolor="#EAEAEA">
+										<td style="text-align:left" colspan="2"><strong>버튼명</strong></td>
+										<td style="text-align:left" colspan="2">
+
+											<span data-name="EVT_DIV<%=cCnt%>_1_C" style="display:none;">
+												<strong>이동방식</strong>
+											</span>
+
+										</td>
+										<td style="text-align:right"><em class="tag3 addItem<%=cCnt%>">추가</em></td>
+									</tr>
+									<tr>
+										<td style="text-align:left">
+											<span>
+											   <select name="EVT_CATE1<%=cCnt%>_1" data-name="EVT_CATE1<%=cCnt%>_1" title="1차분류" style="width:220px;">
+													<option value="Y">응모하기(일반)</option>
+													<option value="R">응모하기(댓글)</option>
+													<option value="N">고객등급확인</option>
+													<option value="C">직접입력</option>
+											   </select>
+											</span>
+										</td>
+										<td style="text-align:left;">
+											<span>
+												<input type="text" class="tit" data-name="EVT_TITLE<%=cCnt%>_1" name="EVT_TITLE<%=cCnt%>_1" id="EVT_TITLE<%=cCnt%>_1" placeholder="버튼명" style="width:215px;" maxlength="15" />
+											</span>
+										</td>
+										<td style="text-align:left;" colspan="3">
+
+											<span data-name="EVT_DIV<%=cCnt%>_1_C" style="display:none;">
+												<span class="form-radio">
+													<input type="radio" name="EVT_CATE4<%=cCnt%>_1" id="EVT_CATE4<%=cCnt%>_1_1" data-name="EVT_CATE4<%=cCnt%>_1" checked="true" value="Y">
+													<label for="EVT_CATE4<%=cCnt%>_1_1">모바일뱅킹 내부 이동</label>
+												</span>
+												<!--
+												<span class="form-radio">
+													<input type="radio" name="EVT_CATE4<%=cCnt%>_1" id="EVT_CATE4<%=cCnt%>_1_2" data-name="EVT_CATE4<%=cCnt%>_1" value="N">
+													<label for="EVT_CATE4<%=cCnt%>_1_2">모바일뱅킹 내부 이동(제휴코드)</label>
+												</span>
+												-->
+												<span class="form-radio">
+													<input type="radio" name="EVT_CATE4<%=cCnt%>_1" id="EVT_CATE4<%=cCnt%>_1_3" data-name="EVT_CATE4<%=cCnt%>_1" value="C">
+													<label for="EVT_CATE4<%=cCnt%>_1_3">외부 연결 이동</label>
+												</span>
+												<!--
+												<span class="form-radio">
+													<input type="radio" name="EVT_CATE4<%=cCnt%>_1" id="EVT_CATE4<%=cCnt%>_1_4" data-name="EVT_CATE4<%=cCnt%>_1" value="B">
+													<label for="EVT_CATE4<%=cCnt%>_1_4">외부 연결 이동(새창)</label>
+												</span>
+												-->
+											</span>
+
+											<span data-name="EVT_DIV<%=cCnt%>_1_R" style="display:none;">
+
+												<!--
+											   <input type="text" class="tit" data-name="EVT_SUB_TITLE<%=cCnt%>_1" name="EVT_SUB_TITLE<%=cCnt%>_1" id="EVT_SUB_TITLE<%=cCnt%>_1" placeholder="입력 란 플레이스 홀더" maxlength="500" />
+											   -->
+
+												<textarea cols="100" rows="3" style="height:80px;" data-name="EVT_SUB_TITLE<%=cCnt%>_1" name="EVT_SUB_TITLE<%=cCnt%>_1" id="EVT_SUB_TITLE<%=cCnt%>_1" placeholder="입력 란 플레이스 홀더" maxlength="500"></textarea>
+
+											</span>
+										</td>
+									</tr>
+									<tr bgcolor="#EAEAEA" data-name="EVT_DIV_ROW<%=cCnt%>_1_C" height="46px;" style="display:none;">
+										<td style="text-align:left" colspan="2">
+											<span data-name="EVT_DIV<%=cCnt%>_1_C">
+												<strong>연결 URL</strong>
+											</span>
+										</td>
+										<td style="text-align:left" colspan="2"></td>
+										<td style="text-align:right"></td>
+									</tr>
+									<tr data-name="EVT_DIV_ROW<%=cCnt%>_1_C" style="display:none;">
+										<td style="text-align:left;" colspan="5">
+										   <input type="text" class="tit" data-name="EVT_TYPE_TITLE<%=cCnt%>_1" name="EVT_TYPE_TITLE<%=cCnt%>_1" id="EVT_TYPE_TITLE<%=cCnt%>_1" placeholder="연결 URL" maxlength="200" />
+										</td>
+									</tr>
+
+									<tr bgcolor="#EAEAEA" data-name="EVT_DIV_ROW<%=cCnt%>_1_R" height="46px;" style="display:none;">
+										<td style="text-align:left" colspan="2">
+											<span data-name="EVT_DIV<%=cCnt%>_1_R">
+												<strong>질문</strong>
+											</span>
+										</td>
+										<td style="text-align:left" colspan="2"></td>
+										<td style="text-align:right"></td>
+									</tr>
+									<tr data-name="EVT_DIV_ROW<%=cCnt%>_1_R" style="display:none;">
+										<td style="text-align:left;" colspan="5">
+
+											<!--
+										   <input type="text" class="tit" data-name="EVT_MAIN_TITLE<%=cCnt%>_1" name="EVT_MAIN_TITLE<%=cCnt%>_1" id="EVT_MAIN_TITLE<%=cCnt%>_1" placeholder="타이틀" maxlength="500" />
+										   -->
+
+										   <textarea cols="100" rows="2" style="width:810px;height:30px;" data-name="EVT_MAIN_TITLE<%=cCnt%>_1" name="EVT_MAIN_TITLE<%=cCnt%>_1" id="EVT_MAIN_TITLE<%=cCnt%>_1" placeholder="타이틀" maxlength="500"></textarea>
+
+										</td>
+									</tr>
+
+								</c:if>
+
+
+								<c:if test="${ ACTION_DATA.SEQDATA ne ''}">
+									<c:forEach items="${ACTION_DATA.evtItemList6}"  var="result" varStatus="status"  >	
+
+										<c:set var="rCnt" value="${status.index + 1}" />
+
+										<c:if test="${ status.index > 0}">
+											<tr id="evtTr<%=cCnt%>_${rCnt}_1"><td colspan="4" style="padding:0px;"></td></tr>
+										</c:if>
+
+										<tr bgcolor="#EAEAEA" id="evtTr<%=cCnt%>_${rCnt}_2">
+											<td style="text-align:left" colspan="2"><strong>버튼명</strong></td>
+											<td style="text-align:left" colspan="2">
+												<span data-name="EVT_DIV<%=cCnt%>_${rCnt}_C" style="display:none;">
+													<strong>이동방식</strong>
+												</span>
+											</td>
+
+											<c:if test="${ status.index == 0}">
+												<td style="text-align:right"><em class="tag3 addItem<%=cCnt%>">추가</em></td>
+											</c:if>
+											<c:if test="${ status.index != 0}">
+												<td style="text-align:right"><em class="tag5 delItem<%=cCnt%>_${rCnt}">삭제</em></td>
+											</c:if>
+
+										</tr>
+										<tr id="evtTr<%=cCnt%>_${rCnt}_3">
+											<td style="text-align:left">
+												<span>
+												   <select name="EVT_CATE1<%=cCnt%>_${rCnt}" data-name="EVT_CATE1<%=cCnt%>_${rCnt}" title="1차분류" style="width:220px;">
+														<option value="Y" <c:if test="${result.EVT_CATE1 eq 'Y'}">selected</c:if>>응모하기(일반)</option>
+														<option value="R" <c:if test="${result.EVT_CATE1 eq 'R'}">selected</c:if>>응모하기(댓글)</option>
+														<option value="N" <c:if test="${result.EVT_CATE1 eq 'N'}">selected</c:if>>고객등급확인</option>
+														<option value="C" <c:if test="${result.EVT_CATE1 eq 'C'}">selected</c:if>>직접입력</option>
+												   </select>
+												</span>
+											</td>
+											<td style="text-align:left;">
+												<span>
+													<input type="text" class="tit" data-name="EVT_TITLE<%=cCnt%>_${rCnt}" name="EVT_TITLE<%=cCnt%>_${rCnt}" id="EVT_TITLE<%=cCnt%>_${rCnt}" placeholder="버튼명" style="width:215px;" value="${result.EVT_TITLE}" maxlength="15" />
+												</span>
+											</td>
+											<td style="text-align:left;" colspan="3">
+
+												<!--직접입력 START-->
+												<span data-name="EVT_DIV<%=cCnt%>_${rCnt}_C" style="display:none;">
+													<span class="form-radio">
+														<input type="radio" name="EVT_CATE4<%=cCnt%>_${rCnt}" id="EVT_CATE4<%=cCnt%>_${rCnt}_1" data-name="EVT_CATE4<%=cCnt%>_${rCnt}" value="Y" <c:if test="${result.EVT_CATE4 eq 'Y'}">checked</c:if>>
+														<label for="EVT_CATE4<%=cCnt%>_${rCnt}_1">모바일뱅킹 내부 이동</label>
+													</span>
+													<!--
+													<span class="form-radio">
+														<input type="radio" name="EVT_CATE4<%=cCnt%>_${rCnt}" id="EVT_CATE4<%=cCnt%>_${rCnt}_2" data-name="EVT_CATE4<%=cCnt%>_${rCnt}" value="N" <c:if test="${result.EVT_CATE4 eq 'N'}">checked</c:if>>
+														<label for="EVT_CATE4<%=cCnt%>_${rCnt}_2">모바일뱅킹 내부 이동(제휴코드)</label>
+													</span>
+													-->
+													<span class="form-radio">
+														<input type="radio" name="EVT_CATE4<%=cCnt%>_${rCnt}" id="EVT_CATE4<%=cCnt%>_${rCnt}_3" data-name="EVT_CATE4<%=cCnt%>_${rCnt}" value="C" <c:if test="${result.EVT_CATE4 eq 'C'}">checked</c:if>>
+														<label for="EVT_CATE4<%=cCnt%>_${rCnt}_3">외부 연결 이동</label>
+													</span>
+													<!--
+													<span class="form-radio">
+														<input type="radio" name="EVT_CATE4<%=cCnt%>_${rCnt}" id="EVT_CATE4<%=cCnt%>_${rCnt}_4" data-name="EVT_CATE4<%=cCnt%>_${rCnt}" value="B" <c:if test="${result.EVT_CATE4 eq 'B'}">checked</c:if>>
+														<label for="EVT_CATE4<%=cCnt%>_${rCnt}_4">외부 연결 이동(새창)</label>
+													</span>
+													-->
+												</span>
+
+												<span data-name="EVT_DIV<%=cCnt%>_${rCnt}_R" style="display:none;">
+													<!--
+												   <input type="text" class="tit" data-name="EVT_SUB_TITLE<%=cCnt%>_${rCnt}" name="EVT_SUB_TITLE<%=cCnt%>_${rCnt}" id="EVT_SUB_TITLE<%=cCnt%>_${rCnt}" placeholder="입력 란 플레이스 홀더" maxlength="500" value="${result.EVT_SUB_TITLE}" />
+												   -->
+
+													<textarea cols="100" rows="3" style="height:80px;" data-name="EVT_SUB_TITLE<%=cCnt%>_${rCnt}" name="EVT_SUB_TITLE<%=cCnt%>_${rCnt}" id="EVT_SUB_TITLE<%=cCnt%>_${rCnt}" placeholder="입력 란 플레이스 홀더" maxlength="500">${result.EVT_SUB_TITLE}</textarea>
+												</span>
+
+											</td>
+										</tr>
+										<tr id="evtTr<%=cCnt%>_${rCnt}_4" bgcolor="#EAEAEA" data-name="EVT_DIV_ROW<%=cCnt%>_${rCnt}_C" height="46px;" style="display:none;">
+											<td style="text-align:left" colspan="2">
+												<span data-name="EVT_DIV<%=cCnt%>_${rCnt}">
+													<strong>연결 URL</strong>
+												</span>
+											</td>
+											<td style="text-align:left" colspan="2"></td>
+											<td style="text-align:right"></td>
+										</tr>
+
+										<tr id="evtTr<%=cCnt%>_${rCnt}_5" data-name="EVT_DIV_ROW<%=cCnt%>_${rCnt}_C" style="display:none;">
+											<td style="text-align:left;" colspan="5">
+											   <input type="text" class="tit" data-name="EVT_TYPE_TITLE<%=cCnt%>_${rCnt}" name="EVT_TYPE_TITLE<%=cCnt%>_${rCnt}" id="EVT_TYPE_TITLE<%=cCnt%>_${rCnt}" placeholder="연결 URL" maxlength="500" value="${result.EVT_TYPE_TITLE}" />
+											</td>
+										</tr>
+
+										<tr id="evtTr<%=cCnt%>_${rCnt}_6"  bgcolor="#EAEAEA" data-name="EVT_DIV_ROW<%=cCnt%>_${rCnt}_R" height="46px;" style="display:none;">
+											<td style="text-align:left" colspan="2">
+												<span data-name="EVT_DIV<%=cCnt%>_${rCnt}_R">
+													<strong>질문</strong>
+												</span>
+											</td>
+											<td style="text-align:left" colspan="2"></td>
+											<td style="text-align:right"></td>
+										</tr>
+										<tr id="evtTr<%=cCnt%>_${rCnt}_7"  data-name="EVT_DIV_ROW<%=cCnt%>_${rCnt}_R" style="display:none;">
+											<td style="text-align:left;" colspan="5">
+
+											<!--
+											   <input type="text" class="tit" data-name="EVT_MAIN_TITLE<%=cCnt%>_${rCnt}" name="EVT_MAIN_TITLE<%=cCnt%>_${rCnt}" id="EVT_MAIN_TITLE<%=cCnt%>_${rCnt}" placeholder="타이틀" maxlength="500" value="${result.EVT_MAIN_TITLE}" />
+											 -->
+
+												<textarea cols="100" rows="3" style="width:810px;height:80px;" data-name="EVT_MAIN_TITLE<%=cCnt%>_${rCnt}" name="EVT_MAIN_TITLE<%=cCnt%>_${rCnt}" id="EVT_MAIN_TITLE<%=cCnt%>_${rCnt}" placeholder="타이틀" maxlength="500">${result.EVT_MAIN_TITLE}</textarea>
+
+											</td>
+										</tr>
+									</c:forEach>
+								</c:if>
+							</table>
+						</div>
+					</td>
+				</tr>
+<%
+				break;
+			case 7:	/** 추가영역 **/
+%>
+				<c:if test="${ ACTION_DATA.SEQDATA eq '' or fn:length(ACTION_DATA.evtItemList7) == 0}">
+					<tr>
+						<th scope="row">추가 영역1</th>
+						<td colspan="3">
+							<span class="form-checkbox">
+								<input type="checkbox" name="EVT_CATE1<%=cCnt%>" id="EVT_CATE2<%=cCnt%>_1" data-name="EVT_CATE1<%=cCnt%>_1" value="Y">
+								<label for="EVT_CATE1<%=cCnt%>_1">선물함 안내</label>
+							</span>
+							<span class="form-checkbox">
+								<input type="checkbox" name="EVT_CATE2<%=cCnt%>" id="EVT_CATE2<%=cCnt%>_1" data-name="EVT_CATE2<%=cCnt%>_1" value="Y">
+								<label for="EVT_CATE2<%=cCnt%>_1">진행중인 이벤트</label>
+							</span>
+							<span class="form-checkbox">
+								<input type="checkbox" name="EVT_CATE3<%=cCnt%>" id="EVT_CATE3<%=cCnt%>_1" data-name="EVT_CATE3<%=cCnt%>_1" value="Y">
+								<label for="EVT_CATE3<%=cCnt%>_1">마케팅 문자메세지 수신 동의버튼</label>
+							</span>
+							<span class="form-checkbox">
+								<input type="checkbox" name="EVT_CATE4<%=cCnt%>" id="EVT_CATE4<%=cCnt%>_1" data-name="EVT_CATE4<%=cCnt%>_1" value="Y">
+								<label for="EVT_CATE4<%=cCnt%>_1">마케팅 푸시 수신 동의버튼</label>
+							</span>
+							<span class="form-checkbox">
+								<input type="checkbox" name="EVT_CATE5<%=cCnt%>" id="EVT_CATE5<%=cCnt%>_1" data-name="EVT_CATE5<%=cCnt%>_1" value="Y">
+								<label for="EVT_CATE5<%=cCnt%>_1">등록정보 확인하기 버튼</label>
+							</span>
+							<!--
+							<span class="form-checkbox">
+								<input type="checkbox" name="EVT_CATE6<%=cCnt%>" id="EVT_CATE6<%=cCnt%>_1" data-name="EVT_CATE6<%=cCnt%>_1" value="Y">
+								<label for="EVT_CATE6<%=cCnt%>_1">SNS(카카오톡/페이스북/URL 복사) 영역</label>
+							</span>
+							-->
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">추가 영역2</th>
+						<td colspan="3">
+							<!-- 2024.12.27 SNS 공유URL 오류로 주석처리
+							<span class="form-radio">
+								<input type="radio" name="EVT_CATE6<%=cCnt%>_1" id="EVT_CATE6<%=cCnt%>_1_1" data-name="EVT_CATE6<%=cCnt%>_1" value="Y">
+								<label for="EVT_CATE6<%=cCnt%>_1_1">SNS(카카오톡/페이스북/URL 복사)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+							</span>
+							 -->
+							<span class="form-radio">
+								<input type="radio" name="EVT_CATE6<%=cCnt%>_1" id="EVT_CATE6<%=cCnt%>_1_2" data-name="EVT_CATE6<%=cCnt%>_1" value="B">
+								<label for="EVT_CATE6<%=cCnt%>_1_2">급여통장등록 권유&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+							</span>
+							<span class="form-radio">
+								<input type="radio" name="EVT_CATE6<%=cCnt%>_1" id="EVT_CATE6<%=cCnt%>_1_3" data-name="EVT_CATE6<%=cCnt%>_1" value="F">
+								<label for="EVT_CATE6<%=cCnt%>_1_3">펀펀한매거진</label>
+							</span>
+						</td>
+					</tr>
+				</c:if>
+
+				<c:if test="${ ACTION_DATA.SEQDATA ne ''}">
+					<c:forEach items="${ACTION_DATA.evtItemList7}"  var="result" varStatus="status"  >	
+
+						<c:set var="rCnt" value="${status.index + 1}" />
+						<tr>
+							<th scope="row">추가 영역1</th>
+							<td colspan="3">
+								<span class="form-checkbox">
+									<input type="checkbox" name="EVT_CATE1<%=cCnt%>" id="EVT_CATE1<%=cCnt%>_${rCnt}" data-name="EVT_CATE1<%=cCnt%>_${rCnt}" value="Y" <c:if test="${result.EVT_CATE1 eq 'Y'}">checked</c:if>>
+									<label for="EVT_CATE1<%=cCnt%>_${rCnt}">선물함 안내</label>
+								</span>
+								<span class="form-checkbox">
+									<input type="checkbox" name="EVT_CATE2<%=cCnt%>" id="EVT_CATE2<%=cCnt%>_${rCnt}" data-name="EVT_CATE2<%=cCnt%>_${rCnt}" value="Y" <c:if test="${result.EVT_CATE2 eq 'Y'}">checked</c:if>>
+									<label for="EVT_CATE2<%=cCnt%>_${rCnt}">진행중인 이벤트</label>
+								</span>
+								<span class="form-checkbox">
+									<input type="checkbox" name="EVT_CATE3<%=cCnt%>" id="EVT_CATE3<%=cCnt%>_${rCnt}" data-name="EVT_CATE3<%=cCnt%>_${rCnt}" value="Y" <c:if test="${result.EVT_CATE3 eq 'Y'}">checked</c:if>>
+									<label for="EVT_CATE3<%=cCnt%>_${rCnt}">마케팅 문자메세지 수신 동의버튼</label>
+								</span>
+								<span class="form-checkbox">
+									<input type="checkbox" name="EVT_CATE4<%=cCnt%>" id="EVT_CATE4<%=cCnt%>_${rCnt}" data-name="EVT_CATE4<%=cCnt%>_${rCnt}" value="Y" <c:if test="${result.EVT_CATE4 eq 'Y'}">checked</c:if>>
+									<label for="EVT_CATE4<%=cCnt%>_${rCnt}">마케팅 푸시 수신 동의버튼</label>
+								</span>
+								<span class="form-checkbox">
+									<input type="checkbox" name="EVT_CATE5<%=cCnt%>" id="EVT_CATE5<%=cCnt%>_${rCnt}" data-name="EVT_CATE5<%=cCnt%>_${rCnt}" value="Y" <c:if test="${result.EVT_CATE5 eq 'Y'}">checked</c:if>>
+									<label for="EVT_CATE5<%=cCnt%>_${rCnt}">등록정보 확인하기 버튼</label>
+								</span>
+								<!--
+								<span class="form-checkbox">
+									<input type="checkbox" name="EVT_CATE6<%=cCnt%>" id="EVT_CATE6<%=cCnt%>_${rCnt}" data-name="EVT_CATE6<%=cCnt%>_${rCnt}" value="Y" <c:if test="${result.EVT_CATE6 eq 'Y'}">checked</c:if>>
+									<label for="EVT_CATE6<%=cCnt%>_${rCnt}">SNS(카카오톡/페이스북/URL 복사) 영역</label>
+								</span>
+								-->
+							</td>
+						</tr>
+						<tr>
+							<th scope="row">추가 영역2</th>
+							<td colspan="3">
+
+								<!--DXD 지혜연 과장(838284) 요청으로 숨김처리 START-->
+								<span class="form-radio" style="display:none;">
+									<input type="radio" name="EVT_CATE6<%=cCnt%>_${rCnt}" id="EVT_CATE6<%=cCnt%>_${rCnt}_1" data-name="EVT_CATE6<%=cCnt%>_${rCnt}" value="Y" <c:if test="${result.EVT_CATE6 eq 'Y'}">checked</c:if>>
+									<label for="EVT_CATE6<%=cCnt%>_${rCnt}_1">SNS(카카오톡/페이스북/URL 복사)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+								</span>
+								<!--DXD 지혜연 과장(838284) 요청으로 숨김처리 END-->
+
+								<span class="form-radio">
+									<input type="radio" name="EVT_CATE6<%=cCnt%>_${rCnt}" id="EVT_CATE6<%=cCnt%>_${rCnt}_2" data-name="EVT_CATE6<%=cCnt%>_${rCnt}" value="B" <c:if test="${result.EVT_CATE6 eq 'B'}">checked</c:if>>
+									<label for="EVT_CATE6<%=cCnt%>_${rCnt}_2">급여통장등록 권유&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+								</span>
+								<span class="form-radio">
+									<input type="radio" name="EVT_CATE6<%=cCnt%>_${rCnt}" id="EVT_CATE6<%=cCnt%>_${rCnt}_3" data-name="EVT_CATE6<%=cCnt%>_${rCnt}" value="F" <c:if test="${result.EVT_CATE6 eq 'F'}">checked</c:if>>
+									<label for="EVT_CATE6<%=cCnt%>_${rCnt}_3">펀펀한매거진</label>
+								</span>
+							</td>
+						</tr>
+					</c:forEach>
+				</c:if>
+<%
+				break;
+			case 8:	/** 유의사항 **/
+%>
+				<c:if test="${ ACTION_DATA.SEQDATA eq '' or fn:length(ACTION_DATA.evtItemList8) == 0}">
+					<tr>
+						<th scope="row">유의사항&nbsp;&nbsp;<span style="color:red;font-weight:bold" data-qtip="Required">* </span></th>
+						<td colspan="3">
+							<div class="adm-table-list pmsParent" id="EVT_TABLE<%=cCnt%>_1">
+								<table id="EVT_TABLE<%=cCnt%>" name="EVT_TABLE<%=cCnt%>">
+									<colgroup>
+										<col style="width:1100px;">
+										<col>
+									</colgroup>
+									<tr>
+										<td style="text-align:left"><input type="text" class="tit" data-name="EVT_TITLE<%=cCnt%>_1" name="EVT_TITLE<%=cCnt%>_1" id="EVT_TITLE<%=cCnt%>_1" placeholder="타이틀" maxlength="50" /></td>
+										<td style="text-align:right"><em class="tag3 addItem<%=cCnt%>">추가</em></td>
+									</tr>
+									<tr>
+										<td style="text-align:left" colspan="2">
+										   <textarea cols="100" rows="3" style="width:810px;height:80px;" data-name="EVT_SUB_TITLE<%=cCnt%>_1" name="EVT_SUB_TITLE<%=cCnt%>_1" id="EVT_SUB_TITLE<%=cCnt%>_1" placeholder="※ 유의사항 텍스트 항목 1&#13※ 유의사항 텍스트 항목 2" ></textarea>
+										</td>
+									</tr>
+								</table>
+							</div>
+
+<%
+							for (int aCnt = 1; aCnt <= 10 ; aCnt++) {
+%>
+								<span class="form-checkbox" <%if (aCnt > 1) {%>style="display:none"<%}%>>
+								<input type="checkbox" name="EVT_CATE1<%=cCnt%>_1" id="EVT_CATE1<%=cCnt%>_1" data-name="EVT_CATE1<%=cCnt%>_1" value="Y">
+								<label for="EVT_CATE1<%=cCnt%>_1">애플 경품 무관 안내</label>
+								</span>
+
+								<!--
+								<span class="form-checkbox" <%if (aCnt > 1) {%>style="display:none"<%}%>>
+								<input type="checkbox" name="EVT_CATE2<%=cCnt%>_1" id="EVT_CATE2<%=cCnt%>_1" data-name="EVT_CATE2<%=cCnt%>_1" value="Y">
+								<label for="EVT_CATE2<%=cCnt%>_1">카드 연체이율 관련 안내</label>
+								</span>
+								-->
+<%
+							}	
+%>
+						</td>
+					</tr>
+				</c:if>
+
+				<c:if test="${ ACTION_DATA.SEQDATA ne ''}">
+					<tr>
+						<th scope="row">유의사항&nbsp;&nbsp;<span style="color:red;font-weight:bold" data-qtip="Required">* </span></th>
+						<td colspan="3">
+							<div class="adm-table-list pmsParent" id="EVT_TABLE<%=cCnt%>_1">
+								<table id="EVT_TABLE<%=cCnt%>" name="EVT_TABLE<%=cCnt%>">
+									<colgroup>
+										<col style="width:1100px;">
+										<col>
+									</colgroup>
+
+									<c:forEach items="${ACTION_DATA.evtItemList8}"  var="result" varStatus="status"  >	
+
+										<c:set var="rCnt" value="${status.index + 1}" />
+
+										<c:if test="${ status.index > 0}">
+											<tr id="evtTr<%=cCnt%>_${rCnt}_1"><td colspan="2" style="padding:0px;"></td></tr>
+										</c:if>
+
+										<tr id="evtTr<%=cCnt%>_${rCnt}_2">
+											<td style="text-align:left"><input type="text" class="tit" data-name="EVT_TITLE<%=cCnt%>_${rCnt}" name="EVT_TITLE<%=cCnt%>_${rCnt}" id="EVT_TITLE<%=cCnt%>_${rCnt}" placeholder="타이틀" maxlength="50" value="${result.EVT_TITLE}" /></td>
+
+											<c:if test="${ status.index == 0}">
+												<td style="text-align:right"><em class="tag3 addItem<%=cCnt%>">추가</em></td>
+											</c:if>
+											<c:if test="${ status.index != 0}">
+												<td style="text-align:right"><em class="tag5 delItem<%=cCnt%>_${rCnt}">삭제</em></td>
+											</c:if>
+										</tr>
+										<tr id="evtTr<%=cCnt%>_${rCnt}_3">
+											<td style="text-align:left" colspan="2">
+											   <textarea cols="100" rows="3" style="width:810px;height:80px;" data-name="EVT_SUB_TITLE<%=cCnt%>_${rCnt}" name="EVT_SUB_TITLE<%=cCnt%>_${rCnt}" id="EVT_SUB_TITLE<%=cCnt%>_${rCnt}" placeholder="※ 유의사항 텍스트 항목 1&#13※ 유의사항 텍스트 항목 2" >${result.EVT_SUB_TITLE}</textarea>
+											</td>
+										</tr>
+									</c:forEach>
+
+								</table>
+							</div>
+							<c:forEach items="${ACTION_DATA.evtItemList8}"  var="result" varStatus="status"  >	
+
+								<c:set var="rCnt" value="${status.index + 1}" />
+								<span class="form-checkbox" <c:if test="${ status.index > 0}">style="display:none"</c:if>>
+									<input type="checkbox" name="EVT_CATE1<%=cCnt%>_1" id="EVT_CATE1<%=cCnt%>_1" data-name="EVT_CATE1<%=cCnt%>_1" value="Y" <c:if test="${result.EVT_CATE1 eq 'Y'}">checked</c:if>>
+									<label for="EVT_CATE1<%=cCnt%>_1">애플 경품 무관 안내</label>
+								</span>
+
+								<!--
+								<span class="form-checkbox" <c:if test="${ status.index > 0}">style="display:none"</c:if>>
+									<input type="checkbox" name="EVT_CATE2<%=cCnt%>_1" id="EVT_CATE2<%=cCnt%>_1" data-name="EVT_CATE2<%=cCnt%>_1" value="Y" <c:if test="${result.EVT_CATE2 eq 'Y'}">checked</c:if>>
+									<label for="EVT_CATE2<%=cCnt%>_1">카드 연체이율 관련 안내 </label>
+								</span>
+								-->
+								
+							</c:forEach>
+						</td>
+					</tr>
+				
+				</c:if>
+<%
+				break;
+			case 9:	/** 심사필 **/
+%>
+				<c:if test="${ ACTION_DATA.SEQDATA eq '' or fn:length(ACTION_DATA.evtItemList9) == 0}">
+					<tr>
+						<th scope="row">심사필</th>
+						<td colspan="3">
+							<div class="adm-table-list pmsParent" id="EVT_TABLE<%=cCnt%>_1">
+								<table id="EVT_TABLE<%=cCnt%>" name="EVT_TABLE<%=cCnt%>">
+									<colgroup>
+										<col style="width:1100px;">
+										<col>
+									</colgroup>
+									<tr>
+										<td style="text-align:left"><input type="text" class="tit" data-name="EVT_TITLE<%=cCnt%>_1" name="EVT_TITLE<%=cCnt%>_1" id="EVT_TITLE<%=cCnt%>_1" placeholder="심사필" maxlength="100" /></td>
+										<td style="text-align:right"><em class="tag3 addItem<%=cCnt%>">추가</em></td>
+									</tr>
+								</table>
+							</div>
+						</td>
+					</tr>
+				</c:if>
+
+				<c:if test="${ ACTION_DATA.SEQDATA ne ''}">
+						<tr>
+							<th scope="row">심사필</th>
+							<td colspan="3">
+								<div class="adm-table-list pmsParent" id="EVT_TABLE<%=cCnt%>_${rCnt}">
+									<table id="EVT_TABLE<%=cCnt%>" name="EVT_TABLE<%=cCnt%>">
+										<colgroup>
+											<col style="width:1100px;"> 
+											<col>
+										</colgroup>
+
+										<c:forEach items="${ACTION_DATA.evtItemList9}"  var="result" varStatus="status"  >	
+
+											<c:set var="rCnt" value="${status.index + 1}" />
+
+											<c:if test="${ status.index > 0}">
+												<tr id="evtTr<%=cCnt%>_${rCnt}_1"><td colspan="2" style="padding:0px;"></td></tr>
+											</c:if>
+
+											<tr id="evtTr<%=cCnt%>_${rCnt}_2">
+												<td style="text-align:left"><input type="text" class="tit" data-name="EVT_TITLE<%=cCnt%>_${rCnt}" name="EVT_TITLE<%=cCnt%>_${rCnt}" id="EVT_TITLE<%=cCnt%>_${rCnt}" placeholder="타이틀" maxlength="100" value="${result.EVT_TITLE}" /></td>
+
+												<c:if test="${ status.index == 0}">
+													<td style="text-align:right"><em class="tag3 addItem<%=cCnt%>">추가</em></td>
+												</c:if>
+												<c:if test="${ status.index != 0}">
+													<td style="text-align:right"><em class="tag5 delItem<%=cCnt%>_${rCnt}">삭제</em></td>
+												</c:if>
+											</tr>
+										</c:forEach>
+									</table>
+								</div>
+							</td>
+						</tr>
+				</c:if>
+<%
+				break;
+		}
+	}
+%>

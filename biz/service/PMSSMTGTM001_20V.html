@@ -1,0 +1,453 @@
+<!--
+********************************************************************************
+* 업   무   명 : PMS > 서비스관리 > Goal 목표제안 관리
+* 설        명 : Goal 목표제안 관리 > 등록/변경
+* 작   성   자 : 조성준(927074)
+* 작   성   일 : 2019. 04. 09
+* 관련 서비스  : 
+       			PMSBMTNTC001_206S 공통코드조회
+				PMSSMTGTM001_202S Goal 목표제안 관리 등록/수정 분기
+				PMSSMTGTM001_203S 등록
+				PMSSMTGTM001_204S 수정
+				PMSSMTGTM001_205S Goal 목표제안 관리 상세조회
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2019. 04. 09/조성준)
+* </pre>
+********************************************************************************
+-->
+
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<!-- <%@include file="/product/smartEditor/SmartEditor2.jsp"%> -->
+	<div id="PMSSMTGTM00120V">
+	    <form>
+		    <div class="adm-table-write">
+		        <table>
+		            <caption><ma3:message code="PMSSMT082001">상품기본정보</ma3:message></caption>
+		            <colgroup>
+		                <col style="width:15%;">
+		                <col style="width:%;">
+		            </colgroup>
+		            <tbody>
+						<tr> 
+						    <th scope="row"><ma3:message code="PMSSMT082002">언어</ma3:message></th>	
+							<td id="td_LOCTN_CD">
+	                        </td>
+						</tr>		            		            	
+		                <tr>
+		                    <th scope="row"><ma3:message code="PMSSMT082003">카테고리</ma3:message></th>		                    
+		                    <td id="CTGRY_LIST">		                        
+		                    </td>
+		                </tr>
+		                <tr>
+		                    <th scope="row"><ma3:message code="PMSSMT082004">타이틀</ma3:message></th>
+		                    <td>
+		                        <input type="text" title="<ma3:message code="PMSSMT082004">타이틀</ma3:message>" class="full" data-filter=":len[1,25]"  data-name="TRGT_TITLE"  >
+		                    </td>
+		                </tr>
+		                <tr>
+		                    <th scpoe="row"><ma3:message code="PMSSMT082005">기간</ma3:message></th>
+		                    <td id="TRGT_TERM" >		                        
+		                    </td>
+		                </tr>
+		                <tr>
+		                    <th scpoe="row"><ma3:message code="PMSSMT082006">금액</ma3:message></th>
+		                    <td>
+		                        <input type="text" title="<ma3:message code="PMSSMT082006">금액</ma3:message>" data-name="TRGT_AMT" >
+		                        <em><ma3:message code="PMSSMT082007"> 원</ma3:message></em>
+		                    </td>
+		                </tr>
+		                <tr>
+		                    <th scope="row"><ma3:message code="PMSSMT082008">게시여부</ma3:message></th>
+		                    <td>
+		                        <span class="form-radio">
+		                            <input type="radio" name="radio1" id="radio1_1" checked="true" data-name="D_FLAG" value="Z00001" >
+		                            <label for="radio1_1"><ma3:message code="PMSSMT082009">게시</ma3:message></label>
+		                        </span>
+		                        <span class="form-radio">
+		                            <input type="radio" name="radio1" id="radio1_2"  data-name="D_FLAG" value="Z00002" >
+		                            <label for="radio1_2"><ma3:message code="PMSSMT082010">비게시</ma3:message></label>
+		                        </span>
+		                    </td>
+		                </tr>
+		                <tr>
+		                    <th scope="row"><ma3:message code="PMSSMT082011">게시기간</ma3:message></th>
+		                    <td>
+		                        <input type="date"  data-name="S_DATE"  title="<ma3:message code="PMSSMT082012">게시기간 시작일</ma3:message>">
+		                        <select data-name="S_TIME" name="S_TIME"  title="<ma3:message code="PMSSMT082013">시작시간</ma3:message>">		                            
+		                        </select>
+		                        ~
+		                        <input type="date"  data-name="E_DATE" title="<ma3:message code="PMSSMT082014">게시기간 종료일</ma3:message>">
+		                        <select data-name="E_TIME" name="E_TIME" title="<ma3:message code="PMSSMT082015">종료시간</ma3:message>">		                            
+		                        </select>
+		                    </td>
+		                </tr>
+		                <tr>
+		                    <th scope="row"><ma3:message code="PMSSMT082016">노출순서</ma3:message></th>
+		                    <td>
+		                        <input type="text" title="<ma3:message code="PMSSMT082016">노출순서</ma3:message>" class="short" data-name="SORT_ORD" >
+		                    </td>
+		                </tr>
+		                <tr>
+		                    <th scpoe="row"><ma3:message code="PMSSMT082017">작성일</ma3:message></th>
+		                    <td data-name="REGIST_DT" readonly></td>
+		                </tr>
+		            </tbody>
+		        </table>
+		    </div>
+		
+		 
+
+
+<!-- </section> -->
+	
+	        <div class="adm-list-paging">
+	            <div class="btn">
+	                <button type="button" class="adm-btn-write"><ma3:message code="PMSSMT082018">등록</ma3:message></button><!-- 등록 -->
+	                <a href="#none;" class="adm-btn-cancel"><ma3:message code="PMSSMT082019">취소</ma3:message></a><!-- 취소 -->
+	            </div>
+	        </div>
+	    </form>
+	</div>
+<!-- <head>
+	<title>PMS > <ma3:message code='PMSBMTNTC001'>Goal 목표제안 관리</ma3:message> > <ma3:message code='PMSBMTNTC020'>등록</ma3:message>/<ma3:message code='PMSBMTNTC037'>변경</ma3:message></title>
+	<title>PMS > Goal 목표제안 관리 > 등록/변경 </title>
+</head> -->
+<script type="text/javascript">
+	//<![CDATA[
+	documentReady("#PMSSMTGTM00120V", function(dom) {
+		var SEQNO = "${ ACTION_DATA.SEQDATA }";
+		var	isModify = false;
+		var userId  = "${ L_SESSION.LOGIN_DATA.USER_ID   }" ;		
+		var userLvl = "${ L_SESSION.LOGIN_DATA.USER_LVL  }" ; 
+		
+		
+		/* 취소버튼 클릭 */
+		$(dom).find(".adm-list-paging .btn > a").on("click", function() {
+			
+			if(confirm('<ma3:message code="PMSSMT082020">취소하시겠습니까?</ma3:message>') ==true){
+				loadView("/service/PMSSMTGTM001_10V.view", dom, {});
+			}
+				
+			
+			var json = {};
+			json.paging = "${ACTION_DATA.paging}";
+			loadView("/service/PMSSMTGTM001_10V.view", dom, json);
+			
+		});
+		
+		$(dom).find("[data-name=NEW_DNMNTD]").bind("click", function() {
+						
+			var NEW_DNMNTD = $(dom).find("[data-name=NEW_DNMNTD]"); 
+			var NEW_DNMNTD_CNT = $(dom).find("[data-name=NEW_DNMNTD_CNT]");
+
+			if ( NEW_DNMNTD[0].checked == true ) {
+				delSelectAllOptions("NEW_DNMNTD_CNT");
+				for (var i=1; i<=10; i++) {
+					addSelectOptions("NEW_DNMNTD_CNT", i, i);
+				}
+				NEW_DNMNTD_CNT.enable();
+			} else if ( NEW_DNMNTD[1].checked == true ) {
+				delSelectAllOptions("NEW_DNMNTD_CNT");
+				addSelectOptions("NEW_DNMNTD_CNT", '0', '0');
+				NEW_DNMNTD_CNT.disable();
+			}
+		});
+		
+		
+		/* 등록/변경 버튼 클릭시 */
+		$(dom).find(".adm-list-paging .btn > button").bind("click", function() {
+			var inputParam = {};
+			$(dom).find('[data-name]').inputToJson(inputParam);
+			var isChk = $(dom).find('[data-name=FXD_BULLTN_FLG]').prop("checked");
+			var FXD_BULLTN_FLG = ""; 
+			if ( isChk ) {
+				FXD_BULLTN_FLG = '1';
+			} else {
+				FXD_BULLTN_FLG = '0';
+			}
+			if ( inputParam.NEW_DNMNTD == 'N' ) {
+				inputParam.NEW_DNMNTD_CNT = '0';
+			}
+			
+			if ( SEQNO != null && SEQNO != '' ) {
+				isModify = true;
+			}
+			inputParam.isModify = isModify;
+			
+			var startTime = JUtilFormat.toNumber(inputParam.S_DATE.toString() + inputParam.S_TIME.toString());
+			var endTime = JUtilFormat.toNumber(inputParam.E_DATE.toString() + inputParam.E_TIME.toString()); 
+			if ( startTime > endTime ) {
+				alert('<ma3:message code="PMSSMT082021">날짜를 다시 선택해 주세요.</ma3:message>');
+				return;
+			}
+			
+			var trgt_title_len = $(dom).find("[data-name='TRGT_TITLE']").val();
+			
+			if(trgt_title_len.length == 0 ){
+				alert('<ma3:message code="PMSSMT082022">타이틀을 입력해 주세요.</ma3:message>');
+				return;
+			}
+			
+			
+			/* 언어구분 데이터 담기 */
+			/* dom이 동적으로 생성되어 변환*/
+			var LOCTN_CD = $(dom).find("#td_LOCTN_CD > span > input");
+					
+			if(LOCTN_CD[0].checked ==true)
+			{
+				inputParam.LOCTN_CD = LOCTN_CD[0].value; 
+			}	
+			else if(LOCTN_CD[1].checked ==true)
+			{
+				inputParam.LOCTN_CD = LOCTN_CD[1].value; 
+			}
+			
+			if ( inputParam.LOCTN_CD =="" || inputParam.LOCTN_CD == null  ) {
+				alert('<ma3:message code="PMSSMT082023">언어를 선택해 주세요.</ma3:message>');
+				return;
+			}
+			
+			
+			/* 카테고리 */
+			var ctgry_List = $(dom).find("#CTGRY_LIST > span > input");
+			var smKindCheck = [];
+			for (var i = 0; i < ctgry_List.length; i++) {
+				if (ctgry_List[i].checked == true) {
+					smKindCheck.push(ctgry_List[i].value);
+				}
+			}
+			inputParam.CTGRY_CD = smKindCheck.join("|");
+			
+			
+			/*기간*/
+			var trgt_term = $(dom).find("#TRGT_TERM > span > input");
+			for(var i=0;i<trgt_term.length ; i++){
+				if(trgt_term[i].checked ==true){
+					inputParam.TRGT_TERM =trgt_term[i].value;
+					break;
+				}
+			}	
+			
+			//UPDATE시 셋팅
+			if ( SEQNO != null && SEQNO != "" ) 
+			{
+				inputParam.SEQNO = SEQNO;
+			}
+			inputParam.REGIST_ID = userId ;
+			
+			
+			//변경등록 호출			
+			loadAction(inputParam, dom, "/service/PMSSMTGTM001_202S.act",success_noticeData);
+
+			
+		});
+			/* 등록/변경 성공시 */
+			function success_noticeData() {
+				if ( isModify ) {
+					alert('<ma3:message code="PMSSMT082024">정상적으로 수정되었습니다.</ma3:message>');
+				} else {
+					alert('<ma3:message code="PMSSMT082025">정상적으로 등록되었습니다.</ma3:message>' );
+				}
+				loadView("/service/PMSSMTGTM001_10V.view", dom, {});
+				return;
+			}
+			/* 공지사항 리스트 선택 시 화면 구성, DB 조회 */
+			function setPage() {
+				utilDate();
+				$(dom).find('[data-name=REGIST_DT]').text(nowDate());
+				//게시 기간설정 시간 옵션 추가
+				delSelectAllOptions("S_TIME");
+				delSelectAllOptions("E_TIME");
+				for (var timeCnt = 0; timeCnt < 24; timeCnt++) {
+					if (timeCnt < 10) {
+						timeCnt = "0" + timeCnt;
+					}
+					addSelectOptions("S_TIME", timeCnt
+							+ '<ma3:message code="PMSBMT001010">시</ma3:message>', timeCnt);
+					addSelectOptions("E_TIME", timeCnt
+							+ '<ma3:message code="PMSBMT001010">시</ma3:message>', timeCnt);
+				}
+				
+				
+	
+				var CMMN_CD = {
+					'LOCTN_CD' : "LN1",
+					'OFFCL_CD' : "GTC",
+					'smKind_CD' : "TER"
+				};
+				loadAction(
+						CMMN_CD,
+						dom,
+						'/board/PMSBMTNTC001_206S.act',
+						function(data) {
+	
+							
+							/* 게시구분(언어설정) */
+							var LOCTN_LIST = data.LOCTN_DATA || {};
+							var td_LOCTN_CD = $(dom).find("#td_LOCTN_CD");
+							var listHtml = "";
+							for (var i = 0; i < LOCTN_LIST.length; i++) {
+								listHtml += '<span class="form-radio">';
+								listHtml += '	<input type="radio" name="radio3" id="radio3_'
+										+ i
+										+ '" value="'
+										+ LOCTN_LIST[i].CTGRY_CD + '"';
+								if (i == 0)
+									listHtml += 'checked="true">';
+								else
+									listHtml += '>';
+								listHtml += '	<label for="radio3_' + i + '">'
+										+ LOCTN_LIST[i].CD_NM + '</label>';
+								listHtml += '</span>';
+							}
+							td_LOCTN_CD.empty().append(listHtml);
+	
+							/*카테고리 설정*/
+							var CTGRY_LIST = data.OFFCL_DATA || {};
+							var td_CTGRY_CD = $(dom).find("#CTGRY_LIST");
+							var listHtml = "";
+							for (var i = 0; i < CTGRY_LIST.length; i++) {
+								listHtml += '<span class="form-checkbox">';
+								listHtml += '	<input type="checkbox" id="checkbox2_'+i+'" value="' + CTGRY_LIST[i].CTGRY_CD +'">';
+								listHtml += '	<label for="checkbox2_' + i + '">'
+										+ CTGRY_LIST[i].CD_NM + '</label>';
+								listHtml += '</span>';
+								if (i % 6 == 5)
+									listHtml += '<br>';
+							}
+							td_CTGRY_CD.empty().append(listHtml);
+							
+							/* delSelectAllOptions('OFFCL_ITM_CTGRY');
+							for (var i = 0; i < OFFCL_LIST.length; i++) {
+								addSelectOptions("OFFCL_ITM_CTGRY",
+										OFFCL_LIST[i].CD_NM,
+										OFFCL_LIST[i].CTGRY_CD);
+							} */
+							
+							
+							
+							/*기간 설정*/
+							var trgt_term_LIST = data.smKind_DATA || {};
+							var td_TRGT_TERM = $(dom).find("#TRGT_TERM");
+							
+							
+							var listHtml = "";
+							for (var i = 0; i < trgt_term_LIST.length; i++) {
+								listHtml += '<span class="form-radio">';
+								listHtml += '	<input type="radio" name="radio2" id="radio2_'
+										+ i
+										+ '" value="'
+										+ trgt_term_LIST[i].CTGRY_CD + '"';
+								if (i == 0)
+									listHtml += 'checked="true">';
+								else
+									listHtml += '>';
+								listHtml += '	<label for="radio2_' + i + '">'
+										+ trgt_term_LIST[i].CD_NM + '</label>';
+								listHtml += '</span>';
+							}
+							td_TRGT_TERM.empty().append(listHtml);
+							
+							
+							/* 등록버튼으로 진입시 발생 */
+							if (SEQNO == null || SEQNO == "") {
+							
+								return;
+							}
+	
+							var seqParam = {};
+							seqParam.SEQNO = SEQNO;
+							//상세조회
+							loadAction(seqParam, dom,"/service/PMSSMTGTM001_205S.act",success_notInfo);
+						});
+			}
+	
+			/* 조회내역 화면에 출력 */
+			function success_notInfo(resultData) {
+				var resultJson = resultData.result || {};
+	
+				//게시위치(한글,영문)			
+				/* 언어구분 데이터 담기 유동적 컨트롤 */
+				/* dom이 동적으로 생성되어 변환*/
+				var LOCTN_CD = $(dom).find("#td_LOCTN_CD > span > input");
+				for (var i = 0; i < LOCTN_CD.length; i++) {
+					if (LOCTN_CD[i].value == resultJson.LOCTN_CD) {
+						LOCTN_CD[i].checked = true;
+					}
+				}
+				
+				//카테고리
+				if(resultJson.CTGRY_CD != null && resultJson.CTGRY_CD !="")
+				{	
+					if(resultJson.CTGRY_CD.length > 0  )
+					{
+						//하위분류				
+						var RT_CTGRYCD = resultJson.CTGRY_CD;
+						var rt_array = RT_CTGRYCD.split('|');
+						
+						var td_smKind = $(dom).find("#CTGRY_LIST > span > input");
+						for (var i = 0; i < td_smKind.length; i++) 
+						{					
+							for(var j=0;j <rt_array.length;j++)
+							{	
+								if (td_smKind[i].value == rt_array[j])
+								{
+									
+									td_smKind[i].checked = true;
+									//j = array.length;
+								}
+							}	
+						}		
+					}	
+				}
+				
+				//타이틀				
+				$(dom).find("[data-name='TRGT_TITLE']").val(resultJson.TRGT_TITLE);
+				
+				/*기간*/
+				var TRGT_TERM = $(dom).find("#TRGT_TERM > span > input");
+				for (var i = 0; i < TRGT_TERM.length; i++) {
+					if (TRGT_TERM[i].value == resultJson.TRGT_TERM) {
+						TRGT_TERM[i].checked = true;
+					}
+				}
+				/*금액*/				
+				$(dom).find("[data-name='TRGT_AMT']").val(resultJson.TRGT_AMT);
+	
+				//게시여부			
+				var DFLAG = $(dom).find("[data-name='D_FLAG']");
+				for (var i = 0; i < DFLAG.length; i++) {
+					if (DFLAG[i].value == resultJson.D_FLAG) {
+						DFLAG[i].checked = true;
+					}
+				}
+				//게시시작시작일
+				$(dom).find("[data-name='S_DATE']").val(resultJson.S_DATE);
+				//게시시작시간
+				$(dom).find("[data-name='S_TIME']").val(resultJson.S_TIME);
+				//게시종료일
+				$(dom).find("[data-name='E_DATE']").val(resultJson.E_DATE);
+				//게시종료시간
+				$(dom).find("[data-name='E_TIME']").val(resultJson.E_TIME);
+				
+				/*노출순서*/				
+				$(dom).find("[data-name='SORT_ORD']").val(resultJson.SORT_ORD);
+				
+				//작성일			
+				$(dom).find("[data-name='REGIST_DT']").text(resultJson.REGIST_DT);
+				/*++++++++++++++++++++++++++++++++++++++++++*/
+				
+			}
+			function nowDate() {
+				var StringDate = JUtilDate.getYear() + "-"
+						+ JUtilDate.getMonth() + "-" + JUtilDate.getDay();
+				return StringDate;
+			}
+			setPage();
+		});
+	//]]>
+</script>

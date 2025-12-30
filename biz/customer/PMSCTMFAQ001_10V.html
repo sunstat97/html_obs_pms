@@ -1,0 +1,334 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 고객센터 > FAQ * 설 명 : PMS FAQ 리스트 조회 * 작 성 자 :
+지혜연(838284) * 작 성 일 : 2024. 11. 10 * 관련 서비스 : PMSCTMFAQ001_101S ( FAQ
+목록 조회 ) * Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2024. 11. 10/지혜연)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSCTMFAQ00110V">
+  <form id="frm" name="frm" method="POST">
+    <iframe id="excelIframe" name="excelIframe" width="0" height="0"></iframe>
+    <!-- #content -->
+
+    <div class="adm-top-search">
+      <div class="inner">
+        <select id="schFlag" data-name="schFlag" title="구분">
+          <option value="">전체</option>
+          <option value="B">지점명</option>
+          <option value="A">주소</option>
+          <option value="C">지점코드</option>
+        </select>
+        <input type="text" id="keyword" data-name="keyword" title="<ma3:message
+          code="PMSSMT031002"
+          >검색어입력</ma3:message
+        >">
+        <input type="text" style="display: none" />
+        <button type="button" id="admBtnSearch" class="adm-btn-search">
+          <ma3:message code="PMSSMT031003">검색</ma3:message>
+        </button>
+      </div>
+    </div>
+
+    <div class="adm-list-top">
+      <a href="#" class="adm-btn-list"
+        ><ma3:message code="PMSMMT003013">전체목록</ma3:message></a
+      >
+      <button type="button" id="admBtnDownload" class="adm-btn-search">
+        <ma3:message code="PMSSDT003024">엑셀저장 :</ma3:message>
+      </button>
+      <p class="total">
+        <ma3:message code="PMSMMT003014">검색결과 : </ma3:message
+        ><ma3:message code="PMSMMT003015">총 </ma3:message
+        ><span id="totalCnt"></span
+        ><ma3:message code="PMSMMT003016"> 건</ma3:message>
+      </p>
+    </div>
+
+    <div class="adm-table-list">
+      <table>
+        <caption>
+          <ma3:message code="PMSMMT003001">아이템</ma3:message>
+          <ma3:message code="PMSMMT003017">리스트</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 4%" />
+          <col style="width: 7%" />
+          <col style="width: 7%" />
+          <col style="width: 7%" />
+          <col style="width: 7%" />
+          <col style="width: auto" />
+          <col style="width: 7%" />
+          <col style="width: 7%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">
+              <ma3:message code="PMSMMT001071">선택</ma3:message>
+            </th>
+            <th scope="col">
+              <ma3:message code="PMSSMT031005">번호</ma3:message>
+            </th>
+            <th scope="col">1차분류</th>
+            <th scope="col">2차분류</th>
+            <th scope="col">3차분류</th>
+            <th scope="col">제목</th>
+            <th scope="col">게시여부</th>
+            <th scope="col">등록일시</th>
+          </tr>
+        </thead>
+        <tbody id="boardList">
+          <!-- E11 DB 세팅 키값 -->
+          <td>
+            <span class="form-checkbox alone">
+              <input type="checkbox" id="checkBox" />
+            </span>
+          </td>
+          <td data-name="RN1"></td>
+          <td data-name="CTGRY_NM_1"></td>
+          <td data-name="CTGRY_NM_2"></td>
+          <td data-name="CTGRY_NM_3"></td>
+          <td><a href="#none;" data-name="TTL"></a></td>
+          <td><em data-name="EXPS_FLG"></em></td>
+          <td data-name="REGIST_TMP"></td>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="adm-list-paging">
+      <div id="pagingDiv"></div>
+      <div class="btn" data-name="BTN_ADD_OPEN">
+        <a href="javascript:void(0);" id="deleteBt" class="adm-btn-write"
+          ><ma3:message code="PMSMMT001072">삭제</ma3:message></a
+        >
+        <a href="#none;" class="adm-btn-write"
+          ><ma3:message code="PMSMMT003030">등록></ma3:message>
+        </a>
+        <!-- <button type="button" id="admBtnEdit" class="adm-btn-edit">등록</button> -->
+      </div>
+    </div>
+  </form>
+</div>
+<!--
+<head>
+  <title>
+    PMS > <ma3:message code='PMSMMT003001'>이벤트</ma3:message> > <ma3:message
+    code='PMSMMT003017'>리스트</ma3:message>
+  </title>
+</head>
+-->
+<script type="text/javascript">
+  //<![CDATA[
+  var codeListTr = null;
+  documentReady("#PMSCTMFAQ00110V", function (dom) {
+    var FAQ_ID = "${ ACTION_DATA.faqId }";
+    var userLvl = "${ L_SESSION.LOGIN_DATA.USER_LVL  }";
+    var json = {};
+    var paging = "";
+    var isSearch = true;
+    var textJson = {
+      btnConfirm: '<ma3:message code="PMSMMT003030">등록</ma3:message>',
+    };
+
+    /* 엑셀 다운로드 */
+    $(dom)
+      .find("#admBtnDownload")
+      .bind("click", function () {
+        var schFlag = $(dom).find("[data-name=schFlag]").val();
+        var keyword = $(dom).find("[data-name=keyword]").val();
+
+        $("#frm")
+          .attr({
+            target: "excelIframe",
+            action:
+              "/customer/PMSCTMFAQ001_107S.act?schFlag=" +
+              schFlag +
+              "&keyword=" +
+              keyword,
+          })
+          .submit();
+      });
+
+    /* List 생성 */
+    codeListTr = $(dom).find("#boardList").lister();
+    codeListTr.ready().effect("fold", 10);
+
+    function setPage() {
+      if (userLvl != "PUL003") {
+        $(dom).find("[data-name=BTN_ADD_OPEN]").hide();
+      }
+
+      paging = "${ACTION_DATA.paging}";
+      var pageSize = "${ACTION_DATA.pageSize}";
+      var EXPS_FLG = "${ACTION_DATA.EXPS_FLG}";
+      var keyword = "${ACTION_DATA.keyword}";
+      var schFlag = "${ACTION_DATA.schFlag}";
+
+      $(dom).find("[data-name=EXPS_FLG]").val(EXPS_FLG);
+      $(dom).find("[data-name=keyword]").val(keyword);
+      $(dom).find("[data-name=schFlag]").val(schFlag);
+
+      qryBoardList(1);
+    }
+
+    /* 전체목록 */
+    $(dom)
+      .find(".adm-list-top > a")
+      .bind("click", function () {
+        json = {
+          keyword: "",
+          schFlag: "",
+        };
+        ext.paging.nowPageNo = 1;
+        qryBoardList(1);
+      });
+    /* 검색버튼 클릭 */
+    $(dom)
+      .find(".adm-btn-search")
+      .bind("click", function () {
+        isSearch = true;
+        ext.paging.nowPageNo = 1;
+        qryBoardList(1);
+      });
+
+    $("#keyword").keypress(function (e) {
+      if (e.keyCode === 13) {
+        isSearch = true;
+        ext.paging.nowPageNo = 1;
+        qryBoardList(1);
+      }
+    });
+
+    /* 약관 선택삭제 */
+    $(dom)
+      .find("#deleteBt")
+      .on("click", function (evt) {
+        var checkList = $($(dom).find("#boardList")).find(
+          "td > span > input[type=checkBox]"
+        );
+        var checkLength = 0;
+        var checkArray = [];
+        var checkType = [];
+        for (var i = 0; i < checkList.length; i++) {
+          if (checkList[i].checked == true) {
+            checkArray.push(checkList[i].value);
+            checkType.push(checkList[i].id);
+            checkLength++;
+          }
+        }
+
+        /* 선택 1건이상일시 */
+        if (!checkLength > 0) {
+          alert(
+            "<ma3:message code='PMSMMT000019'>1건 이상 선택해 주세요.</ma3:message>"
+          );
+          return;
+        }
+
+        /* 선택 ArrayList */
+        var deleteJson = {
+          checkArray: checkArray,
+          checkType: checkType,
+          checkLength: checkLength,
+        };
+        MessageDialog.confirm(
+          "Alert",
+          "<ma3:message code='PMSMMT000020'>아이템을 삭제하시겠습니까?</ma3:message>",
+          function (result) {
+            /* 선택 아이템 삭제 */
+            loadAction(
+              deleteJson,
+              dom,
+              "/customer/PMSCTMFAQ001_103S.act",
+              function (data) {
+                alert(
+                  "<ma3:message code='PMSMMT000021'>삭제되었습니다.</ma3:message>"
+                );
+                paging = 1;
+                ext.paging.nowPageNo = 1;
+                qryBoardList(1);
+              }
+            );
+          }
+        );
+      });
+
+    /* 페이지 등록 */
+    $(dom)
+      .find(".adm-btn-write")
+      .on("click", function (evt) {
+        loadView("/customer/PMSCTMFAQ001_20V.view", dom, json);
+      });
+    /* 게시판 정보 DB조회 */
+    function qryBoardList(cPage) {
+      if (isSearch == true) {
+        json = {};
+        $(dom).find("[data-name]").inputToJson(json);
+        isSearch = false;
+      }
+      json.paging = cPage || 1;
+      loadAction(json, dom, "/customer/PMSCTMFAQ001_101S.act", function (data) {
+        codeListTr.empty();
+        var dataList = data.result;
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (inx, value) {
+            // lister에 추가
+            codeListTr.add(value, function (row, item) {
+              item.FLDBRTEL =
+                item.FLDBRTEL1 + "-" + item.FLDBRTEL2 + "-" + item.FLDBRTEL3;
+              $(row).jsonToInput(item, ""); /* E11 */
+              $(row).find("input[type=checkBox]").val(item.FAQ_ID);
+              $(row).find("input[type=checkBox]").attr("id", item.FAQ_ID);
+              $(row)
+                .find("input[type=checkBox]")
+                .on("click", function () {
+                  isCheck = true;
+                  return;
+                });
+
+              //게시여부
+              if (item.EXPS_FLG == "Y") {
+                item.EXPS_FLG =
+                  '<ma3:message code="PMSBMT002020">게시</ma3:message>';
+                $(row).find("[data-name=EXPS_FLG]").addClass("tag3");
+              } else if (item.EXPS_FLG == "N") {
+                item.EXPS_FLG =
+                  '<ma3:message code="PMSBMT002021">비게시</ma3:message>';
+                $(row).find("[data-name=EXPS_FLG]").addClass("tag4");
+              }
+
+              // 각 Row의 이벤트는 여기서 처리
+              $(row)
+                .find("[data-name=TTL]")
+                .bind("click", function () {
+                  json.faqId = item.FAQ_ID;
+                  loadView("/customer/PMSCTMFAQ001_20V.view", dom, json);
+                });
+            });
+          });
+        }
+        /* 페이지 등록 */
+        ext.paging.create(
+          "#pagingDiv",
+          data.totalCount,
+          10,
+          function (num) {
+            qryBoardList(num);
+            paging = num;
+          },
+          false
+        );
+        $(dom).find("#totalCnt").text(data.totalCount);
+      });
+    }
+    setPage();
+  });
+  //]]>
+</script>

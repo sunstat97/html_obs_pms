@@ -1,0 +1,233 @@
+<!--
+********************************************************************************
+*
+<pre>
+* 업   무   명 : HOME > F/W 시스템관리 > 메뉴 확인 > 상세보기
+* 서브  업무명 : 메뉴확인 상세 화면
+* 설        명 : 
+* 작   성   자 : 송병상 (925781)
+* 작   성   일 : 2019. 02. 27
+* 관련 서비스  : 
+*				PMSSYMMNU002_201S ( 상세보기 )
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* 최초작성 (1.0/2019. 02. 27/송병상)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<style type="text/css">
+  .h60 {
+    height: 60px !important;
+  }
+</style>
+<div id="PMSSYMMNU002_20V">
+  <h2 class="adm-tit">
+    <ma3:message code="PMSSYM001052">메뉴상세정보</ma3:message>
+  </h2>
+  <div class="adm-table-write">
+    <table>
+      <caption>
+        <ma3:message code="PMSSYM001052">메뉴상세정보</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 15%" />
+        <col style="width: 35%" />
+        <col style="width: 15%" />
+        <col style="width: 35%" />
+      </colgroup>
+      <tbody>
+        <tr class="h60">
+          <th scope="row">
+            <ma3:message code="PMSSYM001028">상위메뉴</ma3:message>
+          </th>
+          <td colspan="3">${ACTION_DATA.MENU_PATH }</td>
+        </tr>
+        <tr class="h60">
+          <th scope="row">
+            <ma3:message code="PMSSYM001019">메뉴ID</ma3:message>
+          </th>
+          <td>${ACTION_DATA.MENU_ID }</td>
+          <th scope="row">
+            <ma3:message code="PMSSYM001029">메뉴명</ma3:message>
+          </th>
+          <td>${ACTION_DATA.MENU_NAME }</td>
+        </tr>
+        <tr class="h60">
+          <th scope="row">
+            <ma3:message code="PMSSYM001030">메뉴URL</ma3:message>
+          </th>
+          <td colspan="3">${ACTION_DATA.URL }</td>
+        </tr>
+        <tr class="h60">
+          <th scope="row">
+            <ma3:message code="PMSSYM001021">화면표시여부</ma3:message>
+          </th>
+          <td>
+            <c:choose>
+              <c:when test='${ACTION_DATA.DISPLAY_YN eq "Y" }'>
+                <em class="tag3"
+                  ><ma3:message code="PMSSYM001034">표시</ma3:message></em
+                >
+              </c:when>
+              <c:otherwise>
+                <em class="tag4"
+                  ><ma3:message code="PMSSYM001035">미표시</ma3:message></em
+                >
+              </c:otherwise>
+            </c:choose>
+          </td>
+          <th scope="row">
+            <ma3:message code="PMSSYM001044">사용매체</ma3:message>
+          </th>
+          <td>
+            <c:if test='${fn:indexOf(ACTION_DATA.TPL_CD, "01") > -1 }'>
+              [<ma3:code category="CHANNEL_TYPE" code="01" />]
+            </c:if>
+            <c:if test='${fn:indexOf(ACTION_DATA.TPL_CD, "02") > -1 }'>
+              [<ma3:code category="CHANNEL_TYPE" code="02" />]
+            </c:if>
+            <c:if test='${fn:indexOf(ACTION_DATA.TPL_CD, "03") > -1 }'>
+              [<ma3:code category="CHANNEL_TYPE" code="03" />]
+            </c:if>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="adm-tit">
+    <ma3:message code="PMSSYM001031">메뉴접근제어</ma3:message>
+  </h2>
+  <div class="adm-table-write">
+    <table>
+      <caption>
+        <ma3:message code="PMSSYM001031">메뉴접근제어</ma3:message>
+      </caption>
+      <tbody>
+        <c:choose>
+          <c:when
+            test="${ACTION_DATA.MENU_PMS ne null and fn:length(ACTION_DATA.MENU_PMS) > 0 }"
+          >
+            <c:forEach var="list" items="${ACTION_DATA.MENU_PMS }">
+              <tr class="h60">
+                <td>${list.PMS_NAME }</td>
+              </tr>
+            </c:forEach>
+          </c:when>
+          <c:otherwise>
+            <tr class="h60">
+              <td class="t-center">
+                <ma3:message code="PMSSYM001053"
+                  >등록된 접근제어가 없습니다.</ma3:message
+                >
+              </td>
+            </tr>
+          </c:otherwise>
+        </c:choose>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="adm-tit">
+    <ma3:message code="PMSSYM001032">메뉴Parameter</ma3:message>
+  </h2>
+  <div class="adm-table-write">
+    <table>
+      <caption>
+        <ma3:message code="PMSSYM001032">메뉴Parameter</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 25%" />
+        <col style="width: 75%" />
+      </colgroup>
+      <tbody>
+        <c:choose>
+          <c:when
+            test="${ACTION_DATA.MENU_PARAM ne null and fn:length(ACTION_DATA.MENU_PARAM) > 0 }"
+          >
+            <c:forEach var="list" items="${ACTION_DATA.MENU_PARAM }">
+              <tr class="h60">
+                <th>${list.ATTR_NAME }</th>
+                <td>${list.ATTR_VAL }</td>
+              </tr>
+            </c:forEach>
+          </c:when>
+          <c:otherwise>
+            <tr class="h60">
+              <td class="t-center" colspan="2">
+                <ma3:message code="PMSSYM001054"
+                  >등록된 메뉴Parameter가 없습니다.</ma3:message
+                >
+              </td>
+            </tr>
+          </c:otherwise>
+        </c:choose>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="adm-tit">
+    <ma3:message code="PMSSYM001033">메뉴속성</ma3:message>
+  </h2>
+  <div class="adm-table-write">
+    <table>
+      <caption>
+        <ma3:message code="PMSSYM001033">메뉴속성</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 25%" />
+        <col style="width: 75%" />
+      </colgroup>
+      <tbody>
+        <c:choose>
+          <c:when
+            test="${ACTION_DATA.MENU_ATTR ne null and fn:length(ACTION_DATA.MENU_ATTR) > 0 }"
+          >
+            <c:forEach var="list" items="${ACTION_DATA.MENU_ATTR }">
+              <tr class="h60">
+                <th>${list.ATTR_NAME }</th>
+                <td>${list.ATTR_VAL }</td>
+              </tr>
+            </c:forEach>
+          </c:when>
+          <c:otherwise>
+            <tr class="h60">
+              <td class="t-center" colspan="2">
+                <ma3:message code="PMSSYM001055"
+                  >등록된 메뉴속성이 없습니다.</ma3:message
+                >
+              </td>
+            </tr>
+          </c:otherwise>
+        </c:choose>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="adm-list-paging">
+    <div class="btn">
+      <button type="button" class="adm-btn-write" id="doSubmit">
+        <ma3:message code="PMSCMM001006">확인</ma3:message>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSSYMMNU002_20V", function (dom) {
+    // 확인
+    $(dom)
+      .find("#doSubmit")
+      .bind("click", function () {
+        var json = {};
+        json["instanceID"] = "${ACTION_DATA.INSTANCE_ID}";
+
+        loadView("/system/PMSSYMMNU002_10V.view", null, json);
+      });
+  });
+  //]]>
+</script>

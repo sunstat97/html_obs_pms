@@ -1,0 +1,470 @@
+<link
+  rel="stylesheet"
+  href="../../resource/css/admin.css"
+/><!-- 퍼블리셔 확인용(기존 include 파일 사용하시면 css 적용됩니다.) -->
+
+<div id="PMSSO201_02V">
+  <form onSubmit="return false;">
+    <div class="adm-table-write">
+      <table>
+        <caption>
+          <ma3:message code="PMSBMT003001">고객군</ma3:message>
+          <ma3:message code="PMSBMT003030">등록</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 85%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">고객군 ID</th>
+            <td><strong>C001</strong></td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSBMT003092">고객군 명</ma3:message>
+            </th>
+            <td>
+              <input
+                type="text"
+                class="tit"
+                data-name="BUSINESS_ID"
+                title="<ma3:message code='PMSBMT003092'>고객군 명</ma3:message>"
+                value="전체"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSBMT003093">설명</ma3:message>
+            </th>
+            <td>
+              <input
+                type="text"
+                class="tit"
+                data-name="BUSINESS_NM"
+                title="<ma3:message code='PMSBMT003093'>설명</ma3:message>"
+                value="전체 고객을 대상으로 함"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSBMT003004">사용 여부</ma3:message>
+            </th>
+            <td>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio1"
+                  id="radio1_1"
+                  data-name="D_FLAG"
+                  checked="true"
+                  value="Z00001"
+                />
+                <label for="radio1_1"
+                  ><ma3:message code="PMSBMT003010">사용</ma3:message></label
+                >
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio1"
+                  id="radio1_2"
+                  data-name="D_FLAG"
+                  value="Z00002"
+                />
+                <label for="radio1_2"
+                  ><ma3:message code="PMSBMT003011"
+                    >사용안함</ma3:message
+                  ></label
+                >
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSBMT003038">등록 유형</ma3:message>
+            </th>
+            <td>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio2"
+                  id="radio2_1"
+                  data-name="EVT_FLAG"
+                  checked="true"
+                  value="Y"
+                />
+                <label for="radio2_1"
+                  ><ma3:message code="PMSBMT003010"
+                    >고객마스터로 등록</ma3:message
+                  ></label
+                >
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio2"
+                  id="radio2_2"
+                  data-name="EVT_FLAG"
+                  value="N"
+                />
+                <label for="radio2_2"
+                  ><ma3:message code="PMSBMT003011"
+                    >직접 업로드</ma3:message
+                  ></label
+                >
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="adm-list-paging" data-name="">
+      <h2 class="adm-tit">고객 마스터 등록</h2>
+      <div class="btn">
+        <button type="button" class="adm-btn-write" id="bLoadData">
+          고객 데이터 선택
+        </button>
+      </div>
+    </div>
+
+    <div data-name="admTit" class="adm-table-write">
+      <!-- 임시저장 후 뜨는 테이블// -->
+      <table>
+        <caption>
+          <ma3:message code="PMSBMT003001">고객 마스터</ma3:message>
+          <ma3:message code="PMSBMT003030">등록2</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 85%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">구분값</th>
+            <th scope="col">선택/입력</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSBMT003004">고객세그먼트</ma3:message>
+            </th>
+            <td>
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  name="SEGMENT_TYPE1"
+                  id="SEGMENT_TYPE1"
+                  data-name="SEGMENT_TYPE1"
+                  value="Y"
+                />
+                <label for="SEGMENT_TYPE1">1</label>
+              </span>
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  name="SEGMENT_TYPE2"
+                  id="SEGMENT_TYPE2"
+                  data-name="SEGMENT_TYPE2"
+                  value="Y"
+                />
+                <label for="SEGMENT_TYPE2">2</label>
+              </span>
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  name="SEGMENT_TYPE3"
+                  id="SEGMENT_TYPE3"
+                  data-name="SEGMENT_TYPE3"
+                  value="Y"
+                />
+                <label for="SEGMENT_TYPE3">3</label>
+              </span>
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  name="SEGMENT_TYPE4"
+                  id="SEGMENT_TYPE4"
+                  data-name="SEGMENT_TYPE4"
+                  value="Y"
+                />
+                <label for="SEGMENT_TYPE4">4</label>
+              </span>
+
+              <div class="f-right">
+                <button type="button" id="btnDelete" class="adm-btn-del">
+                  <ma3:message code="">삭제</ma3:message>
+                </button>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSBMT003038">성별</ma3:message>
+            </th>
+            <td>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio3"
+                  id="radio3_1"
+                  data-name=""
+                  value="Y"
+                />
+                <label for="radio3_1"
+                  ><ma3:message code="PMSBMT003010">F</ma3:message></label
+                >
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio3"
+                  id="radio3_2"
+                  data-name="EVT_FLAG"
+                  value="N"
+                />
+                <label for="radio3_2"
+                  ><ma3:message code="PMSBMT003011">M</ma3:message></label
+                >
+              </span>
+
+              <div class="f-right">
+                <button type="button" id="btnDelete" class="adm-btn-del">
+                  <ma3:message code="">삭제</ma3:message>
+                </button>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSBMT003004">직업</ma3:message>
+            </th>
+            <td>
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  name="JOB_TYPE1"
+                  id="JOB_TYPE1"
+                  data-name="JOB_TYPE1"
+                  value="Y"
+                />
+                <label for="JOB_TYPE1">1</label>
+              </span>
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  name="JOB_TYPE2"
+                  id="JOB_TYPE2"
+                  data-name="JOB_TYPE2"
+                  value="Y"
+                />
+                <label for="JOB_TYPE2">2</label>
+              </span>
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  name="JOB_TYPE3"
+                  id="JOB_TYPE3"
+                  data-name="JOB_TYPE3"
+                  value="Y"
+                />
+                <label for="JOB_TYPE3">3</label>
+              </span>
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  name="JOB_TYPE4"
+                  id="JOB_TYPE4"
+                  data-name="JOB_TYPE4"
+                  value="Y"
+                />
+                <label for="JOB_TYPE4">4</label>
+              </span>
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  name="JOB_TYPE5"
+                  id="JOB_TYPE5"
+                  data-name="JOB_TYPE5"
+                  value="Y"
+                />
+                <label for="JOB_TYPE5">5</label>
+              </span>
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  name="JOB_TYPE6"
+                  id="JOB_TYPE6"
+                  data-name="JOB_TYPE6"
+                  value="Y"
+                />
+                <label for="JOB_TYPE6">6</label>
+              </span>
+
+              <div class="f-right">
+                <button type="button" id="btnDelete" class="adm-btn-del">
+                  <ma3:message code="">삭제</ma3:message>
+                </button>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSBMT003038">$라디오형 구분값$ </ma3:message>
+            </th>
+            <td>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio4"
+                  id="radio4_1"
+                  data-name=""
+                  value="Y"
+                />
+                <label for="radio4_1"
+                  ><ma3:message code="PMSBMT003010">T</ma3:message></label
+                >
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio4"
+                  id="radio4_2"
+                  data-name="EVT_FLAG"
+                  value="N"
+                />
+                <label for="radio4_2"
+                  ><ma3:message code="PMSBMT003011">F</ma3:message></label
+                >
+              </span>
+
+              <div class="f-right">
+                <button type="button" id="btnDelete" class="adm-btn-del">
+                  <ma3:message code="">삭제</ma3:message>
+                </button>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSBMT003038">$범위값형 구분값$</ma3:message>
+            </th>
+            <td>
+              <input
+                type="text"
+                data-name=""
+                title="<ma3:message code='PMSBMT003093'>범위값형 선택값 최소값</ma3:message>"
+                value="1"
+                class="t-center"
+              />
+              <select data-name="schFlag" id="schFlag" name="schFlag">
+                <c:forEach items="" var="result" varStatus="status">
+                  <option value="">> 초과</option>
+                  <option value="">< 미만</option>
+                  <option value="">≥ 이상</option>
+                  <option value="">≤ 이하</option>
+                </c:forEach>
+              </select>
+              &nbsp;&nbsp;X&nbsp;&nbsp;
+              <input
+                type="text"
+                data-name=""
+                title="<ma3:message code='PMSBMT003093'>범위값형 선택값 최소값</ma3:message>"
+                value="10,000"
+                class="t-center"
+              />
+              <select data-name="schFlag" id="schFlag" name="schFlag">
+                <c:forEach items="" var="result" varStatus="status">
+                  <option value="">> 초과</option>
+                  <option value="">< 미만</option>
+                  <option value="">≥ 이상</option>
+                  <option value="">≤ 이하</option>
+                </c:forEach>
+              </select>
+
+              <div class="f-right">
+                <button type="button" id="btnDelete" class="adm-btn-del">
+                  <ma3:message code="">삭제</ma3:message>
+                </button>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSBMT003038"
+                >$텍스트필드형 구분값$
+              </ma3:message>
+            </th>
+            <td>
+              <input
+                type="text"
+                class="tit"
+                data-name=""
+                title="<ma3:message code='PMSBMT003093'>텍스트필드형 구분값</ma3:message>"
+                value=""
+              />
+
+              <div class="f-right">
+                <button type="button" id="btnDelete" class="adm-btn-del">
+                  <ma3:message code="">삭제</ma3:message>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <!-- //임시저장 후 뜨는 행 -->
+
+      <table style="margin-top: -1px">
+        <caption>
+          <ma3:message code="PMSBMT003001">조건 쿼리</ma3:message>
+          <ma3:message code="PMSBMT003030">등록</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 85%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSBMT000009">조건 쿼리</ma3:message>
+            </th>
+            <td>
+              <textarea
+                cols="100"
+                rows="5"
+                title="<ma3:message code='PMSBMT000009'>조건 쿼리</ma3:message>"
+                data-name="APPR_SIGN_TXT"
+              ></textarea>
+              <p class="info">
+                <ma3:message code="PMSBMT000010"
+                  >* WHERE 조건절의 SQL만 작성해주세요.
+                </ma3:message>
+              </p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="adm-list-paging" data-name="APPR_SIGN">
+      <div class="btn">
+        <a href="#none;" class="adm-btn-cancel" data-name=""
+          ><ma3:message code="PMSBMT000011">임시저장</ma3:message></a
+        >
+        <a href="#none;" class="adm-btn-cancel" data-name=""
+          ><ma3:message code="PMSBMT000012">목록</ma3:message></a
+        >
+      </div>
+    </div>
+  </form>
+</div>

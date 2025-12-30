@@ -1,0 +1,453 @@
+<!--
+********************************************************************************
+* 업   무   명 : PMS > 서비스관리 > 모델별 추천상품관리(펀드)
+* 설        명 :  모델별 추천상품관리(펀드) 조회
+* 작   성   자 : 서홍민 (926876)
+* 작   성   일 : 2019. 02. 27
+* 관련 서비스  : 
+*				PMSSMTMOM001_101S ( 추천포트폴리오 타입별 상품목록 (개인상품만) 조회 )
+*				PMSSMTMOM001_102S ( 고객투자성향별 추천상품(펀드) 목록 조회 )
+*				PMSSMTMOM001_103S ( 고객투자성향별 추천상품(펀드) 중복조회 )
+*				PMSSMTMOM001_104S ( 고객투자성향별 추천상품(펀드) 등록 )
+*				PMSSMTMOM001_105S ( 고객투자성향별 추천상품(펀드) 삭제 )
+*
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2019. 02. 27/서홍민)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+
+<div id="PMSSMTMOM001_10V">
+	<!-- #content -->
+	
+	<input type="hidden" id="fundSearchYn" data-name="fundSearchYn" value="N" />
+	<input type="hidden" id="productSearchYn" data-name="productSearchYn" value="N" />
+	
+    <div class="adm-top-search">
+        <div class="inner">
+            <span class="form-radio">
+                <input type="radio" id="prtflioSubCd_1" name="prtflioSubCd" value="POS005" />
+<!--                 <input type="radio" id="prtflioSubCd_1" name="prtflioSubCd" value="POS002" /> -->
+                <label for="prtflioSubCd_1"><ma3:message code="PMSSMT041001">안정형</ma3:message></label>
+<!--                 <label for="prtflioSubCd_1"><ma3:message code="PMSSMT041001">보수적 투자성향</ma3:message></label> -->
+            </span>
+            <span class="form-radio">
+                <input type="radio" id="prtflioSubCd_2" name="prtflioSubCd" value="POS004" />
+<!--                 <input type="radio" id="prtflioSubCd_2" name="prtflioSubCd" value="POS003" /> -->
+                <label for="prtflioSubCd_2"><ma3:message code="PMSSMT041002">안정 추구형</ma3:message></label>
+<!--                 <label for="prtflioSubCd_2"><ma3:message code="PMSSMT041002">중립적 투자성향</ma3:message></label> -->
+            </span>
+            <span class="form-radio">
+                <input type="radio" id="prtflioSubCd_3" name="prtflioSubCd" value="POS003" />
+<!--                 <input type="radio" id="prtflioSubCd_3" name="prtflioSubCd" value="POS004" /> -->
+                <label for="prtflioSubCd_3"><ma3:message code="PMSSMT041003">위험 중립형</ma3:message></label>
+<!--                 <label for="prtflioSubCd_3"><ma3:message code="PMSSMT041003">약간 적극적 투자성향</ma3:message></label> -->
+            </span>
+            <span class="form-radio">
+                <input type="radio" id="prtflioSubCd_4" name="prtflioSubCd" value="POS002" />
+<!--                 <input type="radio" id="prtflioSubCd_4" name="prtflioSubCd" value="POS005" /> -->
+                <label for="prtflioSubCd_4"><ma3:message code="PMSSMT041004">적극 투자형</ma3:message></label>
+<!--                 <label for="prtflioSubCd_4"><ma3:message code="PMSSMT041004">적극적 투자성향</ma3:message></label> -->
+            </span>
+            <span class="form-radio">
+                <input type="radio" id="prtflioSubCd_5" name="prtflioSubCd" value="POS001" />
+<!--                 <input type="radio" id="prtflioSubCd_5" name="prtflioSubCd" value="POS006" /> -->
+                <label for="prtflioSubCd_5"><ma3:message code="PMSSMT041005">공격 투자형</ma3:message></label>
+<!--                 <label for="prtflioSubCd_5"><ma3:message code="PMSSMT041005">공격적 투자성향</ma3:message></label> -->
+            </span>
+        </div>
+        <div class="inner">
+            <ma3:message code="PMSSMT041006">상품명</ma3:message>
+            <select id="ctgrySysCd" data-name="ctgrySysCd" title="<ma3:message code="PMSSMT041007">상품</ma3:message>">
+			<c:forEach var="ctyResult" items="${ACTION_DATA.ctgryResult }">
+				<option value="${ctyResult.CTGRY_SYS_CD }">${ctyResult.CTGRY_SYS_NM }</option>
+			</c:forEach>
+            </select>
+            <input type="text" id="keyword" data-name="keyword"  title="<ma3:message code="PMSSMT041008">검색어입력</ma3:message>" />
+            <button type="button" id="admBtnSearch" class="adm-btn-search"><ma3:message code="PMSSMT041009">검색</ma3:message></button>
+        </div>
+    </div>
+
+    <div class="adm-table-list">
+        <table>
+            <caption><ma3:message code="PMSSMT041010">상품리스트</ma3:message></caption>
+            <colgroup>
+                <col style="width:15%;">
+                <col style="width:auto;">
+            </colgroup>
+            <thead>
+                <tr>
+                    <th scope="col"><ma3:message code="PMSSMT041011">선택</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSSMT041012">상품명</ma3:message></th>
+                </tr>
+            </thead>
+            <tbody id="fundListTr">
+            </tbody>
+        </table>
+    </div>
+
+    <div class="adm-list-paging">
+        <div class="btn">
+            <a href="javascript:void(0);" id="admBtnNewChoise" class="adm-btn-new"><ma3:message code="PMSSMT041013">상품선택/저장</ma3:message></a>
+        </div>
+    </div>
+
+    <div class="adm-table-list">
+        <table>
+            <caption><ma3:message code="PMSSMT041014">상품리스트</ma3:message></caption>
+            <colgroup>
+                <col style="width:7%;">
+                <col style="width:15%;">
+                <col style="width:auto;">
+                <col style="width:auto;">
+            </colgroup>
+            <thead>
+                <tr>
+                    <th scope="col"><ma3:message code="PMSSMT041015">선택</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSSMT041016">카테고리</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSSMT041017">상품명</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSSMT041018">비중</ma3:message></th>
+                </tr>
+            </thead>
+            <tbody id="prodListTr">
+            </tbody>
+        </table>
+    </div>
+
+    <div class="adm-list-paging">
+        <div class="f-left">
+            <a href="javascript:void(0);" id="admBtnCancel" class="adm-btn-cancel"><ma3:message code="PMSSMT041019">선택삭제</ma3:message></a>
+        </div>
+        <div class="btn">
+            <a href="javascript:void(0);" id="admBtnNew" class="adm-btn-new"><ma3:message code="PMSSMT041020">초기화</ma3:message></a>
+            <a href="javascript:void(0);" id="admBtnSave" class="adm-btn-save"><ma3:message code="PMSSMT041021">저장</ma3:message></a>
+        </div>
+    </div>
+    
+	<!-- // #content -->
+</div>
+
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSSMTMOM001_10V", function(dom) {
+	
+	//사용자가 아니면 등록/수정 버튼 숨김처리
+	var sessUserLvl = "${ L_SESSION.LOGIN_DATA.USER_LVL}" ;
+	if ( sessUserLvl != "PUL003") {
+		$(dom).find("#admBtnSave").hide();
+	}
+	
+	var json = {};
+	
+	/* 검색 조건여부 */
+	var doSearch = false;
+	
+	/* 펀드 리스트 생성 */
+	var fundListTr = $(dom).find('#fundListTr');
+	/* 상품 리스트 생성 */
+	var prodListTr = $(dom).find('#prodListTr');
+	
+	
+	/* 검색 */
+	$(dom).find("#admBtnSearch").click(function (){
+		doSearch = true;
+		doFundList();
+	});
+	
+	/* 금융상품목록 조회 */
+	function doFundList() {
+		
+		//데이터 초기화
+		json = {};
+		
+		//영역 초기화
+		fundListTr.empty();
+		
+		if ( doSearch == true ){
+			json.keyword = $(dom).find("[data-name=keyword]").val();
+			doSearch = false;
+		}
+		
+		loadAction(json, dom, "/service/PMSSMTMOM001_101S.act", function(data) {
+
+			// 조회 결과 처리
+			var html = "";
+			var dataList = data.result;
+			if ( dataList && dataList.length > 0 ) {
+				$(dom).find("[data-name=fundSearchYn]").val(data.searchYn);
+				
+				$.each(dataList, function( i, v) {
+					var dataBd = v.PRDCT_ID+":"+( v.CTGRY_SYS_NM == undefined ? "" : v.CTGRY_SYS_NM)+":"+v.PRDCT_CD+":"+v.FUND_CLS_CD+":"+v.PRDCT_NM;
+					
+					html +=
+						'<tr>'+
+						'	<td>'+
+						'		<span class="form-checkbox alone">'+
+						'		<input type="checkbox" name="checkbox1" id="checkbox1_'+i+'" value="'+ dataBd +'">'+
+						'		<label for="checkbox1_'+i+'">'+ v.PRDCT_NM +'</label>'+
+						'		</span>'+
+						'	</td>'+
+						'	<td>'+ v.PRDCT_NM +'</td>'+
+						'</tr>';
+				});
+			} else {
+				html +=
+					'<tr>'+
+					'	<td colspan="2">데이터가 없습니다.</td>'+
+					'</tr>';
+			}
+			fundListTr.empty().append(html);
+			
+		});
+	} //금융상품목록 조회 END
+	
+	/* 금융상품목록 조회 선택 추가 */
+	$(dom).find("#admBtnNewChoise").bind("click", function (){
+		
+		json ={};
+		
+		if ( $(dom).find("[data-name=fundSearchYn]").val() == "N") {
+			alert("<ma3:message code='PMSSMT041022'>상품명을 검색해 주세요.</ma3:message>");
+			$(dom).find("#keyword").focus();
+			return false;
+		}
+		
+		var checkbox1 = $(dom).find(":checkbox[name=checkbox1]");
+		if ( ! checkbox1.is(":checked")) {
+			alert("<ma3:message code='PMSSMT041023'>상품을 선택해 주세요.</ma3:message>");
+			checkbox1.eq(0).focus();
+			return false;
+		}
+		
+		if ( $(dom).find("[data-name=productSearchYn]").val() == "N") {
+			alert("<ma3:message code='PMSSMT041024'>펀드유형을 선택해 주세요.</ma3:message>");
+			$(dom).find("#prtflioSubCd_1").focus();
+			return false;
+		}
+		
+		//선택된 데이터 체크
+		var checkbox1Str = "";
+		var checkbox1Val = "";
+		$.each(checkbox1, function (){
+			if ( this.checked) {
+				checkbox1Val = $(this).val().split(":")[2];
+				if (checkbox1Str != "") {
+					checkbox1Str += ",";
+				}
+				checkbox1Str += checkbox1Val;	
+			}
+		});
+
+		json.plsChecked = checkbox1Str;
+		json.prtflioSubCd = $(dom).find(":radio[name=prtflioSubCd]:checked").val();
+		loadAction(json, dom, "/service/PMSSMTMOM001_103S.act", function(data) {
+			
+			// 조회 결과 처리
+			if ( data.result != "Y") {
+				alert("이미 등록된 코드 입니다.");
+				return false;
+			} else {
+				var html = '';
+				$(dom).find("input:checkbox[name=checkbox1]").each(function(idx){
+					
+					var data = $(this).val();
+					var splData = data.split(":");
+					$(dom).find('#dListTr').empty();
+					
+					if ( this.checked) {
+						if ( checkbox2Overlap(data)) {
+							html +=
+								'<tr>'+
+								'	<td>'+
+								'		<span class="form-checkbox alone">'+
+								'		<input type="checkbox" name="checkbox2" id="checkbox2_'+idx+'" value="'+ data +'">'+
+								'		<label for="checkbox2_'+ idx +'">'+ splData[0] +'</label>'+
+								'		</span>'+
+								'		</td>'+
+								'		<td>'+ splData[1] +'</td>'+
+								'			<td>'+ splData[4] +'</td>'+
+								'		<td>'+
+								'		<input type="text" id="fundRate2_'+ idx +'" data-name="fundRate2" title="비중">'+
+								'	</td>'+
+								'</tr>';
+						} //리스트 중복선택 체크 END
+					}
+				});
+				prodListTr.append(html);
+			}//조회결과 중복체크 YN END
+		});
+	}); //금융상품목록 조회 선택 추가 END
+	
+	/* 선택된 데이터 중복 체크 */
+	function checkbox2Overlap(data) {
+		
+		var checkedTF = true;
+		var valueCd = data.split(":")[0]; //추가될 상품아이디(FK)
+		var valueNm = data.split(":")[2]; //추가될 상품명
+		
+		//선택된 데이터 체크
+		var checkbox2 = $(dom).find(":checkbox[name=checkbox2]");
+		var checkbox2Val = "";
+		$.each(checkbox2, function (){
+			checkbox2Val = $(this).val().split(":")[0]; //기존에 있던 상품아이디(FK)
+			if ( valueCd == checkbox2Val) {
+				alert("['"+ valueNm +"'] <ma3:message code='PMSSMT041025'>상품이 이미 목록에 존재합니다.</ma3:message>");
+				checkedTF = false;
+			}
+		});
+		
+		return checkedTF;
+	} //checkbox2Validation END
+	
+	/* 초기화 */
+	$(dom).find("#admBtnNew").bind("click", function () {
+		PMSSMTMOM001_102S();
+	});
+	
+	/* 고객투자성향별 추천상품 목록 조회 */
+	$(dom).find("[name=prtflioSubCd]").bind("change", function(){
+		PMSSMTMOM001_102S();
+	});
+	
+	/* 고객투자성향별 추천상품 목록 조회 */
+	function PMSSMTMOM001_102S() {
+		
+		json = {
+				"prtflioSubCd" : $(dom).find("[name=prtflioSubCd]:checked").val()
+		};
+		loadAction(json, dom, "/service/PMSSMTMOM001_102S.act", function(data) {
+			
+			//영역 초기화
+			prodListTr.empty();
+			
+			// 조회 결과 처리
+			var html = '';
+			var dataList = data.result;
+			$(dom).find("[data-name=productSearchYn]").val(data.searchYn);
+			
+			if ( dataList && dataList.length > 0 ) {
+				$.each(dataList, function( i, v) {
+					var ctgrySysNm = ( v.CTGRY_SYS_NM == undefined ? "" : v.CTGRY_SYS_NM);
+					var dataBd = v.PRDCT_ID+":"+ctgrySysNm+":"+v.PRDCT_CD+":"+v.FUND_CLS_CD+":"+v.PRDCT_NM;
+					
+					html +=
+						'<tr>'+
+						'	<td>'+
+						'		<span class="form-checkbox alone">'+
+						'		<input type="checkbox" name="checkbox2" id="checkbox2_'+ i +'" value="'+ dataBd +'">'+
+						'		<label for="checkbox2_'+ i +'">'+ ctgrySysNm +'</label>'+
+						'		</span>'+
+						'		</td>'+
+						'		<td>'+ ctgrySysNm +'</td>'+
+						'			<td>'+ v.PRDCT_NM +'</td>'+
+						'		<td>'+
+						'		<input type="text" id="fundRate2_'+ i +'" data-name="fundRate2" value="'+( v.FUND_RATE.toFixed(2))+'" title="<ma3:message code="PMSSMT041027">비중</ma3:message>">'+
+						'	</td>'+
+						'</tr>';
+				});
+			} else {
+				html +=
+					'<tr id="dListTr">'+
+					'	<td  colspan="4"><ma3:message code="PMSSMT032018">데이터가 없습니다.</ma3:message></td>'+
+					'</tr>';
+			}
+			prodListTr.empty().append(html);
+			
+		});
+	}
+	
+	/* 저장 */
+	$(dom).find("#admBtnSave").bind("click", function () {
+		
+		if ( $(dom).find("[data-name=productSearchYn]").val() == "N") {
+			alert("<ma3:message code='PMSSMT041028'>펀드유형을 선택해 주세요.</ma3:message>");
+			$(dom).find("#prtflioSubCd_1").focus();
+			return false;
+		}
+		
+		var checkbox2 = $(dom).find(":checkbox[name=checkbox2]");
+		if ( checkbox2.val() == undefined) {
+			alert("<ma3:message code='PMSSMT041029'>등록할 상품이 없습니다.</ma3:message>");
+			return false;
+		}
+		
+		var dataBd = "";
+		var returnTf = true;
+		$.each(checkbox2, function (idx) {
+			
+			if ( $.trim($(dom).find("[data-name=fundRate2]").eq(idx).val()) == "") {
+				alert("<ma3:message code='PMSSMT041030'>비중을 입력해 주세요.</ma3:message>");
+				$(dom).find("[data-name=fundRate2]").eq(idx).focus();
+				returnTf = false;
+			}
+			
+			if ( dataBd != "") {
+				dataBd += ",";
+			}
+			dataBd += $(this).val() +":"+ $(dom).find("[data-name=fundRate2]").eq(idx).val();
+		});
+		
+		json = {
+				"dataBd" : dataBd
+				, "prtflioSubCd" : $(dom).find(":radio[name=prtflioSubCd]:checked").val()
+		};
+		if ( returnTf) {
+			if ( confirm("등록 하시겠습니까?")) {
+				loadAction(json, dom, "/service/PMSSMTMOM001_104S.act", function(data) {
+					alert("<ma3:message code='PMSSMT041031'>상품이 등록 되었습니다.</ma3:message>");
+					loadView("/service/PMSSMTMOM001_10V.view", dom, {});
+				});
+			}
+		}
+	}); //저장 END
+
+	/* 삭제 */
+	$(dom).find("#admBtnCancel").bind("click", function () {
+		
+		if ( $(dom).find("[data-name=productSearchYn]").val() == "N") {
+			alert("<ma3:message code='PMSSMT041032'>펀드유형을 선택해 주세요.</ma3:message>");
+			$(dom).find("#prtflioSubCd_1").focus();
+			return false;
+		}
+		
+		var checkbox2 = $(dom).find(":checkbox[name=checkbox2]");
+		if ( checkbox2.val() == undefined) {
+			alert("<ma3:message code='PMSSMT041033'>삭제하실 상품이 없습니다.</ma3:message>");
+			return false;
+		}
+		
+		if ( ! checkbox2.is(":checked")) {
+			alert("<ma3:message code='PMSSMT041034'>삭제하실 상품을 선택해 주세요.</ma3:message>");
+			checkbox2.eq(0).focus();
+			return false;
+		}
+		
+		var dataBd = "";
+		$.each(checkbox2, function (idx) {
+			if ( this.checked) {
+				if ( dataBd != "") {
+					dataBd += ",";
+				}
+				dataBd += $(this).val().split(":")[0];
+			}
+		});
+		
+		json = {
+				"dataBd" : dataBd
+		};
+		loadAction(json, dom, "/service/PMSSMTMOM001_105S.act", function(data) {
+			alert("<ma3:message code='PMSSMT041035'>상품이 삭제 되었습니다.</ma3:message>");
+			loadView("/service/PMSSMTMOM001_10V.view", dom, {});
+		});
+	}); //삭제 ENd
+	
+}); //documentReady
+//]]>
+</script>

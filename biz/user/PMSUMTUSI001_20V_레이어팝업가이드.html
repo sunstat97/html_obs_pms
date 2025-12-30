@@ -1,0 +1,449 @@
+<script src="../../resource/js/jquery/jquery-3.3.1.min.js"></script>
+<script src="../../resource/js/jquery/jquery-ui.min.js"></script>
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSUMTUSI001_20V">
+  <!-- #content -->
+
+  <input
+    type="hidden"
+    id="sucsessYn"
+    data-name="sucsessYn"
+  /><!-- 등록여부YN -->
+  <input type="hidden" id="type" data-name="type" /><!-- 화면구분 -->
+  <input
+    type="hidden"
+    name="userFlg"
+    id="userFlg"
+    data-name="userFlg"
+    value="1"
+  />
+  <input
+    type="hidden"
+    id="userLvlVal"
+    data-name="userLvlVal"
+    value="${ userResult.USER_LVL}"
+  />
+
+  <!-- 사용자 정보 -->
+  <h2 class="adm-tit">
+    <ma3:message code="PMSUMT002001">사용자 정보</ma3:message>
+  </h2>
+  <div class="adm-table-write">
+    <table>
+      <caption>
+        <ma3:message code="PMSUMT002001">사용자 정보</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 15%" />
+        <col style="width: auto" />
+        <col style="width: 15%" />
+        <col style="width: auto" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSUMT002002">사용자 등급</ma3:message>
+          </th>
+          <td colspan="3">
+            <select
+              id="userLvl"
+              data-name="userLvl"
+              title="<ma3:message code='PMSUMT002002'>사용자 등급</ma3:message>"
+            >
+              <option value="PUL001">
+                <ma3:message code="PMSUMT002003">관리자</ma3:message>
+              </option>
+              <option value="PUL002">
+                <ma3:message code="PMSUMT002004">결재자</ma3:message>
+              </option>
+              <option value="PUL003">
+                <ma3:message code="PMSUMT002005">사용자</ma3:message>
+              </option>
+            </select>
+          </td>
+          <!--
+                    <th scope="row"><ma3:message code='PMSUMT002006'>사용자 구분</ma3:message></th>
+                    <td>
+                        <span class="form-radio">
+                        	<input type="radio" id="userFlg_1" name="userFlg" data-name="userFlg" value="1" />
+                            <label for="userFlg_1"><ma3:message code='PMSUMT002007'>SC행원</ma3:message></label>
+                        </span>
+                        <span class="form-radio">
+                            <input type="radio" id="userFlg_2" name="userFlg" data-name="userFlg" value="2" />
+                            <label for="userFlg_2"><ma3:message code='PMSUMT002008'>Biz Partner</ma3:message></label>
+                        </span>
+                    </td>
+					-->
+        </tr>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSUMT002009">사용자 ID</ma3:message>
+          </th>
+          <td>
+            <input
+              type="text"
+              id="userId"
+              data-name="userId"
+              title="<ma3:message code='PMSUMT002009'>사용자 ID</ma3:message>"
+              data-filter=":len[6, 6]:num"
+            /><!-- 수정시 Disabled 처리 -->
+          </td>
+          <th scope="row">휴대폰번호</th>
+          <td colspan="3">
+            <input
+              type="text"
+              id="userTel"
+              data-name="userTel"
+              data-filter=":num"
+            />
+            ( - ) 없이 입력해 주세요.
+          </td>
+          <!--
+                    <th scope="row"><ma3:message code='PMSUMT002010'>사용자명</ma3:message></th>
+                    <td>
+                        <input type="text" id="userNm" data-name="userNm" title="<ma3:message code='PMSUMT002010'>사용자명</ma3:message>">
+                    </td>
+					-->
+        </tr>
+        <!-- 
+                <tr>
+                    <th scope="row"><ma3:message code='PMSUMT002011'>소속</ma3:message></th>
+                    <td>
+                        <input type="text" id="userDept" data-name="userDept" title="<ma3:message code='PMSUMT002011'>소속</ma3:message>" >
+                    </td>
+                    <th scope="row">직책</th>
+                    <td>
+                        <input type="text" id="userPst" data-name="userPst" title="직책">
+                    </td>
+                </tr>
+
+                <tr>
+
+                </tr>
+ -->
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSUMT002019">사용만료일</ma3:message>
+          </th>
+          <td colspan="3">
+            <input
+              type="date"
+              id="userIdExprdt"
+              data-name="userIdExprdt"
+              class="datepicker"
+              title="<ma3:message code='PMSUMT002019'>사용만료일</ma3:message>"
+            />
+            <span class="form-checkbox">
+              <input type="checkbox" id="checkbox2_1" />
+              <label for="checkbox2_1"
+                ><ma3:message code="PMSUMT002020"
+                  >사용만료일</ma3:message
+                ></label
+              >
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- // 사용자 정보 -->
+
+  <!-- 결재자 정보 -->
+  <h2 data-name="admTit" class="adm-tit">
+    <ma3:message code="PMSUMT002021">결재자 정보</ma3:message>
+  </h2>
+
+  <div data-name="admTit" class="adm-table-write">
+    <table>
+      <caption>
+        <ma3:message code="PMSUMT002021">결재자 정보</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 15%" />
+        <col style="width: auto" />
+        <col style="width: 15%" />
+        <col style="width: auto" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSUMT002022">결재자ID</ma3:message>
+          </th>
+          <td>
+            <input
+              type="text"
+              id="aVoterUserId"
+              data-name="aVoterUserId"
+              title="<ma3:message code='PMSUMT002022'>결재자ID</ma3:message>"
+              disabled="disabled"
+            />
+            <button type="button" id="admBtnSearch" class="adm-btn-edit">
+              <ma3:message code="PMSUMT002023">조회</ma3:message>
+            </button>
+            <!-- 조회 버튼 추가 요망 -->
+          </td>
+          <th scope="row">
+            <ma3:message code="PMSUMT002024">결재자명</ma3:message>
+          </th>
+          <td>
+            <input
+              type="text"
+              id="aVoterUserNm"
+              data-name="aVoterUserNm"
+              title="<ma3:message code='PMSUMT002024'>결재자명</ma3:message>"
+              disabled="disabled"
+            />
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">직책</th>
+          <td>
+            <input
+              type="text"
+              id="aVoterUserPst"
+              data-name="aVoterUserPst"
+              title="직책"
+              disabled="disabled"
+            />
+          </td>
+          <th scope="row">
+            <ma3:message code="PMSUMT002026">부서</ma3:message>
+          </th>
+          <td>
+            <input
+              type="text"
+              id="aVoterUserDept"
+              data-name="aVoterUserDept"
+              title="<ma3:message code='PMSUMT002026'>부서</ma3:message>"
+              disabled="disabled"
+            />
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- paging -->
+  <div class="adm-list-paging">
+    <div class="btn">
+      <a href="#none" id="admBtnWrite" class="adm-btn-write"
+        ><ma3:message code="PMSUMT002027">저장</ma3:message></a
+      >
+      <a href="javascript:void(0);" id="admBtnCancel" class="adm-btn-write"
+        ><ma3:message code="PMSUMT002066">목록</ma3:message></a
+      >
+    </div>
+  </div>
+  <!-- //paging -->
+  <!-- // 결재자 정보 -->
+
+  <!-- 사용자 접근 메뉴 관리 -->
+  <div class="adm-list-top admTableListHide">
+    <h2 class="adm-tit total">
+      <ma3:message code="PMSUMT002028">사용자 접근 메뉴 관리</ma3:message>
+    </h2>
+    <!--
+    <div class="f-right">
+      <select
+        id="ctgryCd"
+        data-name="ctgryCd"
+        title="<ma3:message code='PMSUMT002029'>카테고리</ma3:message>"
+      >
+        <option value="">
+          <ma3:message code="PMSUMT002030">전체선택</ma3:message>
+        </option>
+        <c:forEach var="ctyResult" items="${ACTION_DATA.ctyResult }">
+          <option value="${ctyResult.CAT_CD }">${ctyResult.CAT_NM }</option>
+        </c:forEach>
+      </select>
+    </div>
+    -->
+  </div>
+
+  <div class="adm-table-list admTableListHide">
+    <table>
+      <caption>
+        <ma3:message code="PMSUMT002028">사용자 접근 메뉴 관리</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 5%" />
+        <col style="width: auto" />
+        <col style="width: 15%" />
+        <col style="width: auto" />
+        <col style="width: auto" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">
+            <ma3:message code="PMSUMT002031">선택</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSUMT002032">메뉴ID</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSUMT002033">분류</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSUMT002034">하위분류</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSUMT002035">메뉴명</ma3:message>
+          </th>
+        </tr>
+      </thead>
+      <tbody id="menuListTr">
+        <c:forEach
+          var="mnResult"
+          items="${ ACTION_DATA.mnResult}"
+          varStatus="status"
+        >
+          <tr>
+            <td>
+              <span class="form-checkbox alone">
+                <input
+                  type="checkbox"
+                  id="checkbox4_${ status.count}"
+                  name="checkbox4_1"
+                  value="${ mnResult.MENU_ID}"
+                />
+                <label for="checkbox4_1"></label>
+              </span>
+            </td>
+            <td>${ mnResult.MENU_ID}</td>
+            <td>${ mnResult.SVC_NM}</td>
+            <td>${ mnResult.TWO_DETP_NM}</td>
+            <td>${ mnResult.MENU_NM}</td>
+          </tr>
+        </c:forEach>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- paging -->
+  <div class="adm-list-paging admTableListHide">
+    <div class="btn">
+      <a href="#" id="admBtnEdit" class="adm-btn-write"
+        ><ma3:message code="PMSUMT002067">권한수정</ma3:message></a
+      >
+    </div>
+  </div>
+  <!-- //paging -->
+
+  <!-- // 사용자 접근 메뉴 관리 -->
+
+  <!-- // #content -->
+
+  <!-- modal pop-->
+  <div class="pop-content" id="modal_1" title="결재자 정보 조회">
+    <ul class="adm-text-dot">
+      <li>
+        <ma3:message code="PMSUMT002038"
+          >행번 또는 이름으로 검색 가능합니다.</ma3:message
+        >
+      </li>
+    </ul>
+
+    <div class="adm-list-top">
+      <div class="f-right">
+        <label for="search"
+          ><ma3:message code="PMSUMT002039">검색</ma3:message></label
+        >
+
+        <select
+          id="schFlag"
+          data-name="schFlag"
+          title="<ma3:message code='PMSUMT002040'>게시여부</ma3:message>"
+        >
+          <option value="">
+            <ma3:message code="PMSUMT002041">전체</ma3:message>
+          </option>
+          <option value="I">
+            <ma3:message code="PMSUMT002042">결재자ID</ma3:message>
+          </option>
+          <option value="N">
+            <ma3:message code="PMSUMT002043">이름</ma3:message>
+          </option>
+        </select>
+
+        <input
+          type="text"
+          id="keyword"
+          name="keyword"
+          data-name="keyword"
+          title="<ma3:message code='PMSUMT002044'>검색어입력</ma3:message>"
+        />
+        <button type="button" id="admMdBtnSearch" class="adm-btn-search">
+          <ma3:message code="PMSUMT002045">검색</ma3:message>
+        </button>
+      </div>
+    </div>
+
+    <div class="adm-table-list">
+      <table>
+        <caption>
+          <ma3:message code="PMSUMT002046">결재자 정보</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 5%" />
+          <col style="width: 15%" />
+          <col style="width: auto" />
+          <col style="width: 15%" />
+          <col style="width: auto" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">
+              <ma3:message code="PMSUMT002047">선택</ma3:message>
+            </th>
+            <th scope="col">
+              <ma3:message code="PMSUMT002048">결재자ID</ma3:message>
+            </th>
+            <th scope="col">
+              <ma3:message code="PMSUMT002049">결재자명</ma3:message>
+            </th>
+            <th scope="col">직책</th>
+            <th scope="col">
+              <ma3:message code="PMSUMT002051">부서명</ma3:message>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="aVoterListTr"></tbody>
+      </table>
+    </div>
+  </div>
+  <!-- //modal pop-->
+</div>
+
+<!-- 퍼블확인용(개발쪽에서 절대 사용하지 마세요)// -->
+<script type="text/javascript">
+  $(document).ready(function () {
+    var $modal = $("#modal_1");
+
+    $modal.dialog({
+      autoOpen: true,
+      modal: true,
+      resizable: false,
+      width: 550,
+      height: 500,
+      buttons: [
+        {
+          text: "확인",
+          class: "",
+          click: function () {
+            $(this).dialog("close");
+          },
+        },
+        {
+          text: "취소",
+          class: "",
+          click: function () {
+            $(this).dialog("close");
+          },
+        },
+      ],
+      open: function (event, ui) {},
+    });
+  });
+</script>
+<!-- //퍼블확인용(개발쪽에서 절대 사용하지 마세요) -->

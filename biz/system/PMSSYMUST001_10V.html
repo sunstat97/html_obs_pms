@@ -1,0 +1,300 @@
+<!--
+********************************************************************************
+* <pre>
+* 업   무   명 : HOME > F/W 시스템관리 > 서비스시간관리
+* 설        명 : 서비스시간관리 목록 화면
+* 설        명 : 
+* 작   성   자 : 송병상 (925781)
+* 작   성   일 : 2019. 02. 27
+* 관련 서비스  :
+*				PMSSYMUST001_101S ( 서비스시간관리 )
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* 최초작성 (1.0/2019. 02. 27/송병상)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSYMUST001_10V">
+    <div class="adm-tab" data-tab-name="tab-style-01" id="tabDiv">
+        <a href="#none" class="active"><ma3:message code="PMSSYM001125">메뉴사용시간</ma3:message></a>
+        <a href="#none"><ma3:message code="PMSSYM001126">서비스사용시간</ma3:message></a>
+    </div>
+
+	<div class="adm-list-top">
+		<p class="total inner">
+           	<span class="tit"><ma3:message code="PMSSYM001066">사용여부</ma3:message></span>
+   	        <select title="<ma3:message code="PMSSYM001066">사용여부</ma3:message>" id="useYn">
+                <option value="Y"><ma3:message code="PMSCMM001010">사용</ma3:message></option>
+       	        <option value="N"><ma3:message code="PMSCMM001011">미사용</ma3:message></option>
+           	</select>
+		</p>
+        <span class="txt"><ma3:message code="PMSSYM001127">* 코드를 클릭하시면  상세 정보를 수정하실 수 있습니다.</ma3:message></span>
+    </div>
+    
+    <div class="adm-table-list" id="listDiv">
+        <table id="menuTable">
+            <caption><ma3:message code="PMSSYM001128">메뉴사용시간 목록</ma3:message></caption>
+            <colgroup>
+                <col style="width:15%;">
+                <col style="width:10%;">
+                <col style="width:10%;">
+                <col style="width:10%;">
+                <col style="width:15%;">
+                <col style="width:auto;">
+                <col style="width:10%;">
+            </colgroup>
+            <thead>
+                <tr>
+                    <th scope="col"><ma3:message code="PMSSYM001129">코드</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSSYM001130">체크여부</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSSYM001131">시작시간</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSSYM001132">종료시간</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSSYM001133">이동메뉴</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSSYM001009">설명</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSCMM001002">삭제</ma3:message></th>
+                </tr>
+            </thead>
+            <tbody id="menuTBody">
+            	<c:choose>
+            		<c:when test='${ACTION_DATA.SCH_FLAG ne "" }'>
+			            <c:if test='${ACTION_DATA.MENU_CNT ne 0 }'>
+			    			<c:forEach var="list" items="${ACTION_DATA.LIST }">
+			    				<c:if test='${list.type eq "menu" }'>
+					                <tr>
+					                    <td>
+					                    	<a href="#none" class="dtlPop">${list.code }</a>
+					                    	<input type="hidden" data-name="type" 			value="${list.type }" />
+					                    	<input type="hidden" data-name="code" 			value="${list.code }" /> 
+					                    	<input type="hidden" data-name="chkYn" 			value="${list.chkYn }" /> 
+					                    	<input type="hidden" data-name="description" 	value="${list.description }" /> 
+					                    	<input type="hidden" data-name="nextPage" 		value="${list.nextPage }" /> 
+					                    	<input type="hidden" data-name="nextParameter" 	value="${list.nextParameter }" /> 
+					                    	<input type="hidden" data-name="startTime" 		value="${list.startTime }" /> 
+					                    	<input type="hidden" data-name="endTime" 		value="${list.endTime }" /> 
+					                    </td>
+					                    <td>${list.chkYn }</td>
+					                    <td>${list.startTime_FMT }</td>
+					                    <td>${list.startTime_FMT }</td>
+					                    <td>${list.nextPage }</td>
+					                    <td class="t-left">${list.description }</td>
+					                    <td><a href="#none" class="doDelete"><em class="tag4"><ma3:message code="PMSCMM001002">삭제</ma3:message></em></a></td>
+					                </tr>
+					            </c:if>
+		    				</c:forEach>
+		    			</c:if>
+		    			<c:if test='${ACTION_DATA.MENU_CNT eq 0 }'>
+	            			<tr>
+	            				<td colspan="7"><ma3:message code="PMSSYM001121">등록된 내용이 없습니다.</ma3:message></td>
+	            			</tr>
+		    			</c:if>
+            		</c:when>
+            		<c:otherwise>
+            			<tr>
+            				<td colspan="7"><ma3:message code="PMSSYM001122">처리중 입니다.</ma3:message></td>
+            			</tr>
+            		</c:otherwise>
+            	</c:choose>
+            </tbody>
+        </table>
+	
+        <table id="messageTable" style="display:none;">
+            <caption><ma3:message code="PMSSYM001134">서비스사용시간 목록</ma3:message></caption>
+            <colgroup>
+                <col style="width:15%;">
+                <col style="width:10%;">
+                <col style="width:10%;">
+                <col style="width:10%;">
+                <col style="width:15%;">
+                <col style="width:auto;">
+                <col style="width:10%;">
+            </colgroup>
+            <thead>
+                <tr>
+                    <th scope="col"><ma3:message code="PMSSYM001129">코드</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSSYM001130">체크여부</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSSYM001131">시작시간</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSSYM001132">종료시간</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSSYM001133">이동메뉴</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSSYM001009">설명</ma3:message></th>
+                    <th scope="col"><ma3:message code="PMSCMM001002">삭제</ma3:message></th>
+                </tr>
+            </thead>
+            <tbody id="messageTBody">
+            	<c:choose>
+            		<c:when test='${ACTION_DATA.SCH_FLAG ne "" }'>
+			            <c:if test='${ACTION_DATA.MESSAGE_CNT ne 0 }'>
+			    			<c:forEach var="list" items="${ACTION_DATA.LIST }">
+			    				<c:if test='${list.type eq "message" }'>
+					                <tr>
+					                    <td>
+					                    	<a href="#none" class="dtlPop">${list.code }</a>
+					                    	<input type="hidden" data-name="type" 			value="${list.type }" /> 
+					                    	<input type="hidden" data-name="code" 			value="${list.code }" /> 
+					                    	<input type="hidden" data-name="chkYn" 			value="${list.chkYn }" /> 
+					                    	<input type="hidden" data-name="description" 	value="${list.description }" /> 
+					                    	<input type="hidden" data-name="nextPage" 		value="${list.nextPage }" /> 
+					                    	<input type="hidden" data-name="nextParameter" 	value="${list.nextParameter }" /> 
+					                    	<input type="hidden" data-name="startTime" 		value="${list.startTime }" /> 
+					                    	<input type="hidden" data-name="endTime" 		value="${list.endTime }" /> 
+					                    </td>
+					                    <td>${list.chkYn }</td>
+					                    <td>${list.startTime_FMT }</td>
+					                    <td>${list.endTime_FMT }</td>
+					                    <td>${list.nextPage }</td>
+					                    <td class="t-left">${list.description }</td>
+					                    <td><a href="#none" class="doDelete"><em class="tag4"><ma3:message code="PMSCMM001002">삭제</ma3:message></em></a></td>
+					                </tr>
+					            </c:if>
+		    				</c:forEach>
+		    			</c:if>
+		    			<c:if test='${ACTION_DATA.MESSAGE_CNT eq 0 }'>
+	            			<tr>
+	            				<td colspan="7"><ma3:message code="PMSSYM001121">등록된 내용이 없습니다.</ma3:message></td>
+	            			</tr>
+		    			</c:if>
+            		</c:when>
+            		<c:otherwise>
+            			<tr>
+            				<td colspan="7"><ma3:message code="PMSSYM001122">처리중 입니다.</ma3:message></td>
+            			</tr>
+            		</c:otherwise>
+            	</c:choose>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="adm-list-paging">
+        <div class="btn"><a href="#none" class="adm-btn-write" id="doReg"><ma3:message code="PMSCMM001024">등록</ma3:message></a></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSSYMUST001_10V", function(dom){
+	// 탭 변경 처리
+	$(dom).find("#tabDiv > a").bind("click", function(){
+		// 메뉴사용시간
+		if ( $(this).index() == 0 ){
+			$(dom).find("#menuTable").show();
+			$(dom).find("#messageTable").hide();
+			
+			$(dom).find("#useYn").val("${ACTION_DATA.MENU_USE_YN }");
+		}
+		// 서비스 사용시간
+		else {
+			$(dom).find("#menuTable").hide();
+			$(dom).find("#messageTable").show();
+			
+			$(dom).find("#useYn").val("${ACTION_DATA.MESSAGE_USE_YN }");
+		}
+	});
+	
+	// 사용여부 변경
+	$(dom).find("#useYn").bind("change", function(){
+		var json = {};
+		json["SCH_FLAG"] = "P";
+		
+		if ( $(dom).find("#menuTable").is(":visible") ) {
+            json["type"]	= "menu";
+            json["useYn"]	= $(this).val();
+		}
+		else if ( $(dom).find("#messageTable").is(":visible") ) {
+            json["type"]	= "message";
+            json["useYn"]	= $(this).val();
+		}
+		
+   		loadView("/system/PMSSYMUST001_10V.view", dom, json);
+	});
+	
+	// 상세팝업
+	$(dom).find("a.dtlPop").bind("click", function(){
+		var trObj	= $(this).closest("tr");
+		var json 	= {};
+		$(trObj).find('[data-name]').inputToJson(json);
+		
+		showPopup("/system/PMSSYMUST001_20P.view", json).onClose(function(data){
+			// 수정하고 확인 했다면
+			if ( data.saveFlag == "Y" ){
+				// 저장처리
+                var json = {};
+                json["SCH_FLAG"] 		= "U";
+                json["idx"]				= trObj.closest("tbody").find("tr").index(trObj);
+                json["type"]			= $(trObj).find("[data-name='type']").val();
+                json["code"]			= data.code;
+                json["chkYn"]			= data.chkYn;
+                json["description"]		= data.description;
+                json["nextPage"]		= data.nextPage;
+                json["nextParameter"]	= data.nextParameter;
+                json["startTime"]		= data.startTime;
+               	json["endTime"]			= data.endTime;
+        		
+        		loadView("/system/PMSSYMUST001_10V.view", dom, json);
+			}
+		});
+	});
+	
+	// 삭제
+	$(dom).find("a.doDelete").bind("click", function(){
+		var trObj	= $(this).closest("tr");
+		
+		MessageDialog.confirm("confirm", "<ma3:message code="PMSSYM001012">삭제하시겠습니까?</ma3:message>", function(rst){
+			if ( rst ){
+                var json 	= {};
+                
+                json["SCH_FLAG"] 		= "D";
+                json["idx"]				= trObj.closest("tbody").find("tr").index(trObj);
+                json["type"]			= $(trObj).find("[data-name='type']").val();;
+                json["code"]			= $(trObj).find("[data-name='code']").val();
+        		
+        		loadView("/system/PMSSYMUST001_10V.view", dom, json);
+			}
+		});
+	});
+	
+	// 등록
+	$(dom).find("#doReg").bind("click", function(){
+		var tmpType = "";
+		if ( $(dom).find("#menuTable").is(":visible") ) {
+			tmpType = "menu";
+		}
+		else if ( $(dom).find("#messageTable").is(":visible") ) {
+			tmpType = "message";
+		}
+		
+		showPopup("/system/PMSSYMUST001_20P.view", {}).onClose(function(data){
+			// 수정하고 확인 했다면
+			if ( data.saveFlag == "Y" ){
+				// 저장처리
+                var json = {};
+                json["SCH_FLAG"] 		= "C";
+                json["type"]			= tmpType;
+                json["code"]			= data.code;
+                json["chkYn"]			= data.chkYn;
+                json["description"]		= data.description;
+                json["nextPage"]		= data.nextPage;
+                json["nextParameter"]	= data.nextParameter;
+                json["startTime"]		= data.startTime;
+               	json["endTime"]			= data.endTime;
+        		
+        		loadView("/system/PMSSYMUST001_10V.view", dom, json);
+			}
+		});
+	});
+	
+	// 초기화
+	if ( "${ACTION_DATA.SCH_FLAG}" == "" ) {
+		var json = {};
+		json["SCH_FLAG"] = "R";
+		
+		loadView("/system/PMSSYMUST001_10V.view", dom, json);
+	}
+	else {
+		$(dom).find("#tabDiv > a").eq(0).trigger("click");
+	}
+});
+//]]>
+</script>

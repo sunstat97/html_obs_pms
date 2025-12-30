@@ -1,0 +1,214 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > IB ADMIN > 세금계산서 신청내역서 * 설 명 : * 작 성 자 :
+신정선 (920120) * 작 성 일 : 2023. 02. 17 * 관련 서비스 : * Copyright ⓒ
+SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2023. 02. 17/신정선)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSADMTAX001_10V">
+  <h2 class="adm-tit">검색조건</h2>
+  <div class="adm-table-border">
+    <table>
+      <tbody>
+        <tr style="height: 50px">
+          <th scope="row" style="width: 200px">사업자(주민)번호</th>
+          <td style="text-align: left">
+            <input type="text" data-name="juminNo" maxlength="13" />
+          </td>
+          <th scope="row" style="width: 200px">이용자번호</th>
+          <td style="text-align: left">
+            <input type="text" data-name="userId" maxlength="8" />
+          </td>
+        </tr>
+        <tr style="height: 50px">
+          <th scope="row" style="width: 200px">발급날짜</th>
+          <td colspan="3" style="text-align: left">
+            <input type="text" data-name="fDate" maxlength="8" />
+            ~
+            <input type="text" data-name="eDate" maxlength="8" />
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="adm-list-paging">
+    <div class="btn">
+      <button type="button" id="search" class="adm-btn-search">조회</button>
+    </div>
+  </div>
+
+  <div id="resultDiv">
+    <h2 class="adm-tit">검색결과</h2>
+    <div class="adm-table-border top">
+      <table>
+        <colgroup>
+          <col style="width: 5%" />
+          <col style="width: 5%" />
+          <col style="width: 5%" />
+          <col style="width: 5%" />
+          <col style="width: 5%" />
+          <col style="width: 5%" />
+          <col style="width: 7%" />
+          <col style="width: 5%" />
+          <col style="width: 5%" />
+          <col style="width: auto" />
+          <col style="width: 5%" />
+          <col style="width: 5%" />
+          <col style="width: 5%" />
+          <col style="width: 5%" />
+          <col style="width: 5%" />
+          <col style="width: 5%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col" rowspan="2">이용자번호</th>
+            <th scope="col" colspan="2">발행일자</th>
+            <th scope="col" colspan="2">회사전화</th>
+            <th scope="col" rowspan="2">공란</th>
+            <th scope="col" rowspan="2">사업자등록번호</th>
+            <th scope="col" colspan="2">회사명</th>
+            <th scope="col" rowspan="2">소재지</th>
+            <th scope="col" colspan="2">업태</th>
+            <th scope="col" colspan="2">공급가액</th>
+            <th scope="col" rowspan="2">일련번호</th>
+            <th scope="col" rowspan="2">신청</th>
+          </tr>
+          <tr>
+            <th colspan="2" style="border-left: solid 1px #ddd">담당자명</th>
+            <th colspan="2">E-mail</th>
+            <th colspan="2">대표자</th>
+            <th colspan="2">종목</th>
+            <th colspan="2">세액</th>
+          </tr>
+        </thead>
+        <tbody id="result"></tbody>
+      </table>
+    </div>
+    <div class="adm-list-paging">
+      <!-- 페이징 -->
+      <div id="pagingDiv"></div>
+    </div>
+  </div>
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSADMTAX001_10V", function (dom) {
+    var paging = 1;
+    function init() {
+      var today = JUtilDate.getToday();
+      //today = JUtilFormat.format("date", today);
+
+      $(dom).find("[data-name='fDate']").val(today);
+      $(dom).find("[data-name='eDate']").val(today);
+    }
+
+    init();
+
+    $(dom)
+      .find("#search")
+      .bind("click", function () {
+        dataSearch(1);
+      });
+
+    function dataSearch(num) {
+      var param = {};
+      $(dom).find("[data-name]").inputToJson(param);
+      //param["fDate"] = param["fDate"].replaceAll("-", "");
+      //param["eDate"] = param["eDate"].replaceAll("-", "");
+      if (param["fDate"].length < 8) {
+        alert("시작일을 정확히 입력하신 후 다시 실행하여 주십시요.");
+        $(dom).find("[data-name='fDate']").focus();
+        return;
+      }
+
+      if (param["eDate"].length < 8) {
+        alert("종료일을 정확히 입력하신 후 다시 실행하여 주십시요.");
+        $(dom).find("[data-name='eDate']").focus();
+        return;
+      }
+
+      param["paging"] = num || 1;
+
+      loadAction(
+        param,
+        dom,
+        "/ibadmin/PMSADMTAX001_101S.act",
+        function (data) {
+          var emptyResult =
+            '<tr><td colspan="16">검색된 사용자 정보가 없습니다.</td></tr>';
+          var resultHtml = "";
+          if (data.result == null) {
+            $(dom).find("#result").html(emptyResult);
+            return;
+          }
+
+          if (data.result.length == 0) {
+            $(dom).find("#result").html(emptyResult);
+            return;
+          }
+
+          if (data.result.length > 0) {
+            $.each(data.result, function (idx, val) {
+              var txResult = val;
+              resultHtml += '<tr><td rowspan="2">' + txResult.USERID + "</td>";
+              resultHtml += '<td colspan="2">' + txResult.PubDate + "</td>";
+              resultHtml += '<td colspan="2">' + txResult.RecTel + "</td>";
+              resultHtml += '<td colspan="2"></td>';
+              resultHtml += '<td rowspan="2">' + txResult.RecCoRegNo + "</td>";
+              resultHtml += '<td rowspan="2">' + txResult.RecCoName + "</td>";
+              resultHtml += '<td colspan="2">' + txResult.RecCoAddr + "</td>";
+              resultHtml +=
+                '<td rowspan="2">' + txResult.RecCoBizType + "</td>";
+              resultHtml += '<td colspan="2">' + txResult.SupPrice + "</td>";
+              resultHtml += '<td colspan="2">' + txResult.ResSeq + "</td>";
+
+              if (txResult.IsRequest == "1" && txResult.IsRequest != "") {
+                resultHtml += '<td rowspan="2">Y</td>';
+              } else {
+                resultHtml += '<td rowspan="2">N</td>';
+              }
+              resultHtml += "</tr>";
+
+              resultHtml += "<tr>";
+              resultHtml += '<td colspan="2">' + txResult.RecMemName + "</td>";
+              resultHtml += '<td colspan="2">' + txResult.RecEmail + "</td>";
+              resultHtml += '<td colspan="2">' + txResult.RecCoCeo + "</td>";
+              resultHtml += '<td colspan="2">' + txResult.RecCoBizSub + "</td>";
+              resultHtml += '<td colspan="2">' + txResult.Tax + "</td>";
+              resultHtml += "</tr>";
+            });
+
+            /* 페이지 등록 */
+            ext.paging.create(
+              "#pagingDiv",
+              data.result.length,
+              10,
+              function (num) {
+                dataSearch(num);
+              },
+              false
+            );
+
+            $(dom).find("#resultDiv").html(resultHtml);
+            $(dom).find("#resultDiv").show();
+          }
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    }
+  });
+  //]]>
+</script>

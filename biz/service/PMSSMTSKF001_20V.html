@@ -1,0 +1,731 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 서비스관리 > 검색키워드(펀드) 관리 * 설 명 : PMS
+검색키워드(펀드) 등록/변경 * 작 성 자 : 김철현 (951006) * 작 성 일 : 2024.12.02
+* 관련 서비스 : PMSSMTSKF001_202S ( 등록) * PMSSMTSKF001_203S ( 조회) *
+PMSSMTSKF001_204S ( 중복조회) * Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2024.12.02/김철현)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<!-- <%@ page
+import="com.danbmne.scfb.pms.certi.common.CertiObject" %> -->
+<div id="PMSSMTSKF001_20V">
+  <!-- #content -->
+  <div class="adm-table-write">
+    <table>
+      <caption>
+        <ma3:message code="PMSSMT11603">검색키워드(펀드)기본정보</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 15%" />
+        <col style="width: 35%" />
+        <col style="width: 15%" />
+        <col style="width: 35%" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSSMT033016">언어분류선택</ma3:message>
+          </th>
+          <td colspan="3" id="td_LOCTN_CD">
+            <!-- <span class="form-radio">
+                            <input type="radio" name="radio2" id="radio2_1">
+                            <label for="radio2_1">국문</label>
+                        </span>
+                        <span class="form-radio">
+                            <input type="radio" name="radio2" id="radio2_2">
+                            <label for="radio2_2">영문</label>
+                        </span> -->
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSSMT11602">검색 키워드</ma3:message>
+          </th>
+          <td colspan="3">
+            <input
+              type="text"
+              class="full"
+              data-name="KEY_WORD_NM"
+              title="<ma3:message code='PMSSMT11602'>검색 키워드</ma3:message>"
+              placeholder="<ma3:message code='PMSSMT11604'>키워드1,키워드2,키워드3,키워드4</ma3:message>"
+            />
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSSMT033005">게시여부</ma3:message>
+          </th>
+          <td colspan="3">
+            <span class="form-radio">
+              <input
+                type="radio"
+                name="radio1"
+                id="radio1_1"
+                checked="true"
+                data-name="D_FLAG"
+                value="Z00001"
+              />
+              <label for="radio1_1"
+                ><ma3:message code="PMSSMT033006">게시</ma3:message></label
+              >
+            </span>
+            <span class="form-radio">
+              <input
+                type="radio"
+                name="radio1"
+                id="radio1_2"
+                data-name="D_FLAG"
+                value="Z00002"
+              />
+              <label for="radio1_2"
+                ><ma3:message code="PMSSMT033007">비게시</ma3:message></label
+              >
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="adm-table-write" data-name="APPR_REQ">
+    <jsp:include page="/WEB-INF/views/pms/biz/common/PMSCMMSAM001_10V.jsp" />
+    <table>
+      <caption>
+        <ma3:message code="PMSSMT033022">승인요청내용 입력</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 15%" />
+        <col style="width: 35%" />
+        <col style="width: 15%" />
+        <col style="width: 35%" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSSMT033023">승인요청내용</ma3:message>
+          </th>
+          <td colspan="3">
+            <textarea
+              cols="100"
+              rows="5"
+              title="<ma3:message code='PMSSMT033022'>승인요청내용 입력</ma3:message>"
+              data-name="APPR_REQ_TXT"
+            ></textarea>
+            <p class="info">
+              <ma3:message code="PMSSMT033024"
+                >승인 요청사항을 등록합니다.</ma3:message
+              >
+            </p>
+            <input type="hidden" data-name="APP_STATUS" />
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="adm-list-paging" data-name="APPR_REQ1">
+    <div class="f-left">
+      <a href="#none;" class="adm-btn-list"
+        ><ma3:message code="PMSSMT033009">목록</ma3:message></a
+      >
+    </div>
+    <div class="btn">
+      <button type="button" class="adm-btn-write" data-name="BTN_TMP_SAVE">
+        <ma3:message code="PMSSMT033025">임시저장</ma3:message>
+      </button>
+      <a href="#none;" class="adm-btn-write" data-name="BTN_APPR_REQ_SAVE"
+        ><ma3:message code="PMSSMT033026">승인요청</ma3:message></a
+      >
+      <a href="#none;" class="adm-btn-write" data-name="BTN_APPR_REQ_SAVE_RE"
+        ><ma3:message code="PMSSMT033027">재승인요청</ma3:message></a
+      >
+      <a
+        href="#none;"
+        class="adm-btn-cancel"
+        data-name="BTN_APPR_REQ_SAVE_CANCLE"
+        ><ma3:message code="PMSSMT033028">승인요청 취소</ma3:message></a
+      >
+    </div>
+  </div>
+
+  <div class="adm-table-write" data-name="APPR_SIGN1">
+    <table>
+      <caption>
+        <ma3:message code="PMSSMT033029">결재내용입력</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 15%" />
+        <col style="width: 35%" />
+        <col style="width: 15%" />
+        <col style="width: 35%" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSSMT033029">결재내용입력</ma3:message>
+          </th>
+          <td colspan="3">
+            <textarea
+              cols="100"
+              rows="5"
+              title="<ma3:message code='PMSSMT033029'>결재내용입력</ma3:message>"
+              data-name="APPR_SIGN_TXT"
+            ></textarea>
+            <p class="info">
+              <ma3:message code="PMSSMT033030"
+                >결재 내용을 등록합니다.</ma3:message
+              >
+            </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="adm-list-paging" data-name="APPR_SIGN">
+    <div class="f-left">
+      <a href="#none;" class="adm-btn-list" data-name="BTN_LIST"
+        ><ma3:message code="PMSSMT033009">목록</ma3:message></a
+      >
+    </div>
+    <div class="btn">
+      <a href="#none;" class="adm-btn-cancel" data-name="BTN_APPR_SIGN_SAVE"
+        ><ma3:message code="PMSSMT033031">승인</ma3:message></a
+      >
+      <a href="#none;" class="adm-btn-cancel" data-name="BTN_APPR_SIGN_RETURN"
+        ><ma3:message code="PMSSMT033032">반려</ma3:message></a
+      >
+    </div>
+  </div>
+  <!-- // #content -->
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSSMTSKF001_20V", function (dom) {
+    var SEQNO = "${ ACTION_DATA.SEQDATA }";
+    var APPR_CD = "${ ACTION_DATA.APPR_CD }";
+    var codechk = 0; //코드중복체크
+
+    var userId = "${ L_SESSION.LOGIN_DATA.USER_ID   }";
+    var userLvl = "${ L_SESSION.LOGIN_DATA.USER_LVL  }";
+
+    //승인완료건 다시 임시저장시 메인테이블 변경되는것을 막아라!!
+
+    //APPR_CD = "8";
+
+    /* 목록 */
+    $(dom)
+      .find(".adm-btn-list")
+      .on("click", function () {
+        if (!APPR_CD) {
+          /* 결제로 들어오지 않았을 경우 */
+          loadView("/service/PMSSMTSKF001_10V.view", "", "");
+        } else {
+          /* 결제로 들어왔을 경우 */
+          loadView("/authorization/PMSAMTSAM001_11V.view", dom, {});
+        }
+      });
+    /* 취소 */
+    //$(dom).find("#admBtnCancel").("click", function () {
+    //	loadMenu("PMSSMTSKF001");
+    //});
+
+    /* 임시저장 */
+    $(dom)
+      .find("[data-name=BTN_TMP_SAVE]")
+      .bind("click", function () {
+        SEND_PROCESS("INSERT");
+      });
+
+    function SEND_PROCESS(isModify) {
+      var inputParam = {};
+      $(dom).find("[data-name]").inputToJson(inputParam);
+
+      if ($.trim($(dom).find("[data-name=KEY_WORD_NM]").val()) == "") {
+        MessageDialog.alert(
+          "Alert",
+          "<ma3:message code='PMSSMT11605'>검색 키워드를 입력해 주세요.</ma3:message>"
+        );
+        $(dom).find("[data-name=KEY_WORD_NM]").focus();
+        return false;
+      }
+
+      if ($(dom).find("[data-name=D_FLAG]:checked").val() == undefined) {
+        MessageDialog.alert(
+          "Alert",
+          "<ma3:message code='PMSSMT032015'>게시여부를 선택해 주세요.</ma3:message>"
+        );
+        //$(dom).find("#dFlagY").focus();
+        $(dom).find("[data-name=D_FLAG]").focus();
+        return false;
+      }
+
+      /* 언어구분 데이터 담기 */
+      /* dom이 동적으로 생성되어 변환*/
+      var LOCTN_CD = $(dom).find("#td_LOCTN_CD > span > input");
+
+      if (LOCTN_CD[0].checked == true) {
+        inputParam.LOCTN_CD = LOCTN_CD[0].value;
+      } else if (LOCTN_CD[1].checked == true) {
+        inputParam.LOCTN_CD = LOCTN_CD[1].value;
+      }
+
+      //UPDATE시 셋팅
+      if (SEQNO != null && SEQNO != "") {
+        inputParam.SEQNO = SEQNO;
+      }
+
+      inputParam.REGIST_ID = userId;
+
+      //화면ID
+      inputParam.apprMenuId = "PMSSMTSKF001_20V";
+      inputParam.isModify = isModify;
+      inputParam.apprStatus = isModify;
+      //하단 메시지 처리
+      msgStat = isModify;
+
+      //변경등록 호출
+      loadAction(
+        inputParam,
+        dom,
+        "/service/PMSSMTSKF001_202S.act",
+        success_noticeData
+      );
+    }
+
+    /* 등록/변경 성공시 */
+    function success_noticeData(data) {
+      var menuLink = "/service/PMSSMTSKF001_10V.view";
+      var loadJson = {};
+      if (data.result) loadJson.SEQNO = data.result;
+      if (msgStat == "INSERT") {
+        alert(
+          "<ma3:message code='PMSBMT001058'>정상적으로 등록 되었습니다.</ma3:message>"
+        );
+        menuLink = "/service/PMSSMTSKF001_20V.view";
+      } else if (msgStat == "PF4003") {
+        alert(
+          "<ma3:message code='PMSBMT000013'>승인요청 되었습니다.</ma3:message>"
+        );
+      } else if (msgStat == "PF4012") {
+        alert(
+          "<ma3:message code='PMSBMT000014'>승인요청취소되었습니다.</ma3:message>"
+        );
+      } else if (msgStat == "PF4005") {
+        alert(
+          "<ma3:message code='PMSBMT000015'>승인완료되었습니다.</ma3:message>"
+        );
+        menuLink = "/authorization/PMSAMTSAM001_12V.view";
+      } else if (msgStat == "PF4004") {
+        alert("<ma3:message code='PMSBMT000016'>반려되었습니다.</ma3:message>");
+        menuLink = "/authorization/PMSAMTSAM001_12V.view";
+      }
+
+      loadView(menuLink, dom, loadJson);
+    }
+
+    //============승인 관련 컨트롤 start=============================================================================
+    //승인요청
+    $(dom)
+      .find("[data-name=BTN_APPR_REQ_SAVE]")
+      .bind("click", function () {
+        var apprReqTxt = $(dom).find("[data-name=APPR_REQ_TXT]").val();
+        if (apprReqTxt == "" || apprReqTxt == null) {
+          alert(
+            "<ma3:message code='PMSSMT033038'>승인요청내용을 입력하여 주십시요.</ma3:message>"
+          );
+          $(dom).find("[data-name=APPR_REQ_TXT]").focus();
+          return;
+        }
+        SEND_PROCESS("PF4003");
+      });
+
+    //재승인요청
+    $(dom)
+      .find("[data-name=BTN_APPR_REQ_SAVE_RE]")
+      .bind("click", function () {
+        var apprReqTxt = $(dom).find("[data-name=APPR_REQ_TXT]").val();
+        if (apprReqTxt == "" || apprReqTxt == null) {
+          alert(
+            "<ma3:message code='PMSSMT033038'>승인요청내용을 입력하여 주십시요.</ma3:message>"
+          );
+          $(dom).find("[data-name=APPR_REQ_TXT]").focus();
+          return;
+        }
+        SEND_PROCESS("PF4003");
+      });
+
+    //승인요청취소
+    $(dom)
+      .find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]")
+      .bind("click", function () {
+        var apprReqTxt = $(dom).find("[data-name=APPR_REQ_TXT]").val();
+        if (apprReqTxt == "" || apprReqTxt == null) {
+          alert(
+            "<ma3:message code='PMSSMT033039'>승인요청취소내용을 입력하여 주십시요.</ma3:message>"
+          );
+          $(dom).find("[data-name=APPR_REQ_TXT]").focus();
+          return;
+        }
+        SEND_PROCESS("PF4012");
+      });
+
+    //승인
+    $(dom)
+      .find("[data-name=BTN_APPR_SIGN_SAVE]")
+      .bind("click", function () {
+        SEND_PROCESS("PF4005");
+      });
+
+    //반려
+    $(dom)
+      .find("[data-name=BTN_APPR_SIGN_RETURN]")
+      .bind("click", function () {
+        SEND_PROCESS("PF4004");
+      });
+
+    //============승인 관련 컨트롤 end=============================================================================
+
+    function setPage() {
+      //승인요청내용
+      $(dom).find("[data-name=APPR_REQ]").hide();
+      $(dom).find("[data-name=APPR_REQ1]").hide();
+
+      $(dom).find("[data-name=APPR_SIGN1]").hide();
+
+      if (userLvl == "PUL003") {
+        //작성자 버튼
+        $(dom).find("[data-name=APPR_REQ1]").show();
+        //임시저장버튼
+        $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+        //결재자 숨김
+        $(dom).find("[data-name=APPR_SIGN]").hide();
+        $(dom).find("[data-name=APPR_SIGN1]").hide();
+      } else {
+        //결재자 숨김
+        //$(dom).find("[data-name=APPR_SIGN]").hide();
+        //목록
+        $(dom).find("[data-name=BTN_LIST]").show();
+        $(dom).find("[data-name=BTN_APPR_SIGN_SAVE]").hide();
+        $(dom).find("[data-name=BTN_APPR_SIGN_RETURN]").hide();
+      }
+      //작성자 버튼
+      $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+      $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+      $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+
+      var CMMN_CD = {
+        LOCTN_CD: "LN1",
+      };
+      loadAction(CMMN_CD, dom, "/board/PMSBMTNTC001_206S.act", function (data) {
+        /* 게시구분(언어설정) */
+        var LOCTN_LIST = data.LOCTN_DATA || {};
+        var td_LOCTN_CD = $(dom).find("#td_LOCTN_CD");
+        var listHtml = "";
+        for (var i = 0; i < LOCTN_LIST.length; i++) {
+          listHtml += '<span class="form-radio">';
+          listHtml +=
+            '	<input type="radio" name="radio2" id="radio2_' +
+            i +
+            '" value="' +
+            LOCTN_LIST[i].CTGRY_CD +
+            '"';
+          if (i == 0) listHtml += 'checked="true">';
+          else listHtml += ">";
+          listHtml +=
+            '	<label for="radio2_' + i + '">' + LOCTN_LIST[i].CD_NM + "</label>";
+          listHtml += "</span>";
+        }
+        td_LOCTN_CD.empty().append(listHtml);
+
+        var seqParam = {};
+        seqParam.SEQNO = SEQNO;
+        seqParam.APPR_CD = APPR_CD;
+        //상세조회
+        loadAction(
+          seqParam,
+          dom,
+          "/service/PMSSMTSKF001_203S.act",
+          success_notInfo
+        );
+      });
+      /* 조회내역 화면에 출력 */
+      function success_notInfo(resultData) {
+        var resultJson = resultData.result || {};
+
+        //게시위치(한글,영문)
+        /* 언어구분 데이터 담기 유동적 컨트롤 */
+        /* dom이 동적으로 생성되어 변환*/
+        var LOCTN_CD = $(dom).find("#td_LOCTN_CD > span > input");
+        for (var i = 0; i < LOCTN_CD.length; i++) {
+          if (LOCTN_CD[i].value == resultJson.LOCTN_CD) {
+            LOCTN_CD[i].checked = true;
+          }
+        }
+
+        //검색 키워드
+        $(dom).find("[data-name='KEY_WORD_NM']").val(resultJson.KEY_WORD_NM);
+
+        //게시여부
+        var DFLAG = $(dom).find("[data-name='D_FLAG']");
+        for (var i = 0; i < DFLAG.length; i++) {
+          if (DFLAG[i].value == resultJson.D_FLAG) {
+            DFLAG[i].checked = true;
+          }
+        }
+
+        //승인상태
+        $(dom).find("[data-name='APP_STATUS']").val(resultJson.APP_STATUS);
+
+        /* 결재자 조회 */
+        checkerCheck(
+          resultJson.APP_STATUS,
+          resultJson.APP_STATUS_HIST,
+          function () {}
+        );
+
+        //사용자ㅣ
+        if (userLvl == "PUL003") {
+          //승인자 숨기기
+          $(dom).find("[data-name=APPR_SIGN]").hide();
+
+          //승인상태에 따른 화면 visible true false
+          status_control(resultJson.APP_STATUS, resultJson.APP_STATUS_HIST);
+        }
+        //결재자인경우
+        else if (userLvl == "PUL002") {
+          //작성자 승인요청내역
+          $(dom).find("[data-name=APPR_REQ]").hide();
+          //작성자 버튼
+          $(dom).find("[data-name=APPR_REQ1]").hide();
+
+          //결재자
+          $(dom).find("[data-name=APPR_SIGN1]").show();
+          $(dom).find("[data-name=APPR_SIGN]").show();
+          $(dom).find("[data-name=BTN_APPR_SIGN_SAVE]").show();
+          $(dom).find("[data-name=BTN_APPR_SIGN_RETURN]").show();
+
+          //승인완료건이면!!
+          if (
+            (resultJson.APP_STATUS == "PF4005") &
+            (resultJson.APP_STATUS_HIST == "PF4005")
+          ) {
+            //작성자 승인요청내역
+            $(dom).find("[data-name=APPR_REQ]").hide();
+            //작성자 버튼
+            $(dom).find("[data-name=APPR_REQ1]").hide();
+
+            //결재자
+            //$(dom).find("[data-name=APPR_SIGN]").hide();
+            $(dom).find("[data-name=APPR_SIGN1]").hide();
+
+            //목록
+            $(dom).find("[data-name=BTN_LIST]").show();
+            $(dom).find("[data-name=BTN_APPR_SIGN_SAVE]").hide();
+            $(dom).find("[data-name=BTN_APPR_SIGN_RETURN]").hide();
+          }
+
+          //결재자이나 접근을 리스트에서 했으면 모든버튼 비활성화
+          if (APPR_CD == "" || APPR_CD == null) {
+            //작성자 승인요청내역
+            $(dom).find("[data-name=APPR_REQ]").hide();
+            //작성자 버튼
+            $(dom).find("[data-name=APPR_REQ1]").hide();
+
+            //결재자
+            //$(dom).find("[data-name=APPR_SIGN]").hide();
+            $(dom).find("[data-name=APPR_SIGN1]").hide();
+
+            //목록
+            $(dom).find("[data-name=BTN_LIST]").show();
+            $(dom).find("[data-name=BTN_APPR_SIGN_SAVE]").hide();
+            $(dom).find("[data-name=BTN_APPR_SIGN_RETURN]").hide();
+          }
+        }
+      }
+
+      /* 결재자 조회 */
+      var checkerCheck = function (APP_STATUS, APP_STATUS_HIST, callBackFn) {
+        var showChecker = "N";
+
+        if (APP_STATUS == "PF4001" || APP_STATUS == "PF4002") {
+          showChecker = "Y";
+        } else if (APP_STATUS == "PF4005") {
+          if (APP_STATUS_HIST == "PF4002") {
+            showChecker = "Y";
+          }
+        }
+        if ((showChecker = "Y")) {
+          loadAction({}, {}, "/my/PMSMYPMYM001_101S.act", function (data) {
+            var vResult = data.vResult || "";
+            if (vResult) {
+              $("#aVoterUserId").val(vResult.USER_ID);
+              $("#aVoterUserNm").val(vResult.USER_NM);
+              $("#aVoterUserPst").val(vResult.USER_PST);
+              $("#aVoterUserDept").val(vResult.USER_DEPT);
+            }
+            callBackFn();
+          });
+        } else {
+          callBackFn();
+        }
+      };
+
+      //승인상태에 따른 화면 컨트롤
+      function status_control(APP_STATUS, APP_STATUS_HIST) {
+        //PF4001 임시저장상태
+        if (APP_STATUS == "PF4001" || APP_STATUS == "PF4002") {
+          //임시저장버튼
+          $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+          //승인요청버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").show();
+          //재승인요청
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+          //승인요청내용입력
+          $(dom).find("[data-name=APPR_REQ]").show();
+          $(dom).find("[data-name=APPR_REQ_TXT]").show();
+
+          //승인요청취소버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+
+          //승인요청이후 취소버튼활성화
+        } else if (APP_STATUS == "PF4003") {
+          //임시저장버튼
+          $(dom).find("[data-name=BTN_TMP_SAVE]").hide();
+          //승인요청버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+          //재승인요청
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+          //승인요청내용입력
+          $(dom).find("[data-name=APPR_REQ]").show();
+          $(dom).find("[data-name=APPR_REQ_TXT]").show();
+          //승인요청취소버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").show();
+          $(dom).find("#PMSCMMSAM00110V").hide();
+          //승인완료
+        } else if (APP_STATUS == "PF4005") {
+          //APP_STATUS_HIST PF4005 가 아니면 완료건을 수정했다고 판단됨!!
+          //임시저장후
+          if (APP_STATUS_HIST == "PF4002") {
+            //임시저장버튼
+            $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+            //승인요청버튼
+            $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").show();
+            //재승인요청
+            $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+            //승인요청내용입력
+            $(dom).find("[data-name=APPR_REQ]").show();
+            $(dom).find("[data-name=APPR_REQ_TXT]").show();
+
+            //승인요청취소버튼
+            $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+          }
+          //승인요청후
+          else if (APP_STATUS_HIST == "PF4003") {
+            //임시저장버튼
+            $(dom).find("[data-name=BTN_TMP_SAVE]").hide();
+            //승인요청버튼
+            $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+            //재승인요청
+            $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+            //승인요청내용입력
+            $(dom).find("[data-name=APPR_REQ]").show();
+            $(dom).find("[data-name=APPR_REQ_TXT]").show();
+            //승인요청취소버튼
+            $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").show();
+            $(dom).find("#PMSCMMSAM00110V").hide();
+          }
+          //승인완료
+          else if (APP_STATUS_HIST == "PF4005") {
+            //임시저장버튼
+            $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+            //승인요청버튼
+            $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+            //재승인요청
+            $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+            //승인요청내용입력
+            $(dom).find("[data-name=APPR_REQ]").hide();
+            $(dom).find("[data-name=APPR_REQ_TXT]").hide();
+            //승인요청취소버튼
+            $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+          } //승인취소 반려
+          else if (APP_STATUS_HIST == "PF4012" || APP_STATUS_HIST == "PF4004") {
+            //임시저장버튼
+            $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+            //승인요청버튼
+            $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+            //재승인요청
+            $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+            //승인요청내용입력
+            $(dom).find("[data-name=APPR_REQ]").hide();
+            $(dom).find("[data-name=APPR_REQ_TXT]").hide();
+            //승인요청취소버튼
+            $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+          } else {
+            //임시저장버튼
+            $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+            //승인요청버튼
+            $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+            //재승인요청
+            $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+            //승인요청내용입력
+            $(dom).find("[data-name=APPR_REQ]").hide();
+            $(dom).find("[data-name=APPR_REQ_TXT]").hide();
+            //승인요청취소버튼
+            $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+          }
+
+          //승인취소
+        } else if (APP_STATUS == "PF4012" || APP_STATUS == "PF4004") {
+          //임시저장버튼
+          $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+          //승인요청버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+          //재승인요청
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+          //승인요청내용입력
+          $(dom).find("[data-name=APPR_REQ]").hide();
+          $(dom).find("[data-name=APPR_REQ_TXT]").hide();
+          //승인요청취소버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+
+          //반려
+        } else if (APP_STATUS == "PF4004") {
+          //임시저장버튼
+          $(dom).find("[data-name=BTN_TMP_SAVE]").hide();
+          //승인요청버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+          //재승인요청
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").show();
+          //승인요청내용입력
+          $(dom).find("[data-name=APPR_REQ]").hide();
+          $(dom).find("[data-name=APPR_REQ_TXT]").hide();
+          //승인요청취소버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").show();
+        } else {
+          //임시저장버튼
+          $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+          //승인요청버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+          //재승인요청
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+          //승인요청내용입력
+          $(dom).find("[data-name=APPR_REQ]").hide();
+          $(dom).find("[data-name=APPR_REQ_TXT]").hide();
+          //승인요청취소버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+        }
+      }
+    }
+    setPage();
+  });
+  //]]>
+</script>

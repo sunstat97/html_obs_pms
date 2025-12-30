@@ -1,0 +1,167 @@
+<!--
+********************************************************************************
+* 업   무   명 : PMS > 게시판 관리 > 이벤트
+* 설        명 : 이벤트 등록/변경
+* 작   성   자 : 조성준(927074)
+* 작   성   일 : 2019. 03. 20
+* 관련 서비스  :
+				PMSBMTNTC001_206S 공통코드
+				PMSPMTPTR001_213S 이미지등록
+				PMSBMTETS001_402S 이벤트 등록
+				PMSBMTETS001_403S 이벤트 변경
+				PMSBMTETS001_404S 이벤트 정보조회
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2019. 03. 20/조성준)
+* </pre>
+********************************************************************************
+********************************************************************************
+********************************************************************************
+-->
+
+
+<!--
+<%@page import="java.util.Map"%>
+<%@page import="java.util.HashMap"%>
+<%@page import="java.util.ArrayList"%>
+<%@page import="java.net.URLEncoder"%>
+
+<%@page import="com.scbank.ma30.common.context.Ma30Context"%>
+<%@page import="com.scbank.ma30.common.data.Ma30Data"%>
+<%@page import="com.scbank.ma30.common.model.menu.MenuBean"%>
+<%@page import="com.scbank.ma30.common.utils.SystemUtils"%>
+<%@page import="com.scbank.ma30.common.enums.RunningMode"%>
+<%@page import="com.scbank.ma30.common.session.Ma30Session"%>
+<%@page import="com.scbank.ma30.common.constants.Ma30Constants"%>
+
+<%@page import="com.scbank.cmm.extension.log.SCBKLogger"%>
+<%@page import="com.scbank.cmm.extension.session.SessionManager"%>
+
+<%@page import="com.scbank.cmm.commons.utils.StringUtils"%>
+<%@page import="com.scbank.cmm.commons.utils.PropertiesUtil"%>
+
+<%@ taglib prefix="c" 		uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" 		uri="http://java.sun.com/jsp/jstl/functions" %>
+<%@ taglib prefix="fmt" 	uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="form"	uri="http://www.springframework.org/tags/form" %>
+<%@ taglib prefix="ma3" 	uri="/WEB-INF/tld/scbank_mo3_tag.tld" %>
+<%@ taglib prefix="spring" 	uri="http://www.springframework.org/tags" %>
+
+<%@page import="com.scbank.ma30.common.session.Ma30LoginSession"%>
+<%@page import="com.scbank.ma30.common.session.Ma30LoginData"%>
+<fmt:setLocale value="ko_kr"/> -->
+<!--
+<%
+	Ma30Context MA30_CTX = (Ma30Context)request.getAttribute(Ma30Constants.REQUEST_ATT_NAME_MA30_CONEXT);
+	
+	Ma30Data MA30_OUTPUT 			= null;
+	Map<String, Object> ACTION_DATA = new HashMap<String, Object>();
+	Map<String, Object> COMMON_DATA = new HashMap<String, Object>();
+
+	Ma30Session MA30_SESS 			= null;
+	if ( MA30_CTX != null ){
+		MA30_SESS 	= MA30_CTX.getMa30Session();
+	 	MA30_OUTPUT = (Ma30Data)request.getAttribute(Ma30Constants.REQUEST_ATT_NAME_MA30_ACTION_DATA);
+		
+		if ( MA30_OUTPUT != null ) {
+			COMMON_DATA = MA30_OUTPUT.getCommonData();
+			ACTION_DATA = MA30_OUTPUT.getBodyData();
+		}
+	}
+	
+	//S - pageStack용 menuinfo
+	MenuBean headerMenuBean = MA30_CTX.getMenuBean();
+	String incHeaderMenuName = "";//header에 선언된 menuName
+	try{
+		incHeaderMenuName = StringUtils.nvl(headerMenuBean.getMenuName());
+	}catch(Exception e){
+		SCBKLogger.debug("@@@ header menuBean error :" + e.getMessage());
+	}
+	//E - pageStack용 menuinfo
+	
+	
+	//S - session data 항목 el로 만들기
+	Map<String, Object> LOGIN_SESS_DATA = new HashMap<String, Object>();
+	if(MA30_SESS != null && SessionManager.isLogined()){
+		Ma30LoginSession MA30_LOGIN_SESS = MA30_SESS.getLoginSession();
+		if(MA30_LOGIN_SESS != null){
+			Ma30LoginData MA30_LOGIN_DATA = MA30_LOGIN_SESS.getLoginData();
+			for(Object o : MA30_LOGIN_DATA.keySet()){
+				LOGIN_SESS_DATA.put((String)o, MA30_LOGIN_DATA.get(o));
+			}
+		}
+	}
+	LOGIN_SESS_DATA.put("LOGIN_YN", SessionManager.isLogined()?"Y":"N");
+	
+	if(RunningMode.LOCAL.equals(SystemUtils.getRunningMode())){
+		System.out.println("@@@ @@@ @@@ @@@ @@@ @@@ @@@ @@@ @@@ @@@ @@@ @@@ @@@ ");
+		System.out.println("@@@ 로그인 세션에 있는 목록 ["+LOGIN_SESS_DATA.toString()+"]");
+		System.out.println("@@@ @@@ @@@ @@@ @@@ @@@ @@@ @@@ @@@ @@@ @@@ @@@ @@@ ");
+	}
+%>
+<c:set var="ACTION_DATA" value="<%=ACTION_DATA %>" />
+<c:set var="COMMON_DATA" value="<%=COMMON_DATA %>" />
+<c:set var="incHeaderMenuName" value="<%=incHeaderMenuName %>" />
+
+<c:set var="L_SESSION" value="<%=LOGIN_SESS_DATA %>" />
+-->
+
+<script type="text/javascript" src="/resource/js/jquery/jquery-3.3.1.min.js"></script>
+<script type="text/javascript" src="/resource/js/cmm/commonui.js"></script>
+<link rel="stylesheet" href="https://m.sc.co.kr/resource/css/commonui.css" />
+</head>
+<body>
+</body>
+<style>
+/* 2022-08-03 이벤트 템플릿 추가 */
+.wrap_evt {margin:-1.08rem -.3rem 0; color:#333; font-size:.32rem;}
+.wrap_evt .cnt_evt {padding:.5rem;}
+.wrap_evt .noti_evt {background:#333; padding:0.08rem; color:#fff; text-align:center; font-size:.24rem; line-height:1.2;}
+.wrap_evt .tit_b {font-size:.56rem; line-height:1.1; font-weight:600;}
+.wrap_evt .subtxt_b {font-size:.4rem;}
+.wrap_evt .tit_b + .subtxt_b {margin-top:.2rem;}
+.wrap_evt .tit_m {font-weight:600; margin-top:.5rem;}
+.wrap_evt .tit_m + .subtxt_m {margin-top:.2rem;}
+.wrap_evt .subtxt_s {font-size:.26rem;}
+
+.wrap_evt .lst_item {display:flex; flex-wrap:wrap; width:100%; justify-content:space-between;}
+.wrap_evt .lst_item.center {justify-content:center;}
+.wrap_evt .lst_item li {width:50%; box-sizing:border-box; margin:.3rem 0;}
+.wrap_evt .lst_item li:nth-child(odd) {padding-right:.42rem;}
+.wrap_evt .lst_item li:nth-child(even) {padding-left:.42rem;}
+.wrap_evt .lst_item li .img_evtitem {padding:8.5%; border-radius:.3rem;}
+.wrap_evt .lst_item li>.tit {display:block; text-align:center; margin-top:.4rem;}
+.wrap_evt .lst_item li>.txt {display:block; text-align:center; font-size:.26rem; margin-top:.06rem;}
+
+.wrap_evt .cnt_evt+.btns_evt {padding:.2rem .5rem .7rem .5rem;}
+.wrap_evt .btns_evt {padding:.7rem .5rem;}
+.wrap_evt .btn_evt {display:block; padding:.3rem; background-color:#0f7aed; text-align:center; color:#fff; border-radius:.5rem; font-weight:bold;}
+.wrap_evt .btn_evt.btn_blue {border:1px solid #0f7aed; background-color:#0f7aed;}
+.wrap_evt .btn_evt.btn_white {border:1px solid #0f7aed; background-color:#fff; color:#0f7aed;}
+.wrap_evt .btn_evt+.btn_evt {margin-top:.24rem;}
+
+.wrap_evt .bx_mkt {background-color:#e7f1fd; color:#000; padding:.7rem .5rem; font-size:.32rem; line-height:1.4;}
+.wrap_evt .bx_mkt .btns_mkt {margin-top:3%;}
+.wrap_evt .bx_mkt .btn_mkt {display:block; background-color:#fff; padding:.26rem 1rem .26rem .46rem; border-radius:.5rem; font-size:.32rem; font-weight:bold; position:relative;}
+.wrap_evt .bx_mkt .btn_mkt:after {position:absolute; top:50%; right:0.42rem; display:block; width:.4rem; height:.4rem; background:#fff url(https://m.sc.co.kr/resource/images/cmm/icon_off.png) no-repeat 0 0 / 100%; content:""; opacity:1; transform: translate(0, -50%);}
+.wrap_evt .bx_mkt .btn_mkt+.btn_mkt {margin-top:.24rem;}
+.wrap_evt .bx_mkt .btn_mkt.disabled {color:#999!important;}
+.wrap_evt .bx_mkt .btn_mkt.disabled:after {background:#fff url(https://m.sc.co.kr/resource/images/cmm/icon_on.png) no-repeat 0 0 / 100%;}
+
+/* 유의사항스타일 */
+.wrap_evt .ev-cont-area {background-color:#f1f1f1; padding:4%; color:#888; font-size:.28rem}
+.wrap_evt .ev-cont-area .cmm-toogle-border>button {border-bottom:0; padding:0.2rem 0;}
+.wrap_evt .ev-cont-area .cmm-toogle-border *[data-toggle="view"] + button {margin-top:0;}
+.wrap_evt .ev-cont-area .cmm-toogle-border *[data-toggle="view"] {padding:0 0.1rem;}
+.wrap_evt .ev-cont-area .cmm-toogle-border>button:after {opacity: .5;}
+.wrap_evt .ev-cont-area ul > li {display: line-height: 1.5em;margin-top: 0.05rem;font-size: .26rem;padding-left: 15px;}
+.wrap_evt .ev-cont-area ul > li:before {content: '※';display: block; float: left; margin-left: -15px;}
+.wrap_evt .ev-cont-area ul.dash > li:before {content: '-';display: block; float: left; margin-left: -15px;}
+.wrap_evt .ev-cont-area ul.none > li {padding:0;}
+.wrap_evt .ev-cont-area ul.none > li:before {content:none; display:none;}
+</style>
+
+${ACTION_DATA.htmlResult}
+${htmlResult}

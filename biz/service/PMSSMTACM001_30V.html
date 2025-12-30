@@ -1,0 +1,354 @@
+<!--
+********************************************************************************
+* 업   무   명 : PMS > 서비스관리 > 제휴코드 관리
+* 설        명 :  제휴코드 관리 수정
+* 작   성   자 : 서홍민 (926876)
+* 작   성   일 : 2019. 02. 27
+* 관련 서비스  : 
+*				PMSSMTACM001_301S ( 제휴코드 관리 수정)
+*				PMSSMTACM001_202S ( 제휴사 공통 코드 조회 )
+*
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2019. 02. 27/서홍민)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+
+<div id="PMSSMTACM001_30V">
+	<!-- #content -->
+	
+	<c:set var="result" value="${ACTION_DATA.result}" /><!-- 제휴사코드 -->
+	
+    <div class="adm-table-write">
+        <table>
+            <caption><ma3:message code="PMSSMT073001">제휴코드 등록</ma3:message></caption>
+            <colgroup>
+                <col style="width:15%;">
+                <col style="width:85%;">
+            </colgroup>
+            <tbody>
+            	<!-- 2021.11.18 [연계대출] KHJ / 신규 컬럼: 제휴사 그룹코드 -->
+            	<tr>
+                    <th scope="row"><ma3:message code="PMSSMT073016">제휴사 그룹코드</ma3:message></th>
+                    <td>
+                        <select id="allincGprId" name="allincGprId" data-name="allincGprId" class="w100">
+                        	<option value=""><ma3:message code="PMSSMT073017">선택</ma3:message></option>
+	                    </select>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code="PMSSMT073002">제휴코드</ma3:message></th>
+                    <td>
+                    	${ result.ALLINC_CODE}
+                        <input type="hidden" id="allincCode" data-name="allincCode" value="${ result.ALLINC_CODE}" title="<ma3:message code="PMSSMT073002">제휴코드</ma3:message>" disabled="disabled">
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code="PMSSMT073003">제휴처명</ma3:message> *</th>
+                    <td>
+                        <input type="text" id="allincNm" data-name="allincNm" value="${ result.ALLINC_NM}" title="<ma3:message code="PMSSMT073003">제휴처명</ma3:message>" />
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code="PMSSMT073004">제휴처 URL</ma3:message> *</th>
+                    <td>
+                        <input type="text" id="allincUrl" data-name="allincUrl" value="${ result.ALLINC_URL}" title="<ma3:message code="PMSSMT073004">제휴처 URL</ma3:message> " class="full">
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code="PMSSMT073005">제휴코드 사용여부</ma3:message> *</th>
+                    <td>
+                        <span class="form-radio">
+                            <input type="radio" id="useFlg_1" name="useFlg" data-name="useFlg" value="Y" <c:if test="${ result.USE_FLG eq 'Y' }"> checked="checked" </c:if> />
+                            <label for="radio1_1"><ma3:message code="PMSSMT073006">사용</ma3:message></label>
+                        </span>
+                        <span class="form-radio">
+                            <input type="radio" id="useFlg_2" name="useFlg" data-name="useFlg" value="N" <c:if test="${ result.USE_FLG eq 'N' }"> checked="checked" </c:if> />
+                            <label for="useFlg_2"><ma3:message code="PMSSMT073007">미사용</ma3:message></label>
+                        </span>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code="PMSSMT073008">비고</ma3:message></th>
+                    <td>
+                        <input type="text" id="rmk" data-name="rmk" title="<ma3:message code="PMSSMT073008">비고</ma3:message>" value="${ result.RMK}" class="full" />
+                    </td>
+                </tr>
+                <!-- 2021.11.18 [연계대출] KHJ / 신규 컬럼: 담당자명, 제휴기간, 광고형태, 상품 start -->
+                <tr>
+                    <th scope="row"><ma3:message code="PMSSMT073018">담당자명</ma3:message></th>
+                    <td>
+                        <input type="text" id="mngNm" data-name="mngNm" value="${ result.MNG_NM}" title="<ma3:message code="PMSSMT073018">담당자명</ma3:message>" />
+                    </td>
+                </tr>
+                <tr>
+					<th scope="row"><ma3:message code="PMSSMT073019">제휴기간</ma3:message></th>
+					<td>
+						<span class="form-wrap">
+							<input type="date" name="cntrctPrdSdate" data-name="cntrctPrdSdate" title="<ma3:message code="PMSSMT073020">제휴기간 시작일</ma3:message>">
+							<select name="cntrctPrdStime" data-name="cntrctPrdStime" title="<ma3:message code="PMSSMT073021">제휴기간 시작시간</ma3:message>"></select> ~       
+							<input type="date" name="cntrctPrdEdate" data-name="cntrctPrdEdate" title="<ma3:message code="PMSSMT073022">제휴기간 종료일</ma3:message>">
+							<select name="cntrctPrdEtime" data-name="cntrctPrdEtime" title="<ma3:message code="PMSSMT073023">제휴기간 종료시간</ma3:message>"></select>
+						</span>
+					</td>
+				</tr>
+                <tr>
+                    <th scope="row"><ma3:message code="PMSSMT073024">광고형태</ma3:message></th>
+                    <td>
+                        <span class="form-radio">
+                            <input type="radio" id="allincType_1" name="allincType" data-name="allincType" value="Y" <c:if test="${ result.ALLINC_TYPE eq 'Y' }"> checked="checked" </c:if> />
+                            <label for="allincType_1"><ma3:message code="PMSSMT073025">성과연동</ma3:message></label>
+                        </span>
+                        <span class="form-radio">
+                            <input type="radio" id="allincType_2" name="allincType" data-name="allincType" value="N" <c:if test="${ result.ALLINC_TYPE eq 'N' }"> checked="checked" </c:if> />
+                            <label for="allincType_2"><ma3:message code="PMSSMT073026">성과비연동</ma3:message></label>
+                        </span>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code="PMSSMT073027">상품</ma3:message></th>
+                    <td data-name="allincPrdct_chkbox">
+		                <!--전체 입출금 예적금 체크카드 신용카드 신용대출 담보대출 BIL WM 기타 -->
+                    	<span class="form-checkbox">
+                            <input type="checkbox" name="allincPrdct" id="allincPrdct_All" data-name="allincPrdct" value="전체">
+                            <label for="allincPrdct_All"><ma3:message code="PMSSMT073028">전체</ma3:message></label>
+                        </span>
+                        <span class="form-checkbox">
+                            <input type="checkbox" name="allincPrdct" id="allincPrdct_01" data-name="allincPrdct" value="입출금">
+                            <label for="allincPrdct_01"><ma3:message code="PMSSMT073029">입출금</ma3:message></label>
+                        </span>
+                        <span class="form-checkbox">
+                            <input type="checkbox" name="allincPrdct" id="allincPrdct_02" data-name="allincPrdct" value="예적금">
+                            <label for="allincPrdct_02"><ma3:message code="PMSSMT073030">예적금</ma3:message></label>
+                        </span>
+                        <span class="form-checkbox">
+                            <input type="checkbox" name="allincPrdct" id="allincPrdct_03" data-name="allincPrdct" value="체크카드">
+                            <label for="allincPrdct_03"><ma3:message code="PMSSMT073031">체크카드</ma3:message></label>
+                        </span>
+                        <span class="form-checkbox">
+                            <input type="checkbox" name="allincPrdct" id="allincPrdct_04" data-name="allincPrdct" value="신용카드">
+                            <label for="allincPrdct_04"><ma3:message code="PMSSMT073032">신용카드</ma3:message></label>
+                        </span>
+                        <span class="form-checkbox">
+                            <input type="checkbox" name="allincPrdct" id="allincPrdct_05" data-name="allincPrdct" value="신용대출">
+                            <label for="allincPrdct_05"><ma3:message code="PMSSMT073033">신용대출</ma3:message></label>
+                        </span>
+                        <span class="form-checkbox">
+                            <input type="checkbox" name="allincPrdct" id="allincPrdct_06" data-name="allincPrdct" value="담보대출">
+                            <label for="allincPrdct_06"><ma3:message code="PMSSMT073034">담보대출</ma3:message></label>
+                        </span>
+                        <span class="form-checkbox">
+                            <input type="checkbox" name="allincPrdct" id="allincPrdct_07" data-name="allincPrdct" value="BIL">
+                            <label for="allincPrdct_07"><ma3:message code="PMSSMT073035">BIL</ma3:message></label>
+                        </span>
+                        <span class="form-checkbox">
+                            <input type="checkbox" name="allincPrdct" id="allincPrdct_08" data-name="allincPrdct" value="WM">
+                            <label for="allincPrdct_08"><ma3:message code="PMSSMT073036">WM</ma3:message></label>
+                        </span>
+                        <span class="form-checkbox">
+                            <input type="checkbox" name="allincPrdct" id="allincPrdct_09" data-name="allincPrdct" value="기타">
+                            <label for="allincPrdct_09"><ma3:message code="PMSSMT073037">기타</ma3:message></label>
+                        </span>
+                    </td>
+                </tr>
+                <!-- 2021.11.18 [연계대출] KHJ / 신규 컬럼 end-->
+            </tbody>
+        </table>
+    </div>
+
+    <div class="adm-list-paging">
+        <div class="btn">
+            <a href="#" id="admBtnWrite" class="adm-btn-write"><ma3:message code="PMSSMT073009">수정</ma3:message></a>
+            <a href="#" id="admBtnCancel" class="adm-btn-cancel"><ma3:message code="PMSSMT073010">취소</ma3:message></a>
+        </div>
+    </div>
+	
+	<!-- // #content -->
+</div>
+
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSSMTACM001_30V", function(dom) {
+	
+	//사용자가 아니면 등록/수정 버튼 숨김처리
+	var sessUserLvl = "${ L_SESSION.LOGIN_DATA.USER_LVL}" ;
+	if ( sessUserLvl != "PUL003") {
+		$(dom).find("#admBtnWrite").hide();
+	}
+	
+	var json = {};
+	
+	// [연계대출] KHJ / 제휴코드 추가 로직 ===== start
+	setInitPage();	// 화면 초기세팅
+	
+	function setInitPage(){
+		fncGetTime("cntrctPrdStime","cntrctPrdEtime"); //제휴기간시간 :0~23시/selbox/option 화면 draw
+		// 불러온 제휴기간 데이터 set
+		$(dom).find("[data-name='cntrctPrdSdate']").val("${result.CNTRCT_PRD_SDATE}");	
+		$(dom).find("[data-name='cntrctPrdStime']").val("${result.CNTRCT_PRD_STIME}");
+		$(dom).find("[data-name='cntrctPrdEdate']").val("${result.CNTRCT_PRD_EDATE}");
+		$(dom).find("[data-name='cntrctPrdEtime']").val("${result.CNTRCT_PRD_ETIME}");
+
+		chkedAllincPrdctList("${result.ALLINC_PRDCT}");	// 상품 - 체크박스
+		inqAllincGrpIdList();	// 제휴사 그룹코드 목록조회
+	}
+	
+	// [연계대출] KHJ / 제휴사 그룹코드 목록 조회
+	var ALLINC_GRP_ID = "${result.ALLINC_GRP_ID}";	// 제휴사 그룹코드 (상세조회결과)
+	function inqAllincGrpIdList(){
+		json = {};
+		json.CMMN_CD = "ALC";
+		loadAction(json, dom, "/service/PMSSMTACM001_202S.act", function(data) {
+			var AGI_LIST_RESULT = data.result;
+			
+			if(AGI_LIST_RESULT.length > 0){
+				var resultHTML = "";
+				for(var i=0; i < AGI_LIST_RESULT.length; i++){
+					var allincGrpId = AGI_LIST_RESULT[i].ALLINC_GRP_ID;
+					// select box option 추가 (selected option 추가)
+					addSelectOptions("allincGprId", allincGrpId, allincGrpId, ALLINC_GRP_ID); // eleNm, text, value, opSelected 
+				}
+			}
+		});
+	}
+
+	// [연계대출] KHJ / 상품 - 조회결과 데이터 체크하기
+	function chkedAllincPrdctList(allincPrdct){
+		var allincPrdct_chkbox = $(dom).find("[data-name='allincPrdct_chkbox'] > span > input");
+		
+		if(allincPrdct == "전체"){
+			for(var i = 0 ; i <  allincPrdct_chkbox.length ; i++){
+				allincPrdct_chkbox[i].checked = true;	// 전체 체크
+			}
+		} else{
+			var allincPrdctArray = allincPrdct.split("|");
+			for(var i=0; i<allincPrdctArray.length; i++){
+				for(var j = 1 ; j <  allincPrdct_chkbox.length ; j++){
+					if(allincPrdctArray[i] == allincPrdct_chkbox[j].value){
+						allincPrdct_chkbox[j].checked = true;	// val 일치, 체크
+						break;
+					}
+				}
+			}
+		}
+	}
+	
+	// [연계대출] KHJ / 체크박스 제어 - 전체 선택, 개별선택
+	var td_allincPrdct_chkbox = $(dom).find("[data-name='allincPrdct_chkbox']");
+	var allincPrdct_chkbox = $(dom).find("[data-name='allincPrdct_chkbox'] > span > input");
+	$(td_allincPrdct_chkbox).on("click", "span > input" ,function() {
+		// 전체 선택 클릭
+		if ($(this).val() == "전체") {
+			if (this.checked == true) {
+				for(j = 1 ; j <  allincPrdct_chkbox.length ; j++){
+					allincPrdct_chkbox[j].checked = true ;	// 전체선택
+				}
+			} else{
+				for(j = 1 ; j <  allincPrdct_chkbox.length ; j++){
+					allincPrdct_chkbox[j].checked = false ;	// 전체해제			
+				}
+			}
+		} else{
+			// 개별 클릭
+			var chk_cnt = 0;	// 체크한 체크박스 갯수(체크할때마다 reset, update)
+			for(j = 1 ; j <  allincPrdct_chkbox.length ; j++){
+				if(allincPrdct_chkbox[j].checked == true){
+					chk_cnt = chk_cnt+1;
+				}
+			}
+			if(chk_cnt < (allincPrdct_chkbox.length -1 )){
+				allincPrdct_chkbox[0].checked = false;	// 전체 checked 해제
+			}else if(chk_cnt == (allincPrdct_chkbox.length -1 )){
+				allincPrdct_chkbox[0].checked = true;	// 전체 checked
+			}
+		}
+	});
+	// [연계대출] KHJ / 제휴코드 추가 로직 ===== end
+	
+	/* 취소 */
+	$(dom).find("#admBtnCancel").click( function (){
+		json = {};
+		loadView("/service/PMSSMTACM001_10V.view", dom, json);
+	});
+	
+	/* 등록 */
+	$(dom).find("#admBtnWrite").click( function (){
+		
+		if ( $.trim($(dom).find("[data-name=allincNm]").val()) == "") {
+			alert("<ma3:message code='PMSSMT073011'>제휴처명을 입력해 주세요.</ma3:message>");
+			$(dom).find("[data-name=allincNm]").focus();
+			return false;
+		}
+		
+		if ( $.trim($(dom).find("[data-name=allincUrl]").val()) == "") {
+			alert("<ma3:message code='PMSSMT073012'>제휴처 URL을 입력해 주세요.</ma3:message>");
+			$(dom).find("[data-name=allincUrl]").focus();
+			return false;
+		}
+		
+		if ( $.trim($(dom).find("[data-name=rmk]").val()) == "") {
+			alert("<ma3:message code='PMSSMT073013'>비고를 입력해 주세요.</ma3:message>");
+			$(dom).find("[data-name=rmk]").focus();
+			return false;
+		}
+		
+		// [연계대출] KHJ / 제휴기간 추가
+		var cntrctPrdSdate = $(dom).find("[data-name='cntrctPrdSdate']").val();	// 제휴기간 시작일
+		var cntrctPrdStime = $(dom).find("[data-name='cntrctPrdStime']").val();	// 제휴기간 시작시간
+		var cntrctPrdEdate = $(dom).find("[data-name='cntrctPrdEdate']").val();	// 제휴기간 종료일
+		var cntrctPrdEtime = $(dom).find("[data-name='cntrctPrdEtime']").val();	// 제휴기간 종료시간
+
+		// 날짜(date) 값이 하나라도 입력이 되어있으면
+		if (cntrctPrdSdate !="" || cntrctPrdEdate !="") {
+			// 모두 입력이 되어있는지 확인
+			if(cntrctPrdSdate !="" && cntrctPrdStime !=null && cntrctPrdEdate !="" && cntrctPrdEtime !=null){
+				/* 시작날짜 & 끝날짜  */
+				var startTime = JUtilFormat.toNumber(cntrctPrdSdate.toString() + cntrctPrdStime.toString());
+				var endTime = JUtilFormat.toNumber(cntrctPrdEdate.toString() + cntrctPrdEtime.toString());
+				if ( startTime > endTime ) {
+					alert("<ma3:message code='PMSSMT073038'>제휴기간 설정을 확인해 주세요.</ma3:message>");
+					return false;
+				}
+			} else{
+				alert("<ma3:message code='PMSSMT073038'>제휴기간 설정을 확인해 주세요.</ma3:message>");
+				return false;
+			}
+		}
+		
+		if ( confirm("<ma3:message code='PMSUMT005021'>수정 하시겠습니까?</ma3:message>")) {
+				
+			json = {};
+			json.type = "modify";
+			$(dom).find('[data-name]').inputToJson(json);
+			
+			// [연계대출] KHJ / 체크박스 데이터
+			if(!(json.allincPrdct == undefined || json.allincPrdct == "" || json.allincPrdct == null)){
+				var isChkAll = $(dom).find("#allincPrdct_All").is(":checked");	// 전체선택여부
+				if(isChkAll){
+					json.allincPrdct = "전체";	// 전체선택
+				} else{
+					if(typeof(json.allincPrdct) !=  "string"){
+						json.allincPrdct = json.allincPrdct.join("|");	// 개별선택 구분자(,)->(|)
+					}
+				}
+			} else{
+				json.allincPrdct = "";
+			}
+			
+			loadAction(json, dom, "/service/PMSSMTACM001_301S.act", function(data) {
+				alert("<ma3:message code='PMSSMT073015'>정상적으로 수정 되었습니다.</ma3:message>");
+				json = {};
+				loadView("/service/PMSSMTACM001_10V.view", dom, json);
+			});
+		}
+	});
+}); //documentReady
+//]]>
+</script>

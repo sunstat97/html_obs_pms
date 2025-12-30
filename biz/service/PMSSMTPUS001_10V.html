@@ -1,0 +1,403 @@
+<!--
+/*******************************************************************************
+* 업 무 명 : PMS * 서브 업무명 : 홈 > 서비스 관리 > PUSH 관리 > PUSH 관리 * 설
+명 : PUSH 관리 리스트 페이지 입니다. * 작 성 자 : 강상구 (834513) * 작 성 일 :
+2022.04.25 * 관련 테이블 : * 관련 전문 : * 관련 서비스 : * Copyright ⓒ
+SC제일은행. All Right Reserved *
+****************************************************************************** *
+변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2022.04.25/강상구)
+* </pre
+>
+******************************************************************************/
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSMTPUS001_10V">
+  <!-- #content start-->
+  <form id="frm" name="frm" method="POST">
+    <iframe id="excelIframe" name="excelIframe" width="0" height="0"></iframe>
+
+    <div class="adm-top-search">
+      <button type="button" id="excelBtn" class="adm-btn-download">
+        <ma3:message code="PMSPMT001001">엑셀다운로드</ma3:message>
+      </button>
+      <iframe id="excelIframe" name="excelIframe" width="0" height="0"></iframe>
+      <span class="tit">푸시발송 관리</span>
+      <!-- 
+	            <select style="width:150px" name="secCate"  id="secCate" data-name="secCate"  title="2차 분류">
+	            </select>
+ 	            <select style="width:150px" name="thirdCate"  id="thirdCate" data-name="thirdCate"  title="3차 분류">
+	        	</select>
+	        	-->
+      <input
+        type="hidden"
+        name="WL1_CD"
+        id="WL1_CD"
+        data-name="WL1_CD"
+        value="WL1009"
+      />
+      <select
+        style="width: 150px"
+        name="secCate"
+        id="secCate"
+        data-name="secCate"
+        title="메시지 타입"
+      >
+        <option value="">전체</option>
+        <option value="87">공지</option>
+        <option value="88">혜택</option>
+        <option value="89">기타</option>
+      </select>
+      <select
+        style="width: 150px"
+        name="schFlag"
+        id="schFlag"
+        data-name="schFlag"
+        title="제목"
+      >
+        <option value="">전체</option>
+        <option value="T">푸시제목</option>
+        <option value="U">등록자</option>
+        <option value="P">발송부서</option>
+      </select>
+      <input
+        style="width: 350px"
+        type="text"
+        name="schKword"
+        data-name="schKword"
+        placeholder="검색조건을 입력해 주세요."
+      />
+      <button type="button" id="btnSearch1" class="adm-btn-search">검색</button>
+      <button type="button" id="btnSearch2" class="adm-btn-search">
+        초기화
+      </button>
+    </div>
+
+    <div class="adm-list-top">
+      <span class="total"
+        >검색결과 : <ma3:message code="PMSPMT001016">총 </ma3:message
+        ><span id="totalCnt"></span
+        ><ma3:message code="PMSPMT001017"> 건</ma3:message></span
+      >
+    </div>
+
+    <div class="adm-table-list">
+      <table>
+        <caption>
+          PUSH 관리
+        </caption>
+        <colgroup>
+          <col style="width: 5%" />
+          <col style="width: 8%" />
+          <col style="width: 8%" />
+          <col style="width: 8%" />
+          <col style="width: auto" />
+          <col style="width: 8%" />
+          <col style="width: 8%" />
+          <col style="width: 8%" />
+          <col style="width: 8%" />
+          <col style="width: 8%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">번호</th>
+            <th scope="col">푸시유형</th>
+            <th scope="col">발송부서</th>
+            <th scope="col">등록자</th>
+            <th scope="col">푸시제목</th>
+            <th scope="col">대상자수</th>
+            <th scope="col">승인상태</th>
+            <th scope="col">등록일시</th>
+            <th scope="col">대상자다운로드</th>
+            <th scope="col">대상자삭제</th>
+          </tr>
+        </thead>
+        <tbody id="boardList">
+          <tr>
+            <td data-name="RNCNT"></td>
+            <td data-name="PUSH_TYPE"></td>
+            <td data-name="PRESS_NM"></td>
+            <td data-name="PUB_NM"></td>
+            <td data-name="TITLE" style="text-align: left"></td>
+            <td data-name="PUSH_CNT"></td>
+            <td data-name="APP_STATUS_NM"></td>
+            <td data-name="REGIST_DT"></td>
+            <td>
+              <button type="button" id="bntExcelDown" class="adm-btn-excel">
+                다운로드
+              </button>
+            </td>
+            <td>
+              <button type="button" id="btnDelete" class="adm-btn-del">
+                삭제
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="adm-list-paging">
+      <div id="pagingDiv"></div>
+      <div class="btn" data-name="BTN_ADD_OPEN">
+        <a href="javascript:void(0);" id="applyBt" class="adm-btn-write"
+          >발송 등록</a
+        >
+      </div>
+    </div>
+  </form>
+  <!-- // #content end-->
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  var codeListTr = null;
+  documentReady("#PMSSMTPUS001_10V", function (dom) {
+    var json = {};
+    /* 검색유무 */
+    var isSearch = true;
+    var paging = "1";
+    var pageSize = "10"; /* 페이지 사이즈 */
+    var secCate = "";
+    var thirdCate = "";
+    var d_Flag = "";
+    var schFlag = "";
+    var schKword = "";
+    var WL1_CD = "WL1009";
+    var secCateList = {};
+    var thirdCateList = {};
+    var userLvl = "${ L_SESSION.LOGIN_DATA.USER_LVL  }";
+    /* Table List 생성 */
+    codeListTr = $(dom).find("#boardList").lister();
+    codeListTr.ready().effect("fold", 10);
+
+    /* 페이지 생성 */
+    function setPage() {
+      if (userLvl != "PUL003") {
+        $(dom).find("[data-name=BTN_ADD_OPEN]").hide();
+      }
+
+      paging = "${ACTION_DATA.paging}";
+      pageSize = "${ACTION_DATA.pageSize}";
+      schKword = "${ACTION_DATA.schKword}";
+      schFlag = "${ACTION_DATA.schFlag}";
+      secCate = "${ACTION_DATA.secCate}";
+      thirdCate = "${ACTION_DATA.thirdCate}";
+      d_Flag = "${ACTION_DATA.d_Flag}";
+
+      /* 리스트 화면으로 이동 */
+      $(dom).find("[data-name=schKword]").val(schKword);
+      $(dom).find("[data-name=schFlag]").val(schFlag);
+      //$(dom).find("[data-name=secCate]").val(secCate);
+      //$(dom).find("[data-name=thirdCate]").val(thirdCate);
+      $(dom).find("[data-name=d_Flag]").val(d_Flag);
+      //qrySecCate();
+      qryBoardList(paging);
+    }
+
+    /* 페이지 신규상품등록 */
+    $(dom)
+      .find("#applyBt")
+      .on("click", function (evt) {
+        var moveURL = "";
+        infoURL = "/service/PMSSMTPUS001_20V.view";
+        loadView(infoURL, dom, {});
+      });
+
+    /*
+		function qrySecCate () {
+			var CMMN_Json = {
+					'cmmnCd':'W1T'
+			};
+			
+			loadAction(CMMN_Json, dom, "/product/PMSPMTPTR001_103S.act", function (ctgrData) {
+				var ctgrJson = ctgrData.CMMN_LIST || {};
+				secCateList = ctgrJson;
+				if ( ctgrJson.length > 0 ) {
+					delSelectAllOptions("secCate");
+					addSelectOptions("secCate",  "전체" , "");
+					for (var i=0; i < ctgrJson.length; i++) {
+						addSelectOptions("secCate",  ctgrJson[i].CD_NM ,ctgrJson[i].SUB_CD);
+					}
+				}
+				if ( secCate != null && secCate != "" ) {
+					$(dom).find("[data-name=secCate]").val(secCate);
+				}
+				qryThirdCate();
+			});
+
+		}
+		
+		function qryThirdCate () {
+			var CMMN_Json = {
+					'cmmnCd':'WL3'
+			};
+			
+			loadAction(CMMN_Json, dom, "/product/PMSPMTPTR001_103S.act", function (ctgrData) {
+				var ctgrJson = ctgrData.CMMN_LIST || {};
+				thirdCateList = ctgrJson; 
+				if ( ctgrJson.length > 0 ) {
+					delSelectAllOptions("thirdCate");
+					addSelectOptions("thirdCate",  "전체" , "");
+					for (var i=0; i < ctgrJson.length; i++) {
+						addSelectOptions("thirdCate",  ctgrJson[i].CD_NM ,ctgrJson[i].SUB_CD);
+					}
+				}
+				if ( thirdCate != null && thirdCate != "" ) {
+					$(dom).find("[data-name=thirdCate]").val(thirdCate);
+				}
+				qryBoardList(paging);
+			});
+
+		}
+		*/
+
+    /* 게시판 정보 DB조회 */
+    function qryBoardList(cPage) {
+      if (isSearch == true) {
+        json = {};
+        $(dom).find("[data-name]").inputToJson(json);
+        isSearch = false;
+      }
+      json.WL1_CD = WL1_CD;
+      json.secCate = $(dom).find("#secCate option:selected").val();
+      json.paging = cPage || 1;
+      var infoURL = "";
+
+      loadAction(json, dom, "/service/PMSSMTPUS001_102S.act", function (data) {
+        codeListTr.empty();
+        var dataList = data.CODE_LIST;
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (inx, value) {
+            // lister에 추가
+
+            codeListTr.add(value, function (row, item) {
+              // 각 Row의 이벤트는 여기서 처리
+              //엑셀 다운로드
+              $(row)
+                .find("#bntExcelDown")
+                .on("click", function () {
+                  fncExcelDownLoad(item.SEQNO);
+                  return false;
+                });
+
+              //삭제
+              $(row)
+                .find("#btnDelete")
+                .on("click", function () {
+                  fncAplCntDelete(item.SEQNO);
+                  return false;
+                });
+
+              for (var i = 0; i < secCateList.length; i++) {
+                if (item.WL2_CD == secCateList[i].SUB_CD.trim()) {
+                  item.WL2_CD_NM = secCateList[i].CD_NM;
+                  continue;
+                }
+              }
+
+              for (var i = 0; i < thirdCateList.length; i++) {
+                if (item.WL3_CD == thirdCateList[i].SUB_CD.trim()) {
+                  item.WL2_CD_NM += thirdCateList[i].CD_NM;
+                  continue;
+                }
+              }
+
+              $(row).jsonToInput(item, "");
+
+              $(row).bind("click", function () {
+                json.SEQNO = item.SEQNO;
+                infoURL = "/service/PMSSMTPUS001_20V.view";
+                loadView(infoURL, dom, json);
+              });
+            });
+          });
+        }
+
+        /* 목록, 취소 페이징 처리 */
+        ext.paging.nowPageNo = paging || 1;
+
+        /* 페이지 등록 */
+        ext.paging.create(
+          "#pagingDiv",
+          data.TOTAL_COUNT,
+          pageSize,
+          function (num) {
+            qryBoardList(num);
+            paging = num;
+          },
+          false
+        );
+        $(dom).find("#totalCnt").text(data.TOTAL_COUNT);
+      });
+    }
+
+    /* 검색 */
+    $(dom)
+      .find("#btnSearch1")
+      .bind("click", function () {
+        isSearch = true;
+        ext.paging.nowPageNo = 1;
+        qryBoardList(1);
+        return;
+      });
+
+    /* 초기화 */
+    $(dom)
+      .find("#btnSearch2")
+      .bind("click", function () {
+        doSubMenuList(
+          "PMSSMTPUS001_10V",
+          "서비스관리 > PUSH관리",
+          "푸시발송관리"
+        );
+      });
+
+    /* 엑셀다운로드 */
+    $(dom)
+      .find("#excelBtn")
+      .bind("click", function () {
+        $("#frm")
+          .attr({
+            target: "excelIframe",
+            action: "/service/PMSSMTPUS001_119S.act",
+          })
+          .submit();
+      });
+
+    /* 엑셀 다운로드 */
+    function fncExcelDownLoad(seqno) {
+      var data = "?seqno=" + seqno;
+      $("#frm")
+        .attr({
+          target: "excelIframe",
+          action: "/service/PMSSMTPUS001_105S.act" + data,
+        })
+        .submit();
+    }
+
+    /* 삭제 */
+    function fncAplCntDelete(seqno) {
+      if (
+        confirm(
+          "<ma3:message code='PMSBMT006018'>삭제 하시겠습니까?</ma3:message>"
+        )
+      ) {
+        json = {};
+        json.seqno = seqno;
+        //서비스호출
+        loadAction(
+          json,
+          dom,
+          "/service/PMSSMTPUS001_106S.act",
+          function (data) {
+            loadView("/service/PMSSMTPUS001_10V.view", dom, {});
+          }
+        );
+      }
+    }
+
+    setPage();
+  });
+  //]]>
+</script>

@@ -1,0 +1,74 @@
+<!--
+********************************************************************************
+* <pre>
+* 업   무   명 : HOME > F/W 시스템관리 > 메뉴 관리 > 메뉴경로팝업
+* 서브  업무명 : 메뉴경로 조회 팝업
+* 설        명 : 
+* 작   성   자 : 송병상 (925781)
+* 작   성   일 : 2019. 02. 27
+* 관련 서비스  : 
+*				PMSSYMMNU001_301S ( 메뉴경로 조회 )
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* 최초작성 (1.0/2019. 02. 27/송병상)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSYMMNU001_30P">
+	<div class="pop-content" title="<ma3:message code="PMSSYM001020">메뉴경로</ma3:message>">
+	    <ul class="adm-text-dot">
+	        <li><ma3:message code="PMSSYM001037">메뉴경로를 선택해 주세요.</ma3:message></li>
+	        <li><ma3:message code="PMSSYM001038">선택하신 경로의 하위메뉴로 표시됩니다.</ma3:message></li>
+	    </ul>
+	
+	    <div class="adm-table-list">
+	        <table>
+	            <caption><ma3:message code="PMSSYM001020">메뉴경로</ma3:message></caption>
+	            <colgroup>
+	                <col style="width:auto;">
+	                <col style="width:12%;">
+	            </colgroup>
+	            <thead>
+	                <tr>
+	                    <th scope="col"><ma3:message code="PMSSYM001020">메뉴경로</ma3:message></th>
+	                    <th scope="col"><ma3:message code="PMSCMM001004">선택</ma3:message></th>
+	                </tr>
+	            </thead>
+	            <tbody>
+					<c:forEach var="list" items="${ACTION_DATA.PATH_LIST }">
+						<tr>
+							<td class="t-left">${list.MENU_PATH }</td>
+							<td>
+								<input type="hidden" name="menuPath"	value="${list.MENU_PATH }" />
+								<input type="hidden" name="menuId" 		value="${list.MENU_ID }" />
+								<input type="hidden" name="nextSrtOrd" 	value="${list.NEXT_SRT_ORD }" />
+								<a href="#none" class="selectPath"><em class="tag3"><ma3:message code="PMSCMM001004">선택</ma3:message></em></a>
+							</td>
+						</tr>
+    				</c:forEach>
+	            </tbody>
+	        </table>
+	    </div>
+	</div>
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSSYMMNU001_30P", function(dom){
+	$(dom).find(".selectPath").bind("click", function(){
+		var tdObj 	= $(this).closest("td");
+		var json	= {};
+		
+		json["menuId"] 		= tdObj.find(":input[name='menuId']").val();
+		json["menuPath"]	= tdObj.find(":input[name='menuPath']").val();
+		json["nextSrtOrd"]	= tdObj.find(":input[name='nextSrtOrd']").val();
+		
+		closePopup(json);
+	});
+});
+//]]>
+</script>

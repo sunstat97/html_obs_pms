@@ -1,0 +1,727 @@
+<!--
+********************************************************************************
+* 업 무 명 : HOME > 배너관리 > 홈페이지 인트로 관리 > 메인슬라이드 배너 * 설 명
+: 메인슬라이드 배너 목록 * 작 성 자 : 허자영 (950403) * 작 성 일 : 2023. 04. 24
+* 관련 서비스 : * * Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2023. 02. 21/허자영)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<!-- <%@include file="/product/smartEditor/SmartEditor2.jsp"%> -->
+<div id="PMSBNRINT002_10V">
+  <div class="adm-list-top f-right">
+    <span class="form-radio">
+      <input
+        type="radio"
+        name="KR_ENG_GB_FG"
+        id="KR_ENG_GB_FG_K"
+        value="K"
+        onclick="doIdChng('K');"
+        checked
+      />
+      <label for="KR_ENG_GB_FG_K">국문</label>
+    </span>
+    <span class="form-radio">
+      <input
+        type="radio"
+        name="KR_ENG_GB_FG"
+        id="KR_ENG_GB_FG_E"
+        value="E"
+        onclick="doIdChng('E');"
+      />
+      <label for="KR_ENG_GB_FG_E">영문</label>
+    </span>
+    &nbsp;&nbsp;*노출갯수&nbsp;&nbsp;
+    <select id="maxNum" title="노출 갯수" onchange="locationMax(this.value);">
+      <c:forEach begin="1" end="20" var="cnt">
+        <option value="${cnt}">${cnt}</option>
+      </c:forEach>
+    </select>
+  </div>
+
+  <div id="resultDiv">
+    <div class="adm-table-list">
+      <form
+        name="bannerFileFrm"
+        id="bannerFileFrm"
+        method="post"
+        enctype="multipart/form-data"
+      >
+        <input type="hidden" id="dirKey" name="dirKey" value="BANNER" />
+        <!--
+        디렉토리 프로퍼티즈 KEY -->
+        <input type="hidden" id="fieldNm" name="fieldNm" />
+        <!-- 넘길 파일태그
+        필드명 -->
+      </form>
+      <form name="contentFrm" id="contentFrm" method="post"></form>
+    </div>
+    <br />
+    <ul class="adm-text-dot">
+      <li>리얼적용을 하셔야 서버에 적용이 됩니다.</li>
+    </ul>
+
+    <div class="adm-list-paging">
+      <div class="btn">
+        <button type="button" class="adm-btn-search" onclick="saveDatas();">
+          저장
+        </button>
+        <button
+          type="button"
+          class="adm-btn-search"
+          onclick="createBannerXml();"
+        >
+          리얼적용
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSBNRINT002_10V", function (dom) {
+    var loginID = "${L_SESSION.LOGIN_DATA.USER_ID}"; // 로그인ID
+    var billMenuId = "H5"; // 배너 메뉴ID
+    var loanCode = "${ACTION_DATA.loanCode}"; // 언어(K:국문, E:영문)
+    var maxNum = 1; // 배너 기본목록 갯수
+    var ancUrl = ""; // 이미지 URL
+    var fieldNm = ""; // 이미지 업로드 파일 ID
+
+    getSelect();
+
+    // 메인 슬라이드 배너 국문/영문 변경 함수
+    doIdChng = function (loanCode) {
+      loadView("/banner/PMSBNRINT002_10V.view", dom, { loanCode: loanCode });
+    };
+
+    // 노출갯수 변경
+    locationMax = function (num) {
+      getSelect(loanCode, num);
+    };
+
+    // 기본정보조회
+    function getSelect(loanCd, num) {
+      var param = {};
+      var billMenuId_Code = billMenuId + loanCode;
+      param.MENU_ID = billMenuId_Code;
+      param.PRDCT_ATTRB_ID = "";
+      param.maxNum = num || 99;
+
+      loadAction(
+        param,
+        dom,
+        "/banner/PMSBNRINT002_102S.act",
+        function (data) {
+          ancUrl = data.ancUrl;
+          maxNum = data.result.length;
+          if (num < maxNum) {
+            maxNum = num;
+          }
+
+          $("#maxNum").val(maxNum);
+          $("#contentFrm").html("");
+
+          if (maxNum > 0) {
+            $.each(data.result, function (idx, obj) {
+              if (idx < maxNum) {
+                var resultHtml = "";
+                var fileHtml = "";
+
+                var oriBnnrImg = ancUrl + "/hp/img/pms/img_banner.gif";
+                if (JUtilFormat.nullToVoid(obj, "ASSCTN_IMG_NM") != "") {
+                  oriBnnrImg = ancUrl + "/hp/file/ac/bn/" + obj.ASSCTN_IMG_NM;
+                }
+
+                var openStartTm = JUtilFormat.nullToVoid(obj, "OPEN_START_TM");
+                var openStartTmH = "00";
+                var openStartTmM = "00";
+                if (openStartTm != "" && openStartTm != null) {
+                  openStartTmH = openStartTm.substring(0, 2);
+                  openStartTmM = openStartTm.substring(2, 4);
+                }
+                var openEndTm = JUtilFormat.nullToVoid(obj, "OPEN_END_TM");
+                var openEndTmH = "23";
+                var openEndTmM = "59";
+                if (openEndTm != "" && openEndTm != null) {
+                  openEndTmH = openEndTm.substring(0, 2);
+                  openEndTmM = openEndTm.substring(2, 4);
+                }
+
+                var srtOdr = obj.SRT_ODR;
+                if (srtOdr == undefined) {
+                  srtOdr = "";
+                }
+
+                resultHtml += "<table>";
+                resultHtml += "	<colgroup>";
+                resultHtml += '		<col style="width:10%;">';
+                resultHtml += '		<col style="width:10%;">';
+                resultHtml += '		<col style="width:80%;">';
+                resultHtml += "	</colgroup>";
+                resultHtml += "	<tr>";
+                resultHtml += '		<th rowspan="8">';
+                resultHtml += "			순서<br>";
+                resultHtml +=
+                  '			<input type="text" id="SRT_ODR' +
+                  idx +
+                  '" name="SRT_ODR' +
+                  idx +
+                  '" value="' +
+                  srtOdr +
+                  '" style="padding:0 5px; min-width:30px; width:15px;" />';
+                resultHtml +=
+                  '			<input type="hidden" id="REGIST_SERNO' +
+                  idx +
+                  '" name="REGIST_SERNO' +
+                  idx +
+                  '" value="' +
+                  (idx + 1) +
+                  '"/>';
+                resultHtml += "		</th>";
+                resultHtml += "	</tr>";
+                resultHtml += "	<tr>";
+                resultHtml += "		<th>이미지</th>";
+                resultHtml += '		<td style="text-align:left;">';
+                resultHtml +=
+                  '			<input type="hidden" id="ASSCTN_IMG_NM' +
+                  idx +
+                  '" name="ASSCTN_IMG_NM' +
+                  idx +
+                  '" value="' +
+                  JUtilFormat.nullToVoid(obj, "ASSCTN_IMG_NM") +
+                  '"/>';
+                resultHtml +=
+                  '			<div id="bnnrPreView' +
+                  idx +
+                  '" style="display:none;width:600px;height:200px;"></div>';
+                resultHtml +=
+                  '			<img src="' +
+                  oriBnnrImg +
+                  '" alt="이미지" id="oriBnnrImg' +
+                  idx +
+                  '" name="oriBnnrImg' +
+                  idx +
+                  '" style="width:600px;height:200px;"/><br/>';
+                resultHtml +=
+                  '			<input type="text" class="tit" id="imgFile' +
+                  idx +
+                  'Txt" title="파일경로" style="width:430px" disabled>';
+                resultHtml +=
+                  '			<button type="button" class="adm-btn-search" id="search_imgFile' +
+                  idx +
+                  '">찾아보기</button>';
+                resultHtml += "		</td>";
+                resultHtml += "	</tr>";
+                resultHtml += "	<tr>";
+                resultHtml += "		<th>게시일정<br/>관리</th>";
+                resultHtml += '		<td style="text-align:left;">';
+                resultHtml +=
+                  '			<span><input type="date" id="S_DATE' +
+                  idx +
+                  '" name="S_DATE' +
+                  idx +
+                  '" value="' +
+                  JUtilFormat.nullToVoid(obj, "OPEN_START_DT") +
+                  '" style="width:140px;"/></span>&#160;';
+                resultHtml +=
+                  '			<span><input type="text" id="S_TIME_H' +
+                  idx +
+                  '" name="S_TIME_H' +
+                  idx +
+                  '" value="' +
+                  openStartTmH +
+                  '" style="width:30px;" maxlength="2" onkeyup="checkTime(this, \'h\');"/> 시</span>&#160;';
+                resultHtml +=
+                  '			<span><input type="text" id="S_TIME_M' +
+                  idx +
+                  '" name="S_TIME_M' +
+                  idx +
+                  '" value="' +
+                  openStartTmM +
+                  '" style="width:30px;" maxlength="2" onkeyup="checkTime(this, \'m\');"/> 분</span>&#160; ~ &#160;';
+                resultHtml +=
+                  '			<span><input type="date" id="E_DATE' +
+                  idx +
+                  '" name="E_DATE' +
+                  idx +
+                  '" value="' +
+                  JUtilFormat.nullToVoid(obj, "OPEN_END_DT") +
+                  '" style="width:140px;"/></span>&#160;';
+                resultHtml +=
+                  '			<span><input type="text" id="E_TIME_H' +
+                  idx +
+                  '" name="E_TIME_H' +
+                  idx +
+                  '" value="' +
+                  openEndTmH +
+                  '" style="width:30px;" maxlength="2" onkeyup="checkTime(this, \'h\');"/> 시</span>&#160;';
+                resultHtml +=
+                  '			<span><input type="text" id="E_TIME_M' +
+                  idx +
+                  '" name="E_TIME_M' +
+                  idx +
+                  '" value="' +
+                  openEndTmM +
+                  '" style="width:30px;" maxlength="2" onkeyup="checkTime(this, \'m\');"/> 분</span>';
+                resultHtml += "		</td>";
+                resultHtml += "	</tr>";
+                resultHtml += "	<tr>";
+                resultHtml += "		<th>제목</th>";
+                resultHtml += '		<td style="text-align:left;">';
+                resultHtml +=
+                  '			<input type="text" name="SMPL_EXPLN' +
+                  idx +
+                  '" id="SMPL_EXPLN' +
+                  idx +
+                  '" value="' +
+                  JUtilFormat.nullToVoid(obj, "SMPL_EXPLN") +
+                  '" style="width:700px;"/>';
+                resultHtml += "		</td>";
+                resultHtml += "	</tr>";
+                resultHtml += "	<tr>";
+                resultHtml += "		<th>배경색</th>";
+                resultHtml += '		<td style="text-align:left;">';
+                resultHtml +=
+                  '			<select name="CHNG_MAN_ID' +
+                  idx +
+                  '" id="CHNG_MAN_ID' +
+                  idx +
+                  '">';
+                resultHtml += '				<option value="">배경색 선택</option>';
+                resultHtml += '				<option value="orange">orange</option>';
+                resultHtml += '				<option value="blue">blue</option>';
+                resultHtml += '				<option value="purple">purple</option>';
+                resultHtml += '				<option value="red">red</option>';
+                resultHtml += '				<option value="green">green</option>';
+                resultHtml += "			</select>";
+                resultHtml += "		</td>";
+                resultHtml += "	</tr>";
+                resultHtml += "	<tr>";
+                resultHtml += "		<th>자세히 보기 링크</th>";
+                resultHtml += '		<td style="text-align:left;">';
+                resultHtml +=
+                  '			<input type="text" name="TTL_CNTNT' +
+                  idx +
+                  '" id="TTL_CNTNT' +
+                  idx +
+                  '" value="' +
+                  JUtilFormat.nullToVoid(obj, "TTL_CNTNT") +
+                  '" style="width:200px;"/>';
+                resultHtml +=
+                  '			<input type="text" name="ASSCTN_PRDCT_CNTNT' +
+                  idx +
+                  '" id="ASSCTN_PRDCT_CNTNT' +
+                  idx +
+                  '" value="' +
+                  JUtilFormat.nullToVoid(obj, "ASSCTN_PRDCT_CNTNT") +
+                  '" style="width:500px;"/>';
+                resultHtml += "		</td>";
+                resultHtml += "	</tr>";
+                resultHtml += "	<tr>";
+                resultHtml += "		<th>셀프뱅크 링크<br>(모바일 버전만 적용)</th>";
+                resultHtml += '		<td style="text-align:left;">';
+                resultHtml +=
+                  '			<input type="text" name="LNK_URL' +
+                  idx +
+                  '" id="LNK_URL' +
+                  idx +
+                  '" value="' +
+                  JUtilFormat.nullToVoid(obj, "LNK_URL") +
+                  '" style="width:200px;"/>';
+                resultHtml +=
+                  '			<input type="text" name="DTL_VISUAL_CNTNT' +
+                  idx +
+                  '" id="DTL_VISUAL_CNTNT' +
+                  idx +
+                  '" value="' +
+                  JUtilFormat.nullToVoid(obj, "DTL_VISUAL_CNTNT") +
+                  '" style="width:500px;"/>';
+                resultHtml += "		</td>";
+                resultHtml += "	</tr>";
+                resultHtml += "	<tr>";
+                resultHtml += "		<th>카로셀내용</th>";
+                resultHtml += "		<td>";
+                resultHtml +=
+                  '			<textarea id="DTL_EXPLN' +
+                  idx +
+                  '" name="DTL_EXPLN' +
+                  idx +
+                  '" rows="10" cols="100" style="width:100%; height:412px; display:none;"></textarea>';
+                resultHtml += "		</td>";
+                resultHtml += "	</tr>";
+                resultHtml += "	<tr>";
+                resultHtml += '		<td colspan="4" style="text-align:right;">';
+                resultHtml +=
+                  '			<button type="button" class="adm-btn-search" onclick="delProduct(\'' +
+                  idx +
+                  "');\">삭제</button>";
+                resultHtml += "		</td>";
+                resultHtml += "	</tr>";
+                resultHtml += "</table><br>";
+
+                fileHtml +=
+                  '<input type="file" id="imgFile' +
+                  idx +
+                  '" name="imgFile' +
+                  idx +
+                  '" style="display:none;"/>';
+
+                $(dom).find("#contentFrm").append(resultHtml);
+                $(dom).find("#bannerFileFrm").append(fileHtml);
+
+                $("#CHNG_MAN_ID" + idx).val(
+                  JUtilFormat.nullToVoid(obj, "CHNG_MAN_ID")
+                );
+                makeEditor(
+                  "DTL_EXPLN" + idx,
+                  JUtilFormat.nullToVoid(obj, "DTL_EXPLN")
+                );
+              }
+            });
+
+            // 모달팝업 찾아보기 버튼 클릭 이벤트
+            $('[id^="search_imgFile"]').bind("click", function () {
+              var idx = $(this).attr("id").indexOf("_");
+              var id = $(this)
+                .attr("id")
+                .substring(idx + 1);
+              $("#" + id).click();
+            });
+
+            // 개정전 파일, 개정 후 파일, 개정대비표 찾아보기 버튼 값 change 이벤트
+            $("[id^=imgFile]").bind("change", function (e) {
+              handleFile(e, $(this).attr("id"));
+            });
+          }
+
+          if (loanCode == "E") {
+            $("#KR_ENG_GB_FG_E").attr("checked", true);
+          }
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    }
+
+    // 첨부파일 핸들러
+    handleFile = function (e, id) {
+      var fileNm = $("#" + id).val();
+      var files = e.target.files;
+      var filesArr = Array.prototype.slice.call(files);
+
+      filesArr.forEach(function (f) {
+        var reader = new FileReader();
+        reader.onload = function (e) {
+          $("#" + id + "Txt").val(fileNm);
+        };
+        reader.readAsDataURL(f);
+      });
+
+      var idx = id.replace("imgFile", "");
+      var assctnImgNm = $("#ASSCTN_IMG_NM" + idx).val();
+      if (fileNm != assctnImgNm) {
+        viewBannrImg(idx, fileNm);
+      }
+    };
+
+    // 이벤트 배너 보기
+    function viewBannrImg(num, fileNm) {
+      $("#bnnrPreView" + num).attr(
+        "style",
+        'filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src="' +
+          fileNm +
+          '",sizingMethod=scale)'
+      );
+      $("#bnnrPreView" + num).attr("style", "display:block;");
+      $("#oriBnnrImg" + num).attr("style", "display:none;");
+    }
+
+    // 저장 유효성 체크
+    saveDatas = function () {
+      fieldNm = "";
+      var imgUpChk = false;
+      var setDataChk = false;
+      for (var i = 0; i < $("#maxNum").val(); i++) {
+        if (
+          $("#ASSCTN_IMG_NM" + i).val() != "" ||
+          $("#imgFile" + i).val() != ""
+        ) {
+          if ($("#SMPL_EXPLN" + i).val() == "") {
+            alert("제목을 입력해주세요");
+            return;
+          }
+
+          var sDate = $("#S_DATE" + i)
+            .val()
+            .replace(/-/g, "");
+          var eDate = $("#E_DATE" + i)
+            .val()
+            .replace(/-/g, "");
+          if (sDate == "") {
+            alert("게시 시작일을 입력해주세요");
+            $("#S_DATE" + i).focus();
+            return false;
+          }
+
+          if (eDate == "") {
+            alert("게시 종료일을 입력해주세요");
+            $("#E_DATE" + i).focus();
+            return false;
+          }
+
+          if ($("#S_TIME_H" + i).val() == "") {
+            alert("게시 시작 시간을 입력해 주세요.");
+            $("#S_TIME_H" + i).focus();
+            return false;
+          }
+
+          if ($("#S_TIME_M" + i).val() == "") {
+            alert("게시 시작 시간을 입력해 주세요.");
+            $("#S_TIME_M" + i).focus();
+            return false;
+          }
+
+          if ($("#E_TIME_H" + i).val() == "") {
+            alert("게시 종료 시간을 입력해 주세요.");
+            $("#E_TIME_H" + i).focus();
+            return false;
+          }
+
+          if ($("#E_TIME_M" + i).val() == "") {
+            alert("게시 종료 시간을 입력해 주세요.");
+            $("#E_TIME_M" + i).focus();
+            return false;
+          }
+
+          var sHour = Number($("#S_TIME_H" + i).val());
+          sHour = sHour < 10 ? "0" + sHour : "" + sHour;
+          var sMinute = Number($("#S_TIME_M" + i).val());
+          sMinute = sMinute < 10 ? "0" + sMinute : "" + sMinute;
+
+          var eHour = Number($("#E_TIME_H" + i).val());
+          eHour = eHour < 10 ? "0" + eHour : "" + eHour;
+          var eMinute = Number($("#E_TIME_M" + i).val());
+          eMinute = eMinute < 10 ? "0" + eMinute : "" + eMinute;
+
+          var sTime = sHour + sMinute;
+          var eTime = eHour + eMinute;
+          if (sDate > eDate) {
+            alert("시작일을 다시 입력해 주세요");
+            $("#S_DATE" + i).focus();
+            return false;
+          } else if (sDate == eDate) {
+            if (Number(sTime) == Number(eTime)) {
+              alert("시간 날짜/시간과 종료 날짜/시간이 중복됩니다.");
+              $("#S_TIME_H" + i).focus();
+              return false;
+            } else if (Number(sTime) > Number(eTime)) {
+              alert("시간 설정을 확인해 주세요");
+              $("#S_TIME_H" + i).focus();
+              return false;
+            }
+          }
+          setDataChk = true;
+        }
+
+        if ($("#imgFile" + i).val() != "") {
+          fieldNm += "imgFile" + i + ",";
+          imgUpChk = true;
+        }
+      }
+
+      if (setDataChk == false) {
+        alert("최소1건이상 이미지 및 내용을 등록해야 합니다");
+        return;
+      }
+
+      if (imgUpChk) {
+        $("#fieldNm").val(fieldNm); // 필드명
+        doFileUpload(
+          $("[name=bannerFileFrm]"),
+          "/product/PMSPMTANC011_205S.act",
+          doSave
+        );
+      } else {
+        doSave();
+      }
+    };
+
+    // 저장 함수
+    function doSave(result) {
+      var sHour = "";
+      var sMinute = "";
+      var sTime = "";
+      var eHour = "";
+      var eMinute = "";
+      var eTime = "";
+
+      var arr = new Array();
+      for (var i = 0; i < $("#maxNum").val(); i++) {
+        if ($("#SMPL_EXPLN" + i).val() != "") {
+          var obj = new Object();
+          obj.MENU_ID = billMenuId + loanCode;
+          obj.REGIST_SERNO = $("#REGIST_SERNO" + i).val();
+
+          if (typeof result != "undefined" && result["imgFile" + i] != "") {
+            obj.ASSCTN_IMG_NM = result["imgFile" + i];
+          } else {
+            obj.ASSCTN_IMG_NM = $("#ASSCTN_IMG_NM" + i).val();
+          }
+
+          var DTL_EXPLN = getTextArea("DTL_EXPLN" + i);
+          if (DTL_EXPLN == "<br>") {
+            DTL_EXPLN = "";
+          }
+          DTL_EXPLN = DTL_EXPLN.replace(/</g, "&lt;");
+          DTL_EXPLN = DTL_EXPLN.replace(/\n/g, "&#x0A;");
+
+          obj.TTL_CNTNT = $("#TTL_CNTNT" + i).val();
+          obj.SMPL_EXPLN = $("#SMPL_EXPLN" + i).val();
+          obj.DTL_EXPLN = DTL_EXPLN;
+          obj.LNK_URL = $("#LNK_URL" + i).val();
+          obj.ASSCTN_PRDCT_CNTNT = $("#ASSCTN_PRDCT_CNTNT" + i).val();
+          obj.DTL_VISUAL_CNTNT = $("#DTL_VISUAL_CNTNT" + i).val();
+          obj.CHNG_MAN_ID = $("#CHNG_MAN_ID" + i).val();
+          obj.SRT_ODR = $("#SRT_ODR" + i).val();
+          obj.PRDCT_ID = "0";
+          obj.RGSTRNT_ID = loginID;
+
+          obj.OPEN_START_DT = $("#S_DATE" + i).val();
+          sHour = Number(
+            $("#S_TIME_H" + i)
+              .val()
+              .trim()
+          );
+          sHour = sHour < 10 ? "0" + sHour : "" + sHour;
+          sMinute = Number(
+            $("#S_TIME_M" + i)
+              .val()
+              .trim()
+          );
+          sMinute = sMinute < 10 ? "0" + sMinute : "" + sMinute;
+          sTime = sHour + sMinute;
+          obj.OPEN_START_TM = sTime;
+
+          obj.OPEN_END_DT = $("#E_DATE" + i).val();
+          eHour = Number(
+            $("#E_TIME_H" + i)
+              .val()
+              .trim()
+          );
+          eHour = eHour < 10 ? "0" + eHour : "" + eHour;
+          eMinute = Number(
+            $("#E_TIME_M" + i)
+              .val()
+              .trim()
+          );
+          eMinute = eMinute < 10 ? "0" + eMinute : "" + eMinute;
+          eTime = eHour + eMinute;
+          obj.OPEN_END_TM = eTime;
+
+          arr.push(obj);
+        }
+      }
+
+      loadAction(
+        { jsonParam: JSON.stringify(arr), maxNum: $("#maxNum").val() },
+        dom,
+        "/banner/PMSBNRINT002_103S.act",
+        function (data) {
+          alert("적용되었습니다.");
+          getSelect(loanCode);
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    }
+
+    delProduct = function (TD_NUM) {
+      $("#SRT_ODR" + TD_NUM).val("");
+      $("#SMPL_EXPLN" + TD_NUM).val("");
+      $("#TTL_CNTNT" + TD_NUM).val("");
+      $("#LNK_URL" + TD_NUM).val("");
+      $("#ASSCTN_PRDCT_CNTNT" + TD_NUM).val("");
+      $("#DTL_VISUAL_CNTNT" + TD_NUM).val("");
+      $("#CHNG_MAN_ID" + TD_NUM).val("");
+      $("#oriBnnrImg" + TD_NUM).attr(
+        "src",
+        ancUrl + "/hp/img/pms/img_banner.gif"
+      );
+      $("#ASSCTN_IMG_NM" + TD_NUM).val("");
+
+      $("#SMPL_EXPLN" + TD_NUM).val("");
+      oEditors.getById["DTL_EXPLN" + TD_NUM].exec("SET_IR", [""]);
+    };
+
+    // 리얼적용하기 함수
+    createBannerXml = function () {
+      var billMenuId_Code = billMenuId + loanCode;
+      var fNm = "HPIntroSlideBanner" + billMenuId + loanCode + ".xml";
+
+      var param = {};
+      param.MENU_ID = billMenuId_Code;
+      param.LANG_ID = loanCode;
+      param.XML_FILE_NM = fNm;
+      param.PRDCT_ATTRB_ID = "";
+
+      loadAction(
+        param,
+        dom,
+        "/banner/PMSBNRINT002_104S.act",
+        function (data) {
+          alert("적용되었습니다.");
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    };
+
+    // 시간 체크
+    checkTime = function (obj, type) {
+      checkNumber($(obj));
+
+      if (type == "h" && Number($(obj).val()) > 23) {
+        alert("입력 가능한 시간은 0~23 입니다.");
+        $(obj).val("");
+        $(obj).focus();
+        return false;
+      }
+
+      if (type == "m" && Number($(obj).val()) > 59) {
+        alert("입력 가능한 분은 0~59 입니다.");
+        $(obj).val("");
+        $(obj).focus();
+        return false;
+      }
+    };
+
+    // number형 체크
+    checkNumber = function (obj) {
+      var numPattern = /([^0-9])/;
+      var numCheck = $(obj).val().match(numPattern);
+      if (numCheck != null) {
+        alert("숫자만 입력해 주세요.");
+        $(obj).val("");
+        $(obj).focus();
+        return false;
+      }
+    };
+  });
+
+  //]]>
+</script>

@@ -1,0 +1,484 @@
+<!--
+********************************************************************************
+* 업 무 명 : HOME > 권한 및 사용자관리 > 메뉴관리(PMS) * 설 명 : 메뉴관리(PMS)
+등록을 한다. * 작 성 자 : 서홍민 (926876) * 작 성 일 : 2019. 02. 27 * 관련
+서비스 : * PMSUMTMNT001_201S ( 메뉴관리(PMS) 등록 화면조회) * * Copyright ⓒ
+SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2019. 02. 27/서홍민)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSUMTMNT001_20V">
+  <!-- #content -->
+  <input type="hidden" data-name="catCd1_1" />
+  <input type="hidden" data-name="catCd2_1" />
+  <input type="hidden" data-name="menuFlag" />
+
+  <h2 class="adm-tit">
+    <ma3:message code="PMSUMT008001">메뉴 등록</ma3:message>
+  </h2>
+
+  <div class="adm-table-write">
+    <table>
+      <caption>
+        <ma3:message code="PMSUMT008001">메뉴 등록</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 15%" />
+        <col style="width: 35%" />
+        <col style="width: 15%" />
+        <col style="width: 35%" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSUMT008002">메뉴</ma3:message>
+          </th>
+          <td colspan="3">
+            <select
+              id="menuLvl"
+              name="menuLvl"
+              data-name="menuLvl"
+              title="<ma3:message code='PMSUMT008003'>선택</ma3:message>"
+              class="adm-write-select1"
+            >
+              <option value="">++전체선택++</option>
+              <option value="2">2 DEPTH</option>
+              <option value="3">3 DEPTH</option>
+            </select>
+          </td>
+        </tr>
+        <tr id="trCtr1">
+          <th scope="row">
+            <ma3:message code="PMSUMT008004">2차 분류</ma3:message>
+          </th>
+          <td>
+            <select
+              id="catCd1"
+              name="catCd1"
+              title="선택"
+              class="adm-write-select2"
+            ></select>
+          </td>
+          <th scope="row">
+            <ma3:message code="PMSUMT008005">1차 분류 코드</ma3:message>
+          </th>
+          <td id="catCd1_1"></td>
+        </tr>
+        <tr id="trCtr2">
+          <th scope="row">
+            <ma3:message code="PMSUMT008006">3차 분류</ma3:message>
+          </th>
+          <td>
+            <select
+              id="catCd2"
+              name="catCd2"
+              title="선택"
+              class="adm-write-select3"
+            ></select>
+          </td>
+          <th scope="row">
+            <ma3:message code="PMSUMT008007">2차 분류 코드</ma3:message>
+          </th>
+          <td id="catCd2_1"></td>
+        </tr>
+        <tr id="trCtr3">
+          <th scope="row">
+            <ma3:message code="PMSUMT008008">메뉴ID</ma3:message>
+          </th>
+          <td colspan="3">
+            <input
+              type="text"
+              id="menuId"
+              data-name="menuId"
+              data-filter=":len[16, 16]"
+            />
+            ( 메뉴ID 등록은 16자로 맞춰 주세요. ex: PMSUMTMNT001_20V )
+          </td>
+        </tr>
+        <tr id="trCtr4">
+          <th scope="row">
+            <ma3:message code="PMSUMT008009">메뉴명</ma3:message>
+          </th>
+          <td colspan="3">
+            <input type="text" id="menuNm" data-name="menuNm" />
+          </td>
+        </tr>
+        <tr id="trCtr6">
+          <th scope="row">
+            <ma3:message code="PMSUMT008010">진열순서</ma3:message>
+          </th>
+          <td>
+            <input type="text" id="sortOrd" data-name="sortOrd" class="short" />
+          </td>
+          <th scope="row">
+            <ma3:message code="PMSUMT008011">사용여부</ma3:message>
+          </th>
+          <td>
+            <span class="form-radio">
+              <input
+                type="radio"
+                id="useYnY"
+                name="useYn"
+                value="Y"
+                checked="true"
+              />
+              <label for="useYnY"
+                ><ma3:message code="PMSUMT008012">사용</ma3:message></label
+              >
+            </span>
+            <span class="form-radio">
+              <input type="radio" id="useYnN" name="useYn" value="N" />
+              <label for="useYnN"
+                ><ma3:message code="PMSUMT008013">사용안함</ma3:message></label
+              >
+            </span>
+          </td>
+        </tr>
+        <tr id="trCtr7">
+          <th scope="row">메뉴 권한 설정</th>
+          <td colspan="3">
+            <span class="form-radio">
+              <input
+                type="radio"
+                id="menuYnY"
+                data-name="menuYnY"
+                name="menuYn"
+                value="Y"
+              />
+              <label for="useYnY">관리자 전용</label>
+            </span>
+            <span class="form-radio">
+              <input
+                type="radio"
+                id="menuYnN"
+                data-name="menuYnN"
+                name="menuYn"
+                value="N"
+                checked="true"
+              />
+              <label for="useYnN">사용자 전용</label>
+            </span>
+            <span class="form-checkbox" id="menuYnChk1">
+              <input
+                type="checkbox"
+                id="check0"
+                data-name="check0"
+                name="menuChkYn"
+                value="Y"
+                checked="true"
+              />
+              <label for="check0">결재자</label>
+            </span>
+            <span class="form-checkbox" id="menuYnChk2">
+              <input
+                type="checkbox"
+                id="check1"
+                data-name="check1"
+                name="menuChkYn"
+                value="Y"
+                checked="true"
+              />
+              <label for="check1">사용자</label>
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="adm-list-paging">
+    <div class="btn">
+      <button type="button" id="admBtnWrite" class="adm-btn-write">
+        <ma3:message code="PMSUMT008014">저장</ma3:message>
+      </button>
+      <button type="button" id="admBtnCancel" class="adm-btn-write">
+        <ma3:message code="PMSUMT008015">취소</ma3:message>
+      </button>
+    </div>
+  </div>
+
+  <!-- // #content -->
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+
+  documentReady("#PMSUMTMNT001_20V", function (dom) {
+    $(dom).find("#trCtr1").hide(); //1차 분류
+    $(dom).find("#trCtr2").hide(); //2차 분류
+    $(dom).find("#trCtr3").hide(); //메뉴ID
+    $(dom).find("#trCtr4").hide(); //메뉴명
+    $(dom).find("#trCtr6").hide(); //진열순서&사용여부
+    $(dom).find("#trCtr7").hide(); //메뉴 권한 설정
+
+    var json = {};
+
+    /* 취소 */
+    $(dom)
+      .find("#admBtnCancel")
+      .click(function () {
+        json = {};
+        loadView("/user/PMSUMTMNT001_10V.view", dom, json);
+      });
+
+    /* 메뉴 권한 설정 */
+    $(dom)
+      .find("#menuYnY")
+      .click(function () {
+        $(dom).find("#menuYnChk1").hide();
+        $(dom).find("#menuYnChk2").hide();
+      });
+    $(dom)
+      .find("#menuYnN")
+      .click(function () {
+        $(dom).find("#menuYnChk1").show();
+        $(dom).find("#menuYnChk2").show();
+      });
+
+    /* 1뎁스메뉴 등록 컨트롤*/
+    $(dom)
+      .find("#catCd1")
+      .change(function () {
+        var cd = $(this).val() == "" ? "" : $(this).val().substring(0, 9);
+        $(dom).find("#catCd1_1").text(cd);
+        $(dom).find("[data-name=catCd1_1]").val(cd);
+        $(dom).find("#menuId").val(cd);
+      });
+
+    /* 2뎁스메뉴 등록 컨트롤*/
+    $(dom)
+      .find("#catCd2")
+      .change(function () {
+        var cd = $(this).val() == "" ? "" : $(this).val();
+        $(dom).find("#catCd2_1").text(cd);
+        $(dom).find("[data-name=catCd2_1]").val(cd);
+        $(dom)
+          .find("#menuId")
+          .val(cd + "_");
+      });
+
+    /* 등록 */
+    $(dom)
+      .find("#admBtnWrite")
+      .click(function () {
+        var menuLvl = $(dom).find("[data-name=menuLvl]");
+        var menuId = $(dom).find("[data-name=menuId]");
+        var menuNm = $(dom).find("[data-name=menuNm]");
+        var sortOrd = $(dom).find("[data-name=sortOrd]");
+        var useYn = $(dom).find(":radio[name=useYn]:checked");
+        var menuYnY = $(dom).find(":radio[name=menuYn]:checked");
+
+        var menuChk1 = $(dom).find(":checkbox[data-name=check0]:checked");
+        var menuChk2 = $(dom).find(":checkbox[data-name=check1]:checked");
+
+        var catCd = "";
+
+        if (menuLvl.val() == "2") {
+          //PMSMYPTAT000      /PMSMYPTAT
+          catCd = $(dom).find("select[name=catCd1]").val();
+        } else if (menuLvl.val() == "3") {
+          //PMSPMTPTR012     /PMSPMTPTR012
+          catCd = $(dom).find("select[name=catCd2]").val();
+        }
+
+        if (menuLvl.val() == "") {
+          alert(
+            "<ma3:message code='PMSUMT008016'>등록 구분을 선택해 주세요.</ma3:message>"
+          );
+          menuLvl.focus();
+          return false;
+        }
+
+        if (catCd == "") {
+          alert(
+            "<ma3:message code='PMSUMT008017'>분류를 선택해 주세요.</ma3:message>"
+          );
+          catCd.focus();
+          return false;
+        }
+
+        if ($.trim(menuId.val()).length < 16) {
+          alert(
+            "<ma3:message code='PMSUMT008018'>메뉴ID는 16자릿수로 마춰 주세요.</ma3:message>"
+          );
+          menuId.focus();
+          return false;
+        }
+
+        if ("PMS".indexOf($.trim(menuId.val()).substring(0, 3)) != 0) {
+          alert(
+            "<ma3:message code='PMSUMT008019'>코드 앞자리 3자리는 PMS 로 입력해 주세요.</ma3:message>"
+          );
+          menuId.focus();
+          return false;
+        }
+
+        if (menuLvl.val() == "2") {
+          if (
+            $.trim(menuId.val()).substring(0, 9) !=
+            $(dom).find("[data-name=catCd1_1]").val()
+          ) {
+            alert(
+              "<ma3:message code='PMSUMT008020'>메뉴ID 9자리는 2뎁스 코드와 같아야 합니다.</ma3:message>"
+            );
+            menuId.focus();
+            return false;
+          }
+        } else if (menuLvl.val() == "3") {
+          if (
+            $.trim(menuId.val()).substring(0, 12) !=
+            $(dom).find("[data-name=catCd2_1]").val()
+          ) {
+            alert(
+              "<ma3:message code='PMSUMT008021'>메뉴ID 12자리는 3뎁스 코드와 같아야 합니다.</ma3:message>"
+            );
+            menuId.focus();
+            return false;
+          }
+        }
+
+        if ($.trim(menuNm.val()) == "") {
+          alert(
+            "<ma3:message code='PMSUMT008022'>메뉴명을 입력해 주세요.</ma3:message>"
+          );
+          menuNm.focus();
+          return false;
+        }
+
+        if ($.trim(sortOrd.val()) == "") {
+          alert(
+            "<ma3:message code='PMSUMT008023'>진열순서를 입력해 주세요.</ma3:message>"
+          );
+          sortOrd.focus();
+          return false;
+        }
+
+        var mnuType = "";
+
+        if (menuYnY.val() == "Y") {
+          mnuType = "YNN";
+        } else {
+          if (menuChk1.val() != "Y" && menuChk2.val() != "Y") {
+            alert(
+              "일반 사용자 전용의 경우 사용자 또는 결재자 메뉴 지정을 해주시기 바랍니다."
+            );
+            return;
+          } else {
+            if (menuChk1.val() == "Y") {
+              mnuType = "NY";
+            } else {
+              mnuType = "NN";
+            }
+
+            if (menuChk2.val() == "Y") {
+              mnuType = mnuType + "Y";
+            } else {
+              mnuType = mnuType + "N";
+            }
+          }
+        }
+
+        $(dom).find("[data-name=menuFlag]").val(mnuType);
+
+        if (
+          confirm(
+            "<ma3:message code='PMSUMT008024'>등록 하시겠습니까?</ma3:message>"
+          )
+        ) {
+          json = {};
+          json.type = "doSave";
+          json.catCd = catCd;
+          json.useYn = useYn.val();
+          $(dom).find("[data-name]").inputToJson(json);
+
+          loadAction(json, dom, "/user/PMSUMTMNT001_201S.act", function (data) {
+            alert(
+              "<ma3:message code='PMSUMT008025'>정상적으로 등록 되었습니다.</ma3:message>"
+            );
+            json = {};
+            loadView("/user/PMSUMTMNT001_10V.view", dom, json);
+          });
+        }
+      });
+
+    /* 메뉴 등록 컨트롤*/
+    $(dom)
+      .find("#menuLvl")
+      .change(function () {
+        menuLvlCtr($(this).val());
+      });
+
+    /* 메뉴 등록 구분 컨트롤 */
+    function menuLvlCtr(mnuLvl) {
+      $(dom).find("#catCd1_1").text("");
+      $(dom).find("#catCd2_1").text("");
+
+      //2뎁스 메뉴구성
+      if (mnuLvl == "2") {
+        $(dom).find("#trCtr1").show();
+        $(dom).find("#trCtr3").show();
+        $(dom).find("#trCtr4").show();
+        $(dom).find("#trCtr6").show();
+        $(dom).find("#trCtr7").show();
+
+        $(dom).find("#trCtr2").hide();
+
+        /* 2depth 메뉴조회 */
+        menuLvlChange(mnuLvl);
+
+        //3뎁스 메뉴구성
+      } else if (mnuLvl == "3") {
+        $(dom).find("#trCtr2").show();
+        $(dom).find("#trCtr3").show();
+        $(dom).find("#trCtr4").show();
+        $(dom).find("#trCtr6").show();
+        $(dom).find("#trCtr7").show();
+
+        $(dom).find("#trCtr1").hide();
+
+        /* 3depth 메뉴조회 */
+        menuLvlChange(mnuLvl);
+      } else {
+        $(dom).find("#trCtr1").hide(); //1차 분류
+        $(dom).find("#trCtr2").hide(); //2차 분류
+        $(dom).find("#trCtr3").hide(); //메뉴ID
+        $(dom).find("#trCtr4").hide(); //메뉴명
+        $(dom).find("#trCtr6").hide(); //진열순서&사용여부
+        $(dom).find("#trCtr7").hide(); //메뉴 권한 설정
+      }
+    }
+
+    /* 메뉴구성 컨트롤 */
+    function menuLvlChange(mnuLvl) {
+      json = {};
+      json.menuLvl = mnuLvl;
+      loadAction(json, dom, "/user/PMSUMTCTG001_101S.act", function (data) {
+        var html = "";
+        // 조회 결과 처리
+        var dataList = data.result;
+        if (dataList && dataList.length > 0) {
+          html += "<option value=''> 선택 </option>";
+          $.each(dataList, function (idx, value) {
+            var catCd = value.CAT_CD;
+            var catNm = value.CAT_NM;
+            html += "<option value='" + catCd + "'>" + catNm + "</option>";
+          });
+
+          if (mnuLvl == "2") {
+            $(dom).find("#catCd1").html(html);
+          } else if (mnuLvl == "3") {
+            $(dom).find("#catCd2").html(html);
+          }
+        }
+      });
+    }
+  });
+  //]]>
+</script>

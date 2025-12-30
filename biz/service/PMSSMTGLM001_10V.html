@@ -1,0 +1,221 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 서비스관리 > 선물 지급내역 * 설 명 : 선물 지급내역 조회 * 작
+성 자 : 김준수 * 작 성 일 : 2022. 12. 26 * 관련 서비스 : * * Copyright ⓒ
+SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2022. 12. 26/김준수)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSMTGLM001_10V">
+  <form id="frm" name="frm" method="POST">
+    <iframe id="excelIframe" name="excelIframe" width="0" height="0"></iframe>
+    <!-- #content -->
+    <div class="adm-top-search">
+      <div class="inner">
+        <span class="tit">검색기간</span>
+        <input type="date" name="S_DATE" data-name="S_DATE" title="시작일" />
+        ~
+        <input type="date" name="E_DATE" data-name="E_DATE" title="종료일" />
+      </div>
+      <div class="inner">
+        <span class="tit">성공여부</span>
+        <span class="form-radio">
+          <input
+            type="radio"
+            name="successFlag"
+            id="all"
+            data-name="successFlag"
+            value=""
+            checked="checked"
+          />
+          <label for="all">전체</label>
+        </span>
+        <span class="form-radio">
+          <input
+            type="radio"
+            name="successFlag"
+            id="success"
+            data-name="successFlag"
+            value="1"
+          />
+          <label for="success">성공</label>
+        </span>
+        <span class="form-radio">
+          <input
+            type="radio"
+            name="successFlag"
+            id="fail"
+            data-name="successFlag"
+            value="2"
+          />
+          <label for="fail">실패</label>
+        </span>
+      </div>
+      <div class="inner">
+        <span class="tit">검색조건</span>
+        <select name="schFlag" data-name="schFlag">
+          <option value="">전체</option>
+          <option value="1">고객명</option>
+          <option value="2">이벤트</option>
+          <option value="3">담당자</option>
+        </select>
+        <input type="text" title="검색" name="keyword" data-name="keyword" />
+        <button type="button" id="admBtnSearch" class="adm-btn-search">
+          검색
+        </button>
+      </div>
+    </div>
+
+    <div class="adm-table-list">
+      <table>
+        <caption>
+          선물 지급내역
+        </caption>
+        <colgroup>
+          <col style="width: 5%" />
+          <col style="width: 7%" />
+          <col style="width: 10%" />
+          <col style="width: 10%" />
+          <col style="width: 7%" />
+          <col style="width: 6%" />
+          <col style="width: auto" />
+          <col style="width: auto" />
+          <col style="width: 5%" />
+          <col style="width: 10%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">번호</th>
+            <th scope="col">발송일자</th>
+            <th scope="col">고객명</th>
+            <th scope="col">CIF</th>
+            <th scope="col">발송방법</th>
+            <th scope="col">성공여부</th>
+            <th scope="col">이벤트명</th>
+            <th scope="col">실패사유</th>
+            <th scope="col">담당자</th>
+            <th scope="col">상세보기</th>
+          </tr>
+        </thead>
+        <tbody id="boardList">
+          <tr>
+            <td data-name="RNCNT"></td>
+            <td data-name="SEND_DT"></td>
+            <td data-name="CUST_NM"></td>
+            <td data-name="USER_CIF_NO"></td>
+            <td data-name="SEND_GB"></td>
+            <td data-name="RES_CD"></td>
+            <td data-name="EVENT_TITLE"></td>
+            <td data-name="ERR_MSG"></td>
+            <td data-name="BUSINESS_NM"></td>
+            <td><button type="button" class="tag3">상세보기</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- paging -->
+    <div class="adm-list-paging">
+      <div id="pagingDiv"></div>
+      <div class="btn" data-name="BTN_ADD_OPEN">
+        <button type="button" id="excelDownload" class="adm-btn-download2">
+          엑셀저장
+        </button>
+      </div>
+    </div>
+    <!-- //paging -->
+    <!-- // #content -->
+  </form>
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSSMTGLM001_10V", function (dom) {
+    var json = {};
+
+    var isSearch = false;
+    var listTr = $(dom).find("#boardList").lister(); // Lister 생성
+    listTr.ready().effect("fold", 10);
+
+    // 검색버튼
+    $(dom)
+      .find("#admBtnSearch")
+      .on("click", function () {
+        isSearch = true;
+        ext.paging.nowPageNo = 1;
+        doList(1);
+      });
+
+    // 엑셀 다운로드
+    $(dom)
+      .find("#excelDownload")
+      .bind("click", function () {
+        $("#frm")
+          .attr({
+            target: "excelIframe",
+            action: "/service/PMSSMTGLM001_102S.act",
+          })
+          .submit();
+      });
+
+    // DB조회
+    function doList(cPage) {
+      if (isSearch) {
+        json = {};
+        $(dom).find("[data-name]").inputToJson(json);
+        isSearch = false;
+      }
+
+      json["paging"] = cPage || 1;
+
+      // 리스트 조회
+      loadAction(json, dom, "/service/PMSSMTGLM001_101S.act", function (data) {
+        listTr.empty(); // lister 영역 초기화
+
+        var dataList = data.result;
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (idx, value) {
+            // lister에 추가
+            listTr.add(value, function (row, item) {
+              // 마스킹 처리 (01: 이름 / 02: 휴대폰번호 / 03: 고객번호)
+              item.CUST_NM = JUtilMask.maskData("01", item.CUST_NM); // 고객명
+              item.USER_CIF_NO = JUtilMask.maskData("03", item.USER_CIF_NO); // 고객번호
+              item.BUSINESS_NM = JUtilMask.maskData("01", item.BUSINESS_NM); // 담당자명
+
+              $(row).jsonToInput(item);
+
+              // 각 Row의 이벤트는 여기서 처리
+              $(row)
+                .find(".tag3")
+                .bind("click", function () {
+                  json["TR_ID"] = item.TR_ID; // 거래번호
+                  loadView("/service/PMSSMTGLM001_20V.view", dom, json);
+                });
+            });
+          });
+        }
+
+        // 페이징 처리
+        ext.paging.create(
+          "#pagingDiv",
+          data.totalCount,
+          10,
+          function (num) {
+            doList(num);
+          },
+          false
+        );
+      });
+    }
+
+    // 최초 조회
+    doList(1);
+  });
+  //]]>
+</script>

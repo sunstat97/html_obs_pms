@@ -1,0 +1,310 @@
+<!-- 퍼블확인용(개발쪽에서 사용하시면 안되요)// -->
+<script src="../../resource/js/jquery/jquery-3.3.1.min.js"></script>
+<script src="../../resource/js/jquery/jquery-ui.min.js"></script>
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<!-- //퍼블확인용(개발쪽에서 사용하시면 안되요) -->
+
+<style>
+  input[readonly="readonly"] {
+    border-color: #bdbec1;
+    background: #eceff3;
+  }
+  .adm-table-list .tag5 {
+    background: #8a0808;
+  }
+
+  *[class^="form"] input[type="checkbox"]:checked:disabled {
+    filter: brightness(0.7);
+  }
+
+  *[class^="form"] input[type="checkbox"]:disabled {
+    filter: brightness(0.8);
+  }
+  *[class^="form"] input[type="radio"]:disabled {
+    filter: brightness(0.8);
+  }
+  *[class^="form"] input[type="text"]:disabled {
+    filter: brightness(0.8);
+  }
+</style>
+
+<div id="PMSPMTRPS001_20V">
+  <!-- #content -->
+  <input type="hidden" data-name="successCode" value="02" />
+  <input type="hidden" data-name="cmmCd" />
+
+  <div class="adm-table-write">
+    <table>
+      <caption>
+        <ma3:message code="PMSPMT01319">회원가입 입출금상품관리</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 21%" />
+        <col style="width: auto" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th scope="row">입출금 지정코드 입력</th>
+          <td colspan="3">
+            <input
+              type="text"
+              id="registCd"
+              style="width: 603px"
+              data-name="registCd"
+              title="입출금 지정코드"
+              class="tit"
+              value="${ chnResult.REGIST_CD}"
+              maxlength="4"
+              data-filter=":len[1,9]:num"
+              placeholder="※ 4자리 숫자로만 입력가능, 중복조회 필수"
+              onkeyup="registChk();"
+            />
+            <input
+              type="hidden"
+              id="registCdSts"
+              data-name="registCdSts"
+              value="N"
+            />
+            <button type="button" id="admBtnCheck" class="adm-btn-search">
+              중복조회
+            </button>
+          </td>
+        </tr>
+
+        <tr>
+          <th scope="row">입출금 지정상품 선택(상품코드/종별코드/상품명)</th>
+          <td colspan="3">
+            <input
+              type="text"
+              style="width: 198px"
+              id="prdctCd"
+              data-name="prdctCd"
+              title="상품코드"
+              class="tit"
+              value="${ result.PRDCT_CD}"
+              readonly="readonly"
+              placeholder="상품코드"
+            />
+            <input
+              type="text"
+              style="width: 80px"
+              id="sbjctCd"
+              data-name="sbjctCd"
+              title="종별코드"
+              class="tit"
+              value="${ result.SBJCT_CD}"
+              readonly="readonly"
+              placeholder="종별코드"
+            />
+            <input
+              type="text"
+              style="width: 300px"
+              id="prdctNm"
+              data-name="prdctNm"
+              title="상품명"
+              class="tit"
+              value="${ result.PRDCT_NM}"
+              readonly="readonly"
+              placeholder="상품명"
+            />
+            <button type="button" id="admBtnSearch" class="adm-btn-search">
+              <ma3:message code="PMSPMT01324">상품조회</ma3:message>
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">사용목적/메모</th>
+          <td colspan="3">
+            <textarea
+              name="registConts"
+              id="registConts"
+              title="사용목적/메모"
+            ></textarea>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSPMT01325">게시여부</ma3:message>
+          </th>
+          <td colspan="3">
+            <span class="form-radio">
+              <input
+                type="radio"
+                id="dFlag_1"
+                name="dFlag"
+                data-name="dFlag"
+                value="Z00001"
+                checked="true"
+              />
+              <label for="dFlag_1">게시</label>
+            </span>
+            <span class="form-radio">
+              <input
+                type="radio"
+                id="dFlag_2"
+                name="dFlag"
+                data-name="dFlag"
+                value="Z00002"
+              />
+              <label for="dFlag_2">비게시</label>
+            </span>
+            <input
+              type="date"
+              id="sDate"
+              data-name="sDate"
+              title="게시 시작일"
+            />
+            <select
+              data-name="sTime"
+              name="sTime"
+              title="게시 시작시간"
+            ></select>
+            ~
+            <input
+              type="date"
+              id="eDate"
+              data-name="eDate"
+              title="게시 종료일"
+            />
+            <select
+              data-name="eTime"
+              name="eTime"
+              title="게시 종료시간"
+            ></select>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!--
+    <jsp:include page="/WEB-INF/views/pms/biz/common/PMSCMMSAM001_10V.jsp" />
+    -->
+  </div>
+
+  <div class="adm-list-paging" data-name="APPR_REQ1">
+    <div class="f-left">
+      <a href="javascript:void(0);" id="admBtnList" class="adm-btn-list"
+        ><ma3:message code="PMSPMT01334">목록</ma3:message></a
+      >
+    </div>
+    <div class="btn">
+      <button
+        type="button"
+        id="btnTmpSave"
+        class="adm-btn-write"
+        data-name="btnTmpSave"
+      >
+        <ma3:message code="PMSPMT01335">임시저장</ma3:message>
+      </button>
+    </div>
+  </div>
+
+  <!-- // #content -->
+
+  <div class="pop-content" id="modal_2" title=">이미지 미리보기">
+    <div class="adm-image-preview"><img src="" id="imgViewer" /></div>
+  </div>
+
+  <!-- modal 이용권한 변경 요청 거절 -->
+  <div class="pop-content" id="modal_1" title="상품조회">
+    <ul class="adm-text-dot">
+      <li>
+        <ma3:message code="PMSPMT01336"
+          >상품명 또는 상품코드로 검색 가능합니다.</ma3:message
+        >
+      </li>
+    </ul>
+
+    <div class="adm-top-search">
+      <span class="tit"
+        ><ma3:message code="PMSPMT01337">검색</ma3:message></span
+      >
+      <select id="prdKeyword" name="prdKeyword" title="상품명">
+        <option value="">선택</option>
+        <option value="prdCd">상품코드</option>
+        <option value="prdNm">상품명</option>
+      </select>
+
+      <input
+        type="text"
+        id="modalKeyword"
+        name="modalKeyword"
+        title="검색어입력"
+      />
+      <button type="button" id="admModalBtnSearch" class="adm-btn-search">
+        검색
+      </button>
+    </div>
+
+    <div class="adm-table-list">
+      <table>
+        <caption>
+          <ma3:message code="PMSPMT01402">상품조회</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 5%" />
+          <col style="width: auto" />
+          <col style="width: 15%" />
+          <col style="width: 15%" />
+          <col style="width: 15%" />
+          <col style="width: 15%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">
+              <ma3:message code="PMSPMT01403">선택</ma3:message>
+            </th>
+            <th scope="col">
+              <ma3:message code="PMSPMT01404">상품명</ma3:message>
+            </th>
+            <th scope="col">
+              <ma3:message code="PMSPMT01406">상품코드</ma3:message>
+            </th>
+            <th scope="col">종별코드</th>
+            <th scope="col">
+              <ma3:message code="PMSPMT01407">판매여부</ma3:message>
+            </th>
+            <th scope="col">
+              <ma3:message code="PMSPMT01408">판매게시일</ma3:message>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="modalPrdListBody"></tbody>
+      </table>
+    </div>
+  </div>
+  <!-- // modal 이용권한 변경 요청 거절 -->
+</div>
+
+<!-- 퍼블확인용(개발쪽에서 사용하시면 안되요)// -->
+<script type="text/javascript">
+  $(document).ready(function () {
+    var $modal = $("#modal_1");
+
+    $modal.dialog({
+      autoOpen: true,
+      modal: true,
+      resizable: false,
+      width: 850,
+      height: 600,
+      buttons: [
+        {
+          text: "확인",
+          class: "",
+          click: function () {
+            $(this).dialog("close");
+          },
+        },
+        {
+          text: "취소",
+          class: "",
+          click: function () {
+            $(this).dialog("close");
+          },
+        },
+      ],
+      open: function (event, ui) {},
+    });
+  });
+</script>
+<!-- //퍼블확인용(개발쪽에서 사용하시면 안되요) -->

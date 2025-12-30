@@ -1,0 +1,187 @@
+<!--
+********************************************************************************
+* 업   무   명 : PMS > 권한 및 사용자관리 > 카테고리 메뉴관리(PMS)
+* 설        명 : 카테고리 메뉴관리(PMS) 를 수정한다
+* 작   성   자 : 서홍민 (926876)
+* 작   성   일 : 2019. 02. 27
+* 관련 서비스  : 
+*				PMSUMTCTG001_301S ( PMS 메뉴 카테고리 관리 조회 )
+*				PMSUMTCTG001_302S ( PMS 메뉴 카테고리 관리 수정 )
+*
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2019. 02. 27/서홍민)
+* </pre>
+********************************************************************************
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<style>
+input[readonly='readonly']{border-color:#bdbec1;background:#eceff3;}
+input[disabled='disabled']{border-color:#bdbec1;background:#eceff3;}
+.adm-table-list .tag5{background:#8A0808;}
+
+*[class^="form"] input[type="checkbox"]:checked:disabled {filter: brightness(.7);}  
+
+*[class^="form"] input[type="checkbox"]:disabled {filter: brightness(.8);}  
+*[class^="form"] input[type="radio"]:disabled {filter: brightness(.8);}  
+*[class^="form"] input[type="text"]:disabled {filter: brightness(.8);}  
+</style>
+
+<div id="PMSUMTCTG001_20V">
+	<!-- #content -->
+	<c:set var="result" value="${ ACTION_DATA.result}" />
+
+    <h2 class="adm-tit"><ma3:message code='PMSUMT006001'>카테고리 등록</ma3:message>카테고리 등록</h2>
+
+    <div class="adm-table-write">
+        <table>
+            <caption><ma3:message code='PMSUMT006001'>카테고리 등록</ma3:message></caption>
+            <colgroup>
+                <col style="width:15%;">
+                <col style="width:35%;">
+                <col style="width:15%;">
+                <col style="width:35%;">
+            </colgroup>
+            <tbody>
+            
+                <tr>
+                    <th scope="row"><ma3:message code='PMSUMT006002'>등록 구분</ma3:message></th>
+                    <td colspan="3">
+                        <select id="menuLvl" name="menuLvl" data-name="menuLvl" title="선택" class="adm-write-select1" disabled="disabled">
+                            <option value="1" <c:if test="${ result.MENU_LVL eq 1}"> selected </c:if>>1 DEPTH</option>
+                            <option value="2" <c:if test="${ result.MENU_LVL eq 2}"> selected </c:if>>2 DEPTH</option>
+                            <option value="3" <c:if test="${ result.MENU_LVL eq 3}"> selected </c:if>>3 DEPTH</option>
+                        </select>
+                    </td>
+                </tr>
+                
+                <c:if test="${ result.MENU_LVL eq 2}">
+                <tr id="trCtr1">
+                    <th scope="row"><ma3:message code='PMSUMT006003'>1차 카테고리</ma3:message></th>
+                    <td>
+                        <select id="catCd1" name="catCd1" data-name="catCd1" title="선택" class="adm-write-select2" disabled="disabled">
+                        	<option value="${ result.CAT_CD}">${ result.CAT_NM}</option>
+                        </select>
+                    </td>
+                    <th scope="row"><ma3:message code='PMSUMT006004'>1차 카테고리 코드</ma3:message></th>
+                    <td id="catCd1_1">${ result.CAT_CD.substring( 0, 6)}</td>
+                </tr>
+                </c:if>
+                
+                <c:if test="${ result.MENU_LVL eq 3}">
+                <tr id="trCtr2">
+                    <th scope="row"><ma3:message code='PMSUMT006005'>2차 카테고리</ma3:message></th>
+                    <td>
+                        <select id="catCd2" name="catCd2" data-name="catCd2" title="선택" class="adm-write-select3" disabled="disabled">
+	                        <option value="${ result.CAT_CD}">${ result.CAT_NM}</option>
+                        </select>
+                    </td>
+                    <th scope="row"><ma3:message code='PMSUMT006006'>2차 카테고리 코드</ma3:message></th>
+                    <td id="catCd2_1">${ result.CAT_CD.substring( 0, 9)}</td>
+                </tr>
+                </c:if>
+                
+                <tr id="trCtr3">
+                    <th scope="row"><ma3:message code='PMSUMT006007'>카테고리 코드</ma3:message></th>
+                    <td colspan="3">
+                        <input type="text" data-name="catCd" value="${ result.CAT_CD}" readonly="readonly" />
+                    </td>
+                </tr>
+                <tr id="trCtr4">
+                    <th scope="row"><ma3:message code='PMSUMT006008'>카테고리 명</ma3:message> * </th>
+                    <td colspan="3"><input type="text" id="catNm" data-name="catNm" value="${ result.CAT_NM}" disabled="disabled" /></td>
+                </tr>
+                <tr id="trCtr5">
+                    <th scope="row"><ma3:message code='PMSUMT006009'>진열순서</ma3:message> * </th>
+                    <td><input type="text" id="sortOrd" data-name="sortOrd" class="short" value="${ result.SORT_ORD}" /></td>
+                    <th scope="row"><ma3:message code='PMSUMT006010'>사용여부</ma3:message> * </th>
+                    <td>
+                        <span class="form-radio">
+                            <input type="radio" id="useYnY" name="useYn" value="Y" <c:if test="${ result.USE_YN eq 'Y' }"> checked="checked" </c:if> />
+                            <label for="useYnY"><ma3:message code='PMSUMT006011'>사용</ma3:message></label>
+                        </span>
+                        <span class="form-radio">
+                            <input type="radio" id="useYnN" name="useYn" value="N" <c:if test="${ result.USE_YN eq 'N' }"> checked="checked" </c:if> />
+                            <label for="useYnN"><ma3:message code='PMSUMT006012'>미사용</ma3:message></label>
+                        </span>
+                    </td>
+                </tr>
+
+				<c:if test="${ result.MENU_LVL eq 1}">
+					<tr id="trCtr6">
+						<th scope="row">관리부서</th>
+						<td colspan="3"><textarea cols="100" rows="5" title="관리부서" placeholder="관리부서를 입력해주세요." id="catCntnt" name="catCntnt" data-name="catCntnt">${ result.CAT_CNTNT}</textarea></td>
+					</tr>
+                </c:if>
+
+                <tr style="height:60px;">
+                    <th scope="row"><ma3:message code='PMSUMT006013'>등록일</ma3:message></th>
+                    <td>${ result.REGIST_DT}</td>
+                    <th scope="row"><ma3:message code='PMSUMT006014'>최종수정일</ma3:message></th>
+                    <td>${ result.UPD_DT}</td>
+                </tr>
+                
+            </tbody>
+        </table>
+    </div>
+
+    <div class="adm-list-paging">
+        <div class="btn">
+	        <button type="button" id="admBtnWrite" class="adm-btn-write"><ma3:message code='PMSUMT006016'>저장</ma3:message></button>
+	        <button type="button" id="admBtnCancel" class="adm-btn-write"><ma3:message code='PMSUMT006015'>취소</ma3:message></button>
+        </div>
+    </div>
+	    
+	<!-- // #content -->
+</div>
+
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSUMTCTG001_20V", function(dom) {
+	
+	//사용자가 아니면 등록/수정 버튼 숨김처리
+// 	var sessUserLvl = "${ L_SESSION.LOGIN_DATA.USER_LVL}" ;
+// 	if ( sessUserLvl != "PUL003") {
+// 		$(dom).find("#admBtnWrite").hide();
+// 	}
+	
+	var json = {};
+	
+	/* 취소 */
+	$(dom).find("#admBtnCancel").click( function (){
+		json = {};
+		loadView("/user/PMSUMTCTG001_10V.view", dom, json);
+	});
+	
+	/* 수정 */
+	$(dom).find("#admBtnWrite").click( function (){
+		
+		if ( confirm("<ma3:message code='PMSUMT006017'>수정 하시겠습니까?</ma3:message>")) {
+			
+			json = {};
+			json.type = "doModify";
+			json.useYn = $(dom).find(":radio[name=useYn]:checked").val();
+			json.sortOrd = $(dom).find("[data-name=sortOrd]").val();
+			json.catCd = "${ result.CAT_CD}";
+			json.catCntnt = $(dom).find("[data-name=catCntnt]").val();
+			json.registId = "${ result.REGIST_ID}";
+			loadAction(json, dom, "/user/PMSUMTCTG001_302S.act", function(data) {
+				alert("<ma3:message code='PMSUMT006018'>정상적으로 수정 되었습니다.</ma3:message>");
+				json = {};
+// 				json.catCd = "${ result.CAT_CD}";
+// 				json.registId = "${ result.REGIST_ID}";
+				loadView("/user/PMSUMTCTG001_10V.view", dom, json);
+			});
+		}
+	});
+	
+});
+//]]>
+</script>
+

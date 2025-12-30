@@ -1,0 +1,313 @@
+<link
+  rel="stylesheet"
+  href="../../resource/css/admin.css"
+/><!-- 퍼블리셔 확인용(기존 include 파일 사용하시면 css 적용됩니다.) -->
+
+<div id="PMSSO201_02V">
+  <form onSubmit="return false;">
+    <div class="adm-table-write">
+      <table>
+        <caption>
+          <ma3:message code="PMSBMT003001">고객군</ma3:message>
+          <ma3:message code="PMSBMT003030">등록</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 85%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSBMT003092">고객군 명</ma3:message>
+            </th>
+            <td>
+              <input
+                type="text"
+                class="tit"
+                data-name="BUSINESS_ID"
+                title="<ma3:message code='PMSBMT003092'>고객군 명</ma3:message>"
+                value=""
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSBMT003093">설명</ma3:message>
+            </th>
+            <td>
+              <input
+                type="text"
+                class="tit"
+                data-name="BUSINESS_NM"
+                title="<ma3:message code='PMSBMT003093'>설명</ma3:message>"
+                value=""
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSBMT003004">사용 여부</ma3:message>
+            </th>
+            <td>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio1"
+                  id="radio1_1"
+                  data-name="D_FLAG"
+                  value="Z00001"
+                />
+                <label for="radio1_1"
+                  ><ma3:message code="PMSBMT003010">사용</ma3:message></label
+                >
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio1"
+                  id="radio1_2"
+                  data-name="D_FLAG"
+                  checked="true"
+                  value="Z00002"
+                />
+                <label for="radio1_2"
+                  ><ma3:message code="PMSBMT003011"
+                    >사용안함</ma3:message
+                  ></label
+                >
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSBMT003038">등록 유형</ma3:message>
+            </th>
+            <td>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio2"
+                  id="radio2_1"
+                  data-name="EVT_FLAG"
+                  value="Y"
+                />
+                <label for="radio2_1"
+                  ><ma3:message code="PMSBMT003010"
+                    >고객마스터로 등록</ma3:message
+                  ></label
+                >
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio2"
+                  id="radio2_2"
+                  data-name="EVT_FLAG"
+                  checked="true"
+                  value="N"
+                />
+                <label for="radio2_2"
+                  ><ma3:message code="PMSBMT003011"
+                    >직접 업로드</ma3:message
+                  ></label
+                >
+              </span>
+            </td>
+          </tr>
+
+          <!-- 고객군 파일 등록// -->
+          <tr>
+            <th scope="row">고객군 파일</th>
+            <td>
+              <div class="adm-form-img">
+                <input
+                  type="text"
+                  class="tit"
+                  id="imgFileTxt"
+                  title="파일경로"
+                  disabled
+                />
+                <button
+                  type="button"
+                  class="adm-btn-search"
+                  id="search_imgFile"
+                >
+                  찾아보기
+                </button>
+                <button
+                  type="button"
+                  class="adm-btn-prev"
+                  onclick="imgFileView();"
+                >
+                  일괄등록 예시파일 다운로드
+                </button>
+                <p class="info">파일 업로드 확장자 명 xlsx만 업로드 가능</p>
+              </div>
+            </td>
+          </tr>
+          <!-- //고객군 파일 등록 -->
+        </tbody>
+      </table>
+    </div>
+
+    <div class="adm-list-paging" data-name="APPR_SIGN">
+      <div class="btn">
+        <a href="#none;" class="adm-btn-cancel" data-name=""
+          ><ma3:message code="PMSBMT000011">임시저장</ma3:message></a
+        >
+        <a href="#none;" class="adm-btn-cancel" data-name=""
+          ><ma3:message code="PMSBMT000012">목록</ma3:message></a
+        >
+      </div>
+    </div>
+
+    <h2 class="adm-tit">결재자 정보</h2>
+
+    <div data-name="admTit" class="adm-table-write">
+      <!-- 임시저장 후 뜨는 테이블// -->
+      <table>
+        <caption>
+          <ma3:message code="PMSBMT003001">결재자 정보</ma3:message>
+          <ma3:message code="PMSBMT003030">등록</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <ma3:message code="">결재자ID</ma3:message>
+            </th>
+            <td>
+              <input
+                type="text"
+                class="tit"
+                data-name="BUSINESS_NM"
+                title="<ma3:message code=''>결재자ID</ma3:message>"
+                value=""
+                readonly="readonly"
+              />
+              <button type="button" id="" class="adm-btn-edit">
+                <ma3:message code="">조회</ma3:message>
+              </button>
+            </td>
+            <th scope="row">
+              <ma3:message code="">결재자명</ma3:message>
+            </th>
+            <td>
+              <input
+                type="text"
+                class="tit"
+                data-name="BUSINESS_NM"
+                title="<ma3:message code=''>결재자명</ma3:message>"
+                value=""
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="">직책</ma3:message>
+            </th>
+            <td>
+              <input
+                type="text"
+                class="tit"
+                data-name="BUSINESS_NM"
+                title="<ma3:message code=''>직책</ma3:message>"
+                value=""
+              />
+            </td>
+            <th scope="row">
+              <ma3:message code="">부서</ma3:message>
+            </th>
+            <td>
+              <input
+                type="text"
+                class="tit"
+                data-name="BUSINESS_NM"
+                title="<ma3:message code=''>부서</ma3:message>"
+                value=""
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="">승인요청내용</ma3:message>
+            </th>
+            <td colspan="3">
+              <textarea
+                cols="100"
+                rows="5"
+                title="<ma3:message code=''>승인요청내용</ma3:message>"
+                data-name="APPR_SIGN_TXT"
+              ></textarea>
+              <p class="info">
+                <ma3:message code="">승인 요청사항을 등록합니다. </ma3:message>
+              </p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="adm-list-paging" data-name="APPR_SIGN">
+      <div class="btn">
+        <a href="#none;" class="adm-btn-cancel" data-name=""
+          ><ma3:message code="">임시저장</ma3:message></a
+        >
+        <a href="#none;" class="adm-btn-cancel" data-name=""
+          ><ma3:message code="">승인요청 </ma3:message></a
+        >
+        <a href="#none;" class="adm-btn-cancel" data-name=""
+          ><ma3:message code="">목록</ma3:message></a
+        >
+      </div>
+    </div>
+
+    <div data-name="admTit" class="adm-table-write">
+      <!-- 승인요청 후 뜨는 테이블// -->
+      <table>
+        <caption>
+          <ma3:message code="PMSBMT003001">승인요청내용</ma3:message>
+          <ma3:message code="PMSBMT003030">등록</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 85%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <ma3:message code="">승인요청내용</ma3:message>
+            </th>
+            <td>
+              <textarea
+                cols="100"
+                rows="5"
+                title="<ma3:message code=''>승인요청내용</ma3:message>"
+                data-name="APPR_SIGN_TXT"
+              ></textarea>
+              <p class="info">
+                <ma3:message code="">승인 요청사항을 등록합니다. </ma3:message>
+              </p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="adm-list-paging" data-name="APPR_SIGN">
+      <div class="btn">
+        <a href="#none;" class="adm-btn-cancel" data-name=""
+          ><ma3:message code="">승인요청취소</ma3:message></a
+        >
+        <a href="#none;" class="adm-btn-cancel" data-name=""
+          ><ma3:message code="">목록</ma3:message></a
+        >
+      </div>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,194 @@
+<!-- 퍼블확인용(개발쪽에서 사용하시면 안되요)// -->
+<script src="../../resource/js/jquery/jquery-3.3.1.min.js"></script>
+<script src="../../resource/js/jquery/jquery-ui.min.js"></script>
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<!-- //퍼블확인용(개발쪽에서 사용하시면 안되요) -->
+
+<div id="PMSCMMSAM00110V">
+  <!-- 결재자 정보 -->
+  <h2 data-name="admTit" class="adm-tit">2차 결재자 정보</h2>
+
+  <div data-name="admTit" class="adm-table-write">
+    <table>
+      <caption>
+        2차 결재자 정보
+      </caption>
+      <colgroup>
+        <col style="width: 15%" />
+        <col style="width: auto" />
+        <col style="width: 15%" />
+        <col style="width: auto" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSUMT002022">결재자ID</ma3:message>
+          </th>
+          <td>
+            <input
+              type="text"
+              id="aVoterUserId"
+              data-name="aVoterUserId"
+              title="<ma3:message code='PMSUMT002022'>결재자ID</ma3:message>"
+              readonly="readonly"
+            />
+            <button type="button" id="aVoterUserIdSearch" class="adm-btn-edit">
+              <ma3:message code="PMSUMT002023">조회</ma3:message>
+            </button>
+            <!-- 조회 버튼 추가 요망 -->
+          </td>
+          <th scope="row">
+            <ma3:message code="PMSUMT002024">결재자명</ma3:message>
+          </th>
+          <td>
+            <input
+              type="text"
+              id="aVoterUserNm"
+              data-name="aVoterUserNm"
+              title="<ma3:message code='PMSUMT002024'>결재자명</ma3:message>"
+              readonly="readonly"
+            />
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">직책</th>
+          <td>
+            <input
+              type="text"
+              id="aVoterUserPst"
+              data-name="aVoterUserPst"
+              title="직책"
+              readonly="readonly"
+            />
+          </td>
+          <th scope="row">
+            <ma3:message code="PMSUMT002026">부서</ma3:message>
+          </th>
+          <td>
+            <input
+              type="text"
+              id="aVoterUserDept"
+              data-name="aVoterUserDept"
+              title="<ma3:message code='PMSUMT002026'>부서</ma3:message>"
+              readonly="readonly"
+            />
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<!-- // #content -->
+
+<!-- modal pop-->
+<div class="pop-content" id="aVoterUserIdModal_1" title="2차 결재자 정보 조회">
+  <ul class="adm-text-dot">
+    <li>
+      <ma3:message code="PMSUMT002038"
+        >행번 또는 이름으로 검색 가능합니다.</ma3:message
+      >
+    </li>
+  </ul>
+
+  <div class="adm-list-top">
+    <div class="f-right">
+      <label for="search"
+        ><ma3:message code="PMSUMT002039">검색</ma3:message></label
+      >
+
+      <select
+        id="aVoterSchFlag"
+        data-name="aVoterSchFlag"
+        title="<ma3:message code='PMSUMT002040'>게시여부</ma3:message>"
+      >
+        <option value="">
+          <ma3:message code="PMSUMT002041">전체</ma3:message>
+        </option>
+        <option value="I">
+          <ma3:message code="PMSUMT002042">결재자ID</ma3:message>
+        </option>
+        <option value="N">
+          <ma3:message code="PMSUMT002043">이름</ma3:message>
+        </option>
+      </select>
+
+      <input
+        type="text"
+        id="aVoterKeyword"
+        name="aVoterKeyword"
+        data-name="aVoterKeyword"
+        title="<ma3:message code='PMSUMT002044'>검색어입력</ma3:message>"
+      />
+      <button type="button" id="admCmmMdBtnSearch" class="adm-btn-search">
+        <ma3:message code="PMSUMT002045">검색</ma3:message>
+      </button>
+    </div>
+  </div>
+
+  <div class="adm-table-list">
+    <table>
+      <caption>
+        2차 결재자 정보
+      </caption>
+      <colgroup>
+        <col style="width: 5%" />
+        <col style="width: 15%" />
+        <col style="width: auto" />
+        <col style="width: 25%" />
+        <col style="width: auto" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">
+            <ma3:message code="PMSUMT002047">선택</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSUMT002048">결재자ID</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSUMT002049">결재자명</ma3:message>
+          </th>
+          <th scope="col">직책</th>
+          <th scope="col">
+            <ma3:message code="PMSUMT002051">부서명</ma3:message>
+          </th>
+        </tr>
+      </thead>
+      <tbody id="aVoterListTr"></tbody>
+    </table>
+  </div>
+</div>
+<!-- //modal pop-->
+
+<!-- 퍼블확인용(개발쪽에서 사용하시면 안되요)// -->
+<script type="text/javascript">
+  $(document).ready(function () {
+    var $modal = $("#aVoterUserIdModal_1");
+
+    $modal.dialog({
+      autoOpen: true,
+      modal: true,
+      resizable: false,
+      width: 850,
+      height: 600,
+      buttons: [
+        {
+          text: "확인",
+          class: "",
+          click: function () {
+            $(this).dialog("close");
+          },
+        },
+        {
+          text: "취소",
+          class: "",
+          click: function () {
+            $(this).dialog("close");
+          },
+        },
+      ],
+      open: function (event, ui) {},
+    });
+  });
+</script>
+<!-- //퍼블확인용(개발쪽에서 사용하시면 안되요) -->

@@ -1,0 +1,269 @@
+<!--
+********************************************************************************
+* 업   무   명 : PMS > 통계 > 상품별 TAT 통계
+* 설        명 : 상품별 TAT 통계 리스트 조회(BIZ TYPE별)
+* 작   성   자 : 손상수 (925420)
+* 작   성   일 : 2019.05.10
+* 관련 서비스  : 
+				PMSSDTPPS001_101S (BIZ TYPE별 조회)
+				PMSSDTPPS001_201S (상품별 조회)
+
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* [변경내용요약] (1.0/20xx.xx.xx/홍길동)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSDTPPS001_10V">
+<!-- #content start-->
+	<form id="frm" name="frm" method="POST">
+	<iframe id="excelIframe" name="excelIframe" width="0" height="0" ></iframe>
+	
+	    <div class="adm-top-search">
+
+	        <div class="inner">
+	            <span class="tit"><ma3:message code='PMSSDT001003'>검색기간</ma3:message></span>
+	            <input type="date"  name="S_DATE" data-name="S_DATE"  value="${ACTION_DATA.tatResult.sDate}"  title="<ma3:message code='PMSSDT001004'>시작일</ma3:message>">
+	            ~
+	            <input type="date" name="E_DATE" data-name="E_DATE"  value="${ACTION_DATA.tatResult.eDate}"  title="<ma3:message code='PMSSDT001005'>종료일</ma3:message>">                
+	            <button type="button" class="adm-btn1" ><ma3:message code='PMSSDT001006'>1개월</ma3:message></button>
+	        </div>
+	        <div class="inner">
+	            <span class="tit"><ma3:message code='PMSSDT001070'>상품구분</ma3:message></span>
+	            <select style="width:174px" name="BIZ_TYPE"  id="BIZ_TYPE" data-name="BIZ_TYPE" >
+		        	<option value="" <c:if test="${ ACTION_DATA.tatResult.bizType eq 'CASA1'}">selected</c:if>><ma3:message code='PMSSDT001071'>전체</ma3:message></option>
+		        	<option value="CASA1"  <c:if test="${ ACTION_DATA.tatResult.bizType eq 'CASA1'}">selected</c:if>><ma3:message code='PMSSDT001072'>입출금(1원송금)</ma3:message></option>
+		        	<option value="CASA2"  <c:if test="${ ACTION_DATA.tatResult.bizType eq 'CASA2'}">selected</c:if>><ma3:message code='PMSSDT001073'>입출금(영상통화)</ma3:message></option>	        	
+		        	<option value="SPPL"  <c:if test="${ ACTION_DATA.tatResult.bizType eq 'SPPL'}">selected</c:if>><ma3:message code='PMSSDT001074'>간편신용대출</ma3:message></option>	        	
+		        	<option value="CRPL"  <c:if test="${ ACTION_DATA.tatResult.bizType eq 'CRPL'}">selected</c:if>><ma3:message code='PMSSDT001075'>신용대출</ma3:message></option>	        	
+	        	</select>
+	        </div>
+	    </div>
+	    <div class="adm-list-paging">
+	        <div class="btn">
+	            <button type="button"  id="admBtnSearch" class="adm-btn-search"><ma3:message code='PMSSDT001008'>검색</ma3:message></button>
+	        </div>
+	    </div>
+	    <dl class="adm-text-dot">
+	        <dt><ma3:message code='PMSSDT001009'>검색기간 : </ma3:message></dt>
+	        <dd><p id="schDate" class="schDate"></p></dd>
+	        <dt><ma3:message code='PMSSDT001010'>조회구분 : </ma3:message></dt>
+	        <dd><p id="schBizType" class="schBizType"></p></dd>
+	    </dl>
+
+	    <div class="adm-list-top">
+	        <div class="f-right">
+	            <button type="button"  id="admBtnDownload" class="adm-btn-search"><ma3:message code='PMSSDT001011'>엑셀저장</ma3:message></button>
+	        </div>
+	    </div>
+	    
+	    <div class="adm-table-list">
+	        <table>
+	            <caption><ma3:message code="PMSSDT001001">상품별 TAT 통계</ma3:message></caption>
+	            <colgroup>
+	                <col style="width:20%;">
+	                <col style="width:50px;">
+	                <col style="width:auto;">
+	                <col style="width:auto;">
+	                <col style="width:auto;">
+	            </colgroup>
+	            <thead>
+	                <tr>
+	                    <th scope="col"><ma3:message code='PMSSDT001012'>상품구분</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSSDT001013'>완료건수</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSSDT001014'>평균시간</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSSDT001015'>최소시간</ma3:message></th>
+	                    <th scope="col"><ma3:message code='PMSSDT001016'>최대시간</ma3:message></th>
+	                </tr>
+	            </thead>
+	            <tbody id="bodyTr">
+                <tr>
+                    <td data-name="PRDCT_NM"></td>
+                    <td><div class="f-right"><a href='javascript:void(0);' data-name="PRCSS_CNT"></a></div></td>
+                    <td data-name="AVG_PRCSS_TM_MS"></td>
+                    <td data-name="MIN_PRCSS_TM_MS"></td>
+                    <td data-name="MAX_PRCSS_TM_MS"></td>
+                </tr>
+	            </tbody>
+	        </table>
+	    </div>
+</form>
+<!-- // #content end-->
+</div>
+<script type="text/javascript">
+//<![CDATA[
+
+	documentReady("#PMSSDTPPS001_10V", function(dom) {
+
+		//tr 생성
+		var bodyList = $(dom).find('#bodyTr').lister();
+		bodyList.ready().effect('nomal', 10);
+		
+		var json = {};
+		var sDate = $(dom).find("[data-name=S_DATE]").val();
+		var eDate = $(dom).find("[data-name=E_DATE]").val();
+
+		if ( sDate.length < 10 || eDate.length < 10 ) {
+			var curDate = new Date();
+			utilDate();
+			var sDate = JUtilDate.getAddMonth(-1,'');
+			var eDate = JUtilDate.getYear() + "-"+ JUtilDate.getMonth() + "-" + JUtilDate.getDay();
+		}
+		
+		$(dom).find("[data-name=S_DATE]").val(sDate);
+		$(dom).find("[data-name=E_DATE]").val(eDate);
+
+		doSearch = true;
+		doList();
+
+		/* 엑셀 다운로드 */
+		$(dom).find("#admBtnDownload").bind("click", function(){
+			var sDate2 = $(dom).find("[data-name=S_DATE]").val();
+			var eDate2 = $(dom).find("[data-name=E_DATE]").val();			
+			var bizType = $(dom).find("[data-name=BIZ_TYPE]").val();
+			sDate = sDate2.replace(/-/gi,'');
+			eDate = eDate2.replace(/-/gi,'');
+			
+			if ( sDate.length < 8 || eDate.length < 8) {
+				alert("<ma3:message code='PMSSDT001018'>검색 날짜 형식이 올바르지 않습니다.</ma3:message>");
+				return;
+			}
+
+			if ( JUtilDate.getDaysBetween( sDate, eDate) <= 0) {
+				alert("<ma3:message code='PMSSDT001019'>시작일이 종료일보다 작을 수 없습니다.</ma3:message>");
+				return false;
+			}
+			
+			if ( JUtilDate.getDaysBetween( sDate, eDate) > 31) {
+				alert("<ma3:message code='PMSSDT001020'>검색기간은 한달(최대 31일) 이내만 가능합니다.</ma3:message>");
+				return false;
+			}
+			
+			$("#frm").attr( {target:"excelIframe", action:"/statics/PMSSDTPPS001_102S.act?sDate="+sDate2+"&eDate="+eDate2+"&bizType="+bizType }).submit();
+		});
+		
+		/* 1개월 클릭-조회시작일 기준 1개월 */
+		$(dom).find('.adm-btn1').bind("click", function(){
+
+			sDate = $(dom).find("[data-name=S_DATE]").val();
+			if ( sDate.length < 10) {
+				alert("<ma3:message code='PMSSDT001021'>검색 시작일 날짜 형식이 올바르지 않습니다.</ma3:message>");
+				return;
+			}
+			else{
+				sDate = sDate.replace(/-/gi,'');
+				eDate = JUtilDate.getAddMonth(1, sDate);
+				$(dom).find('[data-name=E_DATE]').val(eDate);
+			}
+		});
+
+		/* 검색버튼 클릭 */
+		$(dom).find("#admBtnSearch").click( function () {
+
+			var sDate = $(dom).find("[data-name=S_DATE]").val();
+			var eDate = $(dom).find("[data-name=E_DATE]").val();			
+			sDate = sDate.replace(/-/gi,'');
+			eDate = eDate.replace(/-/gi,'');
+
+			if (sDate == "" || sDate == null) {
+				alert("<ma3:message code='PMSSDT001022'>시작일을 입력해 주세요.</ma3:message>");
+				return false;
+			}
+			
+			if (eDate == "" || eDate == null) {
+				alert("<ma3:message code='PMSSDT001023'>종료기간을 입력해 주세요.</ma3:message>");
+				return false;
+			}
+			
+			if ( JUtilDate.getDaysBetween( sDate, eDate) < 0) {
+				alert("<ma3:message code='PMSSDT001024'>시작일이 종료일보다 작을 수 없습니다.</ma3:message>");
+				return false;
+			}
+			/*
+			if ( JUtilDate.getDaysBetween( sDate, eDate) > 31) {
+				alert("<ma3:message code='PMSSDT001025'>검색기간은 한달(최대 31일) 이내만 가능합니다.</ma3:message>");
+				return false;
+			}
+			*/
+			doSearch = true;
+			doList();			
+		});
+		
+		/* 통계 정보 DB조회 */
+		function doList () {
+			
+			var schBizType = $(dom).find("#BIZ_TYPE :selected").text();			
+
+			json = {};
+			
+			//영역 초기화
+			bodyList.empty();
+			
+			if ( doSearch) {
+
+				json.sDate	 = $(dom).find("[data-name=S_DATE]").val();
+				json.eDate	 = $(dom).find("[data-name=E_DATE]").val();			
+				json.bizType = $(dom).find("[data-name=BIZ_TYPE]").val();
+
+				$(dom).find("#schDate").text(json.sDate+" ~  "+json.eDate );
+				$(dom).find("#schBizType").text(schBizType);
+
+				doSearch = false;
+			}
+			
+			loadAction(json, dom, "/statics/PMSSDTPPS001_101S.act", function(data) {
+				
+				var html = "";
+				// 조회 결과 처리
+				var dataList = data.result;
+				if ( dataList && dataList.length > 0 ) {
+					$.each(dataList, function( inx, value) {
+						// lister에 추가
+						bodyList.add(value, function( row, item){
+							var bizType = value.BIZ_TYPE;
+							var prdctCd = value.PRDCT_CD;
+							
+							$(row).jsonToInput(item);
+							$(row).bind('click', function() {
+								doDetView(bizType, prdctCd);
+							});
+							
+						});
+					});
+				} else {
+					$(dom).find('#bodyTr').html("<tr><td colspan='5'>"+ "<ma3:message code='PMSSDT001017'>데이터가 없습니다.</ma3:message>" +"</td></tr>");
+				}
+			});
+		}				
+
+		doDetView = function (bizType, prdctCd) {
+			json = {};
+			
+			if ( bizType != "" && prdctCd != "") {
+				json.sDate	 = $(dom).find("[data-name=S_DATE]").val();
+				json.eDate	 = $(dom).find("[data-name=E_DATE]").val();			
+				json.schBizType = $(dom).find("#BIZ_TYPE :selected").text();
+				json.bizType = bizType;
+				json.prdctCd = prdctCd;
+							
+				loadView("/statics/PMSSDTPPS001_20V.view", null, json);
+			}
+			else{
+				$(dom).find("[data-name=BIZ_TYPE]").val(bizType);
+				var schBizType = $(dom).find("#BIZ_TYPE :selected").text();			
+				$(dom).find("#schBizType").text(schBizType);
+				
+				doSearch = true;
+				doList();			
+			}
+		}
+		
+});		
+//]]>
+</script>
+

@@ -1,0 +1,444 @@
+<link
+  rel="stylesheet"
+  href="../../resource/css/admin.css"
+/><!-- 퍼블리셔 확인용(기존 include 파일 사용하시면 css 적용됩니다.) -->
+
+<div id="PMSREDSED023_10V">
+  <div class="adm-top-search">
+    <form id="frm" name="frm" method="POST">
+      <button type="button" id="excelBtn" class="adm-btn-download">
+        <ma3:message code="">엑셀다운로드</ma3:message>
+      </button>
+      <iframe id="excelIframe" name="excelIframe" width="0" height="0"></iframe>
+      <div class="inner">
+        <span class="tit"><ma3:message code="">검색조건</ma3:message></span>
+        <select name="" title="검색항목">
+          <option value="">
+            <ma3:message code="">전체</ma3:message>
+          </option>
+          <option value="">
+            <ma3:message code="">제목</ma3:message>
+          </option>
+          <option value="">
+            <ma3:message code="">내용</ma3:message>
+          </option>
+        </select>
+        <input type="text" value="" style="display: none" />
+        <input
+          type="text"
+          name="keyword"
+          data-name="keyword"
+          style="width: 700px"
+          title="검색어입력"
+        />
+        <button type="button" id="searchBt" class="adm-btn-search">
+          <ma3:message code="">검색</ma3:message>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="adm-list-top">
+    <span class="total"
+      ><ma3:message code="PMSPMT001015">건수 : </ma3:message
+      ><ma3:message code="PMSPMT001016">총 </ma3:message
+      ><span id="totalCnt">325</span
+      ><ma3:message code="PMSPMT001017"> 건</ma3:message></span
+    >
+    <select
+      data-name="pageSize"
+      title="<ma3:message code=''>리스트</ma3:message> <ma3:message code=''>출력수</ma3:message>"
+    >
+      <option value="10">
+        <ma3:message code="PMSPMT001018">10개</ma3:message>
+      </option>
+      <option value="30">
+        <ma3:message code="PMSPMT001019">30개</ma3:message>
+      </option>
+      <option value="50">
+        <ma3:message code="PMSPMT001020">50개</ma3:message>
+      </option>
+      <option value="100">
+        <ma3:message code="PMSPMT001021">100개</ma3:message>
+      </option>
+      <option value="200">
+        <ma3:message code="PMSPMT001022">200개</ma3:message>
+      </option>
+    </select>
+  </div>
+
+  <div class="adm-table-list">
+    <table>
+      <caption>
+        <ma3:message code="">주기성 발송</ma3:message>
+        <ma3:message code="">리스트</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 11%" />
+        <col style="width: 13%" />
+        <col style="width: 23%" />
+        <col style="width: 23%" />
+        <col style="width: 15%" />
+        <col style="width: 15%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">No</th>
+          <th scope="col">제목</th>
+          <th scope="col">내용</th>
+          <th scope="col">발송 일시</th>
+          <th scope="col">대상자 다운로드</th>
+          <th scope="col">대상자 삭제</th>
+        </tr>
+      </thead>
+      <tbody id="boardList">
+        <tr>
+          <td>10</td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >제목 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >내용 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td>2026-05-02 14:00</td>
+          <td><a href="#" class="tag2">다운로드</a></td>
+          <td><a href="#" class="tag2">삭제</a></td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >제목 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >내용 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td>2026-05-02 13:30</td>
+          <td><a href="#" class="tag2">다운로드</a></td>
+          <td><a href="#" class="tag2">삭제</a></td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >제목 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >내용 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td>2026-05-01 13:30</td>
+          <td><a href="#" class="tag2">다운로드</a></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >제목 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >내용 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td>2026-05-01 13:30</td>
+          <td><a href="#" class="tag2">다운로드</a></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >제목 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >내용 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td>2026-05-01 13:30</td>
+          <td><a href="#" class="tag2">다운로드</a></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >제목 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >내용 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td>2026-05-01 13:30</td>
+          <td><a href="#" class="tag2">다운로드</a></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >제목 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >내용 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td>2026-05-01 13:30</td>
+          <td><a href="#" class="tag2">다운로드</a></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >제목 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >내용 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td>2026-05-01 13:30</td>
+          <td><a href="#" class="tag2">다운로드</a></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >제목 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >내용 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td>2026-05-01 13:30</td>
+          <td><a href="#" class="tag2">다운로드</a></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >제목 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                margin: 0 auto;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >내용 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td>2026-05-01 13:30</td>
+          <td><a href="#" class="tag2">다운로드</a></td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="adm-list-paging">
+    <div id="pagingDiv"></div>
+    <!-- <div class="btn" data-name="BTN_ADD_OPEN">
+      <a href="javascript:void(0);" id="applyBt" class="adm-btn-write">등록</a>
+    </div> -->
+  </div>
+</div>

@@ -1,0 +1,199 @@
+<!--
+********************************************************************************
+* 업   무   명 : HOME > 권한 및 사용자관리 > 메뉴관리(PMS)
+* 설        명 : 메뉴관리(PMS) 수정을 한다.
+* 작   성   자 : 서홍민 (926876)
+* 작   성   일 : 2019. 02. 27
+* 관련 서비스  : 
+*				PMSUMTMNT001_301S ( 메뉴관리(PMS) 수정화면 조회)
+*				PMSUMTMNT001_302S ( 메뉴관리(PMS) 수정화면 등록)
+*
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* 최초작성 (1.0/2019. 02. 27/서홍민)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<input type="hidden" data-name="menuFlag" id="menuFlag" />
+
+
+<div id="PMSUMTMNT001_20V">
+	<!-- #content -->
+	<c:set var="result" value="${ ACTION_DATA.result}" />
+	
+	    <h2 class="adm-tit"><ma3:message code='PMSUMT009001'>메뉴 등록</ma3:message></h2>
+	
+	    <div class="adm-table-write">
+	        <table>
+	            <caption><ma3:message code='PMSUMT009001'>메뉴 등록</ma3:message></caption>
+	            <colgroup>
+	                <col style="width:15%;">
+	                <col style="width:35%;">
+	                <col style="width:15%;">
+	                <col style="width:35%;">
+	            </colgroup>
+	            <tbody>
+	                <tr id="trCtr3">
+	                    <th scope="row"><ma3:message code='PMSUMT009002'>메뉴ID</ma3:message></th>
+	                    <td colspan="3">
+	                        <input type="text" id="menuId" data-name="menuId" value="${ result.MENU_ID}" disabled="disabled" />
+	                    </td>
+	                </tr>
+	                <tr id="trCtr4">
+	                    <th scope="row"><ma3:message code='PMSUMT009003'>메뉴명 * </ma3:message></th>
+	                    <td colspan="3"><input type="text" id="menuNm" data-name="menuNm" value="${ result.MENU_NM}" /></td>
+	                </tr>
+	                <tr id="trCtr6">
+	                    <th scope="row"><ma3:message code='PMSUMT009004'>진열순서 * </ma3:message></th>
+	                    <td><input type="text" id="sortOrd" data-name="sortOrd" value="${ result.SORT_ORD}" class="short" /></td>
+	                    <th scope="row"><ma3:message code='PMSUMT009005'>사용여부 * </ma3:message></th>
+	                    <td>
+	                        <span class="form-radio">
+	                            <input type="radio" id="useYnY" name="useYn" value="Y" <c:if test="${ result.USE_YN eq 'Y' }"> checked="checked" </c:if> />
+	                            <label for="useYnY"><ma3:message code='PMSUMT009006'>사용</ma3:message></label>
+	                        </span>
+	                        <span class="form-radio">
+	                            <input type="radio" id="useYnN" name="useYn" value="N" <c:if test="${ result.USE_YN eq 'N' }"> checked="checked" </c:if> />
+	                            <label for="useYnN"><ma3:message code='PMSUMT009007'>사용안함</ma3:message></label>
+	                        </span>
+	                    </td>
+	                </tr>
+	                <tr id="trCtr7">
+	                    <th scope="row">메뉴 권한 설정</th>
+	                    <td colspan="3">
+	                        <span class="form-radio">
+	                            <input type="radio" id="menuYnY" data-name="menuYnY" name="menuYn" value="Y" <c:if test="${ fn:substring(result.MENU_FLAG, 0, 1) eq 'Y' }"> checked="checked" </c:if> />
+	                            <label for="useYnY">관리자 전용</label>
+	                        </span>
+	                        <span class="form-radio">
+	                            <input type="radio" id="menuYnN" data-name="menuYnN" name="menuYn" value="N" <c:if test="${ fn:substring(result.MENU_FLAG, 0, 1) ne 'Y' }"> checked="checked" </c:if> />
+	                            <label for="useYnN">사용자 전용</label>
+	                        </span>
+							<span class="form-checkbox" id="menuYnChk1">
+								<input type="checkbox" id="check0" data-name="check0" name="menuChkYn" value="Y" <c:if test="${ fn:substring(result.MENU_FLAG, 1, 2) eq 'Y' }"> checked="checked" </c:if> />
+								<label for="check0">결재자</label>
+							</span>
+							<span class="form-checkbox" id="menuYnChk2">
+								<input type="checkbox" id="check1" data-name="check1" name="menuChkYn" value="Y" <c:if test="${ fn:substring(result.MENU_FLAG, 2, 3) eq 'Y' }"> checked="checked" </c:if> />
+								<label for="check1">사용자</label>
+							</span>
+	                    </td>
+	                </tr>
+	                <tr>
+	                    <th scope="row"><ma3:message code='PMSUMT006013'><ma3:message code='PMSUMT009008'>등록일</ma3:message></ma3:message></th>
+	                    <td>${ result.REGIST_DT}</td>
+	                    <th scope="row"><ma3:message code='PMSUMT006014'><ma3:message code='PMSUMT009009'>최종수정일</ma3:message></ma3:message></th>
+	                    <td>${ result.UPD_DT}</td>
+                	</tr>
+	            </tbody>
+	        </table>
+	    </div>
+	
+	    <div class="adm-list-paging">
+	        <div class="btn">
+		        <button type="button" id="admBtnWrite" class="adm-btn-write"><ma3:message code='PMSUMT009010'>저장</ma3:message></button>
+		        <button type="button" id="admBtnCancel" class="adm-btn-write"><ma3:message code='PMSUMT009011'>취소</ma3:message></button>
+	        </div>
+	    </div>
+	    
+	<!-- // #content -->
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSUMTMNT001_20V", function(dom) {
+	
+	//사용자가 아니면 등록/수정 버튼 숨김처리
+// 	var sessUserLvl = "${ L_SESSION.LOGIN_DATA.USER_LVL}" ;
+// 	if ( sessUserLvl != "PUL003") {
+// 		$(dom).find("#admBtnWrite").hide();
+// 	}
+	
+	var json = {};
+	
+	/* 취소 */
+	$(dom).find("#admBtnCancel").click( function (){
+		json = {};
+		loadView("/user/PMSUMTMNT001_10V.view", dom, json);
+	});
+
+	/* 메뉴 권한 설정 */
+	$(dom).find("#menuYnY").click( function (){
+		$(dom).find("#menuYnChk1").hide();
+		$(dom).find("#menuYnChk2").hide();
+	});
+	$(dom).find("#menuYnN").click( function (){
+		$(dom).find("#menuYnChk1").show();
+		$(dom).find("#menuYnChk2").show();
+	});
+	
+	/* 등록 */
+	$(dom).find("#admBtnWrite").click( function (){
+
+		var menuYnY = $(dom).find(":radio[name=menuYn]:checked");
+
+		var menuChk1 = $(dom).find(":checkbox[data-name=check0]:checked");
+		var menuChk2 = $(dom).find(":checkbox[data-name=check1]:checked");
+		
+		if ( $.trim($(dom).find("#menuNm").val()) == "") {
+			alert("<ma3:message code='PMSUMT009012'>메뉴명을 입력해 주세요.</ma3:message>");
+			$(dom).find("#menuNm").focus();
+			return false;
+		}
+
+		var mnuType = "";
+
+		if (menuYnY.val() == "Y") {
+			mnuType = "YNN";
+		} else {
+			if (menuChk1.val() != "Y" && menuChk2.val() != "Y") {
+				alert("일반 사용자 전용의 경우 사용자 또는 결재자 메뉴 지정을 해주시기 바랍니다.");
+				return 
+			} else {
+				if (menuChk1.val() == "Y") {
+					mnuType = "NY";
+				} else {
+					mnuType = "NN";
+				}
+
+				if (menuChk2.val() == "Y") {
+					mnuType = mnuType+"Y";
+				} else {
+					mnuType = mnuType+"N";
+				}
+			}
+		}
+
+		
+		if ( confirm("<ma3:message code='PMSUMT009013'>수정 하시겠습니까?</ma3:message>")) {
+			
+			json = {};
+			json.isType = "doModify";
+			
+			json.menuFlag = mnuType;
+
+			json.useYn = $(dom).find(":radio[name=useYn]:checked").val();
+			$(dom).find('[data-name]').inputToJson(json);
+			
+			loadAction(json, dom, "/user/PMSUMTMNT001_302S.act", function(data) {
+				if ( data.result == "Y") {
+					alert("<ma3:message code='PMSUMT009014'>정상적으로 수정 되었습니다.</ma3:message>");
+// 					json = {};
+// 					json.menuId = "${ result.MENU_ID}";
+// 					json.registId = "${ result.REGIST_ID}";
+// 					loadView("/user/PMSUMTMNT001_30V.view", dom, json);
+					json = {};
+					loadView("/user/PMSUMTMNT001_10V.view", dom, json);
+				}
+			});
+		}
+	});
+});
+//]]>
+</script>
+

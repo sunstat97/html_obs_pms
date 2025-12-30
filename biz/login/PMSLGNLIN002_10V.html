@@ -1,0 +1,95 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 로그인 > 로그인 방식 선택 > AD 로그인 * 설 명 : 로그인 한다 *
+작 성 자 : 서홍민 (926876) * 작 성 일 : 2019. 02. 27 * 관련 서비스 : *
+PMSLGNLIN001_202S ( 로그인 서비스 ) * * Copyright ⓒ SC제일은행. All Right
+Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2019. 02. 27/서홍민)
+* </pre
+>
+********************************************************************************
+-->
+<!-- <%@include file="/WEB-INF/views/pms/cmm/layouts/front/resource.jsp"%> --><link
+  rel="stylesheet"
+  href="../../resource/css/admin.css"
+/>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+<meta name="format-detection" content="telephone=no" />
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no"
+/>
+<meta name="format-detection" content="telephone=no" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+
+<div id="PMSLGNLIN002_10V" data-page-first="Y" class="adm-login">
+  <h1>TEST System</h1>
+  <form onsubmit="$('#admBtnLogin').click(); return false;">
+    <fieldset>
+      <legend>login</legend>
+      <p>
+        <label for="userId"
+          ><ma3:message code="PMSLGN001002">아이디(행번)</ma3:message></label
+        >
+        <input type="text" id="userId" data-name="userId" maxlength="6" />
+        <span class="form-checkbox">
+          <input type="checkbox" id="checkval" data-name="checkval" />
+          <label for="checkval"
+            ><ma3:message code="PMSLGN001004">ID 저장</ma3:message></label
+          >
+        </span>
+      </p>
+      <button type="button" id="admBtnLogin" class="adm-btn-search">
+        로그인
+      </button>
+    </fieldset>
+  </form>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSLGNLIN002_10V", function (dom) {
+    var json = {};
+
+    $(dom)
+      .find("#admBtnLogin")
+      .click(function () {
+        json.login = "doLogin";
+        json.userId = $(dom).find("[data-name=userId]").val();
+        loadAction(json, dom, "/login/PMSLGNLIN001_101S.act", function (data) {
+          if (data.userCd == "99") {
+            alert("등록된 사용자가 아닙니다.\n다시확인해 주세요");
+            return false;
+          } else {
+            loadMenu("PMSMYPMYM001");
+          }
+        });
+      });
+
+    var sessKey = JUtilWindow.getCookie("sessKey");
+    if (sessKey != "") {
+      $(dom).find("#checkval").attr("checked", true);
+      $(dom).find("[data-name=userId]").val(sessKey);
+    }
+
+    $(dom)
+      .find("#checkval")
+      .click(function () {
+        if ($(dom).find("#checkval").prop("checked")) {
+          JUtilWindow.setCookie(
+            "sessKey",
+            $(dom).find("[data-name=userId]").val(),
+            1
+          );
+        } else {
+          JUtilWindow.deleteCookie("sessKey");
+        }
+      });
+  });
+  //]]>
+</script>

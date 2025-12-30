@@ -1,0 +1,346 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 서비스관리 > 뱅킹에러관리 * 설 명 : 뱅킹에러관리 * 작 성 자 :
+손상수 (925420) * 작 성 일 : 2019.05.31 * 관련 서비스 : PMSSMTBER001_101S
+(채널구분) PMSSMTBER001_102S (데이터 조회) * Copyright ⓒ SC제일은행. All Right
+Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* [변경내용요약] (1.0/20xx.xx.xx/홍길동)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSMTBER001_10V">
+  <!-- #content start-->
+  <form id="frm" name="frm" method="POST">
+    <iframe id="excelIframe" name="excelIframe" width="0" height="0"></iframe>
+
+    <div class="adm-top-search">
+      <span class="tit"
+        ><ma3:message code="PMSSMT11301">에러 검색</ma3:message></span
+      >
+      <select
+        style="width: 150px"
+        name="schChnnlCd"
+        id="schChnnlCd"
+        data-name="schChnnlCd"
+        title="<ma3:message code='PMSSMT11302'>채널구분</ma3:message>"
+      ></select>
+      <select
+        style="width: 150px"
+        name="schStatCd"
+        id="schStatCd"
+        data-name="schStatCd"
+        title="<ma3:message code='PMSSMT11330'>사용상태</ma3:message>"
+      >
+        <option value="">
+          <ma3:message code="PMSSMT11330">사용상태</ma3:message>
+        </option>
+        <option value="Y">
+          <ma3:message code="PMSSMT11305">사용중</ma3:message>
+        </option>
+        <option value="N">
+          <ma3:message code="PMSSMT11306">비사용</ma3:message>
+        </option>
+      </select>
+      <input style="width:350px" type="text" name="schKword" data-name=schKword
+      placeholder="<ma3:message code="PMSSMT11307"
+        >에러코드 또는 에러메세지를 입력하세요.</ma3:message
+      >">
+      <button type="button" id="admBtnSearch" class="adm-btn-search">
+        <ma3:message code="PMSSMT11308">검색</ma3:message>
+      </button>
+      <button type="button" id="admBtnDownload" class="adm-btn-search">
+        <ma3:message code="PMSSMT11319">엑셀다운로드</ma3:message>
+      </button>
+    </div>
+
+    <div class="adm-list-top">
+      <p class="total">
+        <ma3:message code="PMSSMT11320">등록건수 : 총</ma3:message
+        ><span id="totalCnt"></span
+        ><ma3:message code="PMSSMT11321">건</ma3:message>
+      </p>
+      <select
+        data-name="pageSize"
+        title="<ma3:message code='PMSSMT11322'>리스트 출력수</ma3:message>"
+      >
+        <option value="10" selected>
+          10<ma3:message code="PMSSMT11323">개</ma3:message>
+        </option>
+        <option value="20">
+          20<ma3:message code="PMSSMT11323">개</ma3:message>
+        </option>
+        <option value="30">
+          30<ma3:message code="PMSSMT11323">개</ma3:message>
+        </option>
+        <option value="50">
+          50<ma3:message code="PMSSMT11323">개</ma3:message>
+        </option>
+        <option value="100">
+          100<ma3:message code="PMSSMT11323">개</ma3:message>
+        </option>
+      </select>
+    </div>
+    <div class="adm-table-list">
+      <table>
+        <caption>
+          <ma3:message code="PMSSMT11300">뱅킹에러관리</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 5%" />
+          <col style="width: 10%" />
+          <col style="width: auto" />
+          <col style="width: auto" />
+          <col style="width: auto" />
+          <col style="width: 25%" />
+          <col style="width: 25%" />
+          <col style="width: 10%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">
+              <ma3:message code="PMSSMT11310">No</ma3:message>
+            </th>
+            <th scope="col">
+              <ma3:message code="PMSSMT11311">채널</ma3:message>
+            </th>
+            <th scope="col">
+              <ma3:message code="PMSSMT11312">ERRCD</ma3:message>
+            </th>
+            <th scope="col">
+              <ma3:message code="PMSSMT11313">ERRNO</ma3:message>
+            </th>
+            <th scope="col">
+              <ma3:message code="PMSSMT11314">MODNM</ma3:message>
+            </th>
+            <th scope="col">
+              <ma3:message code="PMSSMT11315">MSG(한글)</ma3:message>
+            </th>
+            <th scope="col">
+              <ma3:message code="PMSSMT11316">MSG(영문)</ma3:message>
+            </th>
+            <th scope="col">
+              <ma3:message code="PMSSMT11317">상세보기</ma3:message>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="boardList">
+          <tr>
+            <td data-name="RNCNT"></td>
+            <td data-name="CHNNL_NM"></td>
+            <td data-name="ERR_CD"></td>
+            <td data-name="ERR_MODE"></td>
+            <td data-name="IN_IDENT"></td>
+            <td data-name="ERR_MSG_KR"></td>
+            <td data-name="ERR_MSG_ER"></td>
+            <td>
+              <button type="button" class="tag3">
+                <ma3:message code="PMSSMT11317">상세보기</ma3:message>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="adm-list-paging">
+      <div id="pagingDiv"></div>
+      <div class="btn">
+        <a href="javascript:void(0);" id="admBtnWrite" class="adm-btn-write"
+          ><ma3:message code="PMSSMT11309">등록</ma3:message></a
+        >
+      </div>
+    </div>
+  </form>
+  <!-- // #content end-->
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  var codeListTr = null;
+  documentReady("#PMSSMTBER001_10V", function (dom) {
+    var json = {};
+    /* 검색유무 */
+    var isSearch = true;
+    var paging = "";
+    var pageSize = "20"; /* 페이지 사이즈 */
+    var schChnnlCd = "";
+    var schStatCd = "";
+    var schKword = "";
+    /* Table List 생성 */
+    codeListTr = $(dom).find("#boardList").lister();
+    codeListTr.ready().effect("fold", 10);
+
+    /* 화면 로드 */
+    function setPage() {
+      paging = "${ACTION_DATA.paging}";
+      pageSize = "${ACTION_DATA.pageSize}";
+
+      schChnnlCd = "${ACTION_DATA.schChnnlCd}";
+      schStatCd = "${ACTION_DATA.schStatCd}";
+      schKword = "${ACTION_DATA.schKword}";
+
+      $(dom)
+        .find("[data-name=schStatCd]")
+        .val(schStatCd)
+        .prop("selected", true);
+      $(dom).find("[data-name=schKword]").val(schKword);
+      $(dom)
+        .find("[data-name=pageSize]")
+        .val(pageSize || "20");
+
+      /* 채널정보 */
+      var chnData = {
+        chnnlCd: "-",
+      };
+      loadAction(
+        chnData,
+        dom,
+        "/service/PMSSMTBER001_103S.act",
+        function (data) {
+          var chnJson = data.CHNNL_LIST || {};
+          if (chnJson.length > 0) {
+            delSelectAllOptions("schChnnlCd");
+            addSelectOptions(
+              "schChnnlCd",
+              "<ma3:message code='PMSSMT11302'>채널구분</ma3:message>",
+              ""
+            );
+            for (var i = 0; i < chnJson.length; i++) {
+              addSelectOptions(
+                "schChnnlCd",
+                chnJson[i].CHNNL_NM,
+                chnJson[i].CHNNL_MK_CD
+              );
+            }
+            $(dom)
+              .find("[data-name=schChnnlCd]")
+              .val(schChnnlCd)
+              .prop("selected", true);
+          }
+          qryBoardList(paging);
+        }
+      );
+    }
+
+    /* 전체목록 */
+    $(dom)
+      .find(".adm-list-top > a")
+      .bind("click", function () {
+        json = {
+          /* 검색조건 초기화 */
+          schChnnlCd: "",
+          schStatCd: "",
+          schKword: "",
+          pageSize: $(dom)
+            .find("[data-name=pageSize]")
+            .val() /* 페이지 사이즈 */,
+        };
+        qryBoardList(1);
+      });
+
+    /* pageSize 변경 */
+    $(dom)
+      .find("[data-name=pageSize]")
+      .bind("change", function () {
+        pageSize = $(this).val();
+        isSearch = true;
+        paging = 1;
+        ext.paging.nowPageNo = 1;
+        qryBoardList(1);
+      });
+
+    /* 검색 */
+    $(dom)
+      .find("#admBtnSearch")
+      .bind("click", function () {
+        isSearch = true;
+        paging = 1;
+        ext.paging.nowPageNo = 1;
+        qryBoardList(1);
+        return;
+      });
+
+    /* 엑셀 다운로드 */
+    $(dom)
+      .find("#admBtnDownload")
+      .bind("click", function () {
+        xlsChnnlCd = $(dom).find("[data-name=schChnnlCd]").val();
+        xlsStatCd = $(dom).find("[data-name=schStatCd]").val();
+        xlsKword = $(dom).find("[data-name=schKword]").val();
+
+        $("#frm")
+          .attr({
+            target: "excelIframe",
+            action:
+              "/service/PMSSMTBER001_104S.act?xlsChnnlCd=" +
+              xlsChnnlCd +
+              "&xlsStatCd=" +
+              xlsStatCd +
+              "&xlsKword=" +
+              xlsKword,
+          })
+          .submit();
+        return;
+      });
+
+    /* 등록버튼 */
+    $(dom)
+      .find("#admBtnWrite")
+      .bind("click", function () {
+        loadView("/service/PMSSMTBER001_20V.view", dom, {});
+        return;
+      });
+
+    /* 전채널에러 정보 DB조회 */
+    function qryBoardList(cPage) {
+      if (isSearch == true) {
+        json = {};
+        $(dom).find("[data-name]").inputToJson(json);
+        isSearch = false;
+      }
+      json.paging = cPage || 1; /* 값이 없을경우 1페이지 노출 */
+      loadAction(json, dom, "/service/PMSSMTBER001_102S.act", function (data) {
+        codeListTr.empty();
+        var dataList = data.DATA_LIST;
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (inx, value) {
+            codeListTr.add(value, function (row, item) {
+              $(row).jsonToInput(item, "");
+              $(row)
+                .find(".tag3")
+                .bind("click", function () {
+                  json.CHNNL_MK_CD = item.CHNNL_MK_CD;
+                  json.ERR_CD = item.ERR_CD;
+                  json.ERR_MODE = item.ERR_MODE;
+
+                  loadView("/service/PMSSMTBER001_20V.view", dom, json);
+                });
+            });
+          });
+        }
+
+        /* 목록, 취소 페이징 처리 */
+        ext.paging.nowPageNo = paging || 1;
+        /* 페이지 등록 */
+        ext.paging.create(
+          "#pagingDiv",
+          data.TOTAL_COUNT,
+          pageSize,
+          function (num) {
+            qryBoardList(num);
+            paging = num;
+          },
+          false
+        );
+        $(dom).find("#totalCnt").text(data.TOTAL_COUNT);
+      });
+    }
+
+    setPage();
+  });
+  //]]>
+</script>

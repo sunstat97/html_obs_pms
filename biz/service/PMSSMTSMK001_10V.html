@@ -1,0 +1,316 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 서비스관리 > 추천 검색어 관리 * 설 명 : 추천 검색어 관리 조회
+* 작 성 자 : 서홍민 (926876) * 작 성 일 : 2019. 02. 27 * 관련 서비스 : *
+PMSSMTSMK001_101S ( 추천 검색어 관리(Search 메뉴 키워드관리 조회) *
+PMSSMTSMK001_102S ( 추천 검색어 관리(Search 메뉴 키워드관리 정렬순서 조회) * *
+Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2019. 02. 27/서홍민)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSMTSMK001_10V">
+  <!-- #content -->
+
+  <div class="adm-top-search">
+    <div class="inner">
+      <span class="tit"
+        ><ma3:message code="PMSSMT11001">분류선택</ma3:message></span
+      >
+      <span class="form-radio">
+        <input
+          type="radio"
+          id="loctnCd_1"
+          name="loctnCd"
+          data-name="loctnCd"
+          value="LN1001"
+        />
+        <label for="loctnCd_1"
+          ><ma3:message code="PMSSMT11002">국문</ma3:message></label
+        >
+      </span>
+      <span class="form-radio">
+        <input
+          type="radio"
+          id="loctnCd_2"
+          name="loctnCd"
+          data-name="loctnCd"
+          value="LN1002"
+        />
+        <label for="loctnCd_2"
+          ><ma3:message code="PMSSMT11003">영문</ma3:message></label
+        >
+      </span>
+    </div>
+    <div class="inner">
+      <span class="tit"
+        ><ma3:message code="PMSSMT11004">게시여부</ma3:message></span
+      >
+      <span class="form-radio">
+        <input
+          type="radio"
+          id="dFlag_1"
+          name="dFlag"
+          data-name="dFlag"
+          value="Z00001"
+        />
+        <label for="radio2_1"
+          ><ma3:message code="PMSSMT11005">게시</ma3:message></label
+        >
+      </span>
+      <span class="form-radio">
+        <input
+          type="radio"
+          id="dFlag_2"
+          name="dFlag"
+          data-name="dFlag"
+          value="Z00002"
+        />
+        <label for="radio2_2"
+          ><ma3:message code="PMSSMT11006">비게시</ma3:message></label
+        >
+      </span>
+    </div>
+    <div class="inner">
+      <span class="tit"
+        ><ma3:message code="PMSSMT11007">검색조건</ma3:message></span
+      >
+      <input type="text" id="keywNm" data-name="keywNm" title="검색조건" />
+      <button type="button" id="admBtnSearch" class="adm-btn-search">
+        <ma3:message code="PMSSMT11008">검색</ma3:message>
+      </button>
+    </div>
+  </div>
+
+  <div class="adm-table-list">
+    <table>
+      <caption>
+        <ma3:message code="PMSSMT11009">추천 검색어 관리</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 5%" />
+        <col style="width: 10%" />
+        <col style="width: auto" />
+        <col style="width: 10%" />
+        <col style="width: 15%" />
+        <col style="width: 18%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col"><ma3:message code="PMSSMT11010">No</ma3:message></th>
+          <th scope="col">
+            <ma3:message code="PMSSMT11011">언어구분</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSSMT11012">추천 검색어</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSSMT11013">게시여부</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSSMT11014">작성일</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSSMT11015">노출순서</ma3:message
+            ><button
+              type="button"
+              id="admBtnUp"
+              class="adm-btn-down"
+              value="DESC"
+            >
+              down
+            </button>
+          </th>
+        </tr>
+      </thead>
+      <tbody id="listTr">
+        <tr>
+          <td data-name="RCNT">9</td>
+          <td data-name="LOCTN_CD_NM">국문</td>
+          <td data-name="KEYW_NM">이체</td>
+          <td><em data-name="D_FLAG">Y</em></td>
+          <td data-name="REGIST_DT">2019-03-29</td>
+          <td>
+            <input
+              class="short"
+              id="sortOrd"
+              data-name="SORT_ORD"
+              title="노출순서"
+              placeholder="1"
+            />
+            <button type="button" id="admBtnApply" class="adm-btn-apply">
+              <ma3:message code="PMSSMT11016">적용</ma3:message>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="adm-list-paging">
+    <div id="pagingDiv"></div>
+    <c:if test="${ L_SESSION.LOGIN_DATA.USER_LVL eq 'PUL003'}">
+      <div class="btn">
+        <a href="javascript:void(0);" id="admBtnWrite" class="adm-btn-write"
+          ><ma3:message code="PMSSMT11017">등록</ma3:message></a
+        >
+      </div>
+    </c:if>
+  </div>
+
+  <!-- // #content -->
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  var listTr = null;
+  documentReady("#PMSSMTSMK001_10V", function (dom) {
+    var json = {};
+
+    var isSearch = false;
+
+    var isSortOrd = false;
+
+    /* List 생성 */
+    listTr = $(dom).find("#listTr").lister();
+    listTr.ready().effect("fold", 10);
+
+    /* 정렬 */
+    $(dom)
+      .find("#admBtnUp")
+      .bind("click", function () {
+        json = {};
+        var attrClass = $(this).attr("class");
+        if (attrClass.indexOf("down") > -1) {
+          $(this).removeClass("adm-btn-down");
+          $(this).addClass("adm-btn-up");
+          json.sortOrd = "ASC";
+        } else {
+          $(this).removeClass("adm-btn-up");
+          $(this).addClass("adm-btn-down");
+          json.sortOrd = "DESC";
+        }
+        doList(1);
+      });
+
+    /* 검색 */
+    $(dom)
+      .find("#admBtnSearch")
+      .bind("click", function () {
+        json = {};
+        isSearch = true;
+        doList(1);
+      });
+
+    /* 등록 */
+    $(dom)
+      .find("#admBtnWrite")
+      .bind("click", function () {
+        json = {};
+        loadView("/service/PMSSMTSMK001_20V.view", dom, json);
+      });
+
+    /* DB조회 */
+    function doList(cPage) {
+      // 		json = {};
+
+      // lister 영역 초기화
+      listTr.empty();
+
+      if (isSearch) {
+        json = {};
+        json.dFlag = $(dom).find(":radio[name=dFlag]:checked").val();
+        json.loctnCd = $(dom).find(":radio[name=loctnCd]:checked").val();
+        json.keywNm = $(dom).find("[data-name=keywNm]").val();
+        isSearch = false;
+      }
+
+      json.paging = cPage || 1;
+      //서비스호출
+      loadAction(json, dom, "/service/PMSSMTSMK001_101S.act", function (data) {
+        listTr.empty();
+
+        var dataList = data.result;
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (inx, value) {
+            // lister에 추가
+            listTr.add(value, function (row, item) {
+              //게시여부
+              if (item.D_FLAG == "Z00001") {
+                //item.D_FLAG = '<ma3:message code="PMSBMTNTC013">게시</ma3:message>' ;
+                item.D_FLAG = "게시";
+                $(row).find("[data-name=D_FLAG]").addClass("tag3");
+              } else if (item.D_FLAG == "Z00002") {
+                //item.D_FLAG = '<ma3:message code="PMSBMTNTC014">비게시</ma3:message>';
+                item.D_FLAG = "비게시";
+                $(row).find("[data-name=D_FLAG]").addClass("tag4");
+              }
+
+              $(row).jsonToInput(item);
+
+              // 각 Row의 이벤트는 여기서 처리
+              $(row)
+                .find("#admBtnApply")
+                .on("click", function () {
+                  isSortOrd = true;
+                  var sordJson = {};
+                  sordJson.sortOrd = $(row).find("#sortOrd").val();
+                  sordJson.keywCd = item.KEYW_CD;
+                  loadAction(
+                    sordJson,
+                    dom,
+                    "/service/PMSSMTSMK001_102S.act",
+                    function (resultData) {
+                      /* 적용성공 */
+                      alert(
+                        "<ma3:message code='PMSSMT11018'>노출순서가 변경되었습니다.</ma3:message>"
+                      );
+                      json = {};
+                      loadView("/service/PMSSMTSMK001_10V.view", dom, json);
+                    }
+                  );
+                  return;
+                });
+
+              // 각 Row의 이벤트는 여기서 처리
+              $(row)
+                .bind("click", function () {
+                  if (isSortOrd) {
+                    isSortOrd = false;
+                    return;
+                  }
+                  json = {};
+                  json.keywCd = item.KEYW_CD;
+                  loadView("/service/PMSSMTSMK001_30V.view", dom, json);
+                })
+                .find("#sortOrd")
+                .bind("click", function () {
+                  isSortOrd = true;
+                });
+            });
+          });
+        }
+
+        ext.paging.create(
+          "#pagingDiv",
+          data.totalCount,
+          20,
+          function (num) {
+            doList(num);
+          },
+          false
+        );
+      });
+    }
+
+    // 최초 조회
+    doList(1);
+  }); //documentReady
+  //]]>
+</script>

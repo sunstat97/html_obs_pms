@@ -1,0 +1,417 @@
+<link
+  rel="stylesheet"
+  href="../../resource/css/admin.css"
+/><!-- 퍼블리셔 확인용(기존 include 파일 사용하시면 css 적용됩니다.) -->
+
+<div id="PMSREDSED010_10V">
+  <div class="adm-top-search">
+    <form id="frm" name="frm" method="POST">
+      <button type="button" id="excelBtn" class="adm-btn-download">
+        <ma3:message code="">엑셀다운로드</ma3:message>
+      </button>
+      <iframe id="excelIframe" name="excelIframe" width="0" height="0"></iframe>
+      <div class="inner">
+        <span class="tit">검색기간</span>
+        <input
+          type="date"
+          name="S_DATE"
+          data-name="S_DATE"
+          title="시작일"
+          value="2025-04-01"
+        />
+        ~
+        <input
+          type="date"
+          name="E_DATE"
+          data-name="E_DATE"
+          title="종료일"
+          value="2026-05-01"
+        />
+        <button type="button" id="admBtn01" class="adm-btn1">1개월</button>
+        <button type="button" id="admBtn02" class="adm-btn1">6개월</button>
+        <button type="button" id="admBtn03" class="adm-btn1">1년</button>
+      </div>
+      <div class="inner">
+        <span class="tit"><ma3:message code="">검색조건</ma3:message></span>
+        <select name="" title="발송 구분">
+          <option value="">
+            <ma3:message code="">전체</ma3:message>
+          </option>
+          <option value="">
+            <ma3:message code="">공지</ma3:message>
+          </option>
+          <option value="">
+            <ma3:message code="">혜택</ma3:message>
+          </option>
+          <option value="">
+            <ma3:message code="">기타</ma3:message>
+          </option>
+        </select>
+        <select name="" title="메시지 타입">
+          <option value="">
+            <ma3:message code="">전체</ma3:message>
+          </option>
+          <option value="">
+            <ma3:message code="">요금</ma3:message>
+          </option>
+          <option value="">
+            <ma3:message code="">굴리굴리</ma3:message>
+          </option>
+          <option value="">
+            <ma3:message code="">기타</ma3:message>
+          </option>
+        </select>
+        <input type="text" value="" style="display: none" />
+        <input
+          type="text"
+          name="keyword"
+          data-name="keyword"
+          title="<ma3:message code=''>검색어입력</ma3:message>"
+        />
+        <button type="button" id="searchBt" class="adm-btn-search">
+          <ma3:message code="">검색</ma3:message>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="adm-list-top">
+    <span class="total"
+      ><ma3:message code="PMSPMT001015">건수 : </ma3:message
+      ><ma3:message code="PMSPMT001016">총 </ma3:message
+      ><span id="totalCnt">325</span
+      ><ma3:message code="PMSPMT001017"> 건</ma3:message></span
+    >
+    <select
+      data-name="pageSize"
+      title="<ma3:message code=''>리스트</ma3:message> <ma3:message code=''>출력수</ma3:message>"
+    >
+      <option value="10">
+        <ma3:message code="PMSPMT001018">10개</ma3:message>
+      </option>
+      <option value="30">
+        <ma3:message code="PMSPMT001019">30개</ma3:message>
+      </option>
+      <option value="50">
+        <ma3:message code="PMSPMT001020">50개</ma3:message>
+      </option>
+      <option value="100">
+        <ma3:message code="PMSPMT001021">100개</ma3:message>
+      </option>
+      <option value="200">
+        <ma3:message code="PMSPMT001022">200개</ma3:message>
+      </option>
+    </select>
+  </div>
+
+  <div class="adm-table-list">
+    <table>
+      <caption>
+        <ma3:message code="PMSPMT001010">단발성 발송</ma3:message>
+        <ma3:message code="PMSPMT001023">리스트</ma3:message>
+      </caption>
+      <!-- 2025-12-26 셀 추가(수정1)// -->
+      <colgroup>
+        <col style="width: 6%" />
+        <col style="width: 8%" />
+        <col style="width: 8%" />
+        <col style="width: 10%" />
+        <col style="width: 12%" />
+        <col style="width: 10%" />
+        <col style="width: 10%" />
+        <col style="width: 10%" />
+        <col style="width: 10%" />
+        <col style="width: 8%" />
+        <col style="width: 8%" />
+      </colgroup>
+      <!-- //2025-12-26 셀 추가(수정1) -->
+      <thead>
+        <tr>
+          <th scope="col">No</th>
+          <th scope="col">타입</th>
+          <th scope="col">서브타입</th>
+          <th scope="col">등록자</th>
+          <th scope="col">제목</th>
+          <th scope="col">발송 예정</th>
+          <!-- 2025-12-26 [발송 일시] -> [발송 예정] 로 수정(수정2) -->
+          <th scope="col">발송 등록</th>
+          <!-- 2025-12-26 [발송 등록] 추가(수정3) -->
+          <th scope="col">등록 일시</th>
+          <th scope="col">승인 상태</th>
+          <th scope="col">대상자 다운로드</th>
+          <th scope="col">대상자 삭제</th>
+        </tr>
+      </thead>
+      <tbody id="boardList">
+        <tr>
+          <td>10</td>
+          <td>공지</td>
+          <td>요금</td>
+          <td>홍길동</td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >제목 15자이면 말줄임표가 생기도록 하고 싶습니다.</a
+            >
+          </td>
+          <td>2026-05-02 14:00</td>
+          <td>2026-05-02 14:00</td>
+          <!-- 2025-12-26 [발송 등록] 추가(수정4) -->
+          <td>2026-05-02</td>
+          <td>입력중</td>
+          <td><a href="#" class="tag2">다운로드</a></td>
+          <td><a href="#" class="tag2">삭제</a></td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td>혜택</td>
+          <td>굴리굴리</td>
+          <td>김제일</td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >15자만 나오는지 확인해보고 싶습니다.</a
+            >
+          </td>
+          <td>2026-05-02 13:30</td>
+          <td>-</td>
+          <!-- 2025-12-26 [발송 등록] 추가(수정4) -->
+          <td>2026-05-02</td>
+          <td>승인완료</td>
+          <td><a href="#" class="tag2">다운로드</a></td>
+          <td><a href="#" class="tag2">삭제</a></td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td>기타</td>
+          <td>기타</td>
+          <td>김제일</td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >15자만 나오는지 확인해보고 싶습니다.</a
+            >
+          </td>
+          <td>2026-05-02 13:30</td>
+          <td>-</td>
+          <!-- 2025-12-26 [발송 등록] 추가(수정4) -->
+          <td>2026-05-02</td>
+          <td>결재대기중</td>
+          <td><a href="#" class="tag2">다운로드</a></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>기타</td>
+          <td>기타</td>
+          <td>김제일</td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >15자만 나오는지 확인해보고 싶습니다.</a
+            >
+          </td>
+          <td>2026-05-02 13:30</td>
+          <td>-</td>
+          <!-- 2025-12-26 [발송 등록] 추가(수정4) -->
+          <td>2026-05-02</td>
+          <td>반려</td>
+          <td><a href="#" class="tag2">다운로드</a></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>기타</td>
+          <td>기타</td>
+          <td>김제일</td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >15자만 나오는지 확인해보고 싶습니다.</a
+            >
+          </td>
+          <td>2026-05-02 13:30</td>
+          <td>-</td>
+          <!-- 2025-12-26 [발송 등록] 추가(수정4) -->
+          <td>2026-05-02</td>
+          <td>취소요청</td>
+          <td><a href="#" class="tag2">다운로드</a></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>기타</td>
+          <td>기타</td>
+          <td>김제일</td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >15자만 나오는지 확인해보고 싶습니다.</a
+            >
+          </td>
+          <td>2026-05-02 13:30</td>
+          <td>-</td>
+          <!-- 2025-12-26 [발송 등록] 추가(수정4) -->
+          <td>2026-05-02</td>
+          <td>1차결재완료</td>
+          <td><a href="#" class="tag2">다운로드</a></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>기타</td>
+          <td>기타</td>
+          <td>김제일</td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >15자만 나오는지 확인해보고 싶습니다.</a
+            >
+          </td>
+          <td>2026-05-02 13:30</td>
+          <td>-</td>
+          <!-- 2025-12-26 [발송 등록] 추가(수정4) -->
+          <td>2026-05-02</td>
+          <td>승인완료</td>
+          <td><a href="#" class="tag2">다운로드</a></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>기타</td>
+          <td>기타</td>
+          <td>김제일</td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >15자만 나오는지 확인해보고 싶습니다.</a
+            >
+          </td>
+          <td>2026-05-02 13:30</td>
+          <td>-</td>
+          <!-- 2025-12-26 [발송 등록] 추가(수정4) -->
+          <td>2026-05-02</td>
+          <td>승인완료</td>
+          <td><a href="#" class="tag2">다운로드</a></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>기타</td>
+          <td>기타</td>
+          <td>김제일</td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >15자만 나오는지 확인해보고 싶습니다.</a
+            >
+          </td>
+          <td>2026-05-02 13:30</td>
+          <td>-</td>
+          <!-- 2025-12-26 [발송 등록] 추가(수정4) -->
+          <td>2026-05-02</td>
+          <td>승인완료</td>
+          <td>
+            <a href="#" class="tag2">다운로드</a>
+          </td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>기타</td>
+          <td>기타</td>
+          <td>김제일</td>
+          <td>
+            <a
+              href="#"
+              class="t-center p-l0"
+              style="
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 140px;
+              "
+              >15자만 나오는지 확인해보고 싶습니다.</a
+            >
+          </td>
+          <td>2026-05-02 13:30</td>
+          <td>-</td>
+          <!-- 2025-12-26 [발송 등록] 추가(수정4) -->
+          <td>2026-05-02</td>
+          <td>승인완료</td>
+          <td><a href="#" class="tag2">다운로드</a></td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="adm-list-paging">
+    <div id="pagingDiv"></div>
+    <div class="btn" data-name="BTN_ADD_OPEN">
+      <a href="javascript:void(0);" id="applyBt" class="adm-btn-write">등록</a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,84 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > IB ADMIN > 계좌비트보정 * 설 명 : * 작 성 자 : 신정선
+(920120) * 작 성 일 : 2023. 02. 17 * 관련 서비스 : * Copyright ⓒ SC제일은행. All
+Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2023. 02. 17/신정선)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSADMACC001_10V">
+  <div class="adm-top-search">
+    <div class="inner">
+      <span class="tit">계좌번호 입력</span>
+      <input
+        type="text"
+        id="acttNo"
+        name="acttNo"
+        data-name="acttNo"
+        value=""
+      />
+    </div>
+    <div class="inner">* 계좌번호 11자리를 입력하여주시기 바랍니다.</div>
+  </div>
+
+  <div class="adm-list-paging">
+    <div class="btn">
+      <button type="button" id="tranBtn" class="adm-btn-search">확인</button>
+    </div>
+  </div>
+
+  <div class="adm-table-border top">
+    <table>
+      <tr>
+        <td>
+          <div class="inner" id="result">계좌비트 보정 전입니다.</div>
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSADMACC001_10V", function (dom) {
+    $(dom)
+      .find("#tranBtn")
+      .bind("click", function () {
+        var acctNo = $(dom).find("#acttNo").val();
+
+        if (acctNo == "") {
+          alert("계좌번호를 입력하여 주십시요.");
+          $(dom).find("#acttNo").focus();
+          return false;
+        }
+
+        var param = {
+          acctNo: acctNo,
+        };
+
+        loadAction(
+          param,
+          dom,
+          "/ibadmin/PMSADMACC001_101S.act",
+          function (data) {
+            $(dom)
+              .find("#result")
+              .html("정상적으로 계좌비트 보정 작업이 수행되었습니다.");
+          },
+          function (data) {
+            var errorCode = data["error.code"];
+            var errorMsg = data["error.message"];
+            var errModule = data["error.module"];
+
+            alert(errorCode + " - " + errModule + "\n" + errorMsg);
+          }
+        );
+      });
+  });
+  //]]>
+</script>

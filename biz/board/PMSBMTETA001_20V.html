@@ -1,0 +1,1105 @@
+<!-- 퍼블확인용(개발쪽에서 사용하시면 안되요)// -->
+<script src="../../resource/js/jquery/jquery-3.3.1.min.js"></script>
+<script src="../../resource/js/jquery/jquery-ui.min.js"></script>
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<!-- //퍼블확인용(개발쪽에서 사용하시면 안되요) -->
+
+<script>
+  var iFrameSize = "80px";
+</script>
+
+<!-- <%@include file="/product/smartEditor/SmartEditor2.jsp"%>
+ <% boolean
+isReal = RunningMode.PRODUCT.equals(SystemUtils.getRunningMode()); boolean
+isDevelop = RunningMode.LOCAL.equals(SystemUtils.getRunningMode()) ||
+RunningMode.DEVELOPE.equals(SystemUtils.getRunningMode()) ||
+RunningMode.TEST.equals(SystemUtils.getRunningMode()); //개발만
+체크(LOCAL,UT,SIT) %> -->
+<style>
+  input[readonly="readonly"] {
+    border-color: #bdbec1;
+    background: #eceff3;
+  }
+</style>
+
+<div id="PMSBMTETA00120V">
+  <form
+    id="frm"
+    name="frm"
+    method="post"
+    enctype="multipart/form-data"
+    onSubmit="return false;"
+  >
+    <h2 class="adm-tit">[STEP 1] 완료페이지와 고객을 선택해 주세요</h2>
+    <ul class="adm-text-dot">
+      <li>
+        완료페이지에 배너/이벤트응모/선물함API 실시간 발송을 원하는 조건에 따라
+        커스터마이징 할 수 있습니다.
+      </li>
+    </ul>
+
+    <div class="adm-table-write">
+      <table>
+        <caption>
+          <ma3:message code="PMSBMT005001">제휴사이벤트</ma3:message>
+          <ma3:message code="PMSBMT005022">등록</ma3:message>
+          /
+          <ma3:message code="PMSBMT005024">변경</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSBMT005017">이벤트ID</ma3:message>
+            </th>
+            <td colspan="3"><label data-name="SEQNO"></label></td>
+          </tr>
+          <% if (isReal) { %>
+          <tr>
+            <th scope="row">테스트 이벤트 ID</th>
+            <td colspan="2">
+              <input
+                type="text"
+                class="tit"
+                data-name="EVT_CONTS_ETC"
+                title="테스트 세미나 ID"
+              />
+              <p class="info">
+                * 개발서버 세미나 이벤트 ID 미입력시 결재 반려됩니다. (리얼 게시
+                전 테스트 필수)
+              </p>
+            </td>
+          </tr>
+          <% } %>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSBMT005008">제목</ma3:message>
+            </th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="TITLE"
+                title="<ma3:message code='PMSBMT005025'>검색어입력</ma3:message>"
+              />
+            </td>
+          </tr>
+          <!--
+					<tr>
+                        <th scope="row"><ma3:message code='PMSBMT002054'>언어분류선택</ma3:message></th>
+                        <td colspan="3">
+                            <span class="form-radio">
+                                <input type="radio" name="radio4" id="radio4_1" data-name="LOCTN_CD" value="LN1001" checked="true">
+                                <label for="radio4_1"><ma3:message code='PMSBMT002055'>국문</ma3:message></label>             
+                            </span>
+                            <span class="form-radio">
+                                <input type="radio" name="radio4" id="radio4_2" data-name="LOCTN_CD" value="LN1002">
+                                <label for="radio4_2"><ma3:message code='PMSBMT002056'>영문</ma3:message></label>
+                            </span>
+                        </td>
+                    </tr>
+					-->
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSBMT005020">작성일</ma3:message>
+            </th>
+            <td colspan="3">
+              <input
+                type="date"
+                data-name="W_DATE"
+                title="<ma3:message code='PMSBMT005020'>작성일</ma3:message>"
+              /><input type="hidden" data-name="LOCTN_CD" value="LN1001" />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSBMT005018">게시여부</ma3:message>
+              (<ma3:message code="PMSBMT005018">게시기간</ma3:message>)
+            </th>
+            <td colspan="3">
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio1"
+                  data-name="D_FLAG"
+                  id="radio1_1"
+                  value="Z00001"
+                  checked="true"
+                />
+                <label for="radio1_1"
+                  ><ma3:message code="PMSBMT005030">게시</ma3:message></label
+                >
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio1"
+                  data-name="D_FLAG"
+                  id="radio1_2"
+                  value="Z00002"
+                />
+                <label for="radio1_2"
+                  ><ma3:message code="PMSBMT005031">비게시</ma3:message></label
+                >
+              </span>
+              <span class="form-wrap">
+                <input
+                  type="date"
+                  name="S_DATE"
+                  data-name="S_DATE"
+                  title="<ma3:message code='PMSBMT005029'>게시기간</ma3:message> <ma3:message code='PMSBMT005003'>시작일</ma3:message>"
+                />
+                <select
+                  name="S_TIME"
+                  data-name="S_TIME"
+                  title="<ma3:message code='PMSBMT005032'>시작시간</ma3:message>"
+                ></select>
+                ~
+                <input
+                  type="date"
+                  name="E_DATE"
+                  data-name="E_DATE"
+                  title="<ma3:message code='PMSBMT005029'>게시기간</ma3:message> <ma3:message code='PMSBMT005004'>종료일</ma3:message>"
+                />
+                <select
+                  name="E_TIME"
+                  data-name="E_TIME"
+                  title="<ma3:message code='PMSBMT005033'>종료시간</ma3:message>"
+                ></select>
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">페이지 선택</th>
+            <td colspan="3" id="td_smKind" data-name="td_smKind">
+              <!-- 동적생성 -->
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">고객조건 선택</th>
+            <td colspan="3" id="td_smTbKind" data-name="td_smTbKind">
+              <span class="form-radio"
+                ><input
+                  type="radio"
+                  id="radio9_0"
+                  name="radio9"
+                  data-name="RCPT_DSBRS_PRD_CD"
+                  value=""
+                  checked
+                /><label for="checkbox3">전체</label></span
+              >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              <span class="form-radio"
+                ><input
+                  type="radio"
+                  id="radio9_1"
+                  name="radio9"
+                  data-name="RCPT_DSBRS_PRD_CD"
+                  value="NTB"
+                /><label for="checkbox3">NTB</label></span
+              >
+              <input
+                type="text"
+                data-name="RCPT_DSBRS_PRD_DT"
+                data-filter=":len[1,20]:num"
+                title="Days"
+                style="width: 50px"
+              />
+              Days&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              <span class="form-radio"
+                ><input
+                  type="radio"
+                  id="radio9_2"
+                  name="radio9"
+                  data-name="RCPT_DSBRS_PRD_CD"
+                  value="ETB"
+                /><label for="checkbox4">ETB</label></span
+              >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              <!--
+						    <span class="form-checkbox"><input type="checkbox" id="offerMkType" data-name="OFFER_MK_TYPE" value ="Y"><label for="offerMkType">마케팅동의 필수</label></span> 
+						    <span class="form-checkbox"><input type="checkbox" id="offerPsType" data-name="OFFER_PS_TYPE" value ="Y"><label for="offerPsType">푸쉬동의 필수</label></span> 
+							-->
+
+              마케팅
+              <select
+                name="OFFER_MK_TYPE"
+                data-name="OFFER_MK_TYPE"
+                title="마케팅"
+                style="margin-left: 0px"
+              >
+                <option value="A">상관없음</option>
+                <option value="Y">동의</option>
+                <option value="N">미동의</option></select
+              >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              전자금융
+              <select
+                name="OFFER_PS_TYPE"
+                data-name="OFFER_PS_TYPE"
+                title="전자금융"
+              >
+                <option value="A">상관없음</option>
+                <option value="Y">가입</option>
+                <option value="N">미가입</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSBMT005026">제휴처</ma3:message>
+              <ma3:message code="PMSBMT005027">선택</ma3:message>
+            </th>
+            <td>
+              <input
+                type="text"
+                readonly="readonly"
+                title="제휴처 검색"
+                data-name="ALLINC_NM"
+              />
+              <a
+                href="javascript:void(0);"
+                class="adm-btn"
+                data-name="ALLINC_CODE_BTN"
+                style="width: 150px"
+                ><ma3:message code="PMSBMT005026">제휴처</ma3:message>
+                <ma3:message code="PMSBMT005010">검색</ma3:message></a
+              ><input type="hidden" data-name="ALLINC_CODE" />
+            </td>
+            <td colspan="2">
+              <input
+                type="text"
+                readonly="readonly"
+                title="제휴처 쿠폰"
+                data-name="COUPON_NM"
+              />
+              <a
+                href="javascript:void(0);"
+                class="adm-btn"
+                data-name="COUPON_NO_BTN"
+                style="width: 150px"
+                >제휴처 쿠폰선택</a
+              ><input type="hidden" data-name="COUPON_NO" />
+              <font class="info"
+                >&nbsp;&nbsp;※ 제휴사이벤트를 진행한다면 선택해주세요.</font
+              >
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">담당자</th>
+            <td colspan="3">
+              <input
+                type="text"
+                readonly="readonly"
+                title="담당자"
+                data-name="USER_NM"
+                value="${L_SESSION.LOGIN_DATA.USER_NM}"
+              />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="adm-tit">[STEP 2] 커스텀 하기</h2>
+    <ul class="adm-text-dot">
+      <li>고객에게 제공할 컨텐츠를 구성해 주세요.</li>
+      <li>원한다면 완료페이지 진입 시 고객에게 LMS 발송도 가능합니다.</li>
+    </ul>
+
+    <div class="adm-table-write">
+      <table>
+        <caption>
+          <ma3:message code="PMSBMT005001">제휴사이벤트</ma3:message>
+          <ma3:message code="PMSBMT005022">등록</ma3:message>
+          /
+          <ma3:message code="PMSBMT005024">변경</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSBMT005035">제공유형</ma3:message>
+            </th>
+            <td colspan="3">
+              <span class="form-checkbox"
+                ><input
+                  type="checkbox"
+                  id="offerType_1"
+                  data-name="OFFER_TYPE"
+                  value="01"
+                /><label for="offerType_1"
+                  ><ma3:message code="PMSBMT005036">응모</ma3:message></label
+                ></span
+              >
+              <span class="form-checkbox"
+                ><input
+                  type="checkbox"
+                  id="offerType_2"
+                  data-name="OFFER_TYPE"
+                  value="02"
+                /><label for="offerType_2"
+                  ><ma3:message code="PMSBMT005028">쿠폰</ma3:message></label
+                ></span
+              >
+              <span class="form-checkbox"
+                ><input
+                  type="checkbox"
+                  id="offerType_3"
+                  data-name="OFFER_TYPE"
+                  value="03"
+                /><label for="offerType_3"
+                  ><ma3:message code="PMSBMT005037">링크</ma3:message></label
+                ></span
+              >
+            </td>
+          </tr>
+          <tr id="realtimeTr" style="display: none">
+            <th scope="row">실시간 지급 (선물모델 선택)</th>
+            <td colspan="3">
+              <input
+                type="text"
+                id="modelSel"
+                data-name="GIFT_MDL_TITLE"
+                title="실시간 지급 (선물모델 선택)"
+                readonly="readonly"
+              />
+              <input type="hidden" data-name="GIFT_MDL_ID" />
+              <a
+                href="javascript:void(0);"
+                class="adm-btn"
+                data-name="MODEL_BTN"
+                >조회</a
+              >
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">배너 이미지</th>
+            <td colspan="3">
+              <div class="adm-form-img">
+                <div class="adm-notice">
+                  <em data-name="imgFileName"
+                    ><ma3:message code="PMSBMT005052">업로드</ma3:message> :
+                    404055_e_green_6_pin.jpg</em
+                  >
+                  <button
+                    type="button"
+                    data-name="imgView"
+                    class="adm-btn-preview"
+                  >
+                    <ma3:message code="PMSBMT005053">미리보기</ma3:message>
+                  </button>
+                  <button
+                    type="button"
+                    data-name="imgDel"
+                    class="adm-btn-delete"
+                  >
+                    <ma3:message code="PMSBMT005054">삭제</ma3:message>
+                  </button>
+                </div>
+
+                <input
+                  type="file"
+                  id="imgFile"
+                  name="imgFile"
+                  data-name="fileSearach2"
+                  style="display: none"
+                />
+                <input type="hidden" data-name="ATTFILE_DTL_IMG" value="" />
+                <input type="hidden" data-name="ATTFILE_DTL_URL" value="" />
+
+                <input
+                  type="text"
+                  data-name="imgFileNmTxt"
+                  title="<ma3:message code='PMSBMT005055'>파일경로</ma3:message>"
+                  class="tit"
+                  disabled="true"
+                />
+                <button
+                  type="button"
+                  data-name="fileSerach1"
+                  class="adm-btn-search3"
+                >
+                  <ma3:message code="PMSBMT005056">찾아보기</ma3:message>
+                </button>
+                <button type="button" class="adm-btn-regist">
+                  <ma3:message code="PMSBMT005057">등록</ma3:message>
+                </button>
+                <p class="info">
+                  상품이미지는 jpg로 등록하셔야 최적화 된 이미지를 노출하실 수
+                  있습니다.
+                </p>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">LMS 발송여부</th>
+            <td colspan="3">
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio5"
+                  id="radio5_1"
+                  data-name="LMS_STATUS"
+                  value="Y"
+                />
+                <label for="radio5_1">발송</label
+                ><!-- 발송 -->
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio5"
+                  id="radio5_2"
+                  data-name="LMS_STATUS"
+                  value="N"
+                  checked="true"
+                />
+                <label for="radio5_2">미발송</label
+                ><!-- 미발송 -->
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">LMS 제목 (100byte)</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="LMS_TITLE"
+                title="LMS 제목"
+                maxlength="100"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">LMS 내용 (1000byte)</th>
+            <td colspan="3">
+              <textarea
+                cols="100"
+                rows="6"
+                style="width: 810px; height: 100px"
+                data-name="LMS_CONTENTS"
+                name="LMS_CONTENTS"
+                id="LMS_CONTENTS"
+                maxlength="1000"
+              ></textarea>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="adm-tit" style="display: none">
+      [STEP 3] 이벤트 응모방식을 선택해 주세요
+    </h2>
+    <ul class="adm-text-dot" style="display: none">
+      <li>고객에게 제공할 컨텐츠를 구성해 주세요.</li>
+      <li>원한다면 완료페이지 진입 시 고객에게 LMS 발송도 가능합니다.</li>
+    </ul>
+
+    <div class="adm-table-write" style="display: none">
+      <table>
+        <caption>
+          <ma3:message code="PMSBMT005023">이벤트</ma3:message
+          ><ma3:message code="PMSBMT005036">응모</ma3:message
+          ><ma3:message code="PMSBMT005040">정보</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: auto" />
+          <col style="width: 15%" />
+          <col style="width: auto" />
+        </colgroup>
+        <tbody data-name="alrAdd">
+          <tr>
+            <th scope="row">응모처리</th>
+            <td>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio6"
+                  id="radio6_1"
+                  data-name="REGIST_FLAG"
+                  checked="true"
+                  value="Y"
+                />
+                <label for="radio6_1">응모하기 버튼제공</label>
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio6"
+                  id="radio6_2"
+                  data-name="REGIST_FLAG"
+                  value="N"
+                />
+                <label for="radio6_2">자동응모</label>
+              </span>
+            </td>
+            <th scope="row">
+              <ma3:message code="PMSBMT005041">경품</ma3:message
+              ><ma3:message code="PMSBMT005042">수령</ma3:message
+              ><ma3:message code="PMSBMT005043">주소</ma3:message>
+            </th>
+            <td>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio2"
+                  id="radio2_1"
+                  data-name="GIT_ADDR_EXPS_YN"
+                  checked="true"
+                  value="Y"
+                />
+                <label for="radio2_1"
+                  ><ma3:message code="PMSBMT005030">게시</ma3:message></label
+                >
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio2"
+                  id="radio2_2"
+                  data-name="GIT_ADDR_EXPS_YN"
+                  value="N"
+                />
+                <label for="radio2_2"
+                  ><ma3:message code="PMSBMT005031">비게시</ma3:message></label
+                >
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSBMT005044">영업점</ma3:message
+              ><ma3:message code="PMSBMT005040">정보</ma3:message>
+            </th>
+            <td colspan="3">
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio3"
+                  id="radio3_1"
+                  data-name="BRNCH_EXPS_YN"
+                  checked="true"
+                  value="Y"
+                />
+                <label for="radio3_1"
+                  ><ma3:message code="PMSBMT005030">게시</ma3:message></label
+                >
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio3"
+                  id="radio3_2"
+                  data-name="BRNCH_EXPS_YN"
+                  value="N"
+                />
+                <label for="radio3_2"
+                  ><ma3:message code="PMSBMT005031">비게시</ma3:message></label
+                >
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSBMT005045">유의사항</ma3:message>
+            </th>
+            <td colspan="3">
+              <textarea
+                name="CAUTN"
+                id="CAUTN"
+                rows="10"
+                cols="100"
+                style="width: 766px; height: 80px; display: none"
+              >
+              </textarea>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="adm-table-write"></div>
+    <h2 class="adm-tit">
+      <button type="button" class="adm-btn-add" data-name="alrAddFile">
+        <ma3:message code="PMSBMT005046">약관</ma3:message
+        ><ma3:message code="PMSBMT005047">추가</ma3:message>
+      </button>
+    </h2>
+    <br />
+    <h2 class="adm-tit">[STEP 3] 완료페이지 하단 버튼을 구성해 주세요</h2>
+    <ul class="adm-text-dot">
+      <li>
+        원하는 스타일로 버튼을 제공할 수 있습니다. 링크와 버튼 디자인을 선택해
+        주세요.
+      </li>
+    </ul>
+
+    <div class="adm-table-write">
+      <table>
+        <caption>
+          <ma3:message code="PMSBMT005023">이벤트</ma3:message
+          ><ma3:message code="PMSBMT005022">등록</ma3:message
+          ><ma3:message code="PMSBMT005048">버튼</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: auto" />
+        </colgroup>
+        <tbody data-name="EVENT_ALLINC_BTN">
+          <!-- 이벤트 버튼 추가 영역 -->
+        </tbody>
+      </table>
+    </div>
+    <h2 class="adm-tit">
+      <button type="button" class="adm-btn-add" data-name="EVENT_BTN_ADD">
+        <ma3:message code="PMSBMT005048">버튼</ma3:message>
+        <ma3:message code="PMSBMT005047">추가</ma3:message>
+      </button>
+    </h2>
+
+    <h2 class="adm-tit">
+      [STEP 4] 완료페이지에 추가할 유의사항을 입력해 주세요
+    </h2>
+    <ul class="adm-text-dot">
+      <li>
+        완료페이지에 배너/이벤트응모/선물함API 실시간 발송을 원하는 조건에 따라
+        커스터마이징 할 수 있습니다.
+      </li>
+    </ul>
+
+    <div class="adm-table-write">
+      <table>
+        <caption>
+          <ma3:message code="PMSBMT005023">이벤트</ma3:message
+          ><ma3:message code="PMSBMT005022">등록</ma3:message
+          ><ma3:message code="PMSBMT005048">버튼</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: auto" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">유의사항</th>
+            <td>
+              <input
+                type="text"
+                class="tit"
+                data-name="NOTICE_TITLE"
+                title="유의사항 제목"
+                maxlength="100"
+              /><br />
+              <textarea
+                cols="100"
+                rows="6"
+                style="width: 810px; height: 100px"
+                data-name="NOTICE_CONTS"
+                name="NOTICE_CONTS"
+                id="NOTICE_CONTS"
+                maxlength="1000"
+              ></textarea>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">심사필</th>
+            <td>
+              <input
+                type="text"
+                class="tit"
+                data-name="JDG_NUM"
+                title="심사필"
+                maxlength="100"
+              />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="adm-table-write" data-name="APPR_REQ_DSG">
+      <jsp:include page="/WEB-INF/views/pms/biz/common/PMSCMMSAM001_20V.jsp" />
+      <table>
+        <caption>
+          <ma3:message code="PMSBMT000001">승인요청내용 입력</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSBMT000002">승인요청내용</ma3:message>
+            </th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="EVT_TGT_MTEXT"
+                title="승인요청내용 입력"
+              />
+              <p class="info">
+                <ma3:message code="PMSBMT000003"
+                  >승인 요청사항을 등록합니다.</ma3:message
+                >
+              </p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="adm-table-write" data-name="APPR_REQ">
+      <jsp:include page="/WEB-INF/views/pms/biz/common/PMSCMMSAM001_30V.jsp" />
+      <table>
+        <caption>
+          <ma3:message code="PMSBMT000001">승인요청내용 입력</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSBMT000002">승인요청내용</ma3:message>
+            </th>
+            <td colspan="3">
+              <textarea
+                cols="100"
+                rows="5"
+                title="<ma3:message code='PMSBMT000001'>승인요청내용 입력</ma3:message>"
+                data-name="APPR_REQ_TXT"
+              ></textarea>
+              <p class="info">
+                <ma3:message code="PMSBMT000003"
+                  >승인 요청사항을 등록합니다.</ma3:message
+                >
+              </p>
+              <input type="hidden" data-name="APP_STATUS" />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="adm-list-paging" data-name="APPR_REQ1">
+      <div class="f-left">
+        <a href="#none;" class="adm-btn-list"
+          ><ma3:message code="PMSBMT000004">목록</ma3:message></a
+        >
+      </div>
+      <div class="btn">
+        <button type="button" class="adm-btn-write" data-name="BTN_TMP_SAVE">
+          <ma3:message code="PMSBMT000005">임시저장</ma3:message>
+        </button>
+        <a href="#none;" class="adm-btn-write" data-name="BTN_APPR_REQ_SAVE"
+          ><ma3:message code="PMSBMT000006">승인요청</ma3:message></a
+        >
+        <a href="#none;" class="adm-btn-write" data-name="BTN_APPR_REQ_SAVE_RE"
+          ><ma3:message code="PMSBMT000007">재승인요청</ma3:message></a
+        >
+        <a
+          href="#none;"
+          class="adm-btn-cancel"
+          data-name="BTN_APPR_REQ_SAVE_CANCLE"
+          ><ma3:message code="PMSBMT000008">승인요청 취소</ma3:message></a
+        >
+      </div>
+    </div>
+
+    <div class="adm-table-write" data-name="APPR_SIGN1">
+      <table>
+        <caption>
+          <ma3:message code="PMSBMT000009">결재내용입력</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSBMT000009">결재내용입력</ma3:message>
+            </th>
+            <td colspan="3">
+              <textarea
+                cols="100"
+                rows="5"
+                title="<ma3:message code='PMSBMT000009'>결재내용입력</ma3:message>"
+                data-name="APPR_SIGN_TXT"
+              ></textarea>
+              <p class="info">
+                <ma3:message code="PMSBMT000010"
+                  >결재 내용을 등록합니다.</ma3:message
+                >
+              </p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="adm-list-paging" data-name="APPR_SIGN">
+      <div class="f-left">
+        <a href="#none;" class="adm-btn-list" data-name="BTN_LIST"
+          ><ma3:message code="PMSBMT000004">목록</ma3:message></a
+        >
+      </div>
+      <div class="btn">
+        <a href="#none;" class="adm-btn-cancel" data-name="BTN_APPR_SIGN_SAVE"
+          ><ma3:message code="PMSBMT000011">승인</ma3:message></a
+        >
+        <a href="#none;" class="adm-btn-cancel" data-name="BTN_APPR_SIGN_RETURN"
+          ><ma3:message code="PMSBMT000012">반려</ma3:message></a
+        >
+      </div>
+    </div>
+
+    <!--
+    <div class="adm-list-paging">
+      <div class="btn">
+        <button type="button" class="adm-btn-write">
+          <ma3:message code="PMSBMT005022">등록</ma3:message>
+        </button>
+        <a href="#" class="adm-btn-cancel"
+          ><ma3:message code="PMSBMT005049">취소</ma3:message></a
+        >
+      </div>
+    </div>
+    -->
+
+    <!--  dialog1 제휴처검색 -->
+    <div
+      class="pop-content"
+      id="modal_1"
+      title="<ma3:message code='PMSBMT005059'>제휴처 검색</ma3:message>"
+    >
+      <div class="adm-top-search">
+        <div class="inner">
+          <span class="tit"
+            ><ma3:message code="PMSBMT005060">제휴처명</ma3:message></span
+          >
+          <input
+            type="text"
+            title="<ma3:message code='PMSBMT005061'>제휴처명 입력</ma3:message>"
+            data-name="ALLINC_NM1"
+          />
+        </div>
+        <div class="inner">
+          <span class="tit"
+            ><ma3:message code="PMSBMT005062">제휴코드</ma3:message></span
+          >
+          <input
+            type="text"
+            title="<ma3:message code='PMSBMT005063'>제휴코드 입력</ma3:message>"
+            data-name="ALLINC_CODE1"
+          />
+          <button type="button" class="adm-btn-search" data-name="ALLINC_BTN">
+            <ma3:message code="PMSBMT005064">검색</ma3:message>
+          </button>
+        </div>
+      </div>
+      <div class="adm-table-list">
+        <table>
+          <caption>
+            <ma3:message code="PMSBMT005065">제휴처 리스트</ma3:message>
+          </caption>
+          <colgroup>
+            <col style="width: 5%" />
+            <col style="width: auto" />
+            <col style="width: auto" />
+            <col style="width: 15%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">
+                <ma3:message code="PMSBMT005066">번호</ma3:message>
+              </th>
+              <th scope="col">
+                <ma3:message code="PMSBMT005067">제휴처명</ma3:message>
+              </th>
+              <th scope="col">
+                <ma3:message code="PMSBMT005068">제휴코드</ma3:message>
+              </th>
+              <th scope="col">
+                <ma3:message code="PMSBMT005069">등록일</ma3:message>
+              </th>
+            </tr>
+          </thead>
+          <tbody data-name="PRVN_LIST"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!--  dialog2 제휴사 쿠폰 검색 -->
+    <div class="pop-content" id="modal_2" title="제휴사 쿠폰 검색">
+      <div class="adm-top-search">
+        <span class="tit">제휴처명</span>
+        <input type="text" data-name="ALLINC_CODE_NM" title="검색어입력" />
+        <button type="button" class="adm-btn-search" data-name="ALLINC_BTN1">
+          검색
+        </button>
+      </div>
+
+      <div class="adm-table-list">
+        <table>
+          <caption>
+            제휴사 쿠폰 리스트
+          </caption>
+          <colgroup>
+            <col style="width: 5%" />
+            <col style="width: auto" />
+            <col style="width: 20%" />
+            <col style="width: 15%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">번호</th>
+              <th scope="col">제휴처 쿠폰명</th>
+              <th scope="col">쿠폰코드</th>
+              <th scope="col">등록일</th>
+            </tr>
+          </thead>
+          <tbody data-name="PRVN_LIST1"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 상품검색팝업 -->
+    <div class="pop-content" id="modal_3" title="상품조회">
+      <ul class="adm-text-dot">
+        <li>상품명 또는 상품코드로 검색 가능합니다.</li>
+      </ul>
+
+      <div class="adm-top-search">
+        <span class="tit">검색</span>
+        <select title="구분" name="PRDCT_CD_LIST" data-name="PRDCT_CD_LIST">
+          <option>전체</option>
+        </select>
+        <input type="text" title="검색어입력" data-name="PRDCT_NM" />
+        <button type="button" class="adm-btn-search" data-name="PRDCT_BTN1">
+          검색
+        </button>
+      </div>
+
+      <div class="adm-table-list">
+        <table>
+          <caption>
+            상품조회
+          </caption>
+          <colgroup>
+            <!--   <col style="width:5%;">  -->
+            <col style="width: 5%" />
+            <col style="width: auto" />
+            <col style="width: auto" />
+            <col style="width: auto" />
+            <col style="width: 15%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <!--   <th scope="col">선택</th>  -->
+              <th scope="col">구분</th>
+              <th scope="col">상품명</th>
+              <th scope="col">상품코드</th>
+              <th scope="col">판매여부</th>
+              <th scope="col">등록일</th>
+            </tr>
+          </thead>
+          <tbody data-name="PRVN_LIST2"></tbody>
+        </table>
+      </div>
+    </div>
+    <div
+      class="pop-content"
+      id="modal_4"
+      title="<ma3:message code='PMSPMT004088'>이미지 미리보기</ma3:message>"
+    >
+      <div class="adm-image-preview"><img src="" id="imgViewer" /></div>
+    </div>
+    <!-- 실시간 지급 (선물모델 선택) 조회팝업 -->
+    <div
+      class="pop-content"
+      id="modal_5"
+      title="실시간 지급 (선물모델 선택) 조회"
+    >
+      <div class="adm-table-list">
+        <table>
+          <caption>
+            실시간 지급 (선물모델 선택) 조회
+          </caption>
+          <colgroup>
+            <col style="width: 5%" />
+            <col style="width: auto" />
+            <col style="width: auto" />
+            <col style="width: auto" />
+            <col style="width: 15%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">번호</th>
+              <th scope="col">이벤트명</th>
+              <th scope="col">상품명</th>
+              <th scope="col">담당자</th>
+              <th scope="col">게시여부</th>
+            </tr>
+          </thead>
+          <tbody data-name="MODEL_EVENT_LIST"></tbody>
+        </table>
+      </div>
+    </div>
+  </form>
+</div>
+
+<!-- 퍼블확인용(개발쪽에서 사용하시면 안되요)// -->
+<script type="text/javascript">
+  $(document).ready(function () {
+    var dialogOptions = {
+      autoOpen: true,
+      modal: false,
+      resizable: false,
+      width: 800,
+      height: 550,
+      buttons: [
+        {
+          text: "확인",
+          class: "",
+          click: function () {
+            $(this).dialog("close");
+          },
+        },
+        {
+          text: "취소",
+          class: "",
+          click: function () {
+            $(this).dialog("close");
+          },
+        },
+      ],
+      open: function (event, ui) {},
+    };
+
+    $("#modal_1").dialog(dialogOptions);
+    $("#modal_2").dialog(dialogOptions);
+    $("#modal_3").dialog(dialogOptions);
+    $("#modal_4").dialog(dialogOptions);
+    $("#modal_5").dialog(dialogOptions);
+  });
+</script>
+<!-- //퍼블확인용(개발쪽에서 사용하시면 안되요) -->

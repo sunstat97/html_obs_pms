@@ -1,0 +1,39 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 로그아웃 * 설 명 : 로그아웃을 한다 * 작 성 자 : 서홍민
+(926876) * 작 성 일 : 2019. 02. 27 * 관련 서비스 : * PMSLGNLIN001_202S ( 로그인
+서비스 ) * * Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2019. 02. 27/서홍민)
+* </pre
+>
+********************************************************************************
+-->
+<!-- <%@include file="/WEB-INF/views/pms/cmm/layouts/front/resource.jsp"%> --><link
+  rel="stylesheet"
+  href="../../resource/css/admin.css"
+/>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+<meta name="format-detection" content="telephone=no" />
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no"
+/>
+<meta name="format-detection" content="telephone=no" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+
+<% session.invalidate(); %>
+
+<div class="adm-login">
+  <h1>Privilege Management System</h1>
+  <div class="adm-form">
+    <p class="adm-end">
+      <ma3:message code="PMSLGN001038">정상적으로 로그아웃</ma3:message
+      ><br /><ma3:message code="PMSLGN001039">되었습니다.</ma3:message>
+    </p>
+  </div>
+</div>

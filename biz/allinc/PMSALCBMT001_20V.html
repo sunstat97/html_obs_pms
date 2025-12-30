@@ -1,0 +1,275 @@
+<!-- 퍼블확인용(개발쪽에서 사용하시면 안되요)// -->
+<script src="../../resource/js/jquery/jquery-3.3.1.min.js"></script>
+<script src="../../resource/js/jquery/jquery-ui.min.js"></script>
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<!-- //퍼블확인용(개발쪽에서 사용하시면 안되요) -->
+
+<div id="PMSALCBMT001_20V">
+  <div class="adm-table-write">
+    <table>
+      <caption>
+        제휴대출 등록/관리
+      </caption>
+      <colgroup>
+        <col style="width: 15%" />
+        <col style="width: 35%" />
+        <col style="width: 15%" />
+        <col style="width: 35%" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th scope="row">제휴은행 ID *</th>
+          <td colspan="3">
+            <input
+              type="text"
+              data-filter=":len[1,3]:num"
+              data-name="ALLINC_ORG_CODE"
+              title="제휴사ID입력"
+              maxlength="3"
+              class="w400"
+            />
+            <button
+              type="button"
+              data-name="btnCheckAllincOrgCode"
+              class="adm-btn-search"
+            >
+              중복조회
+            </button>
+            <button
+              type="button"
+              data-name="btnSearchPopOpen"
+              class="adm-btn-search2"
+            >
+              제휴은행검색
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">제휴은행명 *</th>
+          <td colspan="3">
+            <input
+              type="text"
+              data-name="ALLINC_ORG_NM"
+              title="제휴사명"
+              maxlength="30"
+              class="full"
+            />
+            <p class="info">최대 30글자까지 입력해 주세요.</p>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">제휴기간 *</th>
+          <td colspan="3">
+            <span class="form-wrap">
+              <input
+                type="date"
+                name="S_DATE"
+                data-name="S_DATE"
+                title="게시기간 시작일"
+              />
+              <select
+                name="S_TIME"
+                data-name="S_TIME"
+                title="시작시간"
+              ></select>
+              ~
+              <input
+                type="date"
+                name="E_DATE"
+                data-name="E_DATE"
+                title="게시기간 종료일"
+              />
+              <select
+                name="E_TIME"
+                data-name="E_TIME"
+                title="종료시간"
+              ></select>
+            </span>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">연결URL</th>
+          <td colspan="3">
+            <input
+              type="text"
+              data-name="ALLINC_URL"
+              title="URL"
+              class="full"
+            />
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">제휴은행 CI 이미지</th>
+          <td colspan="3">
+            <div class="adm-form-img">
+              <div class="adm-notice" id="imgShowDt">
+                <em data-name="imgFileName"></em>
+                <button
+                  type="button"
+                  data-name="imgView"
+                  class="adm-btn-preview"
+                >
+                  미리보기
+                </button>
+                <button type="button" data-name="imgDel" class="adm-btn-delete">
+                  삭제
+                </button>
+              </div>
+              <input
+                type="text"
+                data-name="imgFileNmTxt"
+                title="파일경로"
+                class="tit"
+                disabled="true"
+              />
+              <button
+                type="button"
+                data-name="fileSerach1"
+                class="adm-btn-search3"
+              >
+                찾아보기
+              </button>
+              <button type="button" id="imgApply" class="adm-btn-regist">
+                등록
+              </button>
+              <p class="info">
+                로고이미지는 (W)40 x (H)40로 jpg, png, gif만 등록하셔야 최적화
+                된 이미지를 노출하실 수 있습니다.
+              </p>
+              <!-- 파일 업로드 (이미지) -->
+              <form
+                id="frm"
+                name="frm"
+                method="post"
+                enctype="multipart/form-data"
+                onSubmit="return false;"
+              >
+                <input
+                  type="file"
+                  id="imgFile"
+                  name="imgFile"
+                  data-name="fileSearach2"
+                  style="display: none"
+                />
+                <input type="hidden" data-name="ALLINC_IMG_NM" value="" />
+                <input type="hidden" data-name="ALLINC_IMG_URL" value="" />
+              </form>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="adm-list-paging">
+    <!-- 하단 버튼 -->
+    <div class="f-left">
+      <a href="javascript:void(0);" id="btn" class="adm-btn-list">목록</a>
+    </div>
+    <div class="btn">
+      <!-- 등록페이지 노출 버튼 -->
+      <a
+        href="javascript:void(0);"
+        data-name="btnSendData"
+        id="admBtnWrite"
+        class="adm-btn-write"
+        >등록</a
+      >
+      <!-- 수정페이지 노출 버튼 -->
+      <a href="javascript:void(0);" id="admBtnDel" class="adm-btn-delete"
+        >삭제</a
+      >
+      <a
+        href="javascript:void(0);"
+        data-name="btnSendData"
+        id="admBtnModify"
+        class="adm-btn-modify"
+        >수정</a
+      >
+    </div>
+  </div>
+
+  <!-- 제휴은행 검색 팝업 (제휴은행명, ID) -->
+  <div class="pop-content" id="modal_1" title="제휴사검색">
+    <ul class="adm-text-dot">
+      <li>제휴은행명 또는 제휴은행 ID로 검색 가능합니다.</li>
+    </ul>
+    <div class="adm-top-search">
+      <select title="검색구분" name="schFlag" data-name="schFlag">
+        <option value="">전체</option>
+        <option value="N">제휴은행명</option>
+        <option value="C">제휴은행ID</option>
+      </select>
+      <input
+        type="text"
+        title="검색어입력"
+        value=""
+        data-name="KEWORD_ALLINCLOAN"
+      />
+      <button
+        type="button"
+        data-name="btnSearchAllincLoan"
+        class="adm-btn-search"
+      >
+        검색
+      </button>
+    </div>
+
+    <div class="adm-table-list">
+      <table>
+        <caption>
+          제휴은행리스트
+        </caption>
+        <colgroup>
+          <col style="width: 50%" />
+          <col style="width: 50%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">제휴은행명</th>
+            <th scope="col">제휴은행 ID</th>
+          </tr>
+        </thead>
+        <tbody data-name="ALLINCLOAN_LIST_POP"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 이미지 미리보기 팝업-->
+  <div class="pop-content" id="modal_2" title="이미지 미리보기">
+    <div class="adm-image-preview"><img src="" id="imgViewer" /></div>
+  </div>
+</div>
+
+<!-- 퍼블확인용(개발쪽에서 사용하시면 안되요)// -->
+<script type="text/javascript">
+  $(document).ready(function () {
+    var $modal = $("#modal_1");
+
+    $modal.dialog({
+      autoOpen: true,
+      modal: true,
+      resizable: false,
+      width: 800,
+      height: 550,
+      buttons: [
+        {
+          text: "확인",
+          class: "",
+          click: function () {
+            $(this).dialog("close");
+          },
+        },
+        {
+          text: "취소",
+          class: "",
+          click: function () {
+            $(this).dialog("close");
+          },
+        },
+      ],
+      open: function (event, ui) {},
+    });
+  });
+</script>
+<!-- //퍼블확인용(개발쪽에서 사용하시면 안되요) -->

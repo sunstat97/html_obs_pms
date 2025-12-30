@@ -1,0 +1,466 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > IB ADMIN > 자동이체출금 전자서명 * 설 명 : * 작 성 자 :
+허자영 (950403) * 작 성 일 : 2023. 02. 27 * 관련 서비스 : * * Copyright ⓒ
+SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2023. 02. 21/허자영)
+* </pre
+>
+********************************************************************************
+********************************************************************************
+********************************************************************************
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSADMATS001_10V">
+  <div class="adm-table-border">
+    <table>
+      <colgroup>
+        <col style="width: 17%" />
+        <col style="width: *" />
+        <col style="width: 17%" />
+        <col style="width: *" />
+      </colgroup>
+      <tbody>
+        <tr style="height: 50px">
+          <th scope="row">사업자(주민)번호</th>
+          <td style="text-align: left">
+            <input
+              type="text"
+              id="JuminNo"
+              maxlength="13"
+              style="width: 180px"
+            />
+          </td>
+          <th scope="row">이용자번호</th>
+          <td style="text-align: left">
+            <input
+              type="text"
+              id="UserID"
+              maxlength="10"
+              style="width: 180px"
+            />
+          </td>
+        </tr>
+        <tr style="height: 50px">
+          <th scope="row">은행코드</th>
+          <td style="text-align: left">
+            <select id="bankCode">
+              <option value="" selected>없음</option>
+              <option value="023">[023]SC은행</option>
+              <option value="004">[004]국민은행</option>
+              <option value="003">[003]기업은행</option>
+              <option value="011">[011]농협중앙회</option>
+              <option value="088">[088]신한은행</option>
+              <option value="020">[020]우리은행</option>
+              <option value="005">[005]외환은행</option>
+              <option value="081">[081]KEB하나은행</option>
+              <option value="027">[027]한국씨티은행</option>
+              <option value="039">[039]경남은행</option>
+              <option value="034">[034]광주은행</option>
+              <option value="012">[012]지역농협</option>
+              <option value="031">[031]대구은행</option>
+              <option value="032">[032]부산은행</option>
+              <option value="002">[002]산업은행</option>
+              <option value="050">[050]상호저축은행</option>
+              <option value="045">[045]새마을금고</option>
+              <option value="048">[048]신용협동조합</option>
+              <option value="007">[007]수협중앙회</option>
+              <option value="071">[071]우체국</option>
+              <option value="037">[037]전북은행</option>
+              <option value="035">[035]제주은행</option>
+              <option value="089">[089]케이뱅크</option>
+              <option value="055">[055]도이치뱅크</option>
+              <option value="060">[060]BOA</option>
+              <option value="056">[056]에이비엔암로</option>
+              <option value="054">[054]HSBC</option>
+              <option value="057">[057]JP모간</option>
+              <option value="061">[061]BNP파리바</option>
+              <option value="062">[062]중국공상은행</option>
+              <option value="209">[209]유안타증권</option>
+              <option value="218">[218]현대증권</option>
+              <option value="230">[230]미래에셋증권</option>
+              <option value="238">[238]대우증권</option>
+              <option value="240">[240]삼성증권</option>
+              <option value="243">[243]한국투자증권</option>
+              <option value="247">[247]NH투자증권</option>
+              <option value="262">[262]하이투자증권</option>
+              <option value="263">[263]에이치엠씨증권</option>
+              <option value="266">[266]에스케이증권</option>
+              <option value="269">[269]한화증권</option>
+              <option value="270">[270]하나금융투자</option>
+              <option value="278">[278]신한금융투자</option>
+              <option value="287">[287]메리츠증권</option>
+              <option value="280">[280]유진투자증권</option>
+              <option value="291">[291]신영증권</option>
+              <option value="261">[261]교보증권</option>
+              <option value="064">[064]산림조합</option>
+              <option value="290">[290]부국증권</option>
+              <option value="267">[267]대신증권</option>
+              <option value="279">[279]동부증권</option>
+              <option value="265">[265]이베스트증권</option>
+              <option value="292">[292]LIG투자증권</option>
+              <option value="264">[264]키움증권</option>
+              <option value="226">[226]KB투자증권</option>
+              <option value="294">[294]펀드온라인</option>
+            </select>
+          </td>
+          <th scope="row">계좌번호</th>
+          <td style="text-align: left">
+            <input
+              type="text"
+              id="acctNo"
+              maxlength="20"
+              style="width: 180px"
+            />
+          </td>
+        </tr>
+        <tr style="height: 50px">
+          <th scope="row">발급날짜</th>
+          <td colspan="3" style="text-align: left">
+            <input type="text" id="FDate" maxlength="8" style="width: 100px" />
+            -
+            <input type="text" id="TDate" maxlength="8" style="width: 100px" />
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="adm-list-paging">
+    <div class="btn">
+      <button type="button" class="adm-btn-search" id="searchBtn">조회</button>
+    </div>
+  </div>
+
+  <div id="resultDiv" style="display: none">
+    <h2 class="adm-tit">검색결과</h2>
+    <div class="adm-table-border top">
+      <table>
+        <colgroup>
+          <col style="width: *" />
+          <col style="width: *" />
+          <col style="width: *" />
+          <col style="width: *" />
+          <col style="width: *" />
+          <col style="width: *" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">고객명</th>
+            <th scope="col">주민(사업자)번호</th>
+            <th scope="col">이용자번호</th>
+            <th scope="col">은행코드</th>
+            <th scope="col">계좌번호</th>
+            <th scope="col">등록일시</th>
+          </tr>
+        </thead>
+        <tbody id="result"></tbody>
+      </table>
+    </div>
+
+    <div class="adm-list-paging">
+      <!-- 페이징 -->
+      <div id="pagingDiv"></div>
+    </div>
+  </div>
+  <div id="detailResultDiv" style="display: none">
+    <form name="derForm" method="post" action="/ibadmin/PMSADMATS001_102S.act">
+      <input type="hidden" name="derContents" />
+      <input type="hidden" name="fileName" />
+    </form>
+    <h2 class="adm-tit">상세결과</h2>
+    <div class="adm-table-border top">
+      <table>
+        <colgroup>
+          <col style="width: 20%" />
+          <col style="width: 30%" />
+          <col style="width: 20%" />
+          <col style="width: 30%" />
+        </colgroup>
+        <tbody id="detailResult"></tbody>
+      </table>
+    </div>
+
+    <div class="adm-list-paging">
+      <div class="btn">
+        <button type="button" class="adm-btn-search" id="derDownload">
+          der저장
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSADMATS001_10V", function (dom) {
+    var strENCSIGN = "";
+    $(dom).find("#FDate").val(JUtilDate.getSystemTime().substring(0, 8));
+    $(dom).find("#TDate").val(JUtilDate.getSystemTime().substring(0, 8));
+
+    $(dom)
+      .find("#searchBtn")
+      .bind("click", function () {
+        $(dom).find("#resultDiv").hide();
+        $(dom).find("#result").empty();
+        send(1);
+      });
+
+    $(dom)
+      .find("#derDownload")
+      .bind("click", function () {
+        $('form[name="derForm"]')
+          .find('input[name="derContents"]')
+          .val(strENCSIGN);
+        $('form[name="derForm"]').submit();
+        return false;
+      });
+
+    function send(num) {
+      $(dom).find("#detailResult").empty();
+      $(dom).find("#detailResultDiv").hide();
+
+      if (checkValidation() == false) return false;
+
+      var tmpID = $(dom).find("#UserID").val();
+      $(dom).find("#UserID").val(tmpID.toUpperCase());
+
+      var param = {};
+      param.tranType = "1";
+      param.FDate = $(dom).find("#FDate").val();
+      param.TDate = $(dom).find("#TDate").val();
+      param.JuminNo = $(dom).find("#JuminNo").val();
+      param.UserID = $(dom).find("#UserID").val();
+      param.REGDATE = "";
+      param.acctNo = $(dom).find("#acctNo").val();
+      param.bankCode = $(dom).find("#bankCode :selected").val();
+
+      param.paging = num || 1;
+
+      loadAction(
+        param,
+        dom,
+        "/ibadmin/PMSADMATS001_101S.act",
+        function (data) {
+          var resultHtml =
+            '<tr><td colspan="6">검색된 사용자 정보가 없습니다.</td></tr>';
+          if (data.result.length > 0) {
+            resultHtml = "";
+            $.each(data.result, function (idx, obj) {
+              resultHtml += "<tr>";
+              resultHtml +=
+                '	<td style="text-align:center">' + obj.USERNAME + "</td>";
+              resultHtml +=
+                '	<td style="text-align:center"><a href="#;" onclick="getResultDetail(\'' +
+                obj.USERID +
+                "','" +
+                obj.REGDATE +
+                "');\" >" +
+                JUtilMask.maskData("06", obj.JUMINNO) +
+                "</td>";
+              resultHtml +=
+                '	<td style="text-align:center">' + obj.USERID + "</td>";
+              resultHtml +=
+                '	<td style="text-align:center">' + obj.BANKCD + "</td>";
+              resultHtml +=
+                '	<td style="text-align:center">' +
+                JUtilMask.maskData("05", obj.ACCTNO) +
+                "</td>";
+              resultHtml +=
+                '	<td style="text-align:center">' +
+                obj.REGDATE.substring(0, 4) +
+                "." +
+                obj.REGDATE.substring(4, 6) +
+                "." +
+                obj.REGDATE.substring(6, 8) +
+                "&#xa0;" +
+                obj.REGDATE.substring(8, 10) +
+                ":" +
+                obj.REGDATE.substring(10, 12) +
+                ":" +
+                obj.REGDATE.substring(12, 14) +
+                "</td>";
+              resultHtml += "</tr>";
+            });
+          }
+          $(dom).find("#result").html(resultHtml);
+          $(dom).find("#resultDiv").show();
+
+          ext.paging.create(
+            "#pagingDiv",
+            data.totCnt,
+            15,
+            function (num) {
+              send(num);
+            },
+            false
+          );
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    }
+
+    function checkValidation() {
+      var FDate = $(dom).find("#FDate").val();
+      var TDate = $(dom).find("#TDate").val();
+
+      var date1 = new Date(
+        FDate.substring(0, 4),
+        FDate.substring(4, 6) - 1,
+        FDate.substring(6, 8)
+      );
+      var date2 = new Date(
+        TDate.substring(0, 4),
+        TDate.substring(4, 6) - 1,
+        TDate.substring(6, 8)
+      );
+      var diff = (date2 - date1) / 1000 / 60 / 60 / 24;
+
+      if (FDate.length < 8) {
+        alert("시작일을 정확히 입력하신 후 다시 실행하여 주십시요.");
+        $(dom).find("#FDate").focus();
+        return false;
+      }
+
+      if (TDate.length < 8) {
+        alert("종료일을 정확히 입력하신 후 다시 실행하여 주십시요.");
+        $(dom).find("#TDate").focus();
+        return false;
+      }
+
+      if (diff > 30) {
+        alert("조회 기간은 한달 이내 해주시기 바랍니다.");
+        $(dom).find("#TDate").focus();
+        return false;
+      } else if (diff < 0) {
+        alert("시작일은 종료일을 추가할 수 없습니다.");
+        $(dom).find("#TDate").focus();
+        return false;
+      }
+
+      return true;
+    }
+
+    getResultDetail = function (userId, regDate) {
+      $(dom).find("#detailResult").empty();
+
+      var param = {};
+      param.tranType = "2";
+      param.UserID = userId.toUpperCase();
+      param.REGDATE = regDate;
+      param.paging = 1;
+
+      loadAction(
+        param,
+        dom,
+        "/ibadmin/PMSADMATS001_101S.act",
+        function (data) {
+          var resultHtml =
+            '<tr><td colspan="4">검색된 상세결과가 없습니다.</td></tr>';
+          if (data.result.length > 0) {
+            resultHtml = "";
+            $.each(data.result, function (idx, obj) {
+              strENCSIGN = obj.ENCSIGN;
+              resultHtml += "<tr>";
+              resultHtml += "	<th>고객명</th>";
+              resultHtml +=
+                '	<td style="text-align:left">' + obj.USERNAME + "</td>";
+              resultHtml += "	<th>사업자(주민)번호</th>";
+              resultHtml +=
+                '	<td style="text-align:left">' +
+                JUtilMask.maskData("06", obj.JUMINNO) +
+                "</td>";
+              resultHtml += "</tr>";
+              resultHtml += "<tr>";
+              resultHtml += "	<th>이용자번호</th>";
+              resultHtml +=
+                '	<td style="text-align:left">' + obj.USERID + "</td>";
+              resultHtml += "	<th>은행코드</th>";
+              resultHtml +=
+                '	<td style="text-align:left">' + obj.BANKCD + "</td>";
+              resultHtml += "</tr>";
+              resultHtml += "<tr>";
+              resultHtml += "	<th>계좌번호</th>";
+              resultHtml +=
+                '	<td style="text-align:left">' +
+                JUtilMask.maskData("05", obj.ACCTNO) +
+                "</td>";
+              resultHtml += "	<th>등록일시</th>";
+              resultHtml +=
+                '	<td style="text-align:left">' +
+                obj.REGDATE.substring(0, 4) +
+                "." +
+                obj.REGDATE.substring(4, 6) +
+                "." +
+                obj.REGDATE.substring(6, 8) +
+                "&#xa0;" +
+                obj.REGDATE.substring(8, 10) +
+                ":" +
+                obj.REGDATE.substring(10, 12) +
+                ":" +
+                obj.REGDATE.substring(12, 14) +
+                "</td>";
+              resultHtml += "</tr>";
+              resultHtml += "<tr>";
+              resultHtml += "	<th>시스템 IP</th>";
+              resultHtml +=
+                '	<td style="text-align:left">' + obj.SYSIP + "</td>";
+              resultHtml += "	<th>시스템 명</th>";
+              resultHtml +=
+                '	<td style="text-align:left">' + obj.SYSNAME + "</td>";
+              resultHtml += "</tr>";
+              resultHtml += "<tr>";
+              resultHtml += "	<th>구분 코드</th>";
+              resultHtml +=
+                '	<td style="text-align:left">' + obj.GUBUNCODE + "</td>";
+              resultHtml += "	<th>등록사이트</th>";
+              resultHtml +=
+                '	<td style="text-align:left">' + obj.REGSITE + "</td>";
+              resultHtml += "</tr>";
+              resultHtml += "<tr>";
+              resultHtml += "	<th>삭제플래그</th>";
+              resultHtml +=
+                '	<td style="text-align:left">' + obj.DELFLAG + "</td>";
+              resultHtml += "	<th>삭제일자</th>";
+              resultHtml +=
+                '	<td style="text-align:left">' + obj.DELDATE == undefined
+                  ? ""
+                  : obj.DELDATE + "</td>";
+              resultHtml += "</tr>";
+              resultHtml += "	<th>전자서명데이터(암호화)</th>";
+              resultHtml +=
+                '	<td colspan="4" style="text-align:left">' +
+                obj.ENCSIGN +
+                "</td>";
+              resultHtml += "</tr>";
+              resultHtml += "<tr>";
+              resultHtml += "	<th>전자서명데이터(contents)</th>";
+              resultHtml +=
+                '	<td colspan="4" style="text-align:left">' +
+                obj.client_sign_data +
+                "</td>";
+              resultHtml += "</tr>";
+            });
+          }
+          $(dom).find("#detailResult").html(resultHtml);
+          $(dom).find("#detailResultDiv").show();
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    };
+  });
+
+  //]]>
+</script>

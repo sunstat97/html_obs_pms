@@ -1,0 +1,259 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 서비스관리 > WM Lounge > 환율바로알기 * 설 명 : 환율바로알기
+리스트 화면 * 작 성 자 : 박명훈 (926639) * 작 성 일 : 2021.01.07 * 관련 서비스 :
+PMSWMLWML001_101S (리스트 화면 진입) PMSWMLWML001_102S (데이터 조회) * Copyright
+ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* [변경내용요약] (1.0/20xx.xx.xx/홍길동)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSWMLECR001_10V">
+  <!-- #content start-->
+  <form id="frm" name="frm" method="POST">
+    <iframe id="excelIframe" name="excelIframe" width="0" height="0"></iframe>
+
+    <div class="adm-top-search">
+      <span class="tit">환율바로알기</span>
+      <select
+        style="width: 150px"
+        name="d_Flag"
+        id="d_Flag"
+        data-name="d_Flag"
+        title="게시/비게시"
+      >
+        <option value="">전체</option>
+        <option value="Z00001">게시</option>
+        <option value="Z00002">비게시</option>
+      </select>
+      <select
+        style="width: 150px"
+        name="schFlag"
+        id="schFlag"
+        data-name="schFlag"
+        title="제목"
+      >
+        <option value="">전체</option>
+        <option value="T">제목</option>
+        <option value="H">태그</option>
+      </select>
+      <input
+        style="width: 350px"
+        type="text"
+        name="schKword"
+        data-name="schKword"
+        placeholder="검색조건을 입력해 주세요."
+      />
+      <button type="button" id="btnSearch" class="adm-btn-search">검색</button>
+    </div>
+    <div class="adm-table-list">
+      <table>
+        <caption>
+          환율바로알기
+        </caption>
+        <colgroup>
+          <col style="width: 5%" />
+          <col style="width: 10%" />
+          <col style="width: auto" />
+          <col style="width: 10%" />
+          <col style="width: 10%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">번호</th>
+            <th scope="col">승인상태</th>
+            <th scope="col">제목</th>
+            <th scope="col">게시여부</th>
+            <th scope="col">작성일</th>
+          </tr>
+        </thead>
+        <tbody id="boardList">
+          <tr>
+            <td data-name="RNCNT"></td>
+            <td data-name="APP_STATUS_NM"></td>
+            <td data-name="TITLE" style="text-align: left"></td>
+            <td data-name="D_FLAG_NM"></td>
+            <td data-name="REGIST_DT"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="adm-list-paging">
+      <div id="pagingDiv"></div>
+      <div class="btn" data-name="BTN_ADD_OPEN">
+        <a href="javascript:void(0);" id="applyBt" class="adm-btn-write"
+          >등록</a
+        >
+      </div>
+    </div>
+  </form>
+  <!-- // #content end-->
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  var codeListTr = null;
+  documentReady("#PMSWMLECR001_10V", function (dom) {
+    var json = {};
+    /* 검색유무 */
+    var isSearch = true;
+    var paging = "1";
+    var pageSize = "10"; /* 페이지 사이즈 */
+    var secCate = "";
+    var thirdCate = "";
+    var d_Flag = "";
+    var schFlag = "";
+    var schKword = "";
+    var WL1_CD = "WL1007";
+    var userLvl = "${ L_SESSION.LOGIN_DATA.USER_LVL  }";
+    /* Table List 생성 */
+    codeListTr = $(dom).find("#boardList").lister();
+    codeListTr.ready().effect("fold", 10);
+
+    /* 페이지 생성 */
+    function setPage() {
+      if (userLvl != "PUL003") {
+        $(dom).find("[data-name=BTN_ADD_OPEN]").hide();
+      }
+
+      paging = "${ACTION_DATA.paging}";
+      pageSize = "${ACTION_DATA.pageSize}";
+      schKword = "${ACTION_DATA.schKword}";
+      schFlag = "${ACTION_DATA.schFlag}";
+      secCate = "${ACTION_DATA.secCate}";
+      thirdCate = "${ACTION_DATA.thirdCate}";
+      d_Flag = "${ACTION_DATA.d_Flag}";
+
+      /* 리스트 화면으로 이동 */
+      $(dom).find("[data-name=schKword]").val(schKword);
+      $(dom).find("[data-name=schFlag]").val(schFlag);
+      $(dom).find("[data-name=secCate]").val(secCate);
+      $(dom).find("[data-name=thirdCate]").val(thirdCate);
+      $(dom).find("[data-name=d_Flag]").val(d_Flag);
+      qryBoardList(paging);
+    }
+
+    /* 페이지 신규상품등록 */
+    $(dom)
+      .find("#applyBt")
+      .on("click", function (evt) {
+        var moveURL = "";
+        switch (WL1_CD) {
+          case "WL1001":
+            infoURL = "/wmlounge/PMSWMLIMV001_20V.view";
+            break;
+          case "WL1002":
+            infoURL = "/wmlounge/PMSWMLCPR001_20V.view";
+            break;
+          case "WL1003":
+            infoURL = "/wmlounge/PMSWMLESG001_20V.view";
+            break;
+          case "WL1004":
+            infoURL = "/wmlounge/PMSWMLRTF001_20V.view";
+            break;
+          case "WL1005":
+            infoURL = "/wmlounge/PMSWMLWMM001_20V.view";
+            break;
+          case "WL1006":
+            infoURL = "/wmlounge/PMSWMLWBZ001_20V.view";
+            break;
+          case "WL1007":
+            infoURL = "/wmlounge/PMSWMLECR001_20V.view";
+            break;
+          default:
+            infoURL = "/wmlounge/PMSWMLECR001_20V.view";
+            break;
+        }
+        loadView(infoURL, dom, {});
+      });
+
+    /* 게시판 정보 DB조회 */
+    function qryBoardList(cPage) {
+      if (isSearch == true) {
+        json = {};
+        $(dom).find("[data-name]").inputToJson(json);
+        isSearch = false;
+      }
+      json.WL1_CD = WL1_CD;
+      json.paging = cPage || 1;
+      var infoURL = "";
+
+      loadAction(json, dom, "/wmlounge/PMSWMLWML001_102S.act", function (data) {
+        codeListTr.empty();
+        var dataList = data.CODE_LIST;
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (inx, value) {
+            // lister에 추가
+            codeListTr.add(value, function (row, item) {
+              $(row).jsonToInput(item, "");
+
+              $(row).bind("click", function () {
+                json.SEQNO = item.SEQNO;
+                switch (WL1_CD) {
+                  case "WL1001":
+                    infoURL = "/wmlounge/PMSWMLIMV001_20V.view";
+                    break;
+                  case "WL1002":
+                    infoURL = "/wmlounge/PMSWMLCPR001_20V.view";
+                    break;
+                  case "WL1003":
+                    infoURL = "/wmlounge/PMSWMLESG001_20V.view";
+                    break;
+                  case "WL1004":
+                    infoURL = "/wmlounge/PMSWMLRTF001_20V.view";
+                    break;
+                  case "WL1005":
+                    infoURL = "/wmlounge/PMSWMLWMM001_20V.view";
+                    break;
+                  case "WL1006":
+                    infoURL = "/wmlounge/PMSWMLWBZ001_20V.view";
+                    break;
+                  case "WL1007":
+                    infoURL = "/wmlounge/PMSWMLECR001_20V.view";
+                    break;
+                  default:
+                    infoURL = "/wmlounge/PMSWMLECR001_20V.view";
+                    break;
+                }
+                loadView(infoURL, dom, json);
+              });
+            });
+          });
+        }
+
+        /* 목록, 취소 페이징 처리 */
+        ext.paging.nowPageNo = paging || 1;
+
+        /* 페이지 등록 */
+        ext.paging.create(
+          "#pagingDiv",
+          data.TOTAL_COUNT,
+          pageSize,
+          function (num) {
+            qryBoardList(num);
+            paging = num;
+          },
+          false
+        );
+      });
+    }
+
+    /* 검색 */
+    $(dom)
+      .find("#btnSearch")
+      .bind("click", function () {
+        isSearch = true;
+        ext.paging.nowPageNo = 1;
+        qryBoardList(1);
+        return;
+      });
+
+    setPage();
+  });
+  //]]>
+</script>

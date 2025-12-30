@@ -1,0 +1,253 @@
+<!--
+********************************************************************************
+* <pre>
+* 업   무   명 : HOME > 시스템관리 > 긴급장애관리 > 등록/수정
+* 설        명 : 긴급장애관리 등록/수정 화면
+* 설        명 : 
+* 작   성   자 : 송병상 (925781)
+* 작   성   일 : 2019. 02. 27
+* 관련 서비스  : 
+*				PMSSYMDIS001_201S ( 긴급장애관리 상세 )
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* 최초작성 (1.0/2019. 02. 27/송병상)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<style type="text/css">
+.h60 {height: 60px !important;}
+</style>
+<div id="PMSSYMDIS001_20V">
+	<form name="listFrm" id="listFrm">
+		<input type="hidden" name="rownum" 		data-name="rownum" 		value="${ACTION_DATA.ROWNUM }"/>
+		<input type="hidden" name="paging" 		data-name="paging" 		value="${ACTION_DATA.PAGING }"/>
+		<input type="hidden" name="disablType" 	data-name="disablType" 	value="${ACTION_DATA.DISABL_TYPE }"/>
+		<input type="hidden" name="useFlg" 		data-name="useFlg" 		value="${ACTION_DATA.USE_FLG }"/>
+		<input type="hidden" name="schTxt" 		data-name="schTxt" 		value="${ACTION_DATA.SCH_TXT }"/>
+	</form>
+	
+	<form name="regFrm" id="regFrm">
+		<input type="hidden" data-name="detailFlag"			value="${ACTION_DATA.DETAIL_FLAG }" /> 
+		<input type="hidden" data-name="disablId" 			value="${ACTION_DATA.DISABL_ID }" /> 
+		<input type="hidden" data-name="beforeApprStatus" 	value="${ACTION_DATA.DTL_INFO.APPR_STATUS }" /> 
+	    <div class="adm-table-write" id="writeDiv">
+	        <table>
+	            <caption><ma3:message code="PMSSYM001098">긴급장애 등록/변경</ma3:message></caption>
+	            <colgroup>
+	                <col style="width:20%;">
+	                <col style="width:auto;">
+	                <col style="width:20%;">
+	                <col style="width:auto;">
+	            </colgroup>
+	            <tbody>
+	                <tr>
+	                    <th scope="row"><ma3:message code="PMSSYM001065">장애유형</ma3:message></th>
+	                    <td colspan="3">
+	                        <span class="form-radio">
+	                            <input type="radio" title="<ma3:message code="PMSSYM001063">메뉴</ma3:message>" name="disablType" data-name="disablType" id="disablType1" ${ACTION_DATA.DTL_INFO.DISABL_TYPE ne "MS" ? " checked='true'" : "" } value="MN">
+	                            <label for="disablType1"><ma3:message code="PMSSYM001063">메뉴</ma3:message></label>
+	                        </span>
+	                        <span class="form-radio">
+	                            <input type="radio" title="<ma3:message code="PMSSYM001064">전문</ma3:message>" name="disablType" data-name="disablType" id="disablType2" ${ACTION_DATA.DTL_INFO.DISABL_TYPE eq "MS" ? " checked='true'" : "" } value="MS">
+	                            <label for="disablType2"><ma3:message code="PMSSYM001064">전문</ma3:message></label>
+	                        </span>
+	                    </td>
+	                </tr>
+	                <tr>
+	                    <th scope="row"><ma3:message code="PMSSYM001070">장애코드</ma3:message></th>
+	                    <td colspan="3">
+	                    	<input type="text" class="tit" title="<ma3:message code="PMSSYM001070">장애코드</ma3:message>" id="disablCd" data-name="disablCd" data-filter="len[0,64]:upper:num:require" value="${ACTION_DATA.DTL_INFO.DISABL_CD }">
+	                    </td>
+	                </tr>
+	                <tr>
+	                    <th scope="row"><ma3:message code="PMSSYM001071">에러코드</ma3:message></th>
+	                    <td colspan="3">
+	                        <input type="text" class="tit" title="<ma3:message code="PMSSYM001071">에러코드</ma3:message>" id="disablErrCd" data-name="disablErrCd" data-filter="len[0,64]:upper:num:require" value="${ACTION_DATA.DTL_INFO.DISABL_ERR_CD }">
+	                    </td>
+	                </tr>
+	                <tr>
+	                    <th scope="row"><ma3:message code="PMSSYM001099">장애기간</ma3:message></th>
+	                    <td colspan="3">
+	                        <input type="date" title="<ma3:message code="PMSSYM001100">장애 시작일</ma3:message>" data-name="disablStartDt" data-filter="date:require" value="${ACTION_DATA.DTL_INFO.DISABL_START_DT_FMT }">
+	                        <select title="<ma3:message code="PMSSYM001101">장애 시작시간</ma3:message>" data-name="disablStartTm">
+	                            <c:forEach begin="0" step="1" end="24" var="item">
+	                        		<c:set var="tm" value="${item < 10 ? '0' : '' }${item }" />
+	                            	<option value="${tm }" ${ACTION_DATA.DTL_INFO.DISABL_START_TM_FMT eq tm ? "selected='selected'" : "" }>${tm }시</option>
+	                        	</c:forEach>
+	                        </select>
+	                        ~
+	                        <input type="date" title="<ma3:message code="PMSSYM001102">장애 종료일</ma3:message>" data-name="disablEndDt" data-filter="date:require" value="${ACTION_DATA.DTL_INFO.DISABL_END_DT_FMT }">
+	                        <select title="<ma3:message code="PMSSYM001103">장애 종료시간</ma3:message>" data-name="disablEndTm">
+	                        	<c:forEach begin="0" step="1" end="24" var="item">
+	                        		<c:set var="tm" value="${item < 10 ? '0' : '' }${item }" />
+	                            	<option value="${tm }" ${ACTION_DATA.DTL_INFO.DISABL_END_TM_FMT eq tm ? "selected='selected'" : "" }>${tm }시</option>
+	                        	</c:forEach>
+	                        </select>
+	                    </td>
+	                </tr>
+	                <tr>
+	                    <th scope="row"><ma3:message code="PMSSYM001066">사용여부</ma3:message></th>
+	                    <td colspan="3">
+	                        <span class="form-radio">
+	                            <input type="radio" title="<ma3:message code="PMSCMM001010">사용</ma3:message>" name="useFlg" data-name="useFlg" id="useFlg1" ${ACTION_DATA.DTL_INFO.USE_FLG ne "N" ? " checked='true'" : "" } value="Y">
+	                            <label for="useFlg1"><ma3:message code="PMSCMM001010">사용</ma3:message></label>
+	                        </span>
+	                        <span class="form-radio">
+	                            <input type="radio" title="<ma3:message code="PMSCMM001011">미사용</ma3:message>" name="useFlg" data-name="useFlg" id="useFlg2" ${ACTION_DATA.DTL_INFO.USE_FLG eq "N" ? " checked='true'" : "" } value="N">
+	                            <label for="useFlg2"><ma3:message code="PMSCMM001011">미사용</ma3:message></label>
+	                        </span>
+	                    </td>
+	                </tr>
+	                <tr>
+	                    <th scope="row"><ma3:message code="PMSSYM001009">설명</ma3:message></th>
+	                    <td colspan="3">
+	                    	<textarea cols="100" rows="5" title="<ma3:message code="PMSSYM001009">설명</ma3:message>" data-filter="len[0,512]" data-name="disablDesc">${ACTION_DATA.DTL_INFO.DISABL_DESC }</textarea>
+	                    </td>
+	                </tr>
+	                <c:if test='${ACTION_DATA.DETAIL_FLAG eq "U"}'>
+		                <tr class="h60">
+		                    <th scope="row"><ma3:message code="PMSSYM001005">등록일</ma3:message></th>
+		                    <td>${ACTION_DATA.DTL_INFO.REGIST_TMP_FMT }</td>
+		                    <th scope="row"><ma3:message code="PMSSYM001006">최종수정일</ma3:message></th>
+		                    <td>${ACTION_DATA.DTL_INFO.UPD_TMP_FMT }</td>
+		                </tr>
+	                </c:if>
+	            </tbody>
+	        </table>
+	    </div>
+	
+		<!-- 결재요청자가 접근했을 경우 -->
+		<c:if test='${ACTION_DATA.DETAIL_FLAG eq "C" or ACTION_DATA.USER_ID eq ACTION_DATA.DTL_INFO.APPR_REQ_ID }'>
+			<div class="adm-table-write">
+		        <table>
+		            <caption><ma3:message code="PMSCMM001025">승인요청내용 입력</ma3:message></caption>
+		            <colgroup>
+		                <col style="width:20%;">
+		                <col style="width:auto;">
+		                <col style="width:20%;">
+		                <col style="width:auto;">
+		            </colgroup>
+		            <tbody>
+		                <tr>
+		                    <th scope="row"><ma3:message code="PMSCMM001026">승인요청내용</ma3:message></th>
+		                    <td colspan="3">
+		                        <textarea cols="100" rows="5" data-name="apprReqTxt" title="<ma3:message code="PMSCMM001026">승인요청내용</ma3:message>">${ACTION_DATA.DTL_INFO.APPR_REQ_TXT }</textarea>
+		                        <p class="info"><ma3:message code="PMSCMM001027">승인 요청사항을 등록합니다.</ma3:message></p>
+		                    </td>
+		                </tr>
+		            </tbody>
+		        </table>
+		    </div>
+		</c:if>
+
+        <!-- 결재승인자가 결재대기중인 건에 접근했을 경우 -->
+		<c:if test='${ACTION_DATA.USER_ID eq ACTION_DATA.DTL_INFO.APPR_SIGN_ID and ACTION_DATA.DTL_INFO.APPR_STATUS eq "PF4003"}'>
+			<div class="adm-table-write">
+		        <table>
+		            <caption><ma3:message code="PMSCMM001033">결재내용 입력</ma3:message></caption>
+		            <colgroup>
+		                <col style="width:15%;">
+		                <col style="width:35%;">
+		                <col style="width:15%;">
+		                <col style="width:35%;">
+		            </colgroup>
+		            <tbody>
+		                <tr>
+		                    <th scope="row"><ma3:message code="PMSCMM001034">결재내용</ma3:message></th>
+		                    <td colspan="3">
+		                        <textarea cols="100" rows="5" data-name="apprSignTxt" title="<ma3:message code="PMSCMM001034">결재내용</ma3:message>">${ACTION_DATA.DTL_INFO.APPR_SIGN_TXT }</textarea>
+		                        <p class="info"><ma3:message code="PMSCMM001035">결재내용을 등록합니다.</ma3:message></p>
+		                    </td>
+		                </tr>
+		            </tbody>
+		        </table>
+		    </div>		
+		</c:if>
+		
+	    <div class="adm-list-paging">
+	        <div class="f-left">
+	            <a href="#none" class="adm-btn-list" id="doList"><ma3:message code="PMSCMM001028">목록</ma3:message></a>
+	        </div>
+	        <div class="btn">
+				<c:if test='${ACTION_DATA.DETAIL_FLAG eq "C" or ACTION_DATA.DETAIL_FLAG eq "U" }'>
+			        <!-- 결재대기중 인 건에 대해서 취소 버튼 노출 -->
+			        <c:if test='${ACTION_DATA.DTL_INFO.APPR_STATUS eq "PF4003" }'>
+		            	<a href="#none" class="adm-btn-cancel doSaveBtn" data-appstatus="PF4012"><ma3:message code="PMSCMM001032">승인요청 취소</ma3:message></a>
+		            </c:if>
+		            <c:if test='${ACTION_DATA.DTL_INFO.APPR_STATUS ne "PF4003" }'>
+		            	<!-- 결재대기중이 아닌 경우에 대해서만 임시저장 노출 -->
+		            	<button type="button" class="adm-btn-write doSaveBtn" data-appstatus="PF4002"><ma3:message code="PMSCMM001029">임시저장</ma3:message></button>
+		            	
+			            <!-- 반려건에 대해선 재승인요청 버튼 노출 -->
+			            <c:if test='${ACTION_DATA.DTL_INFO.APPR_STATUS eq "PF4004"}'>
+			            	<a href="#none" class="adm-btn-write doSaveBtn" data-appstatus="PF4003"><ma3:message code="PMSCMM001031">재승인요청</ma3:message></a>
+			            </c:if>
+			            <!-- 반려가 아닌 경우 승인요청 버튼 노출 -->
+			            <c:if test='${ACTION_DATA.DTL_INFO.APPR_STATUS ne "PF4004"}'>
+				            <a href="#none" class="adm-btn-write doSaveBtn" data-appstatus="PF4003"><ma3:message code="PMSCMM001030">승인요청</ma3:message></a>
+				        </c:if>
+		            </c:if>
+		        </c:if>
+		        
+		        <!-- 결재승인자가 결재대기중인 건에 접근했을 경우 -->
+				<c:if test='${ACTION_DATA.USER_ID eq ACTION_DATA.DTL_INFO.APPR_SIGN_ID and ACTION_DATA.DTL_INFO.APPR_STATUS eq "PF4003"}'>
+		            <a href="#none" class="adm-btn-cancel doSaveBtn" data-appstatus="PF4005"><ma3:message code="PMSCMM001036">승인</ma3:message></a>
+		            <a href="#none" class="adm-btn-cancel doSaveBtn" data-appstatus="PF4004"><ma3:message code="PMSCMM001037">반려</ma3:message></a>
+				</c:if>
+	        </div>
+	    </div>
+	</form>
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSSYMDIS001_20V", function(dom){
+	// 읽기 전용인 경우 disabled 처리
+	if ( "${ACTION_DATA.DETAIL_FLAG }" == "R" ) {
+		var writeDiv = $(dom).find("#writeDiv");
+		
+		$(writeDiv).find(":input").attr("disabled", true);
+		$(writeDiv).find(":input").css({"border":"none", "background-color":"unset"});
+	}
+	
+	// 목록으로
+	$(dom).find("#doList").bind("click", function(){
+		// 결재페이지에서 들어온 경우는 서비스 승인관리 메뉴로이동한다.
+		if ( "${ACTION_DATA.APPR_CD }" != "" ) {
+			fncSubMenuList("PMSAMT000000");
+		}
+		else {
+			var json = {};
+			$(dom).find('#listFrm').find('[data-name]').inputToJson(json);
+			loadView("/system/PMSSYMDIS001_10V.view", null, json);
+		}
+	});
+	
+	// 저장
+	$(dom).find(".doSaveBtn").bind("click", function(){
+		var json = {};
+		$(dom).find('#regFrm').find('[data-name]').inputToJson(json);
+		
+		// 승인상태 설정
+		json["apprStatus"] = $(this).data("appstatus");
+		
+		// 저장처리
+		loadAction(json, $(dom).find('#regFrm'), "/system/PMSSYMDIS001_202S.act", function(data){
+			MessageDialog.alert("Alert", "<ma3:message code="PMSSYM001011">저장되었습니다.</ma3:message>", function(){
+				// 결재페이지에서 들어온 경우는 서비스 승인관리 메뉴로이동한다.
+				if ( "${ACTION_DATA.APPR_CD }" != "" ) {
+					fncSubMenuList("PMSAMT000000");
+				}
+				else {
+					// 목록으로 
+					$(dom).find("#doList").trigger("click");
+				}
+			});
+		});
+	});
+});
+//]]>
+</script>

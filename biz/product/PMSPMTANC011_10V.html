@@ -1,0 +1,234 @@
+<!--
+********************************************************************************
+* 업 무 명 : HOME > 공시관리 > 상품공시 * 설 명 : 약관/상품설명서관리 * 작 성 자
+: 허자영 (950403) * 작 성 일 : 2023. 03. 13 * 관련 서비스 : * * Copyright ⓒ
+SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2023. 02. 21/허자영)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSPMTANC011_10V">
+  <div class="adm-top-search">
+    <div class="inner">
+      <span class="tit">게시물검색</span>
+      유형
+      <select id="PRVSN_MK" name="PRVSN_MK">
+        <option value="">전체</option>
+        <option value="1">약관</option>
+        <option value="2">상품설명서</option>
+        <option value="3">기타</option>
+      </select>
+      <input
+        type="text"
+        id="keyword"
+        name="keyword"
+        style="width: 200px"
+        title="검색어 입력"
+      />
+      <button type="button" class="adm-btn-search" id="searchBtn">검색</button>
+    </div>
+  </div>
+
+  <div id="resultDiv" style="display: none">
+    <h2 class="adm-tit">검색결과</h2>
+    <div class="adm-table-border top">
+      <table>
+        <colgroup>
+          <col style="width: 6%" />
+          <col style="width: 10%" />
+          <col style="width: *" />
+          <col style="width: 15%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">
+              <span class="form-checkbox alone">
+                <input
+                  type="checkbox"
+                  name="btn_all"
+                  id="btn_all"
+                  onclick="allchk()"
+                />
+              </span>
+            </th>
+            <th scope="col">코드</th>
+            <th scope="col">파일명</th>
+            <th scope="col">구분</th>
+          </tr>
+        </thead>
+        <tbody id="result"></tbody>
+      </table>
+    </div>
+
+    <div class="adm-list-paging">
+      <div class="f-left">
+        <button type="button" class="adm-btn-search" onclick="deleteAll();">
+          선택삭제
+        </button>
+      </div>
+      <div class="btn">
+        <button type="button" class="adm-btn-search" onclick="Write();">
+          등록
+        </button>
+      </div>
+    </div>
+
+    <div class="adm-list-paging">
+      <!-- 페이징 -->
+      <div id="pagingDiv"></div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSPMTANC011_10V", function (dom) {
+    // 페이지 init
+    fnSearch();
+
+    // 검색버튼 클릭 이벤트
+    $(dom)
+      .find("#searchBtn")
+      .bind("click", function () {
+        fnSearch();
+      });
+
+    // 약관조회 함수
+    function fnSearch(num) {
+      var param = {};
+      param.PRVSN_MK = $(dom).find("#PRVSN_MK").val();
+      param.keyword = $(dom).find("#keyword").val();
+      param.PAGING = num || 1;
+
+      loadAction(
+        param,
+        dom,
+        "/product/PMSPMTANC011_101S.act",
+        function (data) {
+          var resultHtml =
+            '<tr><td colspan="4">조회된 게시물이 없습니다.</td></tr>';
+          if (data.result.length > 0) {
+            resultHtml = "";
+            $.each(data.result, function (idx, obj) {
+              resultHtml += "<tr>";
+              resultHtml += '	<td style="text-align:center">';
+              resultHtml += '		<span class="form-checkbox alone">';
+              resultHtml +=
+                '			<input type="checkbox" name="btn_chk" value="' +
+                obj.PRVSN_ID +
+                '">';
+              resultHtml += "		</span>";
+              resultHtml += "	</td>";
+              resultHtml +=
+                '	<td style="text-align:center">' + obj.PRVSN_ID + "</td>";
+              resultHtml +=
+                '	<td style="text-align:left"><a href="#;" onclick="viewContent(\'' +
+                obj.PRVSN_ID +
+                "');\">" +
+                obj.PRVSN_NM +
+                "</a></td>";
+              resultHtml +=
+                '	<td style="text-align:center">' + obj.PRVSN_MK_DESC + "</td>";
+              resultHtml += "</tr>";
+            });
+          }
+          $(dom).find("#result").html(resultHtml);
+          $(dom).find("#resultDiv").show();
+
+          ext.paging.create(
+            "#pagingDiv",
+            data.totCnt,
+            10,
+            function (num) {
+              fnSearch(num);
+            },
+            false
+          );
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    }
+
+    // thead의 체크박스 클릭 이벤트 함수
+    allchk = function () {
+      var $btn_all = $('[name="btn_all"]');
+      if ($btn_all.is(":checked")) {
+        $('[name="btn_chk"]').each(function () {
+          $(this).attr("checked", true);
+        });
+      } else {
+        $('[name="btn_chk"]').each(function () {
+          $(this).attr("checked", false);
+        });
+      }
+    };
+
+    // 상세화면 이동 함수
+    viewContent = function (prvsnId) {
+      var param = {
+        prvsnId: prvsnId,
+      };
+      loadView("/product/PMSPMTANC011_20V.view", dom, param);
+    };
+
+    // 등록화면 이동 함수
+    Write = function () {
+      loadView("/product/PMSPMTANC011_30V.view", dom, {});
+    };
+
+    // 삭제 함수
+    deleteAll = function () {
+      if ($('[name="btn_chk"]:checked').length < 1) {
+        alert("삭제할 항목을 선택해 주세요.");
+        return;
+      }
+
+      if (confirm("선택한 항목을  삭제하시겠습니까?")) {
+        var chkVal = "";
+        $('[name="btn_chk"]').each(function () {
+          if ($(this).is(":checked")) {
+            chkVal += $(this).val() + ",";
+          }
+        });
+
+        if (chkVal.length > 0) {
+          chkVal.substring(0, chkVal.length - 1);
+        }
+
+        var param = {};
+        param.PRVSN_ID = chkVal;
+
+        loadAction(
+          param,
+          dom,
+          "/product/PMSPMTANC011_209S.act",
+          function (data) {
+            alert("삭제 되었습니다");
+            getList();
+          },
+          function (data) {
+            var errorCode = data["error.code"];
+            var errorMsg = data["error.message"];
+            alert(errorCode + "\n" + errorMsg);
+          }
+        );
+      }
+    };
+
+    // 목록이동함수
+    getList = function (prdCd, prdTypeCd) {
+      loadView("/product/PMSPMTANC011_10V.view", dom, {});
+    };
+  });
+
+  //]]>
+</script>

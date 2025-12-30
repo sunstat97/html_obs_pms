@@ -1,0 +1,357 @@
+<!--
+********************************************************************************
+* 업   무   명 : PMS > HOME > 오픈뱅킹
+* 설        명 : 오픈뱅킹 API 통계 조회
+* 작   성   자 : 김유민
+* 작   성   일 : 2020.01.29
+* 관련 서비스  : 
+		PMSOMTASM001_101S (거래 조회)
+
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* <pre>
+* [변경내용요약] (1.0/20xx.xx.xx/홍길동)
+* </pre>
+********************************************************************************
+-->
+<!-- <%@ page language="java" contentType="text/html; charset=UTF-8"
+pageEncoding="UTF-8"%> <%@include
+file="/WEB-INF/views/pms/cmm/include/inc_header.jsp"%> -->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSOMTAST001_10V">
+  <!-- #content start-->
+  <form id="frm" name="frm" method="POST">
+    <iframe id="excelIframe" name="excelIframe" width="0" height="0"></iframe>
+    <div class="adm-top-search">
+      <div class="inner">
+        <span class="tit">검색일</span>
+        <input
+          type="date"
+          name="START_DATE"
+          data-name="START_DATE"
+          value=""
+          title="검색일"
+        />
+        ~
+        <input
+          type="date"
+          name="END_DATE"
+          data-name="END_DATE"
+          value=""
+          title="검색일"
+        />
+      </div>
+      <div class="inner">
+        <span class="tit">검색조건</span>
+        <select
+          name="tranType"
+          data-name="tranType"
+          id="tranType"
+          title="검색조건"
+        >
+          <option value="">전체</option>
+          <option value="withdraw">출금이체API</option>
+          <option value="deposit">입금이체API</option>
+          <option value="result">이체결과API</option>
+          <option value="balance">잔액조회API</option>
+          <option value="transaction_list">거래내역조회API</option>
+          <option value="real_name">실명조회API</option>
+          <option value="cancel_inquiry">조회계좌해지API</option>
+          <option value="cancel_transfer">출금계좌해지API</option>
+          <option value="register_inquiry">조회동의API</option>
+          <option value="register_transfer">출금동의API</option>
+        </select>
+      </div>
+    </div>
+  </form>
+
+  <div class="adm-list-paging">
+    <div class="btn">
+      <button type="button" id="admBtnSearch" class="adm-btn-search">
+        <ma3:message code="PMSSDT001008">검색</ma3:message>
+      </button>
+    </div>
+  </div>
+  <dl class="adm-text-dot">
+    <dt>검색기간 :</dt>
+    <dd><p id="schDate" class="schDate"></p></dd>
+    <dt>조회구분 :</dt>
+    <dd><p id="schBizType" class="schBizType"></p></dd>
+  </dl>
+
+  <div class="adm-list-top">
+    <div class="f-right">
+      <button type="button" id="admBtnDownload" class="adm-btn-search">
+        <ma3:message code="PMSSDT001011">엑셀저장</ma3:message>
+      </button>
+    </div>
+  </div>
+
+  <div class="adm-table-list" data-name="tbAll">
+    <table>
+      <caption>
+        오픈뱅킹 이체거래
+      </caption>
+      <colgroup>
+        <col style="width: 5%" />
+        <col style="width: 7%" />
+        <col style="width: 10%" />
+        <col style="width: 7%" />
+        <col style="width: 5%" />
+        <col style="width: 5%" />
+        <col style="width: 5%" />
+        <col style="width: 10%" />
+        <col style="width: 10%" />
+        <col style="width: 10%" />
+        <col style="width: 7%" />
+        <col style="width: 10%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">거래일자</th>
+          <th scope="col">출금이체<br />API</th>
+          <th scope="col">입금이체<br />API</th>
+          <th scope="col">이체결과<br />API</th>
+          <th scope="col">잔액조회<br />API</th>
+          <th scope="col">거래내역조회<br />API</th>
+          <th scope="col">실명조회<br />API</th>
+          <th scope="col">조회계좌해지<br />API</th>
+          <th scope="col">출금계좌해지<br />API</th>
+          <th scope="col">조회동의<br />API</th>
+          <th scope="col">출금동의<br />API</th>
+          <th scope="col">합계</th>
+        </tr>
+      </thead>
+      <tbody id="bodyTr">
+        <tr>
+          <td data-name="TRAD_DATE"></td>
+          <td data-name="withdraw"></td>
+          <td data-name="deposit"></td>
+          <td data-name="result"></td>
+          <td data-name="balance"></td>
+          <td data-name="transaction_list"></td>
+          <td data-name="real_name"></td>
+          <td data-name="cancel_inquiry"></td>
+          <td data-name="cancel_transfer"></td>
+          <td data-name="register_inquiry"></td>
+          <td data-name="register_transfer"></td>
+          <td data-name="total_day"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="adm-table-list" data-name="tbAPI" style="display: none">
+    <table>
+      <caption>
+        오픈뱅킹 이체거래
+      </caption>
+      <colgroup>
+        <col style="width: 20%" />
+        <col style="width: 20%" />
+        <col style="width: 20%" />
+        <col style="width: 20%" />
+        <col style="width: 20%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">거래일자</th>
+          <th scope="col">정상</th>
+          <th scope="col">에러</th>
+          <th scope="col">처리중</th>
+          <th scope="col">합계</th>
+        </tr>
+      </thead>
+      <tbody id="apibodyTr">
+        <tr>
+          <td data-name="TRAD_DATE"></td>
+          <td data-name="success_cnt"></td>
+          <td data-name="error_cnt"></td>
+          <td data-name="retry_cnt"></td>
+          <td data-name="api_total_day"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="adm-list-paging">
+    <!-- 페이징 -->
+    <div id="pagingDiv"></div>
+  </div>
+
+  <!-- // #content end-->
+
+  <script type="text/javascript">
+    //<![CDATA[
+    documentReady("#PMSOMTAST001_10V", function (dom) {
+      var pageSize = "20";
+      var eDate = nowDate().replace(/-/gi, "");
+      var sDate = JUtilDate.getAddMonth(-1, eDate);
+      $(dom).find("[data-name=START_DATE]").val(sDate);
+      $(dom).find("[data-name=END_DATE]").val(nowDate());
+
+      /* 현재날짜 구하기 */
+      function nowDate() {
+        var StringDate =
+          JUtilDate.getYear() +
+          "-" +
+          JUtilDate.getMonth() +
+          "-" +
+          JUtilDate.getDay();
+        return StringDate;
+      }
+
+      /* default : 전체 */
+      var tranType = ""; // 검색구분 (default : 전체)
+      //전체 생성
+      var bodyList = $(dom).find("#bodyTr").lister();
+      //특정 API생성
+      var apiBodyList = $(dom).find("#apibodyTr").lister();
+      bodyList.ready().effect("nomal", 10);
+      apiBodyList.ready().effect("nomal", 10);
+
+      doSearch = true;
+      doList(); // DB 조회
+
+      /* 검색버튼 클릭 */
+      $(dom)
+        .find("#admBtnSearch")
+        .click(function () {
+          var startDate = $(dom).find("[data-name=START_DATE]").val(); // 검색일
+          var endDate = $(dom).find("[data-name=END_DATE]").val(); // 검색일
+          startDate = startDate.replace(/-/gi, "");
+          endDate = endDate.replace(/-/gi, "");
+
+          if (startDate == "" || startDate == null) {
+            alert("검색일을 입력해 주세요");
+            return false;
+          }
+          if (endDate == "" || endDate == null) {
+            alert("검색일을 입력해 주세요");
+            return false;
+          }
+          if (JUtilDate.getDaysBetween(startDate, endDate) > 31) {
+            alert(
+              "<ma3:message code='PMSSDT001025'>검색기간은 한달(최대 31일) 이내만 가능합니다.</ma3:message>"
+            );
+            return false;
+          }
+          doSearch = true;
+          doList("1");
+        });
+
+      /* DB 조회 */
+      function doList(cPage) {
+        var selectType = $(dom).find("[data-name=tranType]").val();
+        var selectTypeText = $(dom).find("#tranType :selected").text();
+        var json = {};
+        //영역 초기화
+        bodyList.empty();
+        apiBodyList.empty();
+
+        if (doSearch) {
+          json.START_DATE = $(dom)
+            .find("[data-name=START_DATE]")
+            .val()
+            .replace(/-/gi, ""); // 검색일
+          json.END_DATE = $(dom)
+            .find("[data-name=END_DATE]")
+            .val()
+            .replace(/-/gi, ""); // 검색일
+          json.paging = cPage || 1;
+          json.isFirst = "N";
+          json.tranType = $(dom).find("[data-name=tranType]").val();
+
+          $(dom)
+            .find("#schDate")
+            .text(
+              $(dom).find("[data-name=START_DATE]").val() +
+                "~" +
+                $(dom).find("[data-name=END_DATE]").val()
+            );
+          $(dom).find("#schBizType").text(selectTypeText);
+
+          doSearch = false;
+        }
+
+        loadAction(json, dom, "/open/PMSOMTAST001_101S.act", function (data) {
+          var html = "";
+          // 조회 결과 처리
+          var dataList = data.OBS_DATA_LIST;
+          if (selectType == "") {
+            $(dom).find("[data-name=tbAll]").show();
+            $(dom).find("[data-name=tbAPI]").hide();
+          } else {
+            $(dom).find("[data-name=tbAll]").hide();
+            $(dom).find("[data-name=tbAPI]").show();
+          }
+          if (dataList && dataList.length > 0) {
+            $.each(dataList, function (inx, value) {
+              // lister에 추가
+              if (selectType == "") {
+                bodyList.add(value, function (row, item) {
+                  var TRAD_DATE = value.TRAD_DATE;
+                  if (TRAD_DATE.length == 8) {
+                    item.TRAD_DATE =
+                      TRAD_DATE.substring(0, 4) +
+                      "-" +
+                      TRAD_DATE.substring(4, 6) +
+                      "-" +
+                      TRAD_DATE.substring(6, 8);
+                  }
+                  $(row).find("[data-name=TRAD_DATE]").val();
+                  $(row).jsonToInput(item);
+                });
+              } else {
+                apiBodyList.add(value, function (row, item) {
+                  $(row).jsonToInput(item);
+                });
+              }
+            });
+          } else {
+            if (selectType == "") {
+              $(dom)
+                .find("#bodyTr")
+                .html(
+                  "<tr><td colspan='12'>" +
+                    "<ma3:message code='PMSSDT001017'>데이터가 없습니다.</ma3:message>" +
+                    "</td></tr>"
+                );
+            } else {
+              $(dom)
+                .find("#apiBodyTr")
+                .html(
+                  "<tr><td colspan='5'>" +
+                    "<ma3:message code='PMSSDT001017'>데이터가 없습니다.</ma3:message>" +
+                    "</td></tr>"
+                );
+            }
+          }
+          /* 페이지 등록 */
+          ext.paging.create(
+            "#pagingDiv",
+            data.TOTAL_COUNT,
+            pageSize,
+            function (num) {
+              doSearch = true;
+              doList(num);
+              paging = num;
+            },
+            false
+          );
+        });
+      }
+
+      /* 엑셀 다운로드 */
+      $(dom)
+        .find("#admBtnDownload")
+        .bind("click", function () {
+          $("#frm")
+            .attr({
+              target: "excelIframe",
+              action: "/open/PMSOMTAST001_102S.act",
+            })
+            .submit();
+        });
+    }); //]]>
+  </script>
+</div>

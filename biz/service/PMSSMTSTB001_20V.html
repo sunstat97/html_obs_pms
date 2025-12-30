@@ -1,0 +1,1405 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 서비스관리 > 지점관리 * 설 명 : 지점 등록/변경 * 작 성 자 :
+최정수(834645) * 작 성 일 : 2024. 02. 13 * 관련 서비스 : PMSBMTNTC001_206S
+공통코드 PMSSMTSTB001_102S 지점등록 PMSSMTSTB001_103S 지점삭제 PMSSMTSTB001_104S
+수정 * Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+********************************************************************************
+********************************************************************************
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2024. 02. 13/최정수)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<!-- <%@include file="/product/smartEditor/SmartEditor2.jsp"%> -->
+
+<c:set var="L_SESSION" value="${ L_SESSION.LOGIN_DATA}" />
+
+<input
+  type="hidden"
+  id="userId"
+  data-name="userId"
+  value="${ L_SESSION.USER_ID}"
+/>
+<input type="hidden" id="LOG_ETC1" data-name="LOG_ETC1" />
+
+<div id="PMSSMTSTB00120V">
+  <form onSubmit="return false;">
+    <input type="hidden" id="BRNCH_CD" name="BRNCH_CD" />
+    <div class="adm-table-write">
+      <table>
+        <caption>
+          <ma3:message code="PMSMMT003001">아이템</ma3:message>
+          <ma3:message code="PMSMMT003030">등록</ma3:message
+          >/<ma3:message code="PMSMMT003031">변경</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">지점코드</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="BRNCH_CD"
+                title="지점코드"
+                style="width: 120px"
+                readonly
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">지점명</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="BRNCH_NM"
+                title="지점명"
+                style="width: 120px"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">점번호</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="BRNCH_NO"
+                title="점번호"
+                style="width: 120px"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">CMS번호</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="CMS_NO"
+                title="CMS번호"
+                style="width: 120px"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">주소(지번)</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="ADDR"
+                title="주소(지번)"
+                style="width: 400px"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">주소(도로명)</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="ADDR_ROAD"
+                title="주소(도로명)"
+                style="width: 400px"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">주소(상세)</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="ADDR_DTL"
+                title="주소(상세)"
+                style="width: 400px"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">전화번호</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="BRNCH_TEL"
+                title="전화번호"
+                style="width: 120px"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">FAX</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="BRNCH_FAX"
+                title="FAX"
+                style="width: 120px"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">영업점/영업소 구분</th>
+            <td colspan="3">
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="BRNCH_FLG"
+                  id="BRNCH_FLG_1"
+                  data-name="BRNCH_FLG"
+                  value="BFG001"
+                />
+                <label for="BRNCH_FLG_1">영엄점</label>
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="BRNCH_FLG"
+                  id="BRNCH_FLG_2"
+                  data-name="BRNCH_FLG"
+                  value="BFG002"
+                />
+                <label for="BRNCH_FLG_2">영업소</label>
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">ATM/지점 구분</th>
+            <td colspan="3">
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="ATM_FLG"
+                  id="ATM_FLG_1"
+                  data-name="ATM_FLG"
+                  value="A"
+                />
+                <label for="ATM_FLG_1">ATM</label>
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="ATM_FLG"
+                  id="ATM_FLG_2"
+                  data-name="ATM_FLG"
+                  value="B"
+                />
+                <label for="ATM_FLG_2">지점</label>
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">ATM수</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="ATM_CNT"
+                title="ATM수"
+                style="width: 120px"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">365여부</th>
+            <td colspan="3">
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="B365_FLG"
+                  id="B365_FLG_1"
+                  data-name="B365_FLG"
+                  value="1"
+                />
+                <label for="B365_FLG_1">유</label>
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="B365_FLG"
+                  id="B365_FLG_2"
+                  data-name="B365_FLG"
+                  value="0"
+                />
+                <label for="B365_FLG_2">무</label>
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">대여금고여부</th>
+            <td colspan="3">
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="BLEAN_FLG"
+                  id="BLEAN_FLG_1"
+                  data-name="BLEAN_FLG"
+                  value="1"
+                />
+                <label for="BLEAN_FLG_1">유</label>
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="BLEAN_FLG"
+                  id="BLEAN_FLG_2"
+                  data-name="BLEAN_FLG"
+                  value="0"
+                />
+                <label for="BLEAN_FLG_2">무</label>
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">야간금고여부</th>
+            <td colspan="3">
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="BNIGHT_FLG"
+                  id="BNIGHT_FLG_1"
+                  data-name="BNIGHT_FLG"
+                  value="1"
+                />
+                <label for="BNIGHT_FLG_1">유</label>
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="BNIGHT_FLG"
+                  id="BNIGHT_FLG_2"
+                  data-name="BNIGHT_FLG"
+                  value="0"
+                />
+                <label for="BNIGHT_FLG_2">무</label>
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">주차정보여부</th>
+            <td colspan="3">
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="BPARKING_FLG"
+                  id="BPARKING_FLG_1"
+                  data-name="BPARKING_FLG"
+                  value="가능"
+                />
+                <label for="BPARKING_FLG_1">가능</label>
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="BPARKING_FLG"
+                  id="BPARKING_FLG_2"
+                  data-name="BPARKING_FLG"
+                  value="불가"
+                />
+                <label for="BPARKING_FLG_2">불가</label>
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">카드데스크여부</th>
+            <td colspan="3">
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="BCARDDESK_FLG"
+                  id="BCARDDESK_FLG_1"
+                  data-name="BCARDDESK_FLG"
+                  value="1"
+                />
+                <label for="BCARDDESK_FLG_1">유</label>
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="BCARDDESK_FLG"
+                  id="BCARDDESK_FLG_2"
+                  data-name="BCARDDESK_FLG"
+                  value="0"
+                />
+                <label for="BCARDDESK_FLG_2">무</label>
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">뱅크데스크여부</th>
+            <td colspan="3">
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="BBANKDESK_FLG"
+                  id="BBANKDESK_FLG_1"
+                  data-name="BBANKDESK_FLG"
+                  value="1"
+                />
+                <label for="BBANKDESK_FLG_1">유</label>
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="BBANKDESK_FLG"
+                  id="BBANKDESK_FLG_2"
+                  data-name="BBANKDESK_FLG"
+                  value="0"
+                />
+                <label for="BBANKDESK_FLG_2">무</label>
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">주7일여부</th>
+            <td colspan="3">
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="B7DAY_FLG"
+                  id="B7DAY_FLG_1"
+                  data-name="B7DAY_FLG"
+                  value="1"
+                />
+                <label for="B7DAY_FLG_1">유</label>
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="B7DAY_FLG"
+                  id="B7DAY_FLG_2"
+                  data-name="B7DAY_FLG"
+                  value="0"
+                />
+                <label for="B7DAY_FLG_2">무</label>
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">MP사용여부</th>
+            <td colspan="3">
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="USEMP_FLG"
+                  id="USEMP_FLG_1"
+                  data-name="USEMP_FLG"
+                  value="1"
+                />
+                <label for="USEMP_FLG_1">유</label>
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="USEMP_FLG"
+                  id="USEMP_FLG_2"
+                  data-name="USEMP_FLG"
+                  value="0"
+                />
+                <label for="USEMP_FLG_2">무</label>
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">PB여부</th>
+            <td colspan="3">
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="PB_FLG"
+                  id="PB_FLG_1"
+                  data-name="PB_FLG"
+                  value="1"
+                />
+                <label for="PB_FLG_1">유</label>
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="PB_FLG"
+                  id="PB_FLG_2"
+                  data-name="PB_FLG"
+                  value="0"
+                />
+                <label for="PB_FLG_2">무</label>
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">인근설명</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="AREA_INFO"
+                title="인근설명"
+                style="width: 400px"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">지하철</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="SUBWAY_INFO"
+                title="지하철"
+                style="width: 400px"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">영업시간정보</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="TM_INFO"
+                title="영업시간정보"
+                style="width: 240px"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">영업시작시간</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="START_TM"
+                title="영업시작시간"
+                style="width: 120px"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">영업종료시간</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="END_TM"
+                title="영업종료시간"
+                style="width: 120px"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">위도</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="LAT"
+                title="위도"
+                style="width: 120px"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">경도</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="LNG"
+                title="경도"
+                style="width: 120px"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">영문지점명</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="BRNCH_NM_ENG"
+                title="영문지점명"
+                style="width: 160px"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">영문주소</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="ADDR_ENG"
+                title="영문주소"
+                style="width: 400px"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">영문인근설명</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="AREA_INFO_ENG"
+                title="영문인근설명"
+                style="width: 400px"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">영문지하철</th>
+            <td colspan="3">
+              <input
+                type="text"
+                class="tit"
+                data-name="SUBWAY_INFO_ENG"
+                title="영문지하철"
+                style="width: 400px"
+              />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="adm-table-write" data-name="APPR_REQ">
+      <jsp:include page="/WEB-INF/views/pms/biz/common/PMSCMMSAM001_10V.jsp" />
+      <table>
+        <caption>
+          <ma3:message code="PMSMMT000001">승인요청내용 입력</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSMMT000002">승인요청내용</ma3:message>
+            </th>
+            <td colspan="3">
+              <textarea
+                cols="100"
+                rows="5"
+                title="<ma3:message code='PMSMMT000001'>승인요청내용 입력</ma3:message>"
+                data-name="APPR_REQ_TXT"
+              ></textarea>
+              <p class="info">
+                <ma3:message code="PMSMMT000003"
+                  >승인 요청사항을 등록합니다.</ma3:message
+                >
+              </p>
+              <input type="hidden" data-name="APP_STATUS" />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="adm-list-paging" data-name="APPR_REQ1">
+      <div class="f-left">
+        <a href="#none;" class="adm-btn-list"
+          ><ma3:message code="PMSMMT000004">목록</ma3:message></a
+        >
+      </div>
+      <div class="btn">
+        <button type="button" class="adm-btn-write" data-name="BTN_TMP_SAVE">
+          <ma3:message code="PMSMMT000005">임시저장</ma3:message>
+        </button>
+        <a href="#none;" class="adm-btn-write" data-name="BTN_APPR_REQ_SAVE"
+          ><ma3:message code="PMSMMT000006">승인요청</ma3:message></a
+        >
+        <a href="#none;" class="adm-btn-write" data-name="BTN_APPR_REQ_SAVE_RE"
+          ><ma3:message code="PMSMMT000007">재승인요청</ma3:message></a
+        >
+        <a
+          href="#none;"
+          class="adm-btn-cancel"
+          data-name="BTN_APPR_REQ_SAVE_CANCLE"
+          ><ma3:message code="PMSMMT000008">승인요청 취소</ma3:message></a
+        >
+      </div>
+    </div>
+
+    <div class="adm-table-write" data-name="APPR_SIGN1">
+      <table>
+        <caption>
+          <ma3:message code="PMSMMT000009">결재내용입력</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSMMT000009">결재내용입력</ma3:message>
+            </th>
+            <td colspan="3">
+              <textarea
+                cols="100"
+                rows="5"
+                title="<ma3:message code='PMSMMT000009'>결재내용입력</ma3:message>"
+                data-name="APPR_SIGN_TXT"
+              ></textarea>
+              <p class="info">
+                <ma3:message code="PMSMMT000010"
+                  >결재 내용을 등록합니다.</ma3:message
+                >
+              </p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="adm-list-paging" data-name="APPR_SIGN">
+      <div class="f-left">
+        <a href="#none;" class="adm-btn-list" data-name="BTN_LIST"
+          ><ma3:message code="PMSMMT000004">목록</ma3:message></a
+        >
+      </div>
+      <div class="btn">
+        <a href="#none;" class="adm-btn-cancel" data-name="BTN_APPR_SIGN_SAVE"
+          ><ma3:message code="PMSMMT000011">승인</ma3:message></a
+        >
+        <a href="#none;" class="adm-btn-cancel" data-name="BTN_APPR_SIGN_RETURN"
+          ><ma3:message code="PMSMMT000012">반려</ma3:message></a
+        >
+      </div>
+    </div>
+
+    <!--
+    <div class="adm-list-paging">
+      <div class="btn">
+        <button type="button" class="adm-btn-write">
+          <ma3:message code="PMSMMT003030">등록</ma3:message>
+        </button>
+        <a href="#" class="adm-btn-cancel"
+          ><ma3:message code="PMSMMT003055">취소</ma3:message></a
+        >
+      </div>
+    </div>
+    -->
+  </form>
+</div>
+<!--
+<head>
+  <title>
+    PMS > <ma3:message code='PMSMMT003001'>아이템</ma3:message> > <ma3:message
+    code='PMSMMT003017'>리스트</ma3:message>
+  </title>
+</head>
+-->
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSSMTSTB00120V", function (dom) {
+    var SEQNO = "${ ACTION_DATA.SEQDATA }";
+    var APPR_CD = "${ ACTION_DATA.APPR_CD }";
+    var userId = "${ L_SESSION.USER_ID   }";
+    var userLvl = "${ L_SESSION.USER_LVL  }";
+    var msgStat = "";
+    //		$(dom).find("#item_ID").text(SEQNO);
+
+    /* 목록 */
+    $(dom)
+      .find(".adm-btn-list")
+      .on("click", function () {
+        if (!APPR_CD) {
+          /* 결제로 들어오지 않았을 경우 */
+          loadView("/service/PMSSMTSTB001_10V.view", "", "");
+        } else {
+          /* 결제로 들어왔을 경우 */
+          loadView("/authorization/PMSAMTSAM001_11V.view", dom, {});
+        }
+      });
+
+    //임시저장
+    //$(dom).find(".adm-list-paging .btn > button").bind("click", function() {
+    $(dom)
+      .find("[data-name=BTN_TMP_SAVE]")
+      .bind("click", function () {
+        SEND_PROCESS("INSERT");
+      });
+
+    function SEND_PROCESS(isModify) {
+      var inputParam = {};
+      $(dom).find("[data-name]").inputToJson(inputParam);
+
+      if (inputParam.BRNCH_NM == null || inputParam.BRNCH_NM == "") {
+        alert("지점명을 입력해주세요.");
+        $(dom).find("[data-name=BRNCH_NM]").focus();
+        return;
+      }
+
+      if (inputParam.BRNCH_NO == null || inputParam.BRNCH_NO == "") {
+        alert("점번호를 입력해주세요.");
+        $(dom).find("[data-name=BRNCH_NO]").focus();
+        return;
+      }
+
+      if ($("input:radio[name=ATM_FLG]:checked").val() == "B") {
+        if (inputParam.CMS_NO == null || inputParam.CMS_NO == "") {
+          alert("CMS번호를 입력해주세요.");
+          $(dom).find("[data-name=CMS_NO]").focus();
+          return;
+        }
+      }
+
+      if (inputParam.ADDR == null || inputParam.ADDR == "") {
+        alert("지번주소를 입력해주세요.");
+        $(dom).find("[data-name=ADDR]").focus();
+        return;
+      }
+
+      if (inputParam.ADDR_ROAD == null || inputParam.ADDR_ROAD == "") {
+        alert("도로명주소를 입력해주세요.");
+        $(dom).find("[data-name=ADDR_ROAD]").focus();
+        return;
+      }
+
+      if (inputParam.ADDR_DTL == null || inputParam.ADDR_DTL == "") {
+        alert("상세주소를 입력해주세요.");
+        $(dom).find("[data-name=ADDR_DTL]").focus();
+        return;
+      }
+
+      if (inputParam.BRNCH_TEL == null || inputParam.BRNCH_TEL == "") {
+        alert("전화번호를 입력해주세요.");
+        $(dom).find("[data-name=BRNCH_TEL]").focus();
+        return;
+      }
+
+      if (inputParam.BRNCH_FAX == null || inputParam.BRNCH_FAX == "") {
+        alert("FAX번호를 입력해주세요.");
+        $(dom).find("[data-name=BRNCH_FAX]").focus();
+        return;
+      }
+
+      if ($("input:radio[name=BRNCH_FLG]:checked").length == 0) {
+        alert("영업점/영업소 구분을 선택하세요.");
+        return;
+      }
+
+      if ($("input:radio[name=ATM_FLG]:checked").length == 0) {
+        alert("ATM/지점 구분을 선택하세요.");
+        return;
+      }
+
+      if ($("input:radio[name=B365_FLG]:checked").length == 0) {
+        alert("365여부를 선택하세요.");
+        return;
+      }
+
+      if ($("input:radio[name=BLEAN_FLG]:checked").length == 0) {
+        alert("대여금고여부를 선택하세요.");
+        return;
+      }
+
+      if ($("input:radio[name=BNIGHT_FLG]:checked").length == 0) {
+        alert("야간금고여부를 선택하세요.");
+        return;
+      }
+
+      if ($("input:radio[name=BPARKING_FLG]:checked").length == 0) {
+        alert("주차정보여부를 선택하세요.");
+        return;
+      }
+
+      if ($("input:radio[name=BCARDDESK_FLG]:checked").length == 0) {
+        alert("카드데스크여부를 선택하세요.");
+        return;
+      }
+
+      if ($("input:radio[name=BBANKDESK_FLG]:checked").length == 0) {
+        alert("뱅크데스크여부를 선택하세요.");
+        return;
+      }
+
+      if ($("input:radio[name=B7DAY_FLG]:checked").length == 0) {
+        alert("주 7일여부를 선택하세요.");
+        return;
+      }
+
+      if ($("input:radio[name=USEMP_FLG]:checked").length == 0) {
+        alert("MP사용여부를 선택하세요.");
+        return;
+      }
+
+      if ($("input:radio[name=PB_FLG]:checked").length == 0) {
+        alert("PB여부를 선택하세요.");
+        return;
+      }
+
+      if (inputParam.LAT == null || inputParam.LAT == "") {
+        alert("위도를 입력해주세요.");
+        $(dom).find("[data-name=LAT]").focus();
+        return;
+      }
+
+      if (inputParam.LNG == null || inputParam.LNG == "") {
+        alert("경도를 입력해주세요.");
+        $(dom).find("[data-name=LNG]").focus();
+        return;
+      }
+
+      inputParam.BRNCH_FLG = $("input:radio[name=BRNCH_FLG]:checked").val();
+      inputParam.ATM_FLG = $("input:radio[name=ATM_FLG]:checked").val();
+      inputParam.B365_FLG = $("input:radio[name=B365_FLG]:checked").val();
+      inputParam.BLEAN_FLG = $("input:radio[name=BLEAN_FLG]:checked").val();
+      inputParam.BNIGHT_FLG = $("input:radio[name=BNIGHT_FLG]:checked").val();
+      inputParam.BPARKING_FLG = $(
+        "input:radio[name=BPARKING_FLG]:checked"
+      ).val();
+      inputParam.BCARDDESK_FLG = $(
+        "input:radio[name=BCARDDESK_FLG]:checked"
+      ).val();
+      inputParam.BBANKDESK_FLG = $(
+        "input:radio[name=BBANKDESK_FLG]:checked"
+      ).val();
+      inputParam.B7DAY_FLG = $("input:radio[name=B7DAY_FLG]:checked").val();
+      inputParam.USEMP_FLG = $("input:radio[name=USEMP_FLG]:checked").val();
+      inputParam.PB_FLG = $("input:radio[name=PB_FLG]:checked").val();
+
+      inputParam.REGIST_ID = userId;
+      //화면ID
+      inputParam.apprMenuId = "PMSSMTSTB001_20V";
+      inputParam.isModify = isModify;
+      inputParam.apprStatus = isModify;
+
+      //하단 메시지 처리
+      msgStat = isModify;
+
+      if (SEQNO != null && SEQNO != "") {
+        /* 변경 */
+        inputParam.BRNCH_CD = SEQNO;
+        loadAction(
+          inputParam,
+          dom,
+          "/service/PMSSMTSTB001_104S.act",
+          success_itmData
+        );
+      } else {
+        /* 등록 */
+        loadAction(
+          inputParam,
+          dom,
+          "/service/PMSSMTSTB001_102S.act",
+          success_itmData
+        );
+      }
+    }
+    /* 등록/변경 성공시 */
+    function success_itmData(data) {
+      var menuLink = "/service/PMSSMTSTB001_10V.view";
+
+      var jsonData = {};
+
+      if (msgStat == "INSERT") {
+        alert(
+          "<ma3:message code='PMSMMT003083'>정상적으로 등록 되었습니다.</ma3:message>"
+        );
+        menuLink = "/service/PMSSMTSTB001_20V.view";
+        if (data.BRNCH_CD) jsonData.BRNCH_CD = data.BRNCH_CD;
+      } else if (msgStat == "PF4003") {
+        alert(
+          "<ma3:message code='PMSMMT000013'>승인요청 되었습니다.</ma3:message>"
+        );
+      } else if (msgStat == "PF4012") {
+        alert(
+          "<ma3:message code='PMSMMT000014'>승인요청취소되었습니다.</ma3:message>"
+        );
+      } else if (msgStat == "PF4005") {
+        alert(
+          "<ma3:message code='PMSMMT000015'>승인완료되었습니다.</ma3:message>"
+        );
+        menuLink = "/authorization/PMSAMTSAM001_12V.view";
+      } else if (msgStat == "PF4004") {
+        alert("<ma3:message code='PMSMMT000016'>반려되었습니다.</ma3:message>");
+        menuLink = "/authorization/PMSAMTSAM001_12V.view";
+      }
+
+      loadView(menuLink, dom, jsonData);
+    }
+
+    //============승인 관련 컨트롤 start=============================================================================
+    //승인요청
+    $(dom)
+      .find("[data-name=BTN_APPR_REQ_SAVE]")
+      .bind("click", function () {
+        var apprReqTxt = $(dom).find("[data-name=APPR_REQ_TXT]").val();
+        if (apprReqTxt == "" || apprReqTxt == null) {
+          alert(
+            "<ma3:message code='PMSMMT000017'>승인요청내용을 입력하여 주십시요.</ma3:message>"
+          );
+          $(dom).find("[data-name=APPR_REQ_TXT]").focus();
+          return;
+        }
+        SEND_PROCESS("PF4003");
+      });
+
+    //재승인요청
+    $(dom)
+      .find("[data-name=BTN_APPR_REQ_SAVE_RE]")
+      .bind("click", function () {
+        var apprReqTxt = $(dom).find("[data-name=APPR_REQ_TXT]").val();
+        if (apprReqTxt == "" || apprReqTxt == null) {
+          alert(
+            "<ma3:message code='PMSMMT000017'>승인요청내용을 입력하여 주십시요.</ma3:message>"
+          );
+          $(dom).find("[data-name=APPR_REQ_TXT]").focus();
+          return;
+        }
+        SEND_PROCESS("PF4003");
+      });
+
+    //승인요청취소
+    $(dom)
+      .find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]")
+      .bind("click", function () {
+        var apprReqTxt = $(dom).find("[data-name=APPR_REQ_TXT]").val();
+        if (apprReqTxt == "" || apprReqTxt == null) {
+          alert(
+            "<ma3:message code='PMSMMT000018'>승인요청취소내용을 입력하여 주십시요.</ma3:message>"
+          );
+          $(dom).find("[data-name=APPR_REQ_TXT]").focus();
+          return;
+        }
+        SEND_PROCESS("PF4012");
+      });
+
+    //승인
+    $(dom)
+      .find("[data-name=BTN_APPR_SIGN_SAVE]")
+      .bind("click", function () {
+        SEND_PROCESS("PF4005");
+      });
+
+    //반려
+    $(dom)
+      .find("[data-name=BTN_APPR_SIGN_RETURN]")
+      .bind("click", function () {
+        SEND_PROCESS("PF4004");
+      });
+
+    //============승인 관련 컨트롤 end=============================================================================
+
+    /* 아이템 상세 화면 open, DB 조회 */
+    function setPage() {
+      //승인요청내용
+      $(dom).find("[data-name=APPR_REQ]").hide();
+      $(dom).find("[data-name=APPR_REQ1]").hide();
+
+      $(dom).find("[data-name=APPR_SIGN1]").hide();
+
+      if (userLvl == "PUL003") {
+        //작성자 버튼
+        $(dom).find("[data-name=APPR_REQ1]").show();
+        //임시저장버튼
+        $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+        //결재자 숨김
+        $(dom).find("[data-name=APPR_SIGN]").hide();
+        $(dom).find("[data-name=APPR_SIGN1]").hide();
+      } else {
+        //결재자 숨김
+        //$(dom).find("[data-name=APPR_SIGN]").hide();
+        //목록
+        $(dom).find("[data-name=BTN_LIST]").show();
+        $(dom).find("[data-name=BTN_APPR_SIGN_SAVE]").hide();
+        $(dom).find("[data-name=BTN_APPR_SIGN_RETURN]").hide();
+      }
+
+      //작성자 버튼
+      $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+      $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+      $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+
+      //$(dom).find(".adm-notice").hide();
+      $(dom).find("[data-name=ATTFILE_SNL_MOVE]").hide();
+      $(dom).find("[data-name=ATTFILE_BNN_MOVE]").hide();
+      utilDate();
+
+      /*상세조회*/
+      var seqParam = {};
+      seqParam.BRNCH_CD = SEQNO;
+      seqParam.APPR_CD = APPR_CD;
+      loadAction(
+        seqParam,
+        dom,
+        "/service/PMSSMTSTB001_105S.act",
+        success_itmInfo
+      );
+    }
+
+    /* 변경 DB조회를 통해서 화면에 출력 */
+    function success_itmInfo(resultData) {
+      var resultJson = resultData.result || {};
+      //카테고리
+      /* 결재자 조회 */
+      checkerCheck(
+        resultJson.APP_STATUS,
+        resultJson.APP_STATUS_HIST,
+        function () {
+          $(dom)
+            .find("[data-name=COMP_CD]")
+            .val(resultJson.COMP_CD)
+            .trigger("change");
+        }
+      );
+
+      $(dom).find("[data-name='BRNCH_CD']").val(resultJson.BRNCH_CD);
+      $(dom).find("[data-name='BRNCH_NM']").val(resultJson.BRNCH_NM);
+      $(dom).find("[data-name='BRNCH_NM_ENG']").val(resultJson.BRNCH_NM_ENG);
+      $(dom).find("[data-name='BRNCH_NO']").val(resultJson.BRNCH_NO);
+      $(dom).find("[data-name='CMS_NO']").val(resultJson.CMS_NO);
+      $(dom).find("[data-name='ADDR']").val(resultJson.ADDR);
+      $(dom).find("[data-name='ADDR_ROAD']").val(resultJson.ADDR_ROAD);
+      $(dom).find("[data-name='ADDR_DTL']").val(resultJson.ADDR_DTL);
+      $(dom).find("[data-name='ADDR_ENG']").val(resultJson.ADDR_ENG);
+      $(dom).find("[data-name='BRNCH_TEL']").val(resultJson.BRNCH_TEL);
+      $(dom).find("[data-name='BRNCH_FAX']").val(resultJson.BRNCH_FAX);
+      $(dom).find("[data-name='ATM_CNT']").val(resultJson.ATM_CNT);
+      $(dom).find("[data-name='AREA_INFO']").val(resultJson.AREA_INFO);
+      $(dom).find("[data-name='SUBWAY_INFO']").val(resultJson.SUBWAY_INFO);
+      $(dom).find("[data-name='TM_INFO']").val(resultJson.TM_INFO);
+      $(dom).find("[data-name='START_TM']").val(resultJson.START_TM);
+      $(dom).find("[data-name='END_TM']").val(resultJson.END_TM);
+      $(dom).find("[data-name='LAT']").val(resultJson.LAT);
+      $(dom).find("[data-name='LNG']").val(resultJson.LNG);
+      $(dom).find("[data-name='AREA_INFO_ENG']").val(resultJson.AREA_INFO_ENG);
+      $(dom)
+        .find("[data-name='SUBWAY_INFO_ENG']")
+        .val(resultJson.SUBWAY_INFO_ENG);
+
+      var B365_FLG = $(dom).find("[data-name='B365_FLG']");
+      for (var i = 0; i < B365_FLG.length; i++) {
+        if (B365_FLG[i].value == resultJson.B365_FLG) {
+          B365_FLG[i].checked = true;
+        }
+      }
+
+      var BLEAN_FLG = $(dom).find("[data-name='BLEAN_FLG']");
+      for (var i = 0; i < BLEAN_FLG.length; i++) {
+        if (BLEAN_FLG[i].value == resultJson.BLEAN_FLG) {
+          BLEAN_FLG[i].checked = true;
+        }
+      }
+
+      var BNIGHT_FLG = $(dom).find("[data-name='BNIGHT_FLG']");
+      for (var i = 0; i < BNIGHT_FLG.length; i++) {
+        if (BNIGHT_FLG[i].value == resultJson.BNIGHT_FLG) {
+          BNIGHT_FLG[i].checked = true;
+        }
+      }
+
+      var BPARKING_FLG = $(dom).find("[data-name='BPARKING_FLG']");
+      for (var i = 0; i < BPARKING_FLG.length; i++) {
+        if (BPARKING_FLG[i].value == resultJson.BPARKING_FLG) {
+          BPARKING_FLG[i].checked = true;
+        }
+      }
+
+      var BCARDDESK_FLG = $(dom).find("[data-name='BCARDDESK_FLG']");
+      for (var i = 0; i < BCARDDESK_FLG.length; i++) {
+        if (BCARDDESK_FLG[i].value == resultJson.BCARDDESK_FLG) {
+          BCARDDESK_FLG[i].checked = true;
+        }
+      }
+
+      var BBANKDESK_FLG = $(dom).find("[data-name='BBANKDESK_FLG']");
+      for (var i = 0; i < BBANKDESK_FLG.length; i++) {
+        if (BBANKDESK_FLG[i].value == resultJson.BBANKDESK_FLG) {
+          BBANKDESK_FLG[i].checked = true;
+        }
+      }
+
+      var B7DAY_FLG = $(dom).find("[data-name='B7DAY_FLG']");
+      for (var i = 0; i < B7DAY_FLG.length; i++) {
+        if (B7DAY_FLG[i].value == resultJson.B7DAY_FLG) {
+          B7DAY_FLG[i].checked = true;
+        }
+      }
+
+      var BRNCH_FLG = $(dom).find("[data-name='BRNCH_FLG']");
+      for (var i = 0; i < BRNCH_FLG.length; i++) {
+        if (BRNCH_FLG[i].value == resultJson.BRNCH_FLG) {
+          BRNCH_FLG[i].checked = true;
+        }
+      }
+
+      var ATM_FLG = $(dom).find("[data-name='ATM_FLG']");
+      for (var i = 0; i < ATM_FLG.length; i++) {
+        if (ATM_FLG[i].value == resultJson.ATM_FLG) {
+          ATM_FLG[i].checked = true;
+        }
+      }
+
+      var USEMP_FLG = $(dom).find("[data-name='USEMP_FLG']");
+      for (var i = 0; i < USEMP_FLG.length; i++) {
+        if (USEMP_FLG[i].value == resultJson.USEMP_FLG) {
+          USEMP_FLG[i].checked = true;
+        }
+      }
+
+      var PB_FLG = $(dom).find("[data-name='PB_FLG']");
+      for (var i = 0; i < PB_FLG.length; i++) {
+        if (PB_FLG[i].value == resultJson.PB_FLG) {
+          PB_FLG[i].checked = true;
+        }
+      }
+
+      //승인상태
+      $(dom).find("[data-name='APP_STATUS']").val(resultJson.APP_STATUS);
+
+      //사용자ㅣ
+      if (userLvl == "PUL003") {
+        //승인자 숨기기
+        $(dom).find("[data-name=APPR_SIGN]").hide();
+
+        //승인상태에 따른 화면 visible true false
+        status_control(resultJson.APP_STATUS, resultJson.APP_STATUS_HIST);
+      }
+      //결재자인경우
+      else if (userLvl == "PUL002") {
+        //작성자 승인요청내역
+        $(dom).find("[data-name=APPR_REQ]").hide();
+        //작성자 버튼
+        $(dom).find("[data-name=APPR_REQ1]").hide();
+
+        //결재자
+        $(dom).find("[data-name=APPR_SIGN]").show();
+        $(dom).find("[data-name=APPR_SIGN1]").show();
+        $(dom).find("[data-name=BTN_APPR_SIGN_SAVE]").show();
+        $(dom).find("[data-name=BTN_APPR_SIGN_RETURN]").show();
+
+        //승인완료건이면!!
+        if (
+          (resultJson.APP_STATUS == "PF4005") &
+          (resultJson.APP_STATUS_HIST == "PF4005")
+        ) {
+          //작성자 승인요청내역
+          $(dom).find("[data-name=APPR_REQ]").hide();
+          //작성자 버튼
+          $(dom).find("[data-name=APPR_REQ1]").hide();
+          //결재자
+          //$(dom).find("[data-name=APPR_SIGN]").hide();
+          $(dom).find("[data-name=APPR_SIGN1]").hide();
+
+          //목록
+          $(dom).find("[data-name=BTN_LIST]").show();
+          $(dom).find("[data-name=BTN_APPR_SIGN_SAVE]").hide();
+          $(dom).find("[data-name=BTN_APPR_SIGN_RETURN]").hide();
+        }
+        //결재자이나 접근을 리스트에서 했으면 모든버튼 비활성화
+        if (APPR_CD == "" || APPR_CD == null) {
+          //작성자 승인요청내역
+          $(dom).find("[data-name=APPR_REQ]").hide();
+          //작성자 버튼
+          $(dom).find("[data-name=APPR_REQ1]").hide();
+
+          //결재자
+          //$(dom).find("[data-name=APPR_SIGN]").hide();
+          $(dom).find("[data-name=APPR_SIGN1]").hide();
+
+          //목록
+          $(dom).find("[data-name=BTN_LIST]").show();
+          $(dom).find("[data-name=BTN_APPR_SIGN_SAVE]").hide();
+          $(dom).find("[data-name=BTN_APPR_SIGN_RETURN]").hide();
+        }
+      }
+    }
+
+    /* 결재자 조회 */
+    var checkerCheck = function (APP_STATUS, APP_STATUS_HIST, callBackFn) {
+      var showChecker = "N";
+
+      if (APP_STATUS == "PF4001" || APP_STATUS == "PF4002") {
+        showChecker = "Y";
+      } else if (APP_STATUS == "PF4005") {
+        if (APP_STATUS_HIST == "PF4002") {
+          showChecker = "Y";
+        }
+      }
+      if ((showChecker = "Y")) {
+        loadAction({}, {}, "/my/PMSMYPMYM001_101S.act", function (data) {
+          var vResult = data.vResult || "";
+          if (vResult) {
+            $("#aVoterUserId").val(vResult.USER_ID);
+            $("#aVoterUserNm").val(vResult.USER_NM);
+            $("#aVoterUserPst").val(vResult.USER_PST);
+            $("#aVoterUserDept").val(vResult.USER_DEPT);
+          }
+          callBackFn();
+        });
+      } else {
+        callBackFn();
+      }
+    };
+
+    //승인상태에 따른 화면 컨트롤
+    function status_control(APP_STATUS, APP_STATUS_HIST) {
+      //PF4001 임시저장상태
+      if (APP_STATUS == "PF4001" || APP_STATUS == "PF4002") {
+        //임시저장버튼
+        $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+        //승인요청버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").show();
+        //재승인요청
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+        //승인요청내용입력
+        $(dom).find("[data-name=APPR_REQ]").show();
+        $(dom).find("[data-name=APPR_REQ_TXT]").show();
+
+        //승인요청취소버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+
+        //승인요청이후 취소버튼활성화
+      } else if (APP_STATUS == "PF4003") {
+        //임시저장버튼
+        $(dom).find("[data-name=BTN_TMP_SAVE]").hide();
+        //승인요청버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+        //재승인요청
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+        //승인요청내용입력
+        $(dom).find("[data-name=APPR_REQ]").show();
+        $(dom).find("[data-name=APPR_REQ_TXT]").show();
+        //승인요청취소버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").show();
+        $(dom).find("#PMSCMMSAM00110V").hide();
+        //승인완료
+      } else if (APP_STATUS == "PF4005") {
+        //APP_STATUS_HIST PF4005 가 아니면 완료건을 수정했다고 판단됨!!
+        //임시저장후
+        if (APP_STATUS_HIST == "PF4002") {
+          //임시저장버튼
+          $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+          //승인요청버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").show();
+          //재승인요청
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+          //승인요청내용입력
+          $(dom).find("[data-name=APPR_REQ]").show();
+          $(dom).find("[data-name=APPR_REQ_TXT]").show();
+
+          //승인요청취소버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+        }
+        //승인요청후
+        else if (APP_STATUS_HIST == "PF4003") {
+          //임시저장버튼
+          $(dom).find("[data-name=BTN_TMP_SAVE]").hide();
+          //승인요청버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+          //재승인요청
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+          //승인요청내용입력
+          $(dom).find("[data-name=APPR_REQ]").show();
+          $(dom).find("[data-name=APPR_REQ_TXT]").show();
+          //승인요청취소버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").show();
+          $(dom).find("#PMSCMMSAM00110V").hide();
+        }
+        //승인완료
+        else if (APP_STATUS_HIST == "PF4005") {
+          //임시저장버튼
+          $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+          //승인요청버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+          //재승인요청
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+          //승인요청내용입력
+          $(dom).find("[data-name=APPR_REQ]").hide();
+          $(dom).find("[data-name=APPR_REQ_TXT]").hide();
+          //승인요청취소버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+        } //승인취소 반려
+        else if (APP_STATUS_HIST == "PF4012" || APP_STATUS_HIST == "PF4004") {
+          //임시저장버튼
+          $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+          //승인요청버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+          //재승인요청
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+          //승인요청내용입력
+          $(dom).find("[data-name=APPR_REQ]").hide();
+          $(dom).find("[data-name=APPR_REQ_TXT]").hide();
+          //승인요청취소버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+        } else {
+          //임시저장버튼
+          $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+          //승인요청버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+          //재승인요청
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+          //승인요청내용입력
+          $(dom).find("[data-name=APPR_REQ]").hide();
+          $(dom).find("[data-name=APPR_REQ_TXT]").hide();
+          //승인요청취소버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+        }
+
+        //승인취소
+      } else if (APP_STATUS == "PF4012" || APP_STATUS == "PF4004") {
+        //임시저장버튼
+        $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+        //승인요청버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+        //재승인요청
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+        //승인요청내용입력
+        $(dom).find("[data-name=APPR_REQ]").hide();
+        $(dom).find("[data-name=APPR_REQ_TXT]").hide();
+        //승인요청취소버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+
+        //반려
+      } else if (APP_STATUS == "PF4004") {
+        //임시저장버튼
+        $(dom).find("[data-name=BTN_TMP_SAVE]").hide();
+        //승인요청버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+        //재승인요청
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").show();
+        //승인요청내용입력
+        $(dom).find("[data-name=APPR_REQ]").hide();
+        $(dom).find("[data-name=APPR_REQ_TXT]").hide();
+        //승인요청취소버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").show();
+      } else {
+        //임시저장버튼
+        $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+        //승인요청버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+        //재승인요청
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+        //승인요청내용입력
+        $(dom).find("[data-name=APPR_REQ]").hide();
+        $(dom).find("[data-name=APPR_REQ_TXT]").hide();
+        //승인요청취소버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+      }
+    }
+    setPage();
+  });
+  //]]>
+</script>

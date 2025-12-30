@@ -1,0 +1,1803 @@
+<!--
+********************************************************************************
+* 업 무 명 : 공동구매관리 * 서브 업무명 : PMS > 게시판 > 공지사항 등록/변경 * 설
+명 : 공동구매관리 조회 & 등록& 수정합니다. * 작 성 자 : 박명훈 (926639) * 작 성
+일 : 2019. 04. 15 * 관련 서비스 : PMSPMTPGP001_101S (공동구매관리 기본페이지)
+PMSPMTPGP001_102S (공동구매관리 공동구매선택 조회) PMSPMTPGP001_103S
+(공동구매관리 선택시 TB 확인) PMSPMTPGP001_104S (공동구매관리 H450 조회)
+PMSPMTPGP001_105S (공동구매 H450등록&수정) PMSPMTPGP001_106S (공동구매 TB
+등록&수정) * Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최처작상저 (1.0/2019.02.01/박명훈)
+* [변경내용요약] (1.0/2018. 12.11/홍길동)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSPMTPGP00110V">
+  <div class="adm-table-write">
+    <table>
+      <caption>
+        <ma3:message code="PMSPMT012001">상품기본정보</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 15%" />
+        <col style="width: 35%" />
+        <col style="width: 15%" />
+        <col style="width: 35%" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSPMT012002">상품선택</ma3:message>
+          </th>
+          <td colspan="3">
+            <select
+              id="pgpList"
+              data-name="pgpList"
+              name="pgpList"
+              title="<ma3:message code='PMSPMT012002'>상품선택</ma3:message>"
+            ></select>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div id="pgpData">
+    <h2 class="adm-tit">
+      <ma3:message code="PMSPMT012003">모집기간 및 총 모집금액</ma3:message>
+    </h2>
+
+    <div class="adm-table-write">
+      <table>
+        <caption>
+          <ma3:message code="PMSPMT012003">모집기간 및 총 모집금액</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSPMT012004">모집기간</ma3:message>
+            </th>
+            <td colspan="3">
+              <input
+                type="date"
+                data-name="startDueDate"
+                id="startDueDate"
+                title="<ma3:message code='PMSPMT012005'>시작일</ma3:message>"
+              />
+              <input
+                type="date"
+                data-name="endDueDate"
+                id="endDueDate"
+                title="<ma3:message code='PMSPMT012006'>종료일</ma3:message>"
+              />
+              <ma3:message code="PMSPMT012007">원(수정불가)</ma3:message>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSPMT012008">총 모집금액</ma3:message>
+            </th>
+            <td colspan="3">
+              <input
+                type="text"
+                data-name="cllctAmt"
+                id="cllctAmt"
+                title="<ma3:message code='PMSPMT012008'>총 모집금액</ma3:message>"
+              />
+              <ma3:message code="PMSPMT012007">원(수정불가)</ma3:message>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSPMT012009">모집금액</ma3:message>
+            </th>
+            <td colspan="3">
+              <input
+                type="text"
+                title="<ma3:message code='PMSPMT012009'>모집금액</ma3:message>"
+                id="RaiseAmount"
+                readonly
+              />
+              <ma3:message code="PMSPMT012007">원(수정불가)</ma3:message>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="adm-tit">
+      <ma3:message code="PMSPMT012010">모집금액별 최고금리</ma3:message> (<span
+        class="form-radio"
+      >
+        <input
+          type="radio"
+          name="radio2"
+          id="radio2_1"
+          data-name="prodType"
+          value="1"
+        />
+        <label for="radio2_1"
+          ><ma3:message code="PMSPMT012011">만기지급식</ma3:message></label
+        > </span
+      >,
+      <span class="form-radio">
+        <input
+          type="radio"
+          name="radio2"
+          id="radio2_2"
+          data-name="prodType"
+          value="2"
+        />
+        <label for="radio2_2"
+          ><ma3:message code="PMSPMT012012">만기+월이자</ma3:message></label
+        > </span
+      >)
+    </h2>
+
+    <div class="adm-table-list">
+      <table>
+        <caption>
+          <ma3:message code="PMSPMT012010">모집금액별 최고금리</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: auto" />
+          <col style="width: auto" />
+          <col style="width: auto" />
+          <col style="width: auto" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">
+              <ma3:message code="PMSPMT012013">예치기간별 이율</ma3:message
+              ><br />(<ma3:message code="PMSPMT012014"
+                >모집시작 후 예치기간 변경불가</ma3:message
+              >)
+            </th>
+            <th scope="col" colspan="4">
+              <ma3:message code="PMSPMT012015">모집금액(원)</ma3:message>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="t-left">
+              <span class="form-checkbox">
+                <input type="checkbox" id="checkbox1_1" />
+                <label for="checkbox1_1">-</label>
+              </span>
+            </td>
+            <td>
+              <input type="text" id="amount1" data-name="amount1" />
+            </td>
+            <td>
+              <input type="text" id="amount2" data-name="amount2" />
+            </td>
+            <td>
+              <input type="text" id="amount3" data-name="amount3" />
+            </td>
+            <td>
+              <input type="text" id="amount4" data-name="amount4" />
+            </td>
+          </tr>
+          <tr>
+            <td class="t-left">
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  id="checkbox1_2"
+                  data-name="month"
+                  value="3"
+                />
+                <label for="checkbox1_2"
+                  >3<ma3:message code="PMSPMT012016">개월</ma3:message></label
+                >
+              </span>
+            </td>
+            <td>
+              <input
+                type="text"
+                format="rate"
+                id="3_2_1"
+                data-name="3_2_1"
+                class="short"
+              />
+              (<input
+                type="text"
+                format="rate"
+                id="3_1_1"
+                data-name="3_1_1"
+                class="short"
+              />)%
+            </td>
+            <td>
+              <input
+                type="text"
+                format="rate"
+                id="3_2_2"
+                data-name="3_2_2"
+                class="short"
+              />
+              (<input
+                type="text"
+                format="rate"
+                id="3_1_2"
+                data-name="3_1_2"
+                class="short"
+              />)%
+            </td>
+            <td>
+              <input
+                type="text"
+                format="rate"
+                id="3_2_3"
+                data-name="3_2_3"
+                class="short"
+              />
+              (<input
+                type="text"
+                format="rate"
+                id="3_1_3"
+                data-name="3_1_3"
+                class="short"
+              />)%
+            </td>
+            <td>
+              <input
+                type="text"
+                format="rate"
+                id="3_2_4"
+                data-name="3_2_4"
+                class="short"
+              />
+              (<input
+                type="text"
+                format="rate"
+                id="3_1_4"
+                data-name="3_1_4"
+                class="short"
+              />)%
+            </td>
+          </tr>
+          <tr>
+            <td class="t-left">
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  id="checkbox1_3"
+                  data-name="month"
+                  value="6"
+                />
+                <label for="checkbox1_3"
+                  >6<ma3:message code="PMSPMT012016">개월</ma3:message></label
+                >
+              </span>
+            </td>
+            <td>
+              <input
+                type="text"
+                format="rate"
+                id="6_2_1"
+                data-name="6_2_1"
+                class="short"
+              />
+              (<input
+                type="text"
+                format="rate"
+                id="6_1_1"
+                data-name="6_1_1"
+                class="short"
+              />)%
+            </td>
+            <td>
+              <input
+                type="text"
+                format="rate"
+                id="6_2_2"
+                data-name="6_2_2"
+                class="short"
+              />
+              (<input
+                type="text"
+                format="rate"
+                id="6_1_2"
+                data-name="6_1_2"
+                class="short"
+              />)%
+            </td>
+            <td>
+              <input
+                type="text"
+                format="rate"
+                id="6_2_3"
+                data-name="6_2_3"
+                class="short"
+              />
+              (<input
+                type="text"
+                format="rate"
+                id="6_1_3"
+                data-name="6_1_3"
+                class="short"
+              />)%
+            </td>
+            <td>
+              <input
+                type="text"
+                format="rate"
+                id="6_2_4"
+                data-name="6_2_4"
+                class="short"
+              />
+              (<input
+                type="text"
+                format="rate"
+                id="6_1_4"
+                data-name="6_1_4"
+                class="short"
+              />)%
+            </td>
+          </tr>
+          <tr>
+            <td class="t-left">
+              <span class="form-checkbox">
+                <input
+                  type="checkbox"
+                  id="checkbox1_4"
+                  data-name="month"
+                  value="12"
+                />
+                <label for="checkbox1_4"
+                  >12<ma3:message code="PMSPMT012016">개월</ma3:message></label
+                >
+              </span>
+            </td>
+            <td>
+              <input
+                type="text"
+                format="rate"
+                id="12_2_1"
+                data-name="12_2_1"
+                class="short"
+              />
+              (<input
+                type="text"
+                format="rate"
+                id="12_1_1"
+                data-name="12_1_1"
+                class="short"
+              />)%
+            </td>
+            <td>
+              <input
+                type="text"
+                format="rate"
+                id="12_2_2"
+                data-name="12_2_2"
+                class="short"
+              />
+              (<input
+                type="text"
+                format="rate"
+                id="12_1_2"
+                data-name="12_1_2"
+                class="short"
+              />)%
+            </td>
+            <td>
+              <input
+                type="text"
+                format="rate"
+                id="12_2_3"
+                data-name="12_2_3"
+                class="short"
+              />
+              (<input
+                type="text"
+                format="rate"
+                id="12_1_3"
+                data-name="12_1_3"
+                class="short"
+              />)%
+            </td>
+            <td>
+              <input
+                type="text"
+                format="rate"
+                id="12_2_4"
+                data-name="12_2_4"
+                class="short"
+              />
+              (<input
+                type="text"
+                format="rate"
+                id="12_1_4"
+                data-name="12_1_4"
+                class="short"
+              />)%
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="adm-tit">
+      <ma3:message code="PMSPMT012017">모집상태</ma3:message>(<ma3:message
+        code="PMSPMT012018"
+        >예정종료일이 지나도 반드시 완료처리</ma3:message
+      >)
+    </h2>
+
+    <div class="adm-table-write">
+      <table>
+        <caption>
+          <ma3:message code="PMSPMT012017">모집상태</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSPMT012017">모집상태</ma3:message>
+            </th>
+            <td colspan="3">
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio1"
+                  id="radio1_1"
+                  data-name="status"
+                  value="1"
+                />
+                <label for="radio1_1"
+                  ><ma3:message code="PMSPMT012019">모집중</ma3:message></label
+                >
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio1"
+                  id="radio1_2"
+                  data-name="status"
+                  value="2"
+                />
+                <label for="radio1_2"
+                  ><ma3:message code="PMSPMT012020"
+                    >모집완료</ma3:message
+                  ></label
+                >
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSPMT012021">모집완료일</ma3:message>
+            </th>
+            <td colspan="3">
+              <span class="form-wrap">
+                <input
+                  type="date"
+                  data-name="finEndDate"
+                  id="finEndDate"
+                  title="<ma3:message code='PMSPMT012022'>모집완료일시</ma3:message>"
+                />
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="adm-tit">
+      <ma3:message code="PMSPMT012023">공동구매 기타관리</ma3:message>
+    </h2>
+    <div class="adm-table-write">
+      <table>
+        <caption>
+          <ma3:message code="PMSPMT012023">공동구매 기타관리</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSPMT012024">게시여부</ma3:message>
+            </th>
+            <td colspan="3">
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio3"
+                  id="radio3_1"
+                  data-name="dFlag"
+                  value="Z00001"
+                />
+                <label for="radio3_1"
+                  ><ma3:message code="PMSPMT012025">게시</ma3:message></label
+                >
+              </span>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="radio3"
+                  id="radio3_2"
+                  data-name="dFlag"
+                  value="Z00002"
+                />
+                <label for="radio3_2"
+                  ><ma3:message code="PMSPMT012026">비게시</ma3:message></label
+                >
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSPMT012027">게시일정관리</ma3:message>
+            </th>
+            <td colspan="3">
+              <span class="form-wrap">
+                <input
+                  type="date"
+                  data-name="sDate"
+                  id="sDate"
+                  title="<ma3:message code='PMSPMT012028'>게시시작일</ma3:message>"
+                />
+                <select
+                  title="<ma3:message code='PMSPMT012029'>게시시작시간</ma3:message>"
+                  data-name="sTime"
+                  name="sTime"
+                  id="sTime"
+                  class="w100"
+                ></select>
+              </span>
+              ~
+              <span class="form-wrap">
+                <input
+                  type="date"
+                  data-name="eDate"
+                  id="eDate"
+                  name="eDate"
+                  title="<ma3:message code='PMSPMT012030'>게시종료일</ma3:message>"
+                />
+                <select
+                  title="<ma3:message code='PMSPMT012031'>게시종료시간</ma3:message>"
+                  data-name="eTime"
+                  id="eTime"
+                  name="eTime"
+                  class="w100"
+                ></select>
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSPMT012032">상품목록 금리</ma3:message>
+            </th>
+            <td colspan="3">
+              <ma3:message code="PMSPMT012033">최고</ma3:message>
+              <input
+                type="text"
+                disabled
+                format="rate"
+                data-name="hghstInt"
+                id="hghstInt"
+                title="<ma3:message code='PMSPMT012032'>상품목록 금리</ma3:message>"
+                class="short"
+              />
+              %
+              <p class="info">
+                (상품금리는 전문호출된 금리를 사용하기 때문에 입력 및 수정할 수
+                없습니다.)
+              </p>
+              <input
+                type="hidden"
+                id="oldPrdctCd"
+                data-name="oldPrdctCd"
+                value=""
+              />
+              <input type="hidden" id="prdctId" data-name="prdctId" value="" />
+              <input type="hidden" id="prdctCd" data-name="prdctCd" value="" />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="adm-table-write" data-name="APPR_REQ">
+      <jsp:include page="/WEB-INF/views/pms/biz/common/PMSCMMSAM001_10V.jsp" />
+      <table>
+        <caption>
+          <ma3:message code="PMSPMT012034">승인요청내용 입력</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSPMT012035">승인요청내용</ma3:message>
+            </th>
+            <td colspan="3">
+              <textarea
+                cols="100"
+                rows="5"
+                title="<ma3:message code='PMSPMT012034'>승인요청내용 입력</ma3:message>"
+                data-name="APPR_REQ_TXT"
+              ></textarea>
+              <p class="info">
+                <ma3:message code="PMSPMT012036"
+                  >승인 요청사항을 등록합니다.</ma3:message
+                >
+              </p>
+              <input type="hidden" data-name="APP_STATUS" />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="adm-list-paging" data-name="APPR_REQ1">
+      <div class="f-left">
+        <!--
+        <a href="javascript:void(0)" class="adm-btn-list"
+          ><ma3:message code="PMSPMT000061">목록</ma3:message></a
+        >
+        -->
+      </div>
+      <div class="btn">
+        <button
+          type="button"
+          id="saveBt"
+          class="adm-btn-write"
+          data-name="BTN_TMP_SAVE"
+        >
+          <ma3:message code="PMSPMT000062">임시저장</ma3:message>
+        </button>
+        <a
+          href="javascript:void(0)"
+          id="aprovBt"
+          class="adm-btn-write"
+          data-name="BTN_APPR_REQ_SAVE"
+          ><ma3:message code="PMSPMT000063">승인요청</ma3:message></a
+        >
+        <a
+          href="javascript:void(0)"
+          id="reAprovBt"
+          class="adm-btn-write"
+          data-name="BTN_APPR_REQ_SAVE_RE"
+          ><ma3:message code="PMSPMT000064">재승인요청</ma3:message></a
+        >
+        <a
+          href="javascript:void(0)"
+          id="cancelBt"
+          class="adm-btn-cancel"
+          data-name="BTN_APPR_REQ_SAVE_CANCLE"
+          ><ma3:message code="PMSPMT000065">승인요청 취소</ma3:message></a
+        >
+      </div>
+    </div>
+
+    <div class="adm-table-write" data-name="APPR_SIGN1">
+      <table>
+        <caption>
+          <ma3:message code="PMSPMT000066">결재내용입력</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+          <col style="width: 15%" />
+          <col style="width: 35%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSPMT000066">결재내용입력</ma3:message>
+            </th>
+            <td colspan="3">
+              <textarea
+                cols="100"
+                rows="5"
+                title="<ma3:message code='PMSPMT000066'>결재내용입력</ma3:message>"
+                data-name="APPR_SIGN_TXT"
+              ></textarea>
+              <p class="info">
+                <ma3:message code="PMSPMT000067"
+                  >결재 내용을 등록합니다.</ma3:message
+                >
+              </p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="adm-list-paging" data-name="APPR_SIGN">
+      <div class="f-left">
+        <!--
+        <a href="javascript:void(0)" class="adm-btn-list"
+          ><ma3:message code="PMSPMT000061">목록</ma3:message></a
+        >
+        -->
+      </div>
+      <div class="btn">
+        <a
+          href="javascript:void(0)"
+          class="adm-btn-cancel"
+          data-name="BTN_APPR_SIGN_SAVE"
+          ><ma3:message code="PMSPMT000068">승인</ma3:message></a
+        >
+        <a
+          href="javascript:void(0)"
+          class="adm-btn-cancel"
+          data-name="BTN_APPR_SIGN_RETURN"
+          ><ma3:message code="PMSPMT000069">반려</ma3:message></a
+        >
+      </div>
+    </div>
+  </div>
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSPMTPGP00110V", function (dom) {
+    var APPR_CD = "${ ACTION_DATA.APPR_CD }";
+    var userId = "${ L_SESSION.LOGIN_DATA.USER_ID    }";
+    var userLvl = "${ L_SESSION.LOGIN_DATA.USER_LVL  }";
+    var msgStat = "";
+    var oldList = [];
+    /* 전문상태값 변경 1:INSERT 2:UPDATE */
+    var H450_STA = "1";
+    /* TB상태 변경 1:INSERT 2:UPDATE */
+    var TB_STA = "1";
+    /* 화면구성 */
+    function setPage() {
+      $(dom).find("#pgpData").hide();
+      delSelectAllOptions("sTime");
+      delSelectAllOptions("eTime");
+      for (var timeCnt = 0; timeCnt < 24; timeCnt++) {
+        if (timeCnt < 10) {
+          timeCnt = "0" + timeCnt;
+        }
+        addSelectOptions(
+          "sTime",
+          timeCnt + "<ma3:message code='PMSPMT000007'>시</ma3:message>",
+          timeCnt
+        );
+        addSelectOptions(
+          "eTime",
+          timeCnt + "<ma3:message code='PMSPMT000007'>시</ma3:message>",
+          timeCnt
+        );
+      }
+      $(dom).find("#sTime").val("09");
+      $(dom).find("#eTime").val("22");
+
+      //승인요청내용
+      $(dom).find("[data-name=APPR_REQ]").hide();
+      $(dom).find("[data-name=APPR_REQ1]").hide();
+
+      $(dom).find("[data-name=APPR_SIGN1]").hide();
+
+      if (userLvl == "PUL003") {
+        //작성자 버튼
+        $(dom).find("[data-name=APPR_REQ1]").show();
+        //임시저장버튼
+        $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+        //결재자 숨김
+        $(dom).find("[data-name=APPR_SIGN]").hide();
+        $(dom).find("[data-name=APPR_SIGN1]").hide();
+      } else {
+        //결재자 숨김
+        //$(dom).find("[data-name=APPR_SIGN]").hide();
+        //목록
+        $(dom).find("[data-name=BTN_LIST]").show();
+        $(dom).find("[data-name=BTN_APPR_SIGN_SAVE]").hide();
+        $(dom).find("[data-name=BTN_APPR_SIGN_RETURN]").hide();
+      }
+      //작성자 버튼
+      $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+      $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+      $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+
+      qryGroupPurchase();
+    }
+
+    /* 공동구매 상품리스트 조회 */
+    function qryGroupPurchase() {
+      delSelectAllOptions("pgpList");
+      addSelectOptions(
+        "pgpList",
+        "<ma3:message code='PMSPMT012037'>공동구매상품을 선택하시오.</ma3:message>",
+        ""
+      );
+      loadAction({}, dom, "/product/PMSPMTPGP001_102S.act", function (data) {
+        var pgpList = data.pgpList || [];
+        oldList = pgpList;
+        for (var i = 0; i < pgpList.length; i++) {
+          addSelectOptions("pgpList", pgpList[i].PRDCT_NM, pgpList[i].PRDCT_CD);
+        }
+        if (APPR_CD) {
+          $(dom).find("#pgpList").val(APPR_CD).change();
+        }
+      });
+    }
+
+    /*  공동구매테이블 확인 */
+    function qryPgpList(pgpValue) {
+      var json = {
+        prdctCd: pgpValue,
+        APPR_CD: APPR_CD,
+      };
+      loadAction(json, dom, "/product/PMSPMTPGP001_103S.act", success_PgpList);
+    }
+
+    /* 공동구매테이블 확인 후 */
+    function success_PgpList(data) {
+      var pgpTbList = data.pgpTbList || [];
+      if (pgpTbList.length > 0) {
+        if (pgpTbList[0].OLD_PRDCT_CD == "") {
+          alert(
+            "<ma3:message code='PMSPMT000070'>상품관리에서 구코드조회 후 공동구매설정이 가능합니다.</ma3:message>"
+          );
+          return;
+        }
+        //조회
+
+        /* 게시여부 */
+        var dFlag = $(dom).find("[data-name=dFlag]");
+        for (var i = 0; i < dFlag.length; i++) {
+          if (dFlag[i].value == pgpTbList[0].D_FLAG) {
+            dFlag[i].checked = true;
+          }
+        }
+
+        /* 게시기간 */
+        $(dom).find("#sDate").val(pgpTbList[0].S_DATE);
+        $(dom).find("#sTime").val(pgpTbList[0].S_TIME);
+        $(dom).find("#eDate").val(pgpTbList[0].E_DATE);
+        $(dom).find("#eTime").val(pgpTbList[0].E_TIME);
+
+        /* 최고금리 */
+        $(dom).find("#hghstInt").val(pgpTbList[0].HGHST_INT);
+
+        TB_STA = "2";
+
+        //승인상태
+        $(dom).find("[data-name=APP_STATUS]").val(pgpTbList[0].APP_STATUS);
+
+        //사용자ㅣ
+        if (userLvl == "PUL003") {
+          //승인자 숨기기
+          $(dom).find("[data-name=APPR_SIGN]").hide();
+          //승인상태에 따른 화면 visible true false
+          status_control(pgpTbList[0].APP_STATUS, pgpTbList[0].APP_STATUS_HIST);
+        }
+        //결재자인경우
+        else if (userLvl == "PUL002") {
+          //작성자 승인요청내역
+          $(dom).find("[data-name=APPR_REQ]").hide();
+          //작성자 버튼
+          $(dom).find("[data-name=APPR_REQ1]").hide();
+
+          //결재자
+          $(dom).find("[data-name=APPR_SIGN]").show();
+          $(dom).find("[data-name=APPR_SIGN1]").show();
+          $(dom).find("[data-name=BTN_APPR_SIGN_SAVE]").show();
+          $(dom).find("[data-name=BTN_APPR_SIGN_RETURN]").show();
+
+          //승인완료건이면!!
+          if (
+            pgpTbList[0].APP_STATUS == "PF4005" &&
+            pgpTbList[0].APP_STATUS_HIST == "PF4005"
+          ) {
+            //작성자 승인요청내역
+            $(dom).find("[data-name=APPR_REQ]").hide();
+            //작성자 버튼
+            $(dom).find("[data-name=APPR_REQ1]").hide();
+            //결재자
+            //$(dom).find("[data-name=APPR_SIGN]").hide();
+            $(dom).find("[data-name=APPR_SIGN1]").hide();
+            $(dom).find("[data-name=BTN_APPR_SIGN_SAVE]").hide();
+            $(dom).find("[data-name=BTN_APPR_SIGN_RETURN]").hide();
+          }
+
+          //결재자이나 접근을 리스트에서 했으면 모든버튼 비활성화
+          if (APPR_CD == "" || APPR_CD == null) {
+            //작성자 승인요청내역
+            $(dom).find("[data-name=APPR_REQ]").hide();
+            //작성자 버튼
+            $(dom).find("[data-name=APPR_REQ1]").hide();
+
+            //결재자
+            //$(dom).find("[data-name=APPR_SIGN]").hide();
+            $(dom).find("[data-name=APPR_SIGN1]").hide();
+            $(dom).find("[data-name=BTN_APPR_SIGN_SAVE]").hide();
+            $(dom).find("[data-name=BTN_APPR_SIGN_RETURN]").hide();
+          }
+        }
+        /* 결재자 조회 */
+        checkerCheck(
+          pgpTbList[0].APP_STATUS,
+          pgpTbList[0].APP_STATUS_HIST,
+          function () {}
+        );
+      } else {
+        //등록
+        alert(
+          "<ma3:message code='PMSPMT000071'>테이블을 새로 등록해야 합니다.</ma3:message>"
+        );
+
+        /* 게시여부 */
+        var dFlag = $(dom).find("[data-name=dFlag]");
+        for (var i = 0; i < dFlag.length; i++) {
+          dFlag[i].checked = false;
+        }
+
+        /* 게시기간 초기화 */
+        $(dom).find("#sDate").val("");
+        $(dom).find("#sTime").val("");
+        $(dom).find("#eDate").val("");
+        $(dom).find("#eTime").val("");
+
+        /* 최고금리 초기화 */
+        $(dom).find("#hghstInt").val("");
+        $(dom).find("#pgpData").show();
+        return;
+      }
+    }
+
+    /* 결재자 조회 */
+    var checkerCheck = function (APP_STATUS, APP_STATUS_HIST, callBackFn) {
+      var showChecker = "N";
+
+      if (APP_STATUS == "PF4001" || APP_STATUS == "PF4002") {
+        showChecker = "Y";
+      } else if (APP_STATUS == "PF4005") {
+        if (APP_STATUS_HIST == "PF4002") {
+          showChecker = "Y";
+        }
+      }
+      if ((showChecker = "Y")) {
+        loadAction({}, {}, "/my/PMSMYPMYM001_101S.act", function (data) {
+          var vResult = data.vResult || "";
+          if (vResult) {
+            $("#aVoterUserId").val(vResult.USER_ID);
+            $("#aVoterUserNm").val(vResult.USER_NM);
+            $("#aVoterUserPst").val(vResult.USER_PST);
+            $("#aVoterUserDept").val(vResult.USER_DEPT);
+          }
+          callBackFn();
+        });
+      } else {
+        callBackFn();
+      }
+    };
+
+    /* H450 공동구매관리 조회 */
+    function qryH450(prdctCd, pgpValue) {
+      var json = {
+        prdctCd: prdctCd,
+      };
+      loadAction(json, dom, "/product/PMSPMTPGP001_104S.act", function (data) {
+        var H450_Data = data || {};
+        if (H450_Data.tranResult == "true") {
+          var arrayList = H450_Data.REC_01 || [];
+          /* 만기지급식 1 & 만기+월지급식 2 */
+          var prodType = $(dom).find("[data-name=prodType]");
+          for (var i = 0; i < prodType.length; i++) {
+            if (prodType[i].value == H450_Data.ProdType) {
+              prodType[i].checked = true;
+            }
+          }
+          /* 총모집금액 */
+          var cllctAmt = JUtilFormat.toMoney(H450_Data.TargetAmount);
+          $(dom).find("#cllctAmt").val(cllctAmt);
+          /* 현재모집금액 */
+          var RaiseAmount = JUtilFormat.toMoney(H450_Data.RaiseAmount);
+          $(dom).find("#RaiseAmount").val(RaiseAmount);
+          /* 모집종료일 */
+          $(dom)
+            .find("#finEndDate")
+            .val(JUtilFormat.toDate(H450_Data.FinEndDate, "-"));
+          /* 목표금액 */
+          if (H450_Data.Amount1 == "0") H450_Data.Amount1 = "";
+          if (H450_Data.Amount2 == "0") H450_Data.Amount2 = "";
+          if (H450_Data.Amount3 == "0") H450_Data.Amount3 = "";
+          if (H450_Data.Amount4 == "0") H450_Data.Amount4 = "";
+          var amount1 = JUtilFormat.toMoney(H450_Data.Amount1);
+          var amount2 = JUtilFormat.toMoney(H450_Data.Amount2);
+          var amount3 = JUtilFormat.toMoney(H450_Data.Amount3);
+          var amount4 = JUtilFormat.toMoney(H450_Data.Amount4);
+          $(dom).find("#amount1").val(amount1);
+          $(dom).find("#amount2").val(amount2);
+          $(dom).find("#amount3").val(amount3);
+          $(dom).find("#amount4").val(amount4);
+          /* 모집시작일 & 모집종료일 */
+          $(dom)
+            .find("#startDueDate")
+            .val(JUtilFormat.toDate(H450_Data.StartDueDate, "-"));
+          $(dom)
+            .find("#endDueDate")
+            .val(JUtilFormat.toDate(H450_Data.EndDueDate, "-"));
+          /* readOnly 수정불가 */
+          $(dom).find("#cllctAmt").attr("readonly", true);
+          $(dom).find("#startDueDate").attr("readonly", true);
+          $(dom).find("#endDueDate").attr("readonly", true);
+          /* 모집완료 & 모집중 */
+          var status = $(dom).find("[data-name=status]");
+          for (var i = 0; i < status.length; i++) {
+            if (status[i].value == H450_Data.Status) {
+              status[i].checked = true;
+            }
+          }
+          var month = $(dom).find("[data-name=month]");
+          for (var i = 0; i < arrayList.length; i++) {
+            var idStr =
+              arrayList[i].SavingTerm + "_" + arrayList[i].PayPlan + "_";
+            for (var k = 0; k < month.length; k++) {
+              if (arrayList[i].SavingTerm == month[k].value) {
+                month[k].checked = true;
+              }
+            }
+
+            var arrayData = arrayList[i];
+            for (var j = 1; j < 5; j++) {
+              $(dom)
+                .find("#" + idStr + j)
+                .val(pgpFormat(arrayData["Interest" + j]));
+            }
+          }
+          $(dom).find("#pgpData").show();
+          H450_STA = "2";
+          qryPgpList(pgpValue);
+        } else if (H450_Data.tranResult == "false") {
+          alert(
+            "<ma3:message code='PMSPMT000072'>해당명세가 존재하지 않습니다.</ma3:message>"
+          );
+          TB_STA = "1";
+          H450_STA = "1";
+          clearPage();
+          $(dom).find("#pgpData").show();
+          return;
+        }
+      });
+    }
+
+    /* 화면 초기화 */
+    function clearPage() {
+      $(dom).find("#startDueDate").val("");
+      $(dom).find("#endDueDate").val("");
+      $(dom).find("#cllctAmt").val("");
+      $(dom).find("#RaiseAmount").val("");
+      $(dom).find("#amount1").val("");
+      $(dom).find("#amount2").val("");
+      $(dom).find("#amount3").val("");
+      $(dom).find("#amount4").val("");
+      $(dom).find("#finEndDate").val("");
+      $(dom).find("#sDate").val("");
+      $(dom).find("#sTime").val("00");
+      $(dom).find("#eDate").val("");
+      $(dom).find("#eTime").val("00");
+      $(dom).find("#hghstInt").val("");
+      $(dom).find("#startDueDate").attr("readonly", false);
+      $(dom).find("#endDueDate").attr("readonly", false);
+      $(dom).find("#cllctAmt").attr("readonly", false);
+      var monthList = [3, 6, 12];
+      $.each(monthList, function (idx, value) {
+        for (var i = 1; i < 5; i++) {
+          for (var j = 1; j < 3; j++) {
+            $(dom)
+              .find("#" + value + "_" + j + "_" + i)
+              .val("");
+          }
+        }
+      });
+      var prodType = $(dom).find("[data-name=prodType]");
+      for (var i = 0; i < prodType.length; i++) {
+        prodType[i].checked = false;
+      }
+      var month = $(dom).find("[data-name=month]");
+      for (var i = 0; i < month.length; i++) {
+        month[i].checked = false;
+      }
+      var status = $(dom).find("[data-name=status]");
+      for (var i = 0; i < status.length; i++) {
+        status[i].checked = false;
+      }
+      var dFlag = $(dom).find("[data-name=dFlag]");
+      for (var i = 0; i < dFlag.length; i++) {
+        dFlag[i].checked = false;
+      }
+    }
+
+    /* 버튼 */
+    /* 만기 월 선택변경시 */
+    $(dom)
+      .find("[data-name=month]")
+      .bind("change", function () {});
+
+    $(dom)
+      .find("[data-name=BTN_TMP_SAVE]")
+      .bind("click", function () {
+        saveProcess("INSERT");
+      });
+
+    /* 승인요청 */
+    $(dom)
+      .find("[data-name=BTN_APPR_REQ_SAVE]")
+      .bind("click", function () {
+        var apprReqTxt = $(dom).find("[data-name=APPR_REQ_TXT]").val();
+        if (apprReqTxt == "" || apprReqTxt == null) {
+          alert(
+            "<ma3:message code='PMSPMT000073'>승인요청내용을 입력하여 주십시요.</ma3:message>"
+          );
+          $(dom).find("[data-name=APPR_REQ_TXT]").focus();
+          return;
+        }
+        saveProcess("PF4003");
+      });
+
+    /* 재승인요청 */
+    $(dom)
+      .find("[data-name=BTN_APPR_REQ_SAVE_RE]")
+      .bind("click", function () {
+        var apprReqTxt = $(dom).find("[data-name=APPR_REQ_TXT]").val();
+        if (apprReqTxt == "" || apprReqTxt == null) {
+          alert(
+            "<ma3:message code='PMSPMT000073'>승인요청내용을 입력하여 주십시요.</ma3:message>"
+          );
+          $(dom).find("[data-name=APPR_REQ_TXT]").focus();
+          return;
+        }
+        saveProcess("PF4003");
+      });
+
+    /* 승인요청취소 */
+    $(dom)
+      .find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]")
+      .bind("click", function () {
+        var apprReqTxt = $(dom).find("[data-name=APPR_REQ_TXT]").val();
+        if (apprReqTxt == "" || apprReqTxt == null) {
+          alert(
+            "<ma3:message code='PMSPMT000074'>승인요청취소내용을 입력하여 주십시요.</ma3:message>"
+          );
+          $(dom).find("[data-name=APPR_REQ_TXT]").focus();
+          return;
+        }
+        saveProcess("PF4012");
+      });
+
+    /* 승인 */
+    $(dom)
+      .find("[data-name=BTN_APPR_SIGN_SAVE]")
+      .bind("click", function () {
+        saveProcess("PF4005");
+      });
+
+    /* 반려 */
+    $(dom)
+      .find("[data-name=BTN_APPR_SIGN_RETURN]")
+      .bind("click", function () {
+        saveProcess("PF4004");
+      });
+
+    function saveProcess(isModify) {
+      var inputJson = {};
+      /* 이자지급방식 */
+      $(dom).find("[data-name]").inputToJson(inputJson);
+      var prodType = inputJson.prodType;
+      /* 이자지급방식 */
+      if (!inputJson.prodType) {
+        alert(
+          "<ma3:message code='PMSPMT000075'>이자지급방식을 선택해 주세요.</ma3:message>"
+        );
+        return;
+      }
+
+      /* 모집중 & 모집완료 */
+      if (!inputJson.status) {
+        alert(
+          "<ma3:message code='PMSPMT000076'>모집상태를 선택해 주세요.</ma3:message>"
+        );
+        return;
+      }
+
+      var cllctAmt = inputJson.cllctAmt;
+      inputJson.cllctAmt = cllctAmt = JUtilFormat.toNumber(cllctAmt);
+
+      /* 모집완료월수 */
+      var month = $(dom).find("[data-name=month]");
+      var monthLength = 0;
+      var monthList = [];
+      for (var i = 0; i < month.length; i++) {
+        if (month[i].checked == true) {
+          monthList.push(month[i].value);
+          monthLength++;
+        }
+      }
+      /* 3 , 6, 12 선택 */
+      inputJson.monthLength = monthLength;
+      inputJson.monthList = monthList;
+
+      /* 포맷변경 */
+      var amount1 = inputJson.amount1;
+      var amount2 = inputJson.amount2;
+      var amount3 = inputJson.amount3;
+      var amount4 = inputJson.amount4;
+      inputJson.amount1 = JUtilFormat.toNumber(amount1);
+      inputJson.amount2 = JUtilFormat.toNumber(amount2);
+      inputJson.amount3 = JUtilFormat.toNumber(amount3);
+      inputJson.amount4 = JUtilFormat.toNumber(amount4);
+
+      /* 모집금액 */
+      var amountLength = 0;
+      for (var i = 1; i < 5; i++) {
+        if (
+          $(dom)
+            .find("#amount" + i)
+            .val() != null &&
+          $(dom)
+            .find("#amount" + i)
+            .val() != "" &&
+          $(dom)
+            .find("#amount" + i)
+            .val() != 0
+        ) {
+          amountLength++;
+        }
+      }
+      var resultLength = 0;
+      var payPlanList = [];
+      var SavingTermList = [];
+      var InterestList1 = [];
+      var InterestList2 = [];
+      var InterestList3 = [];
+      var InterestList4 = [];
+
+      if (prodType == "1") {
+        for (var i = 0; i < monthLength; i++) {
+          payPlanList.push(2);
+          SavingTermList.push(monthList[i]);
+          for (var k = 1; k <= amountLength; k++) {
+            if (k == 1) {
+              InterestList1.push(
+                $(dom)
+                  .find("#" + monthList[i] + "_2_" + k)
+                  .val()
+                  .replace(".", "") || 0
+              );
+            } else if (k == 2) {
+              InterestList2.push(
+                $(dom)
+                  .find("#" + monthList[i] + "_2_" + k)
+                  .val()
+                  .replace(".", "") || 0
+              );
+            } else if (k == 3) {
+              InterestList3.push(
+                $(dom)
+                  .find("#" + monthList[i] + "_2_" + k)
+                  .val()
+                  .replace(".", "") || 0
+              );
+            } else if (k == 4) {
+              InterestList4.push(
+                $(dom)
+                  .find("#" + monthList[i] + "_2_" + k)
+                  .val()
+                  .replace(".", "") || 0
+              );
+            }
+          }
+          resultLength++;
+          if (amountLength == 1) {
+            InterestList2.push(0);
+            InterestList3.push(0);
+            InterestList4.push(0);
+          } else if (amountLength == 2) {
+            InterestList3.push(0);
+            InterestList4.push(0);
+          } else if (amountLength == 3) {
+            InterestList4.push(0);
+          }
+        }
+      } else if (prodType == "2") {
+        for (var h = 2; 0 < h; h--) {
+          for (var i = 0; i < monthLength; i++) {
+            payPlanList.push(h);
+            SavingTermList.push(monthList[i]);
+            for (var k = 1; k <= amountLength; k++) {
+              if (k == 1) {
+                InterestList1.push(
+                  $(dom)
+                    .find("#" + monthList[i] + "_" + h + "_" + k)
+                    .val()
+                    .replace(".", "") || 0
+                );
+              } else if (k == 2) {
+                InterestList2.push(
+                  $(dom)
+                    .find("#" + monthList[i] + "_" + h + "_" + k)
+                    .val()
+                    .replace(".", "") || 0
+                );
+              } else if (k == 3) {
+                InterestList3.push(
+                  $(dom)
+                    .find("#" + monthList[i] + "_" + h + "_" + k)
+                    .val()
+                    .replace(".", "") || 0
+                );
+              } else if (k == 4) {
+                InterestList4.push(
+                  $(dom)
+                    .find("#" + monthList[i] + "_" + h + "_" + k)
+                    .val()
+                    .replace(".", "") || 0
+                );
+              }
+            }
+            resultLength++;
+            if (amountLength == 1) {
+              InterestList2.push(0);
+              InterestList3.push(0);
+              InterestList4.push(0);
+            } else if (amountLength == 2) {
+              InterestList3.push(0);
+              InterestList4.push(0);
+            } else if (amountLength == 3) {
+              InterestList4.push(0);
+            }
+          }
+        }
+      }
+
+      inputJson.payPlanList = payPlanList;
+      inputJson.SavingTermList = SavingTermList;
+      inputJson.InterestList1 = InterestList1;
+      inputJson.InterestList2 = InterestList2;
+      inputJson.InterestList3 = InterestList3;
+      inputJson.InterestList4 = InterestList4;
+      inputJson.resultLength = resultLength;
+      inputJson.amountLength = amountLength;
+
+      if (resultLength == 0) {
+        alert(
+          "<ma3:message code='PMSPMT000077'>데이터를 입력해 주세요.</ma3:message>"
+        );
+        return;
+      }
+
+      /* 모집기간 선택 */
+      inputJson.startDueDate = inputJson.startDueDate.replace(/-/gi, "");
+      inputJson.endDueDate = inputJson.endDueDate.replace(/-/gi, "");
+
+      if (!inputJson.startDueDate || !inputJson.endDueDate) {
+        alert("모집기간을 입력해 주세요.");
+        return;
+      }
+
+      if (inputJson.startDueDate > inputJson.endDueDate) {
+        alert(
+          "<ma3:message code='PMSPMT000078'>모집 시작일이 종료일보다 작을 수 없습니다.</ma3:message>"
+        );
+        return;
+      }
+
+      /* 모집완료일 */
+      inputJson.finEndDate = inputJson.finEndDate.replace(/-/gi, "");
+
+      if (!inputJson.finEndDate) {
+        alert(
+          "<ma3:message code='PMSPMT000079'>모집완료일을 입력해 주세요.</ma3:message>"
+        );
+        return;
+      }
+
+      /* 게시기간 선택 */
+      var sDate = inputJson.sDate.replace(/-/gi, "");
+      var eDate = inputJson.eDate.replace(/-/gi, "");
+
+      if (!sDate || !eDate || !inputJson.sTime || !inputJson.eTime) {
+        alert("게시기간을 입력해 주세요.");
+        return;
+      }
+
+      var startDate = JUtilFormat.toNumber(
+        sDate.toString() + inputJson.sTime.toString()
+      );
+      var endDate = JUtilFormat.toNumber(
+        eDate.toString() + inputJson.eTime.toString()
+      );
+      if (startDate > endDate) {
+        alert(
+          "<ma3:message code='PMSPMT000080'>게시 시작시간이 게시 종료시간보다 늦을 수 없습니다.</ma3:message>"
+        );
+        return;
+      }
+
+      /* 게시여부선택 */
+      if (!inputJson.dFlag) {
+        alert(
+          "<ma3:message code='PMSPMT000081'>게시여부를 선택해 주세요.</ma3:message>"
+        );
+        return;
+      }
+
+      inputJson.H450_STA = H450_STA;
+      inputJson.registId = userId;
+      inputJson.isModify = isModify;
+      /* 전문, 저장 update 같이 */
+      loadAction(
+        inputJson,
+        dom,
+        "/product/PMSPMTPGP001_105S.act",
+        success_H450
+      );
+    }
+
+    /* 전문거래 정상작동 */
+    function success_H450(data) {
+      var errCode = data.errCode || "";
+      var isModify = data.isModify;
+      if (errCode == "1060") {
+        alert(
+          "<ma3:message code='PMSPMT000082'>모집완료일을 넣을 수 없습니다.</ma3:message>"
+        );
+        return;
+      } else if (errCode == "5039") {
+        alert(
+          "<ma3:message code='PMSPMT000090'>휴일은 서비스  사용불가. 휴일에는조회거래만 가능합니다.</ma3:message>"
+        );
+        return;
+      }
+      alert(
+        "<ma3:message code='PMSPMT000083'>거래가 정상적으로 이루어졌습니다.</ma3:message>"
+      );
+      var inputJson = {};
+      $(dom).find("[data-name]").inputToJson(inputJson);
+      inputJson.TB_STA = TB_STA;
+
+      var cllctAmt = JUtilFormat.toNumber(cllctAmt) / 100000000;
+      inputJson.cllctAmt = cllctAmt;
+
+      inputJson.cllctStartDt = inputJson.startDueDate;
+      inputJson.cllctEndDt = inputJson.endDueDate;
+      inputJson.cllctStatus = inputJson.status;
+      inputJson.cllctCmpltnDt = inputJson.finEndDate;
+      inputJson.registId = userId;
+      inputJson.apprMenuId = "PMSPMTPGP001_10V";
+      inputJson.isModify = isModify;
+      inputJson.apprStatus = isModify;
+      /* 05/20 공동구매관리 이율 X 전문조회값 노출 */
+      inputJson.hghstInt = "";
+      /* TB저장 업데이트 */
+      loadAction(
+        inputJson,
+        dom,
+        "/product/PMSPMTPGP001_106S.act",
+        success_ModifyTb
+      );
+    }
+
+    /* TB 정보 수정 */
+    function success_ModifyTb() {
+      var menuLink = "/product/PMSPMTPGP001_10V.view";
+
+      if (msgStat == "INSERT") {
+        alert(
+          "<ma3:message code='PMSPMT000084'>정상적으로 등록 되었습니다.</ma3:message>"
+        );
+      } else if (msgStat == "PF4003") {
+        alert(
+          "<ma3:message code='PMSPMT000085'>승인요청 되었습니다.</ma3:message>"
+        );
+      } else if (msgStat == "PF4012") {
+        alert(
+          "<ma3:message code='PMSPMT000086'>승인요청취소되었습니다.</ma3:message>"
+        );
+      } else if (msgStat == "PF4005") {
+        alert(
+          "<ma3:message code='PMSPMT000087'>승인완료되었습니다.</ma3:message>"
+        );
+        menuLink = "/authorization/PMSAMTSAM001_12V.view";
+      } else if (msgStat == "PF4004") {
+        alert("<ma3:message code='PMSPMT000088'>반려되었습니다.</ma3:message>");
+        menuLink = "/authorization/PMSAMTSAM001_12V.view";
+      }
+
+      loadView(menuLink, dom, {});
+      return;
+    }
+
+    //소수점처리 format="rate"  05/17 소수점처리 불편으로 인한 예외처리
+    $(dom)
+      .find("[format=rate]")
+      .focusout(function () {
+        var splNum = "";
+        var num1 = "";
+        var num2 = "";
+        splNum = $(this).val().split(".");
+        var len = splNum.length;
+        if (len > 3) {
+          return;
+        } else if (len == 2) {
+          num1 = splNum[0];
+          num2 = splNum[1];
+          num1 = num1.substring(0, 1);
+          if (num2.length >= 2) {
+            num2 = num2.substring(0, 2);
+          } else if (num2.length == 1) {
+            num2 = num2 + "0";
+          } else {
+            num2 = "00";
+          }
+        } else {
+          num1 = splNum[0];
+          num1 = num1.substring(0, 1);
+          num2 = "00";
+        }
+
+        if (!num1) num1 = "0";
+
+        $(this).val(num1 + "." + num2);
+      });
+
+    /* 전문조회값 format */
+    function pgpFormat(num) {
+      var len = num.length;
+      var result = "";
+      if (len == 3) {
+        result = num.substring(0, 1) + "." + num.substring(1, 3);
+      } else if (len == 2) {
+        result = "0." + num;
+      } else if (len == 1) {
+        result = "0.0" + num;
+      } else if (len == 0) {
+        result = "0.00";
+      }
+      return result;
+    }
+
+    /* 상품선택 */
+    $(dom)
+      .find("#pgpList")
+      .bind("change", function () {
+        /* 신상품코드 조회 & 전문 수정시 사용가능 */
+        var pgpValue = $(this).val();
+        clearPage();
+        if (pgpValue != null && pgpValue != "") {
+          /* 상품리스트 구코드 위치 */
+          var indexOfList = $(dom).find("#pgpList :selected").index();
+
+          var oldPrdctCd = oldList[indexOfList - 1].OLD_PRDCT_CD;
+          /* 2.0PMS 없어졌을때 밑에 주석해제 */
+          //oldPrdctCd = pgpValue;
+          var prdctId = oldList[indexOfList - 1].PRDCT_ID;
+          if (oldPrdctCd) {
+            $(dom).find("#oldPrdctCd").val(oldPrdctCd);
+            $(dom).find("#prdctId").val(prdctId);
+            $(dom).find("#prdctCd").val(pgpValue);
+            qryH450(oldPrdctCd, pgpValue);
+          } else {
+            alert(
+              "<ma3:message code='PMSPMT000089'>상품관리에서 구코드조회 후 공동구매설정이 가능합니다.</ma3:message>"
+            );
+            $(dom).find("#pgpData").hide();
+            return;
+          }
+        } else {
+          $(dom).find("#oldPrdctCd").val("");
+          $(dom).find("#prdctId").val("");
+          $(dom).find("#prdctCd").val("");
+          $(dom).find("#pgpData").hide();
+        }
+      });
+
+    //승인상태에 따른 화면 컨트롤
+    function status_control(APP_STATUS, APP_STATUS_HIST) {
+      //PF4001 임시저장상태
+      if (APP_STATUS == "PF4001" || APP_STATUS == "PF4002") {
+        //임시저장버튼
+        $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+        //승인요청버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").show();
+        //재승인요청
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+        //승인요청내용입력
+        $(dom).find("[data-name=APPR_REQ]").show();
+        $(dom).find("[data-name=APPR_REQ_TXT]").show();
+
+        //승인요청취소버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+
+        //승인요청이후 취소버튼활성화
+      } else if (APP_STATUS == "PF4003") {
+        //임시저장버튼
+        $(dom).find("[data-name=BTN_TMP_SAVE]").hide();
+        //승인요청버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+        //재승인요청
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+        //승인요청내용입력
+        $(dom).find("[data-name=APPR_REQ]").show();
+        $(dom).find("[data-name=APPR_REQ_TXT]").show();
+        //승인요청취소버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").show();
+        $(dom).find("#PMSCMMSAM00110V").hide();
+        //승인완료
+      } else if (APP_STATUS == "PF4005") {
+        //APP_STATUS_HIST PF4005 가 아니면 완료건을 수정했다고 판단됨!!
+        //임시저장후
+        if (APP_STATUS_HIST == "PF4002") {
+          //임시저장버튼
+          $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+          //승인요청버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").show();
+          //재승인요청
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+          //승인요청내용입력
+          $(dom).find("[data-name=APPR_REQ]").show();
+          $(dom).find("[data-name=APPR_REQ_TXT]").show();
+
+          //승인요청취소버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+        }
+        //승인요청후
+        else if (APP_STATUS_HIST == "PF4003") {
+          //임시저장버튼
+          $(dom).find("[data-name=BTN_TMP_SAVE]").hide();
+          //승인요청버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+          //재승인요청
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+          //승인요청내용입력
+          $(dom).find("[data-name=APPR_REQ]").show();
+          $(dom).find("[data-name=APPR_REQ_TXT]").show();
+          //승인요청취소버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").show();
+          $(dom).find("#PMSCMMSAM00110V").hide();
+        }
+        //승인완료
+        else if (APP_STATUS_HIST == "PF4005") {
+          //임시저장버튼
+          $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+          //승인요청버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+          //재승인요청
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+          //승인요청내용입력
+          $(dom).find("[data-name=APPR_REQ]").hide();
+          $(dom).find("[data-name=APPR_REQ_TXT]").hide();
+          //승인요청취소버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+        } //승인취소 반려
+        else if (APP_STATUS_HIST == "PF4012" || APP_STATUS_HIST == "PF4004") {
+          //임시저장버튼
+          $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+          //승인요청버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+          //재승인요청
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+          //승인요청내용입력
+          $(dom).find("[data-name=APPR_REQ]").hide();
+          $(dom).find("[data-name=APPR_REQ_TXT]").hide();
+          //승인요청취소버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+        } else {
+          //임시저장버튼
+          $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+          //승인요청버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+          //재승인요청
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+          //승인요청내용입력
+          $(dom).find("[data-name=APPR_REQ]").hide();
+          $(dom).find("[data-name=APPR_REQ_TXT]").hide();
+
+          //승인요청취소버튼
+          $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+        }
+
+        //승인취소
+      } else if (APP_STATUS == "PF4012" || APP_STATUS == "PF4004") {
+        //임시저장버튼
+        $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+        //승인요청버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+        //재승인요청
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+        //승인요청내용입력
+        $(dom).find("[data-name=APPR_REQ]").hide();
+        $(dom).find("[data-name=APPR_REQ_TXT]").hide();
+        //승인요청취소버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+
+        //반려
+      } else if (APP_STATUS == "PF4004") {
+        //임시저장버튼
+        $(dom).find("[data-name=BTN_TMP_SAVE]").hide();
+        //승인요청버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+        //재승인요청
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").show();
+        //승인요청내용입력
+        $(dom).find("[data-name=APPR_REQ]").hide();
+        $(dom).find("[data-name=APPR_REQ_TXT]").hide();
+        //승인요청취소버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").show();
+      } else {
+        //임시저장버튼
+        $(dom).find("[data-name=BTN_TMP_SAVE]").show();
+        //승인요청버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE]").hide();
+        //재승인요청
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_RE]").hide();
+        //승인요청내용입력
+        $(dom).find("[data-name=APPR_REQ]").hide();
+        $(dom).find("[data-name=APPR_REQ_TXT]").hide();
+        //승인요청취소버튼
+        $(dom).find("[data-name=BTN_APPR_REQ_SAVE_CANCLE]").hide();
+      }
+    }
+
+    /* 금액 format변경 */
+    $(dom)
+      .find("#cllctAmt")
+      .focusout(function () {
+        var cllctAmt = $(this).val();
+        $(this).val(JUtilFormat.toMoney(cllctAmt));
+      });
+
+    $(dom)
+      .find("#amount1")
+      .focusout(function () {
+        var cllctAmt = $(this).val();
+        $(this).val(JUtilFormat.toMoney(cllctAmt));
+      });
+
+    $(dom)
+      .find("#amount2")
+      .focusout(function () {
+        var cllctAmt = $(this).val();
+        $(this).val(JUtilFormat.toMoney(cllctAmt));
+      });
+
+    $(dom)
+      .find("#amount3")
+      .focusout(function () {
+        var cllctAmt = $(this).val();
+        $(this).val(JUtilFormat.toMoney(cllctAmt));
+      });
+
+    $(dom)
+      .find("#amount4")
+      .focusout(function () {
+        var cllctAmt = $(this).val();
+        $(this).val(JUtilFormat.toMoney(cllctAmt));
+      });
+
+    setPage();
+  });
+  //]]>
+</script>

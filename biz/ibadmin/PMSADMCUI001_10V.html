@@ -1,0 +1,202 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > IB ADMIN > 해지이용자번호조회(ID_MATCH테이블 조회) * 설 명 :
+* 작 성 자 : 허자영 (950403) * 작 성 일 : 2023. 02. 21 * 관련 서비스 : * *
+Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2023. 02. 21/허자영)
+* </pre
+>
+********************************************************************************
+********************************************************************************
+********************************************************************************
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSADMCUI001_10V">
+  <div class="adm-top-search">
+    <div class="inner">
+      <span class="tit">주민등록번호</span>
+      <input
+        type="text"
+        id="PerNo"
+        name="PerNo"
+        value=""
+        title="주민등록번호 입력"
+        maxlength="13"
+      />
+    </div>
+    <div class="inner">* 주민등록번호를 입력하시기 바랍니다.</div>
+  </div>
+
+  <div class="adm-list-paging">
+    <div class="btn">
+      <button type="button" class="adm-btn-search" id="searchBtn">확인</button>
+    </div>
+  </div>
+
+  <br />
+
+  <div id="resultDiv" style="display: none">
+    <div class="adm-table-write">
+      <table>
+        <colgroup>
+          <col style="width: *" />
+          <col style="width: 120" />
+          <col style="width: *" />
+          <col style="width: *" />
+          <col style="width: *" />
+          <col style="width: *" />
+          <col style="width: *" />
+          <col style="width: *" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>USERID</th>
+            <th>TIMEID</th>
+            <th>POLICY</th>
+            <th>CID</th>
+            <th>CHGDATE</th>
+            <th>ORGCODE</th>
+            <th>ISSUER_CODE</th>
+            <th>CREATETIME</th>
+          </tr>
+        </thead>
+        <tbody id="result"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSADMCUI001_10V", function (dom) {
+    $(dom)
+      .find("#searchBtn")
+      .bind("click", function () {
+        searchRequest();
+      });
+
+    function searchRequest() {
+      if (checkValidation() == false) return false;
+
+      var param = {};
+      param.PerNo = $(dom).find("#PerNo").val();
+
+      loadAction(
+        param,
+        dom,
+        "/ibadmin/PMSADMCUI001_101S.act",
+        function (data) {
+          $(dom).find("#result").empty();
+          $(dom).find("#resultDiv").hide();
+          if (data.result.length > 0) {
+            var html = "";
+            $.each(data.result, function (idx, obj) {
+              html += "<tr>";
+              html += '	<td style="text-align:center">' + obj.USERID + "</td>";
+              html += '	<td style="text-align:center">' + obj.TIMEID + "</td>";
+              html +=
+                '	<td style="text-align:center">' +
+                getPolicy(obj.POLICY) +
+                "</td>";
+              html +=
+                '	<td style="text-align:center">' +
+                JUtilMask.maskData("06", obj.CID) +
+                "</td>";
+              html +=
+                '	<td style="text-align:center">' +
+                getTimeFmt(obj.CHGDATE) +
+                "</td>";
+              html += '	<td style="text-align:center">' + obj.ORGCODE + "</td>";
+              html +=
+                '	<td style="text-align:center">' +
+                getIssuerCd(obj.ISSUER_CODE) +
+                "</td>";
+              html +=
+                '	<td style="text-align:center">' +
+                getTimeFmt(obj.CREATETIME) +
+                "</td>";
+              html += "</tr>";
+            });
+            $(dom).find("#result").html(html);
+            $(dom).find("#resultDiv").show();
+          }
+        },
+        function (data) {
+          var errorCode = data["error.code"];
+          var errorMsg = data["error.message"];
+          alert(errorCode + "\n" + errorMsg);
+        }
+      );
+    }
+
+    function checkValidation() {
+      var $PerNo = $(dom).find("#PerNo");
+      if ($PerNo.val() == "") {
+        alert("주민번호를 입력하십시오.");
+        $PerNo.focus();
+        return false;
+      }
+    }
+
+    function getPolicy(POLICY) {
+      var policyNm = "기타(" + POLICY + ")";
+      if (POLICY == "01") {
+        policyNm = "개인범용(01)";
+      } else if (POLICY == "04") {
+        policyNm = "개인 용도제한(04)";
+      } else if (POLICY == "02") {
+        policyNm = "개인 용도제한(02)";
+      } else if (POLICY == "05") {
+        policyNm = "개인 범용(05)";
+      } else if (POLICY == "68") {
+        policyNm = "기업 전자 세금용(68)";
+      } else if (POLICY == "16") {
+        policyNm = "개인 금융(16)";
+      } else if (POLICY == "24") {
+        policyNm = "디지털인증 홍채(24)";
+      } else if (POLICY == "34") {
+        policyNm = "디지털인증 BIO(34)";
+      } else if (POLICY == "44") {
+        policyNm = "디지털인증 PIN(44)";
+      }
+
+      return policyNm;
+    }
+
+    function getIssuerCd(issueCd) {
+      var issueCdNm = "기타(" + issueCd + ")";
+      if (issueCd == "01") {
+        issueCdNm = "금융결제원(01)";
+      } else if (issueCd == "02") {
+        issueCdNm = "한국무역정보통신(02)";
+      } else if (issueCd == "03") {
+        issueCdNm = "한국전자인증(03)";
+      } else if (issueCd == "04") {
+        issueCdNm = "코스콤(04)";
+      } else if (issueCd == "05") {
+        issueCdNm = "정보인증(05)";
+      } else if (issueCd == "06") {
+        issueCdNm = "한국전산원(06)";
+      }
+
+      return issueCdNm;
+    }
+
+    function getTimeFmt(date) {
+      var rtnDate = "";
+      if (date != undefined || date != "") {
+        rtnDate = JUtilFormat.toDateTime(
+          JUtilDate.toTimeString(new Date(date)),
+          "-"
+        );
+      }
+      return rtnDate;
+    }
+  });
+
+  //]]>
+</script>

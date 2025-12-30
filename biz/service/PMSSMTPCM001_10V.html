@@ -1,0 +1,378 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 서비스관리 > PMS코드관리 * 설 명 : PMS코드관리 조회 & 수정 *
+작 성 자 : 서홍민 (926876) * 작 성 일 : 2019. 02. 27 * 관련 서비스 : *
+PMSSMTPCM001_101S ( 서비스 목록 조회 ) * PMSSMTPCM001_102S ( 중복체크 조회 ) *
+PMSSMTPCM001_103S ( 등록 수정 ) * Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2019. 02. 27/서홍민)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSMTPCM001_10V">
+  <!-- #content -->
+
+  <input type="hidden" id="isType" data-name="isType" />
+  <input type="hidden" id="overlap" data-name="overlap" value="N" />
+  <input type="hidden" id="cmmCode" data-name="cmmCode" />
+
+  <div class="adm-table-border">
+    <table>
+      <caption>
+        <ma3:message code="PMSSMT011001">공통코드등록/수정</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 15%" />
+        <col style="width: 15%" />
+        <col style="width: auto" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th scope="row" rowspan="3">
+            <ma3:message code="PMSSMT011001">공통코드등록/수정</ma3:message>
+          </th>
+          <th scope="row">
+            <ma3:message code="PMSSMT011002">코드</ma3:message>
+          </th>
+          <td class="f-left">
+            <input type="text" id="cmmnCd" data-name="cmmnCd"
+            data-filter=":len[2, 3]" title="<ma3:message code="PMSSMT011002"
+              >코드</ma3:message
+            >">
+            <a href="#" id="admBtnSearch" class="adm-btn"
+              ><ma3:message code="PMSSMT011003">중복조회</ma3:message></a
+            >
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSSMT011004">코드명</ma3:message>
+          </th>
+          <td class="f-left">
+            <input type="text" id="cdNm" data-name="cdNm" title="<ma3:message
+              code="PMSSMT011004"
+              >코드명</ma3:message
+            >">
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSSMT011005">사용여부</ma3:message>
+          </th>
+          <td class="f-left">
+            <span class="form-radio">
+              <input
+                type="radio"
+                id="useIndY"
+                name="useInd"
+                data-name="useInd"
+                value="Y"
+              />
+              <label for="useIndY"
+                ><ma3:message code="PMSSMT011006">사용</ma3:message></label
+              >
+            </span>
+            <span class="form-radio">
+              <input
+                type="radio"
+                id="useIndN"
+                name="useInd"
+                data-name="useInd"
+                value="N"
+              />
+              <label for="useIndN"
+                ><ma3:message code="PMSSMT011007">미사용</ma3:message></label
+              >
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="adm-list-paging">
+    <div class="btn">
+      <c:if test="${ L_SESSION.LOGIN_DATA.USER_LVL eq 'PUL003'}">
+        <button type="button" id="admBtnWrite" class="adm-btn-write">
+          <ma3:message code="PMSSMT011008">등록/수정</ma3:message>
+        </button>
+      </c:if>
+    </div>
+  </div>
+
+  <div class="adm-table-list">
+    <table>
+      <caption>
+        <ma3:message code="PMSSMT011009">상품리스트</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 10%" />
+        <col style="width: 15%" />
+        <col style="width: auto" />
+        <col style="width: 8%" />
+        <col style="width: 15%" />
+        <col style="width: 7%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">
+            <ma3:message code="PMSSMT011010">번호</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSSMT011011">공통코드</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSSMT011012">공통코드명</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSSMT011013">사용여부</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSSMT011014">등록일</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSSMT011015">수정</ma3:message>
+          </th>
+        </tr>
+      </thead>
+      <tbody id="listTr"></tbody>
+    </table>
+  </div>
+
+  <!-- paging -->
+  <div id="pagingDiv" class="adm-list-paging"></div>
+  <!-- //paging -->
+
+  <!-- // #content -->
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSSMTPCM001_10V", function (dom) {
+    var json = {};
+
+    /* 중복조회 클릭 */
+    $(dom)
+      .find("#admBtnSearch")
+      .bind("click", function () {
+        var cmmnCd = $(dom).find("[data-name=cmmnCd]");
+        if ($.trim(cmmnCd.val()) == "") {
+          alert(
+            "<ma3:message code='PMSSMT011016'>코드를 입력해 주세요.</ma3:message>"
+          );
+          cmmnCd.focus();
+          return false;
+        }
+
+        if (
+          $.trim(cmmnCd.val()).length > 3 ||
+          $.trim(cmmnCd.val()).length < 2
+        ) {
+          alert(
+            "<ma3:message code='PMSSMT011026'>등록 가능한 코드는 2~3자리 입니다.</ma3:message>"
+          );
+          cmmnCd.focus();
+          return false;
+        }
+
+        json = {};
+        json.cmmnCd = $.trim(cmmnCd.val());
+        loadAction(
+          json,
+          $(dom),
+          "/service/PMSSMTPCM001_102S.act",
+          function (data) {
+            if (data.result != "Y") {
+              alert(
+                "<ma3:message code='PMSSMT011027'>이미 등록된 코드 입니다.</ma3:message>"
+              );
+              return false;
+            } else {
+              alert(
+                "<ma3:message code='PMSSMT011028'>사용가능한 코드 입니다.</ma3:message>"
+              );
+              $(dom).find("[data-name=overlap]").val(data.result);
+              $(dom).find("#admBtnWrite").focus();
+              $(dom).find("[data-name=cmmCode]").val(data.cmmCode);
+              return false;
+            }
+          }
+        );
+      });
+
+    /* 등록버튼 클릭 */
+    $(dom)
+      .find("#admBtnWrite")
+      .bind("click", function () {
+        if ($(dom).find("[data-name=isType]").val() != "doModify") {
+          if ($(dom).find("[data-name=overlap]").val() != "Y") {
+            alert(
+              "<ma3:message code='PMSSMT011018'>중복체크를 해주세요.</ma3:message>"
+            );
+            $(dom).find("[data-name=overlap]").focus();
+            return false;
+          }
+
+          var cmmnCd = $(dom).find("[data-name=cmmnCd]");
+          if ($.trim(cmmnCd.val()) == "") {
+            alert(
+              "<ma3:message code='PMSSMT011019'>코드를 입력해 주세요.</ma3:message>"
+            );
+            cmmnCd.focus();
+            return false;
+          }
+
+          if (
+            $.trim(cmmnCd.val()).length > 3 ||
+            $.trim(cmmnCd.val()).length < 2
+          ) {
+            alert(
+              "<ma3:message code='PMSSMT011026'>등록 가능한 코드는 2~3자리 입니다.</ma3:message>"
+            );
+            cmmnCd.focus();
+            return false;
+          }
+
+          if (
+            $.trim(cmmnCd.val()) != $(dom).find("[data-name=cmmCode]").val()
+          ) {
+            alert(
+              "<ma3:message code='PMSSMT011030'>중복조회를 해주세요.</ma3:message>"
+            );
+            return false;
+          }
+        }
+
+        if ($(dom).find("[data-name=cdNm]").val() == "") {
+          alert(
+            "<ma3:message code='PMSSMT011020'>코드명을 입력해 주세요.</ma3:message>"
+          );
+          $(dom).find("[data-name=cdNm]").focus();
+          return false;
+        }
+
+        if ($(dom).find("[data-name=useInd]:checked").val() == undefined) {
+          alert(
+            "<ma3:message code='PMSSMT011021'>사용여부를 선택해 주세요.</ma3:message>"
+          );
+          $(dom).find("[data-name=useInd]").eq(0).focus();
+          return false;
+        }
+
+        var alertMsg01 =
+          "<ma3:message code='PMSSMT011023'>등록 하시겠습니까?</ma3:message>";
+        var alertMsg02 =
+          "<ma3:message code='PMSSMT011022'>정상적으로 등록 되었습니다.</ma3:message>";
+        if ($(dom).find("[data-name=isType]").val() == "doModify") {
+          alertMsg01 =
+            "<ma3:message code='PMSSMT011024'>수정 하시겠습니까?</ma3:message>";
+          alertMsg02 =
+            "<ma3:message code='PMSSMT011025'>정상적으로 수정 되었습니다.</ma3:message>";
+        }
+
+        if (confirm(alertMsg01)) {
+          json = {};
+          $(dom).find("[data-name]").inputToJson(json);
+          loadAction(
+            json,
+            dom,
+            "/service/PMSSMTPCM001_103S.act",
+            function (data) {
+              alert(alertMsg02);
+              json = {};
+              loadView("/service/PMSSMTPCM001_10V.view", $(dom), json);
+            }
+          );
+        }
+      });
+
+    /* 코드 정보 DB조회 */
+    function doList(cPage) {
+      json = {};
+      json.paging = cPage || 1;
+      loadAction(json, dom, "/service/PMSSMTPCM001_101S.act", function (data) {
+        /* 조회 결과 처리 */
+        var html = "";
+        var dataList = data.result;
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (inx, value) {
+            html +=
+              "<tr>" +
+              "	<td>" +
+              value.RN +
+              "</td>" +
+              "	<td><a href='javascript:doMove(\"" +
+              value.CMMN_CD +
+              "\")'>" +
+              value.CMMN_CD +
+              "</a></td>" +
+              "	<td>" +
+              value.CD_NM +
+              "</td>" +
+              "	<td><em class=" +
+              (value.USE_IND == "Y" ? "tag3" : "tag4") +
+              " >" +
+              value.USE_IND_NM +
+              "</em></td>" +
+              "	<td>" +
+              value.REGIST_DT +
+              "</td>" +
+              "	<td><a href='javascript:doModify(\"" +
+              value.CMMN_CD +
+              '", "' +
+              value.CD_NM +
+              '", "' +
+              value.USE_IND +
+              "\")'>[수정]</a></td>" +
+              "</tr>";
+          });
+          $(dom).find("#listTr").empty().append(html);
+        }
+
+        /* 페이지 등록 */
+        ext.paging.create(
+          "#pagingDiv",
+          data.totalCount,
+          10,
+          function (num) {
+            doList(num);
+          },
+          false
+        );
+      });
+    }
+
+    /* 상세이동 */
+    doMove = function (cmmnCd) {
+      // 		alert("cmmnCd :" + cmmnCd);
+      json = {};
+      json.cmmnCd = cmmnCd;
+      loadView("/service/PMSSMTPCM001_20V.view", $(dom), json);
+    };
+
+    /* 수정버튼 클릭 */
+    doModify = function (cmmnCd, cdNm, useInd) {
+      $(dom).find("[data-name=isType]").val("doModify");
+      $(dom).find("[data-name=cmmnCd]").prop("disabled", true);
+      $(dom).find("#admBtnSearch").hide();
+      $(dom).find("[data-name=cmmnCd]").val(cmmnCd);
+      $(dom).find("[data-name=cdNm]").val(cdNm);
+      if (useInd == "Y") {
+        $(dom).find("input[name=useInd]").eq(0).prop("checked", true);
+      } else {
+        $(dom).find("input[name=useInd]").eq(1).prop("checked", true);
+      }
+
+      $(dom).find("#admBtnWrite").focus();
+    };
+
+    /* 최초 조회 */
+    doList(1);
+  });
+  //]]>
+</script>

@@ -1,0 +1,153 @@
+<!--
+********************************************************************************
+* <pre>
+* 업   무   명 : HOME > 시스템관리 > 배포관리 > 배포목록조회 > 배포내역 팝업
+* 서브  업무명 : 배포내역 상세 팝업
+* 설        명 : 
+* 작   성   자 : 송병상 (925781)
+* 작   성   일 : 2019. 02. 27
+* 관련 서비스  : 
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* 최초작성 (1.0/2019. 02. 27/송병상)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSYMMNU002_10P">
+	<div class="pop-content" title="<ma3:message code="PMSSYM001077">배포파일목록</ma3:message>">
+	    <c:if test='${ACTION_DATA.INFO.DEPLYMNT_REQUST_RSLT eq "99" and ACTION_DATA.INFO.DEPLYMNT_PKG_STS ne "99"}'>
+		    <div class="adm-list-top">
+		        <div class="f-right">
+		            <button type="button" class="adm-btn-search" id="doSubmit"><ma3:message code="PMSSYM001076">재배포</ma3:message></button>
+		            <button type="button" class="adm-btn-search" id="doDelete"><ma3:message code="PMSCMM001005">취소</ma3:message></button>
+		        </div>
+		    </div>
+	    </c:if>
+	    
+  		<div class="adm-table-write">
+	        <table>
+	            <caption><ma3:message code="PMSSYM001142">실행결과</ma3:message></caption>
+	            <colgroup>
+	                <col style="width:15%;">
+	                <col style="width:35%;">
+	                <col style="width:15%;">
+	                <col style="width:35%;">
+	            </colgroup>
+	            <tbody>
+	                <tr>
+	                    <th scope="row"><ma3:message code="PMSSYM001142">실행결과</ma3:message></th>
+	                    <td colspan="3">
+	                        <textarea cols="100" rows="5" style="height:300px;" readonly="readonly">${ACTION_DATA.DEPLYMNT_REQUST_EXEC_CNTNT }</textarea>
+	                    </td>
+	                </tr>
+	            </tbody>
+	        </table>
+	    </div>
+		    
+	    <div class="adm-table-list">
+	        <table>
+	            <caption><ma3:message code="PMSSYM001077">배포파일목록</ma3:message></caption>
+	            <colgroup>
+	                <col style="width:5%;">
+	                <col style="width:auto;">
+	                <col style="width:25%;">
+	            </colgroup>
+	            <thead>
+	                <tr>
+	                    <th scope="col"><ma3:message code="PMSCMM001023">번호</ma3:message></th>
+	                    <th scope="col"><ma3:message code="PMSSYM001117">경로</ma3:message></th>
+	                    <th scope="col"><ma3:message code="PMSSYM001061">파일</ma3:message></th>
+	                </tr>
+	            </thead>
+	            <tbody id="dtlList">
+					<c:forEach var="list" items="${ACTION_DATA.LIST }">
+						<c:if test='${not (ACTION_DATA.INFO.DEPLYMNT_REQUST_RSLT eq "99" and list.STS_CD eq "99") }'>
+							<tr>
+								<td>${list.RN }</td>
+								<td class="t-left">${list.DEPLYMNT_FILE_PATH }</td>
+								<td class="t-left">${list.DEPLYMNT_FILE_NM }</td>
+							</tr>
+						</c:if>
+    				</c:forEach>
+	            </tbody>
+	        </table>
+	    </div>
+	</div>
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSSYMMNU002_10P", function(dom){
+	// 재배포
+	$(dom).find("#doSubmit").bind("click", function(){
+		MessageDialog.confirm("confirm", "<ma3:message code="PMSSYM001081">배포를 다시 실행 하시겠습니까?</ma3:message>", function(rst){
+			if ( rst ){
+				var json = {};
+				json["deplymntPkgId"]  	 = "${ACTION_DATA.INFO.DEPLYMNT_PKG_ID}";
+				json["deplymntCsrNo"] 	 = "${ACTION_DATA.INFO.DEPLYMNT_CSR_NO}";
+				json["deplymntPkgDesc"]  = "${ACTION_DATA.INFO.DEPLYMNT_PKG_DESC}";
+				
+				//배포 실행
+				loadAction(json, null, "/system/PMSSYMDEP001_104S.act", function(data){
+					MessageDialog.alert("Alert", "<ma3:message code="PMSSYM001079">처리가 완료되었습니다.</ma3:message>", function(){
+						try {
+							// 부모창 재 조회
+							$("div[id^='PMSSYMDEP001_10V'] #doHistorySearch").trigger("click");
+						} catch(e){}
+					
+						closePopup();
+					});
+				});
+			}
+		});
+	});
+	
+	// 배포함삭제
+	$(dom).find("#doDelete").bind("click", function(){
+		MessageDialog.confirm("confirm", "<ma3:message code="PMSSYM001082">배포함을 삭제하시겠습니까?</ma3:message>", function(rst){
+			if ( rst ){
+				var json = {};
+				json["deplymntPkgId"]  	 = "${ACTION_DATA.INFO.DEPLYMNT_PKG_ID}";
+				
+				//배포 실행
+				loadAction(json, null, "/system/PMSSYMDEP002_103S.act", function(data){
+					MessageDialog.alert("Alert", "<ma3:message code="PMSSYM001013">삭제되었습니다.</ma3:message>", function(){
+						try {
+							// 부모창 재 조회
+							$("div[id^='PMSSYMDEP001_10V'] #doHistorySearch").trigger("click");
+						} catch(e){}
+						
+						closePopup();
+					});
+				});
+			}
+		});
+	});
+	
+	// 파일삭제
+	$(dom).find(".fildDel").bind("click", function(){
+		MessageDialog.confirm("confirm", "<ma3:message code="PMSSYM001012">삭제하시겠습니까?</ma3:message>", function(rst){
+			if ( rst ){
+				var trObj = $(this).closest("tr");
+				var json = {};
+				json["deplymntPkgId"]  	 	= "${ACTION_DATA.INFO.DEPLYMNT_PKG_ID}";
+				json["deplymntPkgDtlSeqno"] = $(trObj).find("[name='deplymntPkgDtlSeqno']").val();
+				
+				//배포 실행
+				loadAction(json, null, "/system/PMSSYMDEP002_102S.act", function(data){
+					$(trObj).remove();
+					
+					if ( $(dom).find("#dtlList tr").length == 0 ){
+						$(dom).find("#dtlList").append("<tr><td colspan='3'><ma3:message code="PMSSYM001059">추가된 파일이 없습니다.</ma3:message></td></tr>");
+					}
+				});
+			}
+		});
+	});
+});
+//]]>
+</script>

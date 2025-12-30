@@ -1,0 +1,370 @@
+<!--
+********************************************************************************
+* <pre>
+* 업   무   명 : HOME > F/W 시스템관리 > 메뉴 관리 > 메뉴등록 & 수정
+* 서브  업무명 : 메뉴관리 등록/수정 화면
+* 설        명 : 
+* 작   성   자 : 송병상 (925781)
+* 작   성   일 : 2019. 02. 27
+* 관련 서비스  : 
+*				PMSSYMMNU001_201S ( 메뉴 상세 조회 )
+*				PMSSYMMNU001_202S ( 메뉴 저장 처리 )
+*				PMSSYMMNU001_203S ( 메뉴 삭제 처리 )
+* Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자)
+* 최초작성 (1.0/2019. 02. 27/송병상)
+* </pre>
+********************************************************************************
+-->
+
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<style type="text/css">
+.h60 {height: 60px !important;}
+</style>
+<div id="PMSSYMMNU001_20V">
+    <div class="adm-table-write">
+        <table>
+            <caption><ma3:message code="PMSSYM001027">메뉴 등록/수정</ma3:message></caption>
+            <colgroup>
+                <col style="width:15%;">
+                <col style="width:35%;">
+                <col style="width:15%;">
+                <col style="width:35%;">
+            </colgroup>
+            <tbody>
+                <tr>
+                    <th scope="row"><ma3:message code="PMSSYM001004">사이트명</ma3:message></th>
+                    <td colspan="3">
+                    	<input type="hidden" id="siteId" name="siteId" data-name="siteId" value="${ACTION_DATA.SITE_ID }">
+                    	<input type="text" class="tit" title="<ma3:message code="PMSSYM001004">사이트명</ma3:message>" value="${ACTION_DATA.SITE_NAME }" readonly>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code="PMSSYM001028">상위메뉴</ma3:message></th>
+                    <td colspan="3">
+	                    <c:choose>
+				            <c:when test='${ACTION_DATA.ROOT_INFO.ROOT_MENU_ID ne "" and ACTION_DATA.ROOT_INFO.ROOT_MENU_ID ne ACTION_DATA.MENU_ID}'>
+								<c:choose>
+									<!-- 수정 -->
+			                		<c:when test='${ACTION_DATA.MENU_ID ne null && ACTION_DATA.MENU_ID ne "" }'>
+										<input type="hidden" id="prntId" name="prntId" data-name="prntId" value="${ACTION_DATA.MENU_INFO.PRNT_ID }">
+				                    	<input type="text" class="tit" title="<ma3:message code="PMSSYM001020">메뉴경로</ma3:message>" id="menuPath" data-filter="require" value="${ACTION_DATA.MENU_INFO.MENU_PATH }" readonly>
+					                </c:when>
+					                <!-- 등록 -->
+					                <c:otherwise>
+										<input type="hidden" id="prntId" name="prntId" data-name="prntId" value="${ACTION_DATA.ROOT_INFO.ROOT_MENU_ID }">
+				                    	<input type="text" class="tit" title="<ma3:message code="PMSSYM001020">메뉴경로</ma3:message>" id="menuPath" data-filter="require" value="" readonly>
+					                </c:otherwise>
+		                		</c:choose>
+		                    	<button type="button" class="adm-btn-search" id="doSchPath"><ma3:message code="PMSCMM001001">검색</ma3:message></button>
+	                		</c:when>
+	                		<c:otherwise>
+	                			<input type="hidden" id="prntId" name="prntId" data-name="prntId" value="">
+		                    	<input type="text" class="tit" title="<ma3:message code="PMSSYM001020">메뉴경로</ma3:message>" id="menuPath" data-filter="require" value="(Root Menu)" readonly>
+	                		</c:otherwise>
+	                	</c:choose>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code="PMSSYM001019">메뉴ID</ma3:message></th>
+                    <td>
+                    	<c:choose>
+                    		<!-- 수정 -->
+	                		<c:when test='${ACTION_DATA.MENU_ID ne null && ACTION_DATA.MENU_ID ne "" }'>
+			                    <input type="text" class="tit" title="<ma3:message code="PMSSYM001019">메뉴ID</ma3:message>" id="menuId" name="menuId" data-name="menuId" value="${ACTION_DATA.MENU_INFO.MENU_ID }" readOnly>
+			                    <input type="hidden" name="modType" data-name="modType" value="U" />
+			                </c:when>
+			                <!-- 등록 -->
+			                <c:otherwise>
+			                    <input type="text" class="tit" title="<ma3:message code="PMSSYM001019">메뉴ID</ma3:message>" id="menuId" name="menuId" data-name="menuId" data-filter="len[12]:eng:num:require" value="">
+			                    <input type="hidden" name="modType" data-name="modType" value="C" />
+			                </c:otherwise>
+                		</c:choose>
+                    </td>
+                    <th scope="row"><ma3:message code="PMSSYM001039">운영적용여부</ma3:message></th>
+                    <td>
+                        <span class="form-radio">
+                            <input type="radio" name="status" id="status1" value="001" ${ACTION_DATA.MENU_INFO.STATUS eq "001" ? "checked" : "" }>
+                            <label for="status1"><ma3:message code="PMSSYM001040">적용</ma3:message></label>
+                        </span>
+                        <span class="form-radio">
+                            <input type="radio" name="status" id="status2" value="" ${ACTION_DATA.MENU_INFO.STATUS ne "001" ? "checked" : "" }>
+                            <label for="status2"><ma3:message code="PMSSYM001041">미적용</ma3:message></label>
+                        </span>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code="PMSSYM001029">메뉴명</ma3:message></th>
+                    <td colspan="3"><input type="text" class="tit" title="<ma3:message code="PMSSYM001029">메뉴명</ma3:message>" id="menuName" name="menuName" data-name="menuName" data-filter="len[0,128]:require" value="${ACTION_DATA.MENU_INFO.MENU_NAME }"></td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code="PMSSYM001044">사용매체</ma3:message></th>
+                    <td colspan="3">
+                    	<c:if test="${ACTION_DATA.CHANNEL_TYPE != null && fn:length(ACTION_DATA.CHANNEL_TYPE) > 0 }">
+							<c:forEach var="list" items="${ACTION_DATA.CHANNEL_TYPE }" varStatus="status">
+								<span class="form-checkbox">
+			                    	<c:choose>
+			                    		<!-- 수정 -->
+				                		<c:when test='${ACTION_DATA.MENU_ID ne null && ACTION_DATA.MENU_ID ne "" }'>
+			                            	<input type="checkbox" id="tplCd${status.count }" name="tplCd" value="${list.key }" ${fn:indexOf(ACTION_DATA.MENU_INFO.TPL_CD, list.key) > -1 ? "checked" : "" }>
+			                            	<label for="tplCd${status.count }">${list.value }</label>
+						                </c:when>
+						                <!-- 등록 -->
+						                <c:otherwise>
+			                            	<input type="checkbox" id="tplCd${status.count }" name="tplCd" value="${list.key }" checked>
+			                            	<label for="tplCd${status.count }">${list.value }</label>
+						                </c:otherwise>
+			                		</c:choose>
+	                        	</span>
+							</c:forEach>
+						</c:if>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code="PMSSYM001030">메뉴URL</ma3:message></th>
+                    <td colspan="3"><input type="text" class="tit" title="<ma3:message code="PMSSYM001030">메뉴URL</ma3:message>" id="url" name="url" data-name="url" data-filter="len[0,256]" value="${ACTION_DATA.MENU_INFO.URL }"></td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code="PMSSYM001009">설명</ma3:message></th>
+                    <td colspan="3">
+                    	<textarea title="<ma3:message code="PMSSYM001009">설명</ma3:message>" id="desc" name="desc" data-name="desc" data-filter="len[0,1024]">${ACTION_DATA.MENU_INFO.DESC }</textarea>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code="PMSSYM001031">메뉴접근제어</ma3:message></th>
+                    <td colspan="3">
+                    	<c:forEach var="list" items="${ACTION_DATA.MENU_PMS }">
+							<div class="adm-table-list pmsParent">
+		                    	<input type="text" class="tit" title="<ma3:message code="PMSSYM001031">메뉴접근제어</ma3:message>" name="pmsName" data-filter="len[0,32]" value="${list.PMS_NAME }">
+		                    	<em class="tag2 listDel"><ma3:message code="PMSCMM001002">삭제</ma3:message></em>
+	    					</div>
+	    				</c:forEach>
+						<div class="adm-table-list pmsParent">
+	                    	<input type="text" class="tit" title="<ma3:message code="PMSSYM001031">메뉴접근제어</ma3:message>" name="pmsName" data-filter="len[0,32]" value="">
+	                    	<em class="tag3 listAdd"><ma3:message code="PMSCMM001003">추가</ma3:message></em>
+    					</div>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code="PMSSYM001032">메뉴Parameter</ma3:message></th>
+                    <td colspan="3">
+	                    <c:forEach var="list" items="${ACTION_DATA.MENU_PARAM }">
+							<div class="adm-table-list paramParent">
+		                    	<label for="">Key</label>
+		                    	<input type="text" title="<ma3:message code="PMSSYM001032">메뉴Parameter</ma3:message> Key" name="paramName" data-filter="len[0,32]" value="${list.ATTR_NAME }">
+		                    	<label for="">Value</label>
+		                    	<input type="text" title="<ma3:message code="PMSSYM001032">메뉴Parameter</ma3:message> Value" name="paramVal" data-filter="len[0,256]" value="${list.ATTR_VAL }">
+		                    	<em class="tag2 listDel"><ma3:message code="PMSCMM001002">삭제</ma3:message></em>
+	    					</div>
+	    				</c:forEach>
+						<div class="adm-table-list paramParent">
+	                    	<label for="">Key</label>
+	                    	<input type="text" title="<ma3:message code="PMSSYM001032">메뉴Parameter</ma3:message> Key" name="paramName" data-filter="len[0,32]" value="${list.ATTR_NAME }">
+	                    	<label for="">Value</label>
+	                    	<input type="text" title="<ma3:message code="PMSSYM001032">메뉴Parameter</ma3:message> Value" name="paramVal" data-filter="len[0,256]" value="${list.ATTR_VAL }">
+	                    	<em class="tag3 listAdd"><ma3:message code="PMSCMM001003">추가</ma3:message></em>
+    					</div>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code="PMSSYM001033">메뉴속성</ma3:message></th>
+                    <td colspan="3">
+	                    <c:forEach var="list" items="${ACTION_DATA.MENU_ATTR }">
+							<div class="adm-table-list attrParent">
+		                    	<label for="">Key</label>
+		                    	<input type="text" title="<ma3:message code="PMSSYM001033">메뉴속성</ma3:message> Key" name="attrName" data-filter="len[0,32]" value="${list.ATTR_NAME }">
+		                    	<label for="">Value</label>
+		                    	<input type="text" title="<ma3:message code="PMSSYM001033">메뉴속성</ma3:message> Value" name="attrVal" data-filter="len[0,256]" value="${list.ATTR_VAL }">
+		                    	<em class="tag2 listDel"><ma3:message code="PMSCMM001002">삭제</ma3:message></em>
+	    					</div>
+	    				</c:forEach>
+						<div class="adm-table-list attrParent">
+	                    	<label for="">Key</label>
+	                    	<input type="text" title="<ma3:message code="PMSSYM001033">메뉴속성</ma3:message> Key" name="attrName" data-filter="len[0,32]" value="${list.ATTR_NAME }">
+	                    	<label for="">Value</label>
+	                    	<input type="text" title="<ma3:message code="PMSSYM001033">메뉴속성</ma3:message> Value" name="attrVal" data-filter="len[0,256]" value="${list.ATTR_VAL }">
+	                    	<em class="tag3 listAdd"><ma3:message code="PMSCMM001003">추가</ma3:message></em>
+    					</div>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><ma3:message code="PMSSYM001010">정렬순서</ma3:message></th>
+                    <td><input type="text" title="<ma3:message code="PMSSYM001010">정렬순서</ma3:message>" name="srtOrd" data-name="srtOrd" data-filter="len[0,4]:num" value="${ACTION_DATA.MENU_INFO.SRT_ORD }"></td>
+                    <th scope="row"><ma3:message code="PMSSYM001021">화면표시여부</ma3:message></th>
+                    <td>
+                        <span class="form-radio">
+                            <input type="radio" name="displayYn" id="displayYn1" value="Y" ${ACTION_DATA.MENU_INFO.DISPLAY_YN eq "Y" ? "checked" : "" }>
+                            <label for="displayYn1"><ma3:message code="PMSSYM001034">표시</ma3:message></label>
+                        </span>
+                        <span class="form-radio">
+                            <input type="radio" name="displayYn" id="displayYn2" value="N" ${ACTION_DATA.MENU_INFO.DISPLAY_YN ne "Y" ? "checked" : "" }>
+                            <label for="displayYn2"><ma3:message code="PMSSYM001035">미표시</ma3:message></label>
+                        </span>
+                    </td>
+                </tr>
+                <c:if test='${ACTION_DATA.MENU_ID ne null && ACTION_DATA.MENU_ID ne "" }'>
+	                <tr class="h60">
+	                    <th scope="row"><ma3:message code="PMSSYM001005">등록일</ma3:message></th>
+	                    <td><fmt:formatDate value="${ACTION_DATA.MENU_INFO.REGIST_TMP }" pattern="yyyy-MM-dd HH:mm:ss"/></td>
+	                    <th scope="row"><ma3:message code="PMSSYM001006">최종수정일</ma3:message></th>
+	                    <td><fmt:formatDate value="${ACTION_DATA.MENU_INFO.UPD_TMP }" pattern="yyyy-MM-dd HH:mm:ss"/></td>
+	                </tr>
+                </c:if>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="adm-list-paging">
+       	<c:if test='${ACTION_DATA.MENU_ID ne null && ACTION_DATA.MENU_ID ne "" }'>
+	    	<div class="f-left">
+				<button type="button" class="adm-btn-write" id="deleteBtn"><ma3:message code="PMSCMM001002">삭제</ma3:message></button>
+	        </div>
+		</c:if>
+        
+        <div class="btn">
+        	<button type="button" class="adm-btn-write" id="cancelBtn"><ma3:message code="PMSCMM001005">취소</ma3:message></button>
+            <button type="button" class="adm-btn-write" id="saveBtn"><ma3:message code="PMSCMM001007">저장</ma3:message></button>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+documentReady("#PMSSYMMNU001_20V", function(dom){
+	var siteRootId 	= "${ACTION_DATA.ROOT_MENU_ID }";
+		
+	// 속성 추가
+	$(dom).on("click", ".listAdd", function(){
+		var tObj = $(this).parent();	
+		var cObj = tObj.clone();
+		
+		cObj.find("em").removeClass("tag3 listAdd");
+		cObj.find("em").addClass("tag2 listDel");
+		cObj.find("em").text("<ma3:message code="PMSCMM001002">삭제</ma3:message>");
+		
+		tObj.before(cObj);
+		tObj.find(":input").val("");
+	});
+	
+	// 속성 삭제
+	$(dom).on("click", ".listDel", function(){
+		$(this).parent().remove();
+	});
+	
+	// 확인
+	$(dom).find("#saveBtn").bind("click", function(){
+		MessageDialog.confirm("confirm", "<ma3:message code="PMSSYM001036">저장하시겠습니까?</ma3:message>", function(rst){
+			if ( rst ){
+				var json = {};
+				$(dom).find('[data-name]').inputToJson(json);
+				
+				// 표시여부
+				json['displayYn'] 	= $(dom).find(":input[name='displayYn']:checked").val()
+				
+				// 운영적용여부
+				json['status'] 		= $(dom).find(":input[name='status']:checked").val()
+				
+				// 매체설정
+				var tplCd = "";
+				$(dom).find(":input[name='tplCd']:checked").each(function(){
+					tplCd += $(this).val() + ",";
+				});
+				json['tplCd'] 		= tplCd
+				
+				// 메뉴권한
+				var pmsList = [];
+				$(dom).find('div.pmsParent').each(function(){
+					if ( $.trim($(this).find(":input").val()) != "" ){
+						var pmsInfo = {};
+						pmsInfo['pmsName']	= $.trim($(this).find(":input").val());
+						
+						pmsList.push(pmsInfo);
+					}
+				});
+				if ( pmsList.length > 0 ){
+					json['pmsList'] = JSON.stringify(pmsList);
+				}
+				
+				var attrList = [];
+				// 메뉴 Param
+				$(dom).find('div.paramParent').each(function(){
+					if ( $.trim($(this).find(":input[name='paramName']").val()) != "" ){
+						var attrInfo = {};
+						attrInfo['attrType']	= "001";
+						attrInfo['attrName']	= $.trim($(this).find(":input[name='paramName']").val());
+						attrInfo['attrVal']		= $.trim($(this).find(":input[name='paramVal']").val());
+						
+						attrList.push(attrInfo);
+					}
+				});
+				// 메뉴 속성
+				$(dom).find('div.attrParent').each(function(){
+					if ( $.trim($(this).find(":input[name='attrName']").val()) != "" ){
+						var attrInfo = {};
+						attrInfo['attrType']	= "002";
+						attrInfo['attrName']	= $.trim($(this).find(":input[name='attrName']").val());
+						attrInfo['attrVal']		= $.trim($(this).find(":input[name='attrVal']").val());
+						
+						attrList.push(attrInfo);
+					}
+				});
+
+				if ( attrList.length > 0 ){
+					json['attrList'] = JSON.stringify(attrList);
+				}
+				
+				loadAction(json, $(dom), "/system/PMSSYMMNU001_202S.act", function(data){
+					MessageDialog.alert("Alert", "<ma3:message code="PMSSYM001011">저장되었습니다.</ma3:message>", function(){
+						var json = {};
+						json["siteId"] = data.SITE_ID;
+						
+						loadView("/system/PMSSYMMNU001_10V.view", null, json);
+					});
+				});
+			}
+		});
+	});
+	
+	// 삭제
+	$(dom).find("#deleteBtn").bind("click", function(){
+		MessageDialog.confirm("confirm", "<ma3:message code="PMSSYM001012">삭제하시겠습니까?</ma3:message>", function(rst){
+			if ( rst ){
+				var json = {};
+				$(dom).find('[data-name]').inputToJson(json);
+				
+				loadAction(json, null, "/system/PMSSYMMNU001_203S.act", function(){
+					MessageDialog.alert("Alert", "<ma3:message code="PMSSYM001013">삭제되었습니다.</ma3:message>", function(){
+						var json = {};
+						json["siteId"] = "${ACTION_DATA.SITE_ID}";
+						
+						loadView("/system/PMSSYMMNU001_10V.view", null, json);
+					});
+				});
+			}
+		});
+	});
+	
+	// 취소
+	$(dom).find("#cancelBtn").bind("click", function(){
+		var json = {};
+		json["siteId"] = "${ACTION_DATA.SITE_ID}";
+		
+		loadView("/system/PMSSYMMNU001_10V.view", null, json);
+	});
+	
+	// 메뉴Path 설정 검색
+	$(dom).find("#doSchPath").bind("click", function(){
+		var json = {};
+		json["siteId"] = "${ACTION_DATA.SITE_ID}";
+		json["menuId"] = "${ACTION_DATA.MENU_ID}";
+		
+		showPopup("/system/PMSSYMMNU001_30P.view", json).onClose(function(data){
+			$(dom).find("#prntId"	).val(data.menuId);
+			$(dom).find("#menuPath"	).val(data.menuPath);
+			$(dom).find("#srtOrd"	).val(data.nextSrtOrd);
+		});
+	});
+});
+//]]>
+</script>

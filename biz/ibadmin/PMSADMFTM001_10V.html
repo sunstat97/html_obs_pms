@@ -1,0 +1,565 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > IB ADMIN > 핀테크 서명요청 내역조회 * 설 명 : * 작 성 자 :
+신정선 (920120) * 작 성 일 : 2023. 02. 27 * 관련 서비스 : * Copyright ⓒ
+SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2023. 02. 27/신정선)
+* </pre
+>
+********************************************************************************
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSADMFTM001_10V">
+  <form id="frm" name="frm" method="POST">
+    <iframe id="excelIframe" name="excelIframe" width="0" height="0"></iframe>
+    <div id="param"></div>
+  </form>
+  <div class="adm-top-search">
+    <div class="inner">
+      <span class="tit">업무</span>
+      <span class="form-radio">
+        <input type="radio" name="rollType" id="rollType1" value="1" />
+        <label for="rollType1">서명요청 내역조회</label>
+      </span>
+      <span class="form-radio">
+        <input type="radio" name="rollType" id="rollType2" value="2" />
+        <label for="rollType2">서명결과 내역조회</label>
+      </span>
+      <span class="form-radio">
+        <input type="radio" name="rollType" id="rollType3" value="3" />
+        <label for="rollType3">서명결과 일별통계</label>
+      </span>
+      <span class="form-radio">
+        <input type="radio" name="rollType" id="rollType4" value="4" />
+        <label for="rollType4">서명결과 월별통계</label>
+      </span>
+    </div>
+
+    <div id="rollType1_req" class="rollType_req" style="display: none">
+      <div class="inner">
+        <span class="tit">조회기간</span>
+        <input
+          type="text"
+          id="SDATE"
+          name="SDATE"
+          data-name="SDATE"
+          maxlength="12"
+        />
+        -
+        <input
+          type="text"
+          id="EDATE"
+          name="EDATE"
+          data-name="EDATE"
+          maxlength="12"
+        />
+        * YYYYMMDDHHmm 형식으로 입력 바랍니다.
+      </div>
+      <div class="inner">
+        <span class="tit">인증업체</span>
+        <select id="certCompany" name="certCompany" data-name="certCompany">
+          <option value="">전체</option>
+          <option value="kakaotalk">Kakao</option>
+          <option value="toss">Toss</option>
+          <option value="naver2">Naver</option>
+        </select>
+        <span class="tit">서명방식</span>
+        <select id="signMethod" name="signMethod" data-name="signMethod">
+          <option value="">전체</option>
+          <option value="AUTH">AUTH:본인인증</option>
+          <option value="AUTH2">AUTH2:본인인증</option>
+          <option value="LOGIN">LOGIN:로그인</option>
+          <option value="SIMPLE">SIMPLE:간편서명</option>
+          <option value="CONFIRM">CONFIRM:확인서명</option>
+          <option value="MULTI">MULTI:멀티서명</option>
+        </select>
+        <span class="tit">처리결과</span>
+        <select id="procResult" name="procResult" data-name="procResult">
+          <option value="">전체</option>
+          <option value="SUCCESS">성공</option>
+          <option value="FAIL">실패</option>
+        </select>
+      </div>
+      <div class="inner rollType_req" id="rollType2_req" style="display: none">
+        <span class="tit">이용자번호</span>
+        <input
+          type="text"
+          id="userId"
+          name="userId"
+          data-name="userId"
+          maxlength="8"
+        />
+      </div>
+      <div class="adm-list-paging">
+        <div class="btn">
+          <button type="button" id="search" class="adm-btn-search">조회</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="rollType3_req" class="rollType_req" style="display: none">
+      <div class="inner">
+        <span class="tit">인증업체</span>
+        <select id="provider" name="provider" data-name="provider">
+          <option value="kakaotalk">Kakao</option>
+          <option value="toss">Toss</option>
+          <option value="naver2">Naver</option>
+        </select>
+      </div>
+      <div class="inner">
+        <span class="tit">통계기준</span>
+        <select id="sYear"></select>
+        <select id="sMonth"></select>
+      </div>
+      <div class="adm-list-paging">
+        <div class="btn">
+          <button type="button" id="search2" class="adm-btn-search">
+            조회
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="result">
+    <div id="rollType1_result" class="rollType_result" style="display: none">
+      <h2 class="adm-tit" id="title"></h2>
+      <div class="adm-list-paging">
+        <div class="btn">
+          <button type="button" class="adm-btn-excel excelDown">
+            엑셀다운로드
+          </button>
+        </div>
+      </div>
+      <div class="adm-table-border top">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">요청일시</th>
+              <th scope="col">인증업체</th>
+              <th scope="col">서명방식</th>
+              <th scope="col">요청방식</th>
+              <th scope="col">CI</th>
+              <th scope="col">전화번호</th>
+              <th scope="col">생년월일</th>
+              <th scope="col">고객명</th>
+              <th scope="col">트랜젝션ID</th>
+              <th scope="col">처리결과</th>
+              <th scope="col">에러메시지</th>
+            </tr>
+          </thead>
+          <tbody id="rollType1_body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="rollType2_result" class="rollType_result" style="display: none">
+      <h2 class="adm-tit" id="title"></h2>
+      <div class="adm-list-paging">
+        <div class="btn">
+          <button type="button" class="adm-btn-excel excelDown">
+            엑셀다운로드
+          </button>
+        </div>
+      </div>
+      <div class="adm-table-border top">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">요청일시</th>
+              <th scope="col">인증업체</th>
+              <th scope="col">서명방식</th>
+              <th scope="col">이용자번호</th>
+              <th scope="col">서비스코드</th>
+              <th scope="col">트랜젝션ID</th>
+              <th scope="col">처리결과</th>
+              <th scope="col">에러메시지</th>
+            </tr>
+          </thead>
+          <tbody id="rollType2_body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="adm-list-paging">
+      <!-- 페이징 -->
+      <div id="pagingDiv"></div>
+    </div>
+  </div>
+
+  <div id="rollType3_result" class="rollType_result" style="display: none">
+    <h2 class="adm-tit" id="title"></h2>
+    <div class="adm-list-paging">
+      <div class="btn">
+        <button type="button" class="adm-btn-excel excelDown">
+          엑셀다운로드
+        </button>
+      </div>
+    </div>
+    <div class="adm-table-border top">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">인증업체</th>
+            <th scope="col">통계기준</th>
+            <th scope="col">인증:AUTH</th>
+            <th scope="col">인증:AUTH2</th>
+            <th scope="col">로그인:LOGIN</th>
+            <th scope="col">간편서명:SIMPLE</th>
+            <th scope="col">확인서명:CONFIRM</th>
+            <th scope="col">멀티서명:MULTI</th>
+            <th scope="col">합계</th>
+          </tr>
+        </thead>
+        <tbody id="rollType3_body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSADMFTM001_10V", function (dom) {
+    var rollTypeStr = "";
+    var totcount = 0;
+    var searchFlag = false;
+    var currentPage = "";
+
+    init();
+
+    function init() {
+      var cDateTime = JUtilDate.toTimeString(new Date());
+
+      cDateTime = cDateTime.substring(0, 12);
+      var cYear = cDateTime.substring(0, 4);
+      var cMonth = cDateTime.substring(4, 6);
+
+      $(dom).find("#sYear").html("");
+      $(dom).find("#sMonth").html("");
+
+      //통계 검색 날짜 세팅
+      var year = parseInt(cYear);
+
+      for (var i = year - 5; i <= year + 5; i++) {
+        if (i == cYear) {
+          $(dom)
+            .find("#sYear")
+            .append(
+              '<option value="' + i + '" selected="true">' + i + "년</option>"
+            );
+        } else {
+          $(dom)
+            .find("#sYear")
+            .append('<option value="' + i + '">' + i + "년</option>");
+        }
+      }
+
+      for (var i = 1; i < 13; i++) {
+        if (i < 10) {
+          i = "0" + i;
+        }
+
+        if (i == cMonth) {
+          $(dom)
+            .find("#sMonth")
+            .append(
+              '<option value="' + i + '" selected="true">' + i + "월</option>"
+            );
+        } else {
+          $(dom)
+            .find("#sMonth")
+            .append('<option value="' + i + '">' + i + "월</option>");
+        }
+      }
+
+      $(dom).find("#SDATE").val(cDateTime);
+      $(dom).find("#EDATE").val(cDateTime);
+    }
+
+    $(dom)
+      .find("[name='rollType']")
+      .bind("click", function (obj) {
+        $(dom).find(".rollType_req").hide();
+        $(dom).find(".rollType_result").hide();
+        $(dom).find("#sMonth").hide();
+        $(dom).find("#result").hide();
+        searchFlag = false;
+
+        rollTypeStr = $(dom).find(this).prop("id");
+        if (rollTypeStr == "rollType1" || rollTypeStr == "rollType2") {
+          $(dom).find("#rollType1_req").show();
+          $(dom)
+            .find("#" + rollTypeStr + "_req")
+            .show();
+        } else if (rollTypeStr == "rollType3") {
+          $(dom).find("#sMonth").show();
+          $(dom).find("#rollType3_req").show();
+        } else if (rollTypeStr == "rollType4") {
+          $(dom).find("#rollType3_req").show();
+        }
+      });
+
+    $(dom)
+      .find("#search")
+      .bind("click", function () {
+        var param = {};
+        $(dom).find("#rollType1_req").find("[data-name]").inputToJson(param);
+
+        if (rollTypeStr == "rollType1") {
+          param["shrType"] = "1";
+        } else if (rollTypeStr == "rollType2") {
+          param["shrType"] = "2";
+        }
+
+        if (!inputValidation(param)) {
+          return;
+        }
+
+        param["SDATE"] = param["SDATE"] + "00";
+        param["EDATE"] = param["EDATE"] + "59";
+
+        loadAction(
+          param,
+          dom,
+          "/ibadmin/PMSADMFTM001_101S.act",
+          function (data) {
+            totcount = data.totcount;
+            if (totcount > 10000) {
+              if (
+                confirm(
+                  "조회건수 가 10000건을 넘었습니다. 조회시 시스템 부하가 발생될 수 도 있습니다.\n 조회하시겠습니까?"
+                )
+              ) {
+                nextInquiry(param);
+              }
+            } else {
+              nextInquiry(param);
+            }
+          }
+        );
+      });
+    function nextInquiry(param, num) {
+      param["paging"] = num;
+      currentPage = num;
+
+      loadAction(param, dom, "/ibadmin/PMSADMFTM001_102S.act", function (data) {
+        var bodyHtml = "";
+        $(dom).find("#rollType1_body").html("");
+        $(dom).find("#rollType2_body").html("");
+
+        if (data["result"].length > 0) {
+          $.each(data.result, function (k, v) {
+            bodyHtml += "<tr>";
+
+            bodyHtml += "<td>" + v.TS + "</td>";
+            bodyHtml += "<td>" + v.PROVIDER + "</td>";
+            bodyHtml += "<td>" + v.SIGNTYPE + "</td>";
+            if (data.shrType == "1") {
+              bodyHtml += "<td>" + v.TRIGGERTYPE + "</td>";
+              bodyHtml += "<td>" + v.USERCI + "</td>";
+              bodyHtml += "<td>" + v.USERPHONE + "</td>";
+              bodyHtml += "<td>" + v.USERBIRTHDAY + "</td>";
+              bodyHtml += "<td>" + v.USERNAME + "</td>";
+            } else if (data.shrType == "2") {
+              bodyHtml += "<td>" + v.USERID + "</td>";
+              bodyHtml += "<td>" + v.SERVICECODE + "</td>";
+            }
+
+            bodyHtml += "<td>" + v.TXID + "</td>";
+            bodyHtml += "<td>" + v.ERRORCODE + "</td>";
+            bodyHtml += "<td>" + v.ERRORMESSAGE + "</td>";
+
+            bodyHtml += "</tr>";
+          });
+        } else {
+          if (data.shrType == "1") {
+            bodyHtml +=
+              '<tr><td colspan="11">검색된 거래 내역이 없습니다.</td></tr>';
+          } else if (data.shrType == "2") {
+            bodyHtml +=
+              '<tr><td colspan="8">검색된 거래 내역이 없습니다.</td></tr>';
+          }
+        }
+
+        ext.paging.create(
+          "#pagingDiv",
+          totcount,
+          15,
+          function (num) {
+            nextInquiry(param, num);
+          },
+          false
+        );
+
+        $(dom).find("#result").show();
+        if (data.shrType == "1") {
+          $(dom).find("#rollType1_body").html(bodyHtml);
+          $(dom).find("#rollType1_result").show();
+        } else {
+          $(dom).find("#rollType2_body").html(bodyHtml);
+          $(dom).find("#rollType2_result").show();
+        }
+
+        searchFlag = true;
+      });
+    }
+
+    function inputValidation(param) {
+      var sDate = param["SDATE"];
+      var eDate = param["EDATE"];
+
+      if (sDate.length != 12) {
+        alert("조회시작일을 정확히 입력하신 후 다시 실행하여 주십시요.");
+        return false;
+      }
+
+      if (eDate.length != 12) {
+        alert("조회종료일을 정확히 입력하신 후 다시 실행하여 주십시요.");
+        return false;
+      }
+
+      if (parseInt(sDate, 10) > parseInt(eDate, 10)) {
+        alert("조회시작일이 조회종료일보다 클 수 없습니다. 다시 입력해주세요.");
+        return false;
+      }
+
+      return true;
+    }
+
+    $(dom)
+      .find("#search2")
+      .bind("click", function () {
+        $(dom).find("#rollType3_body").html("");
+
+        var param = {
+          provider: $(dom).find("#provider").val(),
+        };
+
+        if (rollTypeStr == "rollType3") {
+          param["shrType"] = "3";
+          param["SDATE"] =
+            $(dom).find("#sYear").val() + $(dom).find("#sMonth").val() + "01";
+        } else if (rollTypeStr == "rollType4") {
+          param["shrType"] = "4";
+          param["SDATE"] = $(dom).find("#sYear").val() + "0101";
+        }
+
+        loadAction(
+          param,
+          dom,
+          "/ibadmin/PMSADMFTM001_103S.act",
+          function (data) {
+            var bodyHtml = "";
+            if (data["result"].length > 0) {
+              $.each(data.result, function (k, v) {
+                bodyHtml += "<tr>";
+                if (k == 0) {
+                  bodyHtml +=
+                    '<td rowspan="' +
+                    data["result"].length +
+                    '">' +
+                    v.PROVIDER +
+                    "</td>";
+                }
+
+                if (data.shrType == "3") {
+                  if (v["DATE"].substring(0, 4) == "9999") {
+                    bodyHtml +=
+                      '<td style="border-left:solid 1px #ddd">합계</td>';
+                  } else {
+                    bodyHtml +=
+                      '<td style="border-left:solid 1px #ddd">' +
+                      v.DATE +
+                      "</td>";
+                  }
+                } else if (data.shrType == "4") {
+                  if (v["YEARMONTH"].substring(0, 4) == "9999") {
+                    bodyHtml +=
+                      '<td style="border-left:solid 1px #ddd">합계</td>';
+                  } else {
+                    bodyHtml +=
+                      '<td style="border-left:solid 1px #ddd">' +
+                      v.YEARMONTH +
+                      "</td>";
+                  }
+                }
+
+                bodyHtml += "<td>" + v.AUTHCOUNT + "건</td>";
+                bodyHtml += "<td>" + v.AUTH2COUNT + "건</td>";
+                bodyHtml += "<td>" + v.LOGINCOUNT + "건</td>";
+                bodyHtml += "<td>" + v.SIMPLECOUNT + "건</td>";
+                bodyHtml += "<td>" + v.CONFIRMCOUNT + "건</td>";
+                bodyHtml += "<td>" + v.MULTICOUNT + "건</td>";
+                bodyHtml += "<td>" + v.TOTALCOUNT + "건</td>";
+                bodyHtml += "</tr>";
+              });
+            } else {
+              bodyHtml +=
+                '<tr><td colspan="7">검색된 통계 정보가 없습니다.</td></tr>';
+            }
+            console.log(bodyHtml);
+            $(dom).find("#rollType3_body").html(bodyHtml);
+            $(dom).find("#rollType3_result").show();
+
+            searchFlag = true;
+          }
+        );
+      });
+
+    $(dom)
+      .find(".excelDown")
+      .bind("click", function () {
+        $(dom).find("#param").html("");
+        var paramHtml = "";
+        if (searchFlag == false) {
+          alert("조회 후 엑셀 다운로드를 진행해 주세요.");
+          return;
+        }
+
+        var param = {};
+
+        if (rollTypeStr == "rollType1") {
+          $(dom).find("#rollType1_req").find("[data-name]").inputToJson(param);
+          param["shrType"] = "1";
+          param["paging"] = currentPage || 1;
+          param["SDATE"] = param["SDATE"] + "00";
+          param["EDATE"] = param["EDATE"] + "59";
+        } else if (rollTypeStr == "rollType2") {
+          $(dom).find("#rollType1_req").find("[data-name]").inputToJson(param);
+          param["shrType"] = "2";
+          param["paging"] = currentPage || 1;
+          param["SDATE"] = param["SDATE"] + "00";
+          param["EDATE"] = param["EDATE"] + "59";
+        } else if (rollTypeStr == "rollType3") {
+          param["shrType"] = "3";
+          param["provider"] = $(dom).find("#provider").val();
+          param["SDATE"] =
+            $(dom).find("#sYear").val() + $(dom).find("#sMonth").val() + "01";
+        } else if (rollTypeStr == "rollType4") {
+          param["shrType"] = "4";
+          param["provider"] = $(dom).find("#provider").val();
+          param["SDATE"] = $(dom).find("#sYear").val() + "0101";
+        }
+
+        $.each(param, function (k, v) {
+          console.log("k : " + k + " || " + "v : " + v);
+          paramHtml +=
+            '<input type="hidden" name="' + k + '" value="' + v + '">';
+        });
+
+        $(dom).find("#param").html(paramHtml);
+
+        $("#frm")
+          .attr({
+            target: "excelIframe",
+            action: "/ibadmin/PMSADMFTM001_104S.act",
+          })
+          .submit();
+      });
+  });
+  //]]>
+</script>

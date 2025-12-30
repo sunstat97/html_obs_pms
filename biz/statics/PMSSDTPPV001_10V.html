@@ -1,0 +1,324 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 통계 > 키보드뱅킹 가입자 통계 * 설 명 : 상품별 실적 통계 >
+키보드뱅킹 가입자 통계 조회(기간별 , 월별 조회) * 작 성 자 : 손상수 (925420) *
+작 성 일 : 2019.05.13 * 관련 서비스 : PMSSDTPPV001_101S (기간별 , 월별 조회) *
+Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* [변경내용요약] (1.0/20xx.xx.xx/홍길동)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSDTPPV001_10V">
+  <!-- #content -->
+  <form id="frm" name="frm" method="POST">
+    <iframe id="excelIframe" name="excelIframe" width="0" height="0"></iframe>
+
+    <div class="adm-table-write">
+      <table>
+        <caption>
+          <ma3:message code="PMSSDT007001">키보드뱅킹 가입자 통계</ma3:message>
+        </caption>
+        <colgroup>
+          <col style="width: 15%" />
+          <col style="width: 85%" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSSDT003002">검색기간</ma3:message>
+            </th>
+            <td>
+              <!-- 
+                        <span class="form-radio">
+                            <input type="radio" name="radio1" id="radio1_1" value="1" checked="checked" />
+                            <label for="radio1_1"><ma3:message code='PMSSDT003003'>기간별</ma3:message></label>
+                        </span>
+                         -->
+              <input
+                type="date"
+                id="sDate"
+                data-name="sDate"
+                title="<ma3:message code='PMSSDT003004'>시작일</ma3:message>"
+              />
+              ~
+              <input
+                type="date"
+                id="eDate"
+                data-name="eDate"
+                title="<ma3:message code='PMSSDT003005'>종료일</ma3:message>"
+              />
+
+              <span class="form-radio">
+                <input
+                  type="checkbox"
+                  name="sType"
+                  id="sType"
+                  data-name="sType"
+                  title="<ma3:message code='PMSSDT007008'>일자별검색</ma3:message>"
+                  value="1"
+                />
+                <label for="sType"
+                  ><ma3:message code="PMSSDT007008"
+                    >일자별검색</ma3:message
+                  ></label
+                >
+              </span>
+              <!-- 
+                        <button type="button" id="admBtn01" class="adm-btn1"><ma3:message code='PMSSDT003006'>1개월</ma3:message></button>
+                        <button type="button" id="admBtn02" class="adm-btn1"><ma3:message code='PMSSDT003007'>3개월</ma3:message></button>
+                        <button type="button" id="admBtn03" class="adm-btn1"><ma3:message code='PMSSDT003008'>6개월</ma3:message></button>
+                         -->
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <ma3:message code="PMSSDT006002">검색기준</ma3:message>
+            </th>
+            <td>
+              <span class="form-radio">
+                <input
+                  type="radio"
+                  name="cType"
+                  id="cType1"
+                  value="1"
+                  checked="checked"
+                />
+                <label for="cType1"
+                  ><ma3:message code="PMSSDT007002"
+                    >키보드뱅킹 가입자</ma3:message
+                  ></label
+                >
+              </span>
+              <span class="form-radio">
+                <input type="radio" name="cType" id="cType2" value="2" />
+                <label for="cType2"
+                  ><ma3:message code="PMSSDT007003"
+                    >순신규고객+재등록고객</ma3:message
+                  ></label
+                >
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="adm-list-paging">
+      <div class="btn">
+        <button type="button" id="admBtnSearch" class="adm-btn-search">
+          <ma3:message code="PMSSDT003020">검색</ma3:message>
+        </button>
+      </div>
+    </div>
+
+    <dl class="adm-text-dot">
+      <dt><ma3:message code="PMSSDT003021">검색기간 :</ma3:message></dt>
+      <dd><span id="schDate"></span></dd>
+      <!-- 
+        <dt><ma3:message code='PMSSDT003022'>조회구분 :</ma3:message></dt>
+        <dd><span id="schWayTxt"></span></dd>
+         -->
+    </dl>
+
+    <div class="adm-list-top">
+      <div class="f-right">
+        <button type="button" id="admBtnDownload" class="adm-btn-search">
+          <ma3:message code="PMSSDT003024">엑셀저장 :</ma3:message>
+        </button>
+      </div>
+    </div>
+
+    <!-- 메인 -->
+    <div class="adm-table-list">
+      <table>
+        <caption>
+          <ma3:message code="PMSSDT007001">키보드뱅킹 가입자 통계</ma3:message>
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">
+              <ma3:message code="PMSSDT007004">일자</ma3:message>
+            </th>
+            <th scope="col">
+              <ma3:message code="PMSSDT007005">고객 수</ma3:message>
+            </th>
+            <th scope="col">
+              <ma3:message code="PMSSDT007006">Android</ma3:message>
+            </th>
+            <th scope="col">
+              <ma3:message code="PMSSDT007007">IOS</ma3:message>
+            </th>
+          </tr>
+        </thead>
+
+        <tbody id="bodyTr"></tbody>
+      </table>
+    </div>
+  </form>
+  <!-- // #content -->
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSSDTPPV001_10V", function (dom) {
+    $(dom).find("#admListTop").hide();
+
+    var json = {};
+
+    //Lister 생성
+    var bodyList = $(dom).find("#bodyTr");
+
+    var sDate = $(dom).find("[data-name=sDate]").val();
+    var eDate = $(dom).find("[data-name=eDate]").val();
+    var eDate = $(dom).find("[data-name=eDate]").val();
+
+    /* 조회시작일, 종료일 세팅*/
+    if (sDate.length < 10 || eDate.length < 10) {
+      sDate = JUtilDate.getAddMonth(-1, "");
+      eDate =
+        JUtilDate.getYear() +
+        "-" +
+        JUtilDate.getMonth() +
+        "-" +
+        JUtilDate.getDay();
+    }
+
+    $(dom).find("[data-name=sDate]").val(sDate);
+    $(dom).find("[data-name=eDate]").val(eDate);
+
+    /* 엑셀 다운로드 */
+    $(dom)
+      .find("#admBtnDownload")
+      .bind("click", function () {
+        var sDate = "";
+        var eDate = "";
+
+        sDate = $(dom).find("[data-name=sDate]").val();
+        eDate = $(dom).find("[data-name=eDate]").val();
+
+        $("#frm")
+          .attr({
+            target: "excelIframe",
+            action:
+              "/statics/PMSSDTPPV001_102S.act?sDate=" +
+              sDate +
+              "&eDate=" +
+              eDate +
+              "&excleCode=01",
+          })
+          .submit();
+      });
+
+    /* 검색 */
+    $(dom)
+      .find("#admBtnSearch")
+      .click(function () {
+        var sDate = "";
+        var eDate = "";
+        var sDateTxt = "";
+        var eDateTxt = "";
+
+        sDateTxt = $(dom).find("[data-name=sDate]").val();
+        eDateTxt = $(dom).find("[data-name=eDate]").val();
+
+        if (JUtilDate.getDaysBetween(sDate, eDate) < 0) {
+          alert(
+            "<ma3:message code='PMSSDT003031'>시작일이 종료일보다 작을 수 없습니다.</ma3:message>"
+          );
+          return false;
+        }
+
+        doList(sDateTxt, eDateTxt);
+      });
+
+    function doList(sDateTxt, eDateTxt) {
+      json = {};
+
+      // lister 영역 초기화
+      $(bodyList).empty();
+
+      $(dom).find("#admListTop").hide();
+
+      var subData = "";
+
+      $(dom)
+        .find("#schDate")
+        .text(sDateTxt + " ~  " + eDateTxt);
+
+      json.isType = "doList";
+
+      json.sDate = sDateTxt;
+      json.eDate = eDateTxt;
+      json.cType = $(dom).find(":radio[name=cType]:checked").val();
+      if ($(dom).find(":checkbox[name=sType]:checked").val() == "1") {
+        json.sType = "1";
+      } else {
+        json.sType = "2";
+      }
+
+      //json.schWay = $(dom).find("[data-name=schWay]").val();
+      //json.schStatus = $(dom).find("[data-name=schStatus]").val();
+
+      loadAction(json, dom, "/statics/PMSSDTPPV001_101S.act", function (data) {
+        //상세화면에 필요한데이터
+        subData = sDateTxt + ":" + eDateTxt;
+
+        /* 조회 Data 출력  시작 */
+        var html = "";
+
+        // 조회 결과 처리
+        var dataList = data.result;
+        if (dataList && dataList.length > 0) {
+          var tCnt1 = 0;
+          var tCnt2 = 0;
+          var tCnt3 = 0;
+
+          for (var i = 0; i < dataList.length; i++) {
+            var dataValue = dataList[i];
+            var cDate = dataValue.CDATE;
+            var cCnt1 = dataValue.CNT1;
+            var cCnt2 = dataValue.CNT2;
+            var cCnt3 = dataValue.CNT3;
+            //var totCnt =  dataValue.TOT_CNT;
+
+            html += "<tr>";
+            html += "	<td>" + cDate + "</td>";
+            html += "	<td>" + cCnt1 + "</td>";
+            html += "	<td>" + cCnt2 + "</td>";
+            html += "	<td>" + cCnt3 + "</td>";
+            html += "</tr>";
+
+            tCnt1 = tCnt1 + cCnt1;
+            tCnt2 = tCnt2 + cCnt2;
+            tCnt3 = tCnt3 + cCnt3;
+          }
+
+          html += "<tr>";
+          html += "	<td>합계</td>";
+          html += "	<td>" + tCnt1 + "</td>";
+          html += "	<td>" + tCnt2 + "</td>";
+          html += "	<td>" + tCnt3 + "</td>";
+          html += "</tr>";
+
+          bodyList.empty().append(html);
+
+          /* 조회 Data 출력  끝 */
+        } else {
+          $(bodyList)
+            .empty()
+            .append(
+              "<tr><td colspan='4'>" +
+                "<ma3:message code='PMSSDT002007'>데이터가 없습니다</ma3:message>" +
+                "</td></tr>"
+            );
+        }
+      });
+    }
+  });
+  //]]>
+</script>

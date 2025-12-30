@@ -1,0 +1,521 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 로그인 > 로그인 방식 선택 > AD 아이디/비밀번호 로그인 * 설 명
+: 로그인 한다 * 작 성 자 : 서홍민 (926876) * 작 성 일 : 2019. 02. 27 * 관련
+서비스 : * PMSLGNLIN001_202S ( 로그인 서비스 ) * * Copyright ⓒ SC제일은행. All
+Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2019. 02. 27/서홍민)
+* </pre
+>
+********************************************************************************
+-->
+<!-- <%@include file="/WEB-INF/views/pms/cmm/layouts/front/resource.jsp"%> --><link
+  rel="stylesheet"
+  href="../../resource/css/admin.css"
+/>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+<meta name="format-detection" content="telephone=no" />
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no"
+/>
+<meta name="format-detection" content="telephone=no" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+
+<div id="PMSLGNLIN002_90V" data-page-first="Y" class="adm-login">
+  <h1>Privilege Management System</h1>
+  <form>
+    <fieldset>
+      <legend>login</legend>
+      <div>
+        <p>
+          <label
+            >인증방식 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <span class="form-radio">
+              <input
+                type="radio"
+                name="isType"
+                id="isType_2"
+                data-name="isType"
+                value="OTP"
+                checked="true"
+              />
+              <label for="isType_2">OTP</label>
+            </span>
+            &nbsp;&nbsp;&nbsp;&nbsp;
+            <span class="form-radio">
+              <input
+                type="radio"
+                name="isType"
+                id="isType_1"
+                data-name="isType"
+                value="SMS"
+              />
+              <label for="isType_1">SMS</label>
+            </span>
+            <span class="form-checkbox">
+              <input type="checkbox" id="checkval" data-name="checkval" />
+              <label for="checkval"
+                ><ma3:message code="PMSLGN001004">ID 저장</ma3:message></label
+              >
+            </span>
+          </label>
+        </p>
+        <p>
+          <label for="userId"
+            ><ma3:message code="PMSLGN001002">아이디(행번)</ma3:message></label
+          >
+          <input
+            type="text"
+            id="userId"
+            data-name="userId"
+            data-filter=":len[6, 6]"
+            tabindex="1"
+          />
+        </p>
+        <p>
+          <label for="userPw"
+            ><ma3:message code="PMSLGN001003">비밀번호</ma3:message></label
+          >
+          <input type="password" id="userPw" data-name="userPw"/ tabindex="2">
+        </p>
+        <p></p>
+      </div>
+      <!--
+            <p>
+                <label for="userTelNum"><ma3:message code='PMSLGN001020'>휴대폰번호</ma3:message></label>
+                <input type="tel" id="userTelNum" data-name="userTelNum" data-filter=":len[10,11]" />
+            </p>
+			-->
+      <p id="divAuth1">
+        <button type="button" id="admBtnAuthSms" class="adm-btn-search">
+          OTP번호입력
+        </button>
+      </p>
+
+      <div id="divAuth2" style="display: none">
+        <p>
+          <label for="userTelAuth"
+            ><ma3:message code="PMSLGN001022">인증번호</ma3:message></label
+          >
+          <input
+            type="tel"
+            id="userTelAuth"
+            data-name="userTelAuth"
+            data-filter=":len[6]"
+            tabindex="3"
+          />
+          <button
+            id="timerText"
+            style="
+              background: none;
+              color: red;
+              text-align: right;
+              font-size: 18px;
+              width: 75px;
+              right: 0;
+              padding: 0 10px;
+              height: 40px;
+              top: 0px;
+              left: inherit;
+              bottom: 0;
+              line-height: 40px;
+            "
+            disabled
+          ></button>
+        </p>
+        <button type="button" id="admBtnLogin1" class="adm-btn-search">
+          <ma3:message code="PMSLGN001023">로그인</ma3:message>
+        </button>
+      </div>
+
+      <div id="divAuth3" style="display: none">
+        <p>
+          <label for="userOp">OTP번호</label>
+          <input
+            type="tel"
+            id="userOp"
+            data-name="userOp"
+            data-filter=":len[6]"
+            tabindex="3"
+          />
+          <button
+            id="timerText"
+            style="
+              background: none;
+              color: red;
+              text-align: right;
+              font-size: 18px;
+              width: 75px;
+              right: 0;
+              padding: 0 10px;
+              height: 40px;
+              top: 0px;
+              left: inherit;
+              bottom: 0;
+              line-height: 40px;
+            "
+            disabled
+          ></button>
+        </p>
+        <button type="button" id="admBtnLogin2" class="adm-btn-search">
+          <ma3:message code="PMSLGN001023">로그인</ma3:message>
+        </button>
+      </div>
+    </fieldset>
+  </form>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSLGNLIN002_90V", function (dom) {
+    var json = {};
+
+    var timeLeftBySeconds = 0;
+    var timer;
+
+    $(dom)
+      .find("[data-name='userPw']")
+      .keydown(function (key) {
+        if (key.keyCode == 13) {
+          $(dom).find("#admBtnAuthSms").trigger("click");
+          return false; // 초기메뉴로넘어가는 이벤트 방지
+        }
+      });
+
+    $(dom)
+      .find("[data-name='userTelAuth']")
+      .keydown(function (key) {
+        if (key.keyCode == 13) {
+          $(dom).find("#admBtnLogin2").trigger("click");
+          return false; // 초기메뉴로넘어가는 이벤트 방지
+        }
+      });
+
+    $(dom)
+      .find("[data-name='userOp']")
+      .keydown(function (key) {
+        if (key.keyCode == 13) {
+          $(dom).find("#admBtnLogin2").trigger("click");
+          return false; // 초기메뉴로넘어가는 이벤트 방지
+        }
+      });
+
+    var sessKey = JUtilWindow.getCookie("sessKey");
+    if (sessKey != "") {
+      $(dom).find("#checkval").attr("checked", true);
+      $(dom).find("[data-name=userId]").val(sessKey);
+    }
+
+    $(dom)
+      .find("#checkval")
+      .click(function () {
+        if ($(dom).find("#checkval").prop("checked")) {
+          JUtilWindow.setCookie(
+            "sessKey",
+            $(dom).find("[data-name=userId]").val(),
+            1
+          );
+        } else {
+          JUtilWindow.deleteCookie("sessKey");
+        }
+      });
+
+    function chkInputData(step) {
+      if ($.trim($(dom).find("[data-name=userId]").val()) == "") {
+        alert(
+          "<ma3:message code='PMSLGN001005'>아이디를 입력해 주세요.</ma3:message>"
+        );
+        $(dom).find("[data-name=userId]").focus();
+        return false;
+      }
+
+      if ($.trim($(dom).find("[data-name=userPw]").val()) == "") {
+        alert(
+          "<ma3:message code='PMSLGN001006'>비밀번호를 입력해 주세요.</ma3:message>"
+        );
+        $(dom).find("[data-name=userPw]").focus();
+        return false;
+      }
+
+      /*
+		if(step == 1){
+			var userTelNum = $.trim($(dom).find("[data-name=userTelNum]").val());
+			if (userTelNum== ""){
+				alert( "<ma3:message code='PMSLGN001024'>휴대폰번호를 입력해 주세요.</ma3:message>");
+				$(dom).find("[data-name=userTelNum]").focus();
+				return false;
+			}else if (!/^01([0|1|6}7|8|9]?)([0-9]{3,4})([0-9]{4})$/.test(userTelNum) ){
+				alert( "<ma3:message code='PMSLGN001024'>휴대폰번호를 확인해 주세요.</ma3:message>");
+				$(dom).find("[data-name=userTelNum]").focus();
+				return false;
+			}
+		}
+		*/
+
+      if (step == 2) {
+        if ($(dom).find(":radio[name=isType]:checked").val() == "SMS") {
+          var userTelAuth = $.trim(
+            $(dom).find("[data-name=userTelAuth]").val()
+          );
+          if (userTelAuth == "") {
+            alert(
+              "<ma3:message code='PMSLGN001025'>인증번호를 입력해 주세요.</ma3:message>"
+            );
+            $(dom).find("[data-name=userTelAuth]").focus();
+            return false;
+          } else if (!/([0-9]{6})$/.test(userTelAuth)) {
+            alert("인증번호는 숫자6자리 입력해 주세요.");
+            $(dom).find("[data-name=userTelAuth]").focus();
+            return false;
+          }
+        } else {
+          var userOp = $.trim($(dom).find("[data-name=userOp]").val());
+          if (userOp == "") {
+            alert("OTP번호를 입력해 주세요.");
+            $(dom).find("[data-name=userOp]").focus();
+            return false;
+          } else if (!/([0-9]{6})$/.test(userOp)) {
+            alert("OTP번호는 숫자6자리 입력해 주세요.");
+            $(dom).find("[data-name=userOp]").focus();
+            return false;
+          }
+        }
+      }
+
+      return true;
+    }
+
+    $(dom).on("click", "[data-name=isType]", function () {
+      if ($(dom).find(":radio[name=isType]:checked").val() == "SMS") {
+        $(dom).find("#admBtnAuthSms").html("인증번호요청");
+      } else {
+        $(dom).find("#admBtnAuthSms").html("OTP번호입력");
+      }
+    });
+
+    //인증번호요청.
+    $(dom)
+      .find("#admBtnAuthSms")
+      .bind("click", function () {
+        if (!chkInputData(1)) {
+          return;
+        }
+
+        doAuthSms();
+      });
+
+    function doAuthSms() {
+      json = {};
+      json.login = "doAuthSms";
+      json.userId = $(dom).find("[data-name=userId]").val();
+      json.userPw = $(dom).find("[data-name=userPw]").val();
+
+      /*
+		json.userTelNum = $(dom).find("[data-name=userTelNum]").val();
+		*/
+
+      if ($(dom).find(":radio[name=isType]:checked").val() == "SMS") {
+        json.login = "doAuthSms";
+      } else {
+        json.login = "doAuthOtp";
+      }
+
+      loadAction(json, dom, "/login/PMSLGNLIN001_090S.act", function (data) {
+        if (data.RESULT == "SUCCESS") {
+          startTimer(3 * 60); // 3분
+
+          $(dom).find("#divAuth1").hide();
+
+          if ($(dom).find(":radio[name=isType]:checked").val() == "SMS") {
+            alert(
+              "<ma3:message code='PMSLGN001027'>인증번호를 전송하였습니다.</ma3:message>"
+            );
+            $(dom).find("#divAuth2").show();
+          } else {
+            alert("OTP 번호를 입력해주세요.");
+            $(dom).find("#divAuth3").show();
+          }
+        } else {
+          if (data.RESULT == "ERR_LDAP") {
+            alert(
+              "<ma3:message code='PMSLGN001028'>로그인 하신 아이디나 패스워드가 일치하지 않습니다.(AD)</ma3:message>"
+            );
+          } else if (data.RESULT == "ERR_SMS") {
+            alert(
+              "<ma3:message code='PMSLGN001029'>인증번호 전송에 실패하였습니다.</ma3:message>"
+            );
+          }
+          $(dom).find("[data-name=userPw]").val("");
+          $(dom).find("[data-name=userTelNum]").val("");
+        }
+      });
+    }
+
+    //로그인요청.
+    $(dom)
+      .find("#admBtnLogin1")
+      .bind("click", function () {
+        if (timeLeftBySeconds == 0) {
+          alert("인증번호가 만료되었습니다. 인증번호를 다시 전송해주세요.");
+          location.reload();
+          return;
+        }
+
+        if (!chkInputData(2)) {
+          return;
+        }
+
+        doLogin();
+      });
+
+    $(dom)
+      .find("#admBtnLogin2")
+      .bind("click", function () {
+        if (timeLeftBySeconds == 0) {
+          alert("인증번호가 만료되었습니다. 인증번호를 다시 전송해주세요.");
+          location.reload();
+          return;
+        }
+
+        if (!chkInputData(2)) {
+          return;
+        }
+
+        doLogin();
+      });
+
+    function doLogin() {
+      var json = {};
+      json.login = "doLogin";
+      json.userId = $(dom).find("[data-name=userId]").val();
+      json.userPw = $(dom).find("[data-name=userPw]").val();
+      json.userTelNum = $(dom).find("[data-name=userTelNum]").val();
+      json.userTelAuth = $(dom).find("[data-name=userTelAuth]").val();
+      json.userOp = $(dom).find("[data-name=userOp]").val();
+      json.isType = $(dom).find(":radio[name=isType]:checked").val();
+
+      loadAction(json, dom, "/login/PMSLGNLIN001_090S.act", function (data) {
+        /* 정상일 때 처리.*/
+        if (data.loginYn == "Y") {
+          loadMenu("PMSMYPMYM001");
+          return;
+        }
+
+        /*에러 처리.*/
+        if (data.loginCd == "SCD_99") {
+          alert(
+            "<ma3:message code='PMSLGN001012'>아이디 를 입력해 주세요.</ma3:message>"
+          );
+          $(dom).find("[data-name=userPw]").focus();
+        } else if (data.loginCd == "SCD_98") {
+          alert(
+            "<ma3:message code='PMSLGN001014'>등록된 사용자가 아닙니다. PMS ID를 등록해 주세요.</ma3:message>"
+          );
+          $(dom).find("[data-name=userPw]").focus();
+        } else if (data.loginCd == "SCD_02") {
+          alert(
+            "<ma3:message code='PMSLGN001017'>계정이 일시중지 상태 입니다. 관리자에게 문의해 주세요.</ma3:message>"
+          );
+        } else if (data.loginCd == "SCD_03") {
+          alert(
+            "<ma3:message code='PMSLGN001018'>계정이 잠김 상태 입니다. 관리자에게 문의해 주세요.</ma3:message>"
+          );
+        } else if (data.loginCd == "SCD_04") {
+          alert(
+            "<ma3:message code='PMSLGN001019'>계정이 삭제 상태 입니다. 관리자에게 문의해 주세요.</ma3:message>"
+          );
+        } else if (data.loginCd == "SCD_05") {
+          alert(
+            "<ma3:message code='PMSLGN001030'>계정이 권한대기 상태 입니다. 관리자에게 문의해 주세요.</ma3:message>"
+          );
+        } else if (data.loginCd == "SCD_06") {
+          alert(
+            "<ma3:message code='PMSLGN001031'>계정이 승인요청중 상태 입니다. 관리자에게 문의해 주세요.</ma3:message>"
+          );
+        } else if (data.loginCd == "SCD_07") {
+          alert(
+            "<ma3:message code='PMSLGN001032'>계정이 반려 상태 입니다. 관리자에게 문의해 주세요.</ma3:message>"
+          );
+        } else if (data.loginCd == "99") {
+          /*SMS/AD인증 관련 에러.*/
+          if (data.RESULT == "ERR_AUTH00") {
+            alert(
+              "<ma3:message code='PMSLGN001033'>인증요청하신 휴대폰번호가 일치하지 않습니다.</ma3:message>"
+            );
+          } else if (data.RESULT == "ERR_AUTH01") {
+            alert(
+              "<ma3:message code='PMSLGN001034'>인증번호 잘못 입력하였습니다.</ma3:message>"
+            );
+            $(dom).find("[data-name=userTelAuth]").val("");
+            return;
+          } else if (data.RESULT == "ERR_AUTH02") {
+            alert(
+              "<ma3:message code='PMSLGN001035'>인증시간이 초과되었습니다.</ma3:message>"
+            );
+          } else if (data.RESULT == "ERR_AUTH03") {
+            alert(
+              "<ma3:message code='PMSLGN001036'>인증번호가 유효하지 않습니다. 다시 인증요청 해주세요.</ma3:message>"
+            );
+          } else if (data.RESULT == "ERR_AUTH04") {
+            alert("OTP 인증이 실패하였습니다. 다시 인증요청 해주세요.");
+          } else if (data.RESULT == "ERR_LDAP") {
+            alert(
+              "<ma3:message code='PMSLGN001037'>로그인 하신 아이디나 패스워드가 일치하지 않습니다.(AD)</ma3:message>"
+            );
+          }
+        }
+
+        $(dom).find("#divAuth1").show();
+        $(dom).find("#divAuth2").hide();
+        $(dom).find("#divAuth3").hide();
+        $(dom).find("[data-name=userId]").focus();
+        $(dom).find("[data-name=userPw]").val("");
+        $(dom).find("[data-name=userTelNum]").val("");
+        $(dom).find("[data-name=userTelAuth]").val("");
+        $(dom).find("[data-name=userOp]").val("");
+      });
+    }
+
+    function startTimer(timeLimit) {
+      timeLeftBySeconds = timeLimit;
+      updateTimerText(true);
+
+      timer = setInterval(function () {
+        timeLeftBySeconds = Math.max(timeLeftBySeconds - 1, 0);
+        updateTimerText();
+
+        if (timeLeftBySeconds === 0) {
+          stopTimer();
+        }
+      }, 1000);
+    }
+
+    function stopTimer(hide) {
+      if (timer) {
+        clearInterval(timer);
+      }
+
+      timeLeftBySeconds = 0;
+      updateTimerText();
+    }
+
+    function updateTimerText() {
+      var minutes = Math.floor(timeLeftBySeconds / 60);
+      var seconds = timeLeftBySeconds % 60;
+      $(dom)
+        .find("#timerText")
+        .html(
+          String(minutes).padStart(2, "0") +
+            ":" +
+            String(seconds).padStart(2, "0")
+        );
+    }
+  });
+  //]]>
+</script>

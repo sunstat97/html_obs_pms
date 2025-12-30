@@ -1,0 +1,410 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 서비스관리 > 펀드클래스상세 일괄등록 * 설 명 : 펀드클래스상세
+일괄등록 * 작 성 자 : 한순희 (928640) * 작 성 일 : 2019. 07. 29 * 관련 서비스 :
+* PMSSMTFAA001_101S ( 펀드테스트 화면 ) * PMSSMTFAA001_102S ( 엑셀업로드,
+화면VIEW ) * PMSSMTFAA001_103S ( 일괄등록 버튼 ) * PMSSMTFAA001_104S ( 엑셀
+예시파일 다운로드 ) * * Copyright ⓒ SC제일은행. All Right Reserved
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* 최초작성 (1.0/2019. 07. 29/한순희)(재배포)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+
+<div id="PMSSMTFAA001_10V">
+  <!--<h2 class="adm-tit">펀드클래스상세 일괄등록 </h2> -->
+  <div class="adm-table-write m-b10">
+    <table>
+      <caption>
+        펀드클래스상세 일괄등록
+      </caption>
+      <colgroup>
+        <col style="width: 15%" />
+        <col style="width: 85%" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th scope="row">
+            <ma3:message code="PMSPMT011036">파일선택 </ma3:message>
+          </th>
+          <td>
+            <div class="adm-form-img">
+              <div class="adm-notice">
+                <form id="frm2" name="frm2" method="POST">
+                  <button type="button" id="excelBtn" class="adm-btn-preview">
+                    일괄등록 예시파일 다운로드
+                  </button>
+                  <iframe
+                    id="excelIframe"
+                    name="excelIframe"
+                    width="0"
+                    height="0"
+                  ></iframe>
+                </form>
+              </div>
+              <form
+                id="frm"
+                name="frm"
+                method="post"
+                enctype="multipart/form-data"
+                onSubmit="return false;"
+              >
+                <input
+                  type="file"
+                  id="fileSearch"
+                  name="fileSearch"
+                  data-name="fileSearach2"
+                  style="display: none"
+                />
+              </form>
+              <input
+                type="text"
+                data-name="uploadFile"
+                title="<ma3:message code='PMSPMT011039'>파일경로</ma3:message>"
+                class="tit"
+                disabled="true"
+              />
+              <button
+                type="button"
+                data-name="fileSerach1"
+                class="adm-btn-search3"
+              >
+                <ma3:message code="PMSPMT011040">찾아보기</ma3:message>
+              </button>
+              <button type="button" id="excelApply" class="adm-btn-regist">
+                <ma3:message code="PMSPMT011041">등록</ma3:message>
+              </button>
+              <p class="info">파일 업로드 확장자 명 xls만 업로드 가능</p>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">UI연동 파일선택</th>
+          <td>
+            <div class="adm-form-img">
+              <div class="adm-notice">
+                <form id="frm4" name="frm4" method="POST">
+                  <button type="button" id="excelBtn2" class="adm-btn-preview">
+                    일괄등록 예시파일 다운로드
+                  </button>
+                  <iframe
+                    id="excelIframe2"
+                    name="excelIframe2"
+                    width="0"
+                    height="0"
+                  ></iframe>
+                </form>
+              </div>
+              <form
+                id="frm3"
+                name="frm3"
+                method="post"
+                enctype="multipart/form-data"
+                onSubmit="return false;"
+              >
+                <input
+                  type="file"
+                  id="fileSearch3"
+                  name="fileSearch3"
+                  data-name="fileSearach4"
+                  style="display: none"
+                />
+              </form>
+              <input
+                type="text"
+                data-name="uploadFile2"
+                title="<ma3:message code='PMSPMT011039'>파일경로</ma3:message>"
+                class="tit"
+                disabled="true"
+              />
+              <button
+                type="button"
+                data-name="fileSerach5"
+                class="adm-btn-search3"
+              >
+                <ma3:message code="PMSPMT011040">찾아보기</ma3:message>
+              </button>
+              <button type="button" id="excelApply2" class="adm-btn-regist">
+                <ma3:message code="PMSPMT011041">등록</ma3:message>
+              </button>
+              <p class="info">파일 업로드 확장자 명 xls만 업로드 가능</p>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="divUploadResult" style="display: none">
+    <div
+      class="adm-table-list"
+      style="overflow-y: auto; overflow-x: hidden; height: 700px"
+    >
+      <p class="m-b10">
+        * 매칭여부가 Y인 데이터만 일괄등록됩니다. (총
+        <span id="totalCnt"></span> 건)
+      </p>
+      <table>
+        <caption>
+          펀드 클래스 상세 정보
+        </caption>
+        <colgroup>
+          <col style="width: 3%" />
+          <col style="width: 15%" />
+          <col style="width: auto" />
+          <col style="width: 10%" />
+          <col style="width: 10%" />
+          <col style="width: 10%" />
+          <col style="width: 8%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col" rowspan="2">No</th>
+            <th scope="col" rowspan="2">펀드코드</th>
+            <th scope="col" rowspan="2">펀드명</th>
+            <th scope="col" colspan="3">클래스상세</th>
+            <th scope="col" rowspan="2">매칭여부</th>
+          </tr>
+          <tr>
+            <th scope="col">1차</th>
+            <th scope="col">2차</th>
+            <th scope="col">3차</th>
+          </tr>
+        </thead>
+        <tbody id="listTr"></tbody>
+      </table>
+    </div>
+    <!-- // #content -->
+    <div class="adm-list-paging">
+      <div class="btn">
+        <button type="button" class="adm-btn-write" id="btnReg">
+          일괄등록
+        </button>
+        <a href="javascript:void(0);" class="adm-btn-cancel" id="btnCancel"
+          ><ma3:message code="PMSPMT011047">취소</ma3:message></a
+        >
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  documentReady("#PMSSMTFAA001_10V", function (dom) {
+    $(dom)
+      .find("#excelApply")
+      .bind("click", function () {
+        var excelFile = $(dom).find("#fileSearch").val();
+        if (!excelFile) {
+          alert("파일을 선택해서 다시해주세요.");
+          return false;
+        }
+
+        /* 파일업로드 */
+        doFileUpload(
+          $(dom).find("[name=frm]"),
+          "/service/PMSSMTFAA001_102S.act",
+          uploadCallbackSuc
+        );
+      });
+    $(dom)
+      .find("#excelApply2")
+      .bind("click", function () {
+        var excelFile = $(dom).find("#fileSearch3").val();
+        if (!excelFile) {
+          alert("파일을 선택해서 다시해주세요.");
+          return false;
+        }
+
+        /* 파일업로드 */
+        doFileUpload(
+          $(dom).find("[name=frm3]"),
+          "/service/PMSSMTFAA001_112S.act",
+          uploadCallbackSuc2
+        );
+      });
+
+    $(dom)
+      .find("[data-name=fileSerach1]")
+      .bind("click", function () {
+        $(dom).find("[data-name=fileSearach2]").click();
+      });
+    $(dom)
+      .find("[data-name=fileSerach5]")
+      .bind("click", function () {
+        // UI연동 파일검색
+        $(dom).find("[data-name=fileSearach4]").click();
+      });
+
+    $(dom)
+      .find("[data-name=fileSearach2]")
+      .bind("change", function (e) {
+        var uploadFile = $(dom).find("[data-name=fileSearach2]").val();
+        var fileExt = getExtension(uploadFile);
+
+        if (fileExt != "xls") {
+          alert("확장자가 xls인 파일만 업로드 가능 합니다");
+          return false;
+        }
+
+        $(dom).find("[data-name=uploadFile]").val(uploadFile);
+      });
+    $(dom)
+      .find("[data-name=fileSearach4]")
+      .bind("change", function (e) {
+        // UI연동 파일검색
+        var uploadFile = $(dom).find("[data-name=fileSearach4]").val();
+        var fileExt = getExtension(uploadFile);
+
+        if (fileExt != "xls") {
+          alert("확장자가 xls인 파일만 업로드 가능 합니다");
+          return false;
+        }
+
+        $(dom).find("[data-name=uploadFile2]").val(uploadFile);
+      });
+
+    /* 확장자체크 */
+    function getExtension(filename) {
+      return filename.split(".").pop().toLowerCase();
+    }
+
+    function uploadCallbackSuc(data) {
+      //console.log("FUND_PRDCT>>>>>>>>>>>>>"+data);
+      $(dom).find("[name=frm]").empty();
+      var htmlStr = "";
+      var iCount = 1;
+      var totalCnt = data.FUND_PRDCT.length;
+      for (var i = 0; i < totalCnt; i++) {
+        var resultData = data.FUND_PRDCT[i];
+        var isOkStr = resultData.ISOK;
+        htmlStr +=
+          "<tr>" +
+          "	<td>" +
+          iCount++ +
+          "</td>" +
+          "	<td>" +
+          resultData.FUND_CD +
+          "</td>" +
+          "	<td>" +
+          resultData.ASSCTN_FUND_NM +
+          "</td>" +
+          "	<td>" +
+          resultData.FUND_CLS1_NM +
+          "</td>" +
+          "	<td>" +
+          resultData.FUND_CLS2_NM +
+          "</td>" +
+          "	<td>" +
+          resultData.FUND_CLS3_NM +
+          "</td>" +
+          "	<td><em class=" +
+          (isOkStr.trim() == "Y" ? "tag3" : "tag4") +
+          " >" +
+          isOkStr +
+          "</em></td>";
+        ("</tr>");
+      }
+
+      //폼 초기화
+      $("form")[1].reset();
+      $(dom).find("[data-name=uploadFile]").val("");
+
+      $(dom).find("#listTr").empty().append(htmlStr);
+      $(dom).find("#totalCnt").empty().text(JUtilFormat.formatCommas(totalCnt));
+      $(dom).find("#divUploadResult").show();
+    }
+    function uploadCallbackSuc2(data) {
+      alert("엑셀 저장이 완료되었습니다.");
+      //console.log("FUND_PRDCT>>>>>>>>>>>>>"+data);
+      /*  $(dom).find('[name=frm]').empty();
+		var htmlStr = "";
+        var iCount = 1;
+        var totalCnt = data.FUND_PRDCT.length;
+		for(var i=0; i<totalCnt; i++) {
+           var resultData = data.FUND_PRDCT[i];
+           var isOkStr = resultData.ISOK;
+           htmlStr +=
+               "<tr>"+
+               "	<td>"+ iCount++ +"</td>"+
+               "	<td>"+ resultData.FUND_CD +"</td>"+
+               "	<td>"+ resultData.ASSCTN_FUND_NM +"</td>"+
+               "	<td>"+ resultData.FUND_CLS1_NM +"</td>"+
+               "	<td>"+ resultData.FUND_CLS2_NM +"</td>"+
+               "	<td>"+ resultData.FUND_CLS3_NM +"</td>"+
+               "	<td><em class="+( isOkStr.trim() == "Y" ? "tag3" : "tag4")+" >"+ isOkStr +"</em></td>";
+               "</tr>";
+        }
+        
+        //폼 초기화
+        $("form")[1].reset();
+        $(dom).find("[data-name=uploadFile]").val("");
+        
+        $(dom).find('#listTr').empty().append(htmlStr);
+        $(dom).find('#totalCnt').empty().text(JUtilFormat.formatCommas(totalCnt));
+        $(dom).find("#divUploadResult").show(); */
+    }
+
+    $(dom)
+      .find("#btnReg")
+      .bind("click", function () {
+        if (confirm("일괄 등록 하시겠습니까?")) {
+          loadAction(
+            null,
+            dom,
+            "/service/PMSSMTFAA001_103S.act",
+            function (data) {
+              alert("업데이트가 완료 되었습니다.");
+              $(dom).find("#listTr").empty();
+              $(dom).find("#divUploadResult").hide();
+            }
+          );
+        }
+      });
+
+    $(dom)
+      .find("#btnCancel")
+      .bind("click", function () {
+        if (confirm("일괄등록을 취소 하시겠습니까?")) {
+          loadAction(
+            null,
+            dom,
+            "/service/PMSSMTFAA001_105S.act",
+            function (data) {
+              alert("취소가 완료 되었습니다.");
+              $(dom).find("#listTr").empty();
+              $(dom).find("#divUploadResult").hide();
+            }
+          );
+        }
+      });
+
+    /* 엑셀다운로드 */
+    $(dom)
+      .find("#excelBtn")
+      .bind("click", function () {
+        $("#frm2")
+          .attr({
+            target: "excelIframe",
+            action: "/service/PMSSMTFAA001_104S.act",
+          })
+          .submit();
+      });
+    /* UI연동 엑셀다운로드 */
+    $(dom)
+      .find("#excelBtn2")
+      .bind("click", function () {
+        $("#frm4")
+          .attr({
+            target: "excelIframe2",
+            action: "/service/PMSSMTFAA001_111S.act",
+          })
+          .submit();
+      });
+  }); //documentReady
+  //]]>
+</script>

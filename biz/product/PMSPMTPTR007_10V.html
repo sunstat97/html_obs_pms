@@ -1,0 +1,433 @@
+<!--
+********************************************************************************
+* 업 무 명 : PMS > 상품정보관리 > 상품관리 > 특정금전신탁/ISA 리스트 * 설 명 :
+특정금전신탁/ISA 상품 리스트를 조회합니다. * 작 성 자 : 손상수 (925420) * 작 성
+일 : 2019.06.25 * 관련 서비스 : PMSPMTPTR001_103S (공통코드조회)
+PMSPMTPTR007_101S (화면진입) PMSPMTPTR007_102S (리스트 조회(공통))
+PMSPMTPTR007_103S (상품 리스트 조회) * Copyright ⓒ SC제일은행. All Right
+Reserved
+********************************************************************************
+********************************************************************************
+* 변경이력 (버전/변경일시/작성자) *
+<pre>
+* [변경내용요약] (1.0/20xx.xx.xx/홍길동)
+* </pre
+>
+********************************************************************************
+-->
+<link rel="stylesheet" href="../../resource/css/admin.css" />
+<div id="PMSPMTPTR00710V" data-page-first="Y">
+  <div class="adm-top-search">
+    <form id="frm" name="frm" method="POST">
+      <button type="button" id="excelBtn" class="adm-btn-download">
+        <ma3:message code="PMSPMT001001">엑셀다운로드</ma3:message>
+      </button>
+      <iframe id="excelIframe" name="excelIframe" width="0" height="0"></iframe>
+      <div class="inner">
+        <span class="tit"
+          ><ma3:message code="PMSPMT001002">카테고리</ma3:message></span
+        >
+        <select
+          name="PRDCT_MK_CD"
+          data-name="PRDCT_MK_CD"
+          title="<ma3:message code='PMSPMT001002'>카테고리</ma3:message>"
+        >
+          <option value="BP1009" selected>
+            <ma3:message code="PMSPMT007001">특정금전신탁/ISA</ma3:message>
+          </option>
+        </select>
+        <select
+          name="schCatMain"
+          data-name="schCatMain"
+          title="<ma3:message code='PMSPMT001002'>카테고리</ma3:message>"
+        >
+          <option value="">
+            <ma3:message code="PMSPMT001007">전체</ma3:message>
+          </option>
+          <option value="IA1">특정금전신탁</option>
+          <option value="IA2">
+            <ma3:message code="PMSPMT007003">ISA</ma3:message>
+          </option>
+        </select>
+        <select
+          name="schCatSub"
+          data-name="schCatSub"
+          title="<ma3:message code='PMSPMT001002'>카테고리</ma3:message>"
+        >
+          <option value="">
+            <ma3:message code="PMSPMT001007">전체</ma3:message>
+          </option>
+          <option value="IA1001">CP</option>
+          <option value="IA1002">국내채권</option>
+          <option value="IA1003">해외채권</option>
+          <option value="IA1004">ELS</option>
+          <option value="IA1005">DLS</option>
+          <option value="IA1006">국내주식</option>
+          <option value="IA1007">해외주식</option>
+          <option value="IA1008">국내ETF</option>
+          <option value="IA1009">해외ETF</option>
+          <option value="IA1010">MMT</option>
+          <option value="IA1011">ELB/DLB</option>
+          <option value="IA2001">정기예금(타행)</option>
+          <option value="IA2002">파생결합증권</option>
+          <option value="IA2003">ETF</option>
+          <option value="IA2004">수익증권(펀드)</option>
+        </select>
+      </div>
+      <div class="inner">
+        <span class="tit"
+          ><ma3:message code="PMSPMT001006">상품검색</ma3:message></span
+        >
+        <select
+          data-name="schSaleFlg"
+          name="schSaleFlg"
+          title="<ma3:message code='PMSPMT001007'>전체</ma3:message>"
+        >
+          <option value="">
+            <ma3:message code="PMSPMT001007">전체</ma3:message>
+          </option>
+          <option value="Y">
+            <ma3:message code="PMSPMT001073">판매가능</ma3:message>
+          </option>
+          <option value="N">
+            <ma3:message code="PMSPMT001074">판매종료</ma3:message>
+          </option>
+        </select>
+        <select
+          data-name="schFlag"
+          name="schFlag"
+          title="<ma3:message code='PMSPMT001010'>상품</ma3:message>"
+        >
+          <option value="">
+            <ma3:message code="PMSPMT001007">전체</ma3:message>
+          </option>
+          <option value="T">
+            <ma3:message code="PMSPMT001011">상품명</ma3:message>
+          </option>
+          <option value="C">
+            <ma3:message code="PMSPMT001012">상품코드</ma3:message>
+          </option>
+        </select>
+        <input type="text" value="" style="display: none" />
+        <input
+          type="text"
+          name="keyword"
+          data-name="keyword"
+          title="<ma3:message code='PMSPMT001013'>검색어입력</ma3:message>"
+        />
+        <button type="button" id="searchBt" class="adm-btn-search">
+          <ma3:message code="PMSPMT001014">검색</ma3:message>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="adm-list-top">
+    <span class="total"
+      ><ma3:message code="PMSPMT001015">상품건수 : </ma3:message
+      ><ma3:message code="PMSPMT001016">총 </ma3:message
+      ><span id="totalCnt"></span
+      ><ma3:message code="PMSPMT001017"> 건</ma3:message></span
+    >
+    <select
+      data-name="pageSize"
+      title="<ma3:message code=''>리스트</ma3:message> <ma3:message code=''>출력수</ma3:message>"
+    >
+      <option value="10">
+        <ma3:message code="PMSPMT001018">10개</ma3:message>
+      </option>
+      <option value="30">
+        <ma3:message code="PMSPMT001019">30개</ma3:message>
+      </option>
+      <option value="50">
+        <ma3:message code="PMSPMT001020">50개</ma3:message>
+      </option>
+      <option value="100">
+        <ma3:message code="PMSPMT001021">100개</ma3:message>
+      </option>
+      <option value="200">
+        <ma3:message code="PMSPMT001022">200개</ma3:message>
+      </option>
+    </select>
+  </div>
+
+  <div class="adm-table-list">
+    <table>
+      <caption>
+        <ma3:message code="PMSPMT001010">상품</ma3:message>
+        <ma3:message code="PMSPMT001023">리스트</ma3:message>
+      </caption>
+      <colgroup>
+        <col style="width: 5%" />
+        <col style="width: 15%" />
+        <col style="width: 10%" />
+        <col style="width: 10%" />
+        <col style="width: auto" />
+        <col style="width: 10%" />
+        <col style="width: 10%" />
+        <col style="width: 15%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col"><ma3:message code="PMSPMT001024">No</ma3:message></th>
+          <th scope="col">
+            <ma3:message code="PMSPMT001025">상품구분</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSPMT007004">분류</ma3:message>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSPMT007005">상세분류</ma3:message>
+            <button
+              type="button"
+              class="adm-btn-down"
+              data-name="ORDERBY"
+              value="PRDCT_CTGRY_SUB"
+            >
+              <ma3:message code="PMSPMT001031">down</ma3:message>
+            </button>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSPMT001011">상품명</ma3:message>
+            <button
+              type="button"
+              class="adm-btn-down"
+              data-name="ORDERBY"
+              value="PRDCT_NM"
+            >
+              <ma3:message code="PMSPMT001031">down</ma3:message>
+            </button>
+            (<ma3:message code="PMSPMT001012">상품코드</ma3:message>)<button
+              type="button"
+              class="adm-btn-down"
+              data-name="ORDERBY"
+              value="PRDCT_CD"
+            >
+              <ma3:message code="PMSPMT001032">down</ma3:message>
+            </button>
+          </th>
+          <th scope="col">
+            <ma3:message code="PMSPMT001027">판매여부</ma3:message>
+          </th>
+          <th scope="col">승인여부</th>
+          <th scope="col">
+            <ma3:message code="PMSPMT004075">등록일</ma3:message>
+            <button
+              type="button"
+              class="adm-btn-down"
+              data-name="ORDERBY"
+              value="REGIST_TMS"
+            >
+              <ma3:message code="PMSPMT001031">down</ma3:message>
+            </button>
+          </th>
+        </tr>
+      </thead>
+      <tbody id="boardList">
+        <td data-name="RNCNT"></td>
+        <td>특정금전신탁/ISA</td>
+        <td data-name="MAIN"></td>
+        <td data-name="SUB"></td>
+        <td><a href="javascript:void(0);" data-name="PRDCT" /></td>
+        <td data-name="PRDCT_SALE_FLG_NM"></td>
+        <td data-name="APP_STATUS_NM"></td>
+        <td data-name="REGIST_TMS"></td>
+      </tbody>
+    </table>
+  </div>
+  <div class="adm-list-paging">
+    <div id="pagingDiv"></div>
+    <div class="btn" data-name="BTN_ADD_OPEN">
+      <a href="javascript:void(0);" id="applyBt" class="adm-btn-write">등록</a>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  //<![CDATA[
+  var codeListTr = null;
+  documentReady("#PMSPMTPTR00710V", function (dom) {
+    var json = {};
+    var isSearch = true;
+    var pageSize = "10";
+    var paging = "1";
+    var PRDCT_MK_CD = "BP1009";
+    var schCatMain = "";
+    var schCatSub = "";
+    var schSaleFlg = "";
+    var schFlag = "";
+    var keyword = "";
+    var ORDERBY = "";
+    var userLvl = "${ L_SESSION.LOGIN_DATA.USER_LVL  }";
+
+    /* List 생성 */
+    codeListTr = $(dom).find("#boardList").lister();
+    codeListTr.ready().effect("fold", 10);
+
+    /* 페이지 생성 */
+    function setPage() {
+      if (userLvl != "PUL003") {
+        $(dom).find("[data-name=BTN_ADD_OPEN]").hide();
+      }
+
+      paging = "${ACTION_DATA.paging}";
+      pageSize = "${ACTION_DATA.pageSize}";
+      schCatMain = "${ACTION_DATA.schCatMain}";
+      schCatSub = "${ACTION_DATA.schCatSub}";
+      schSaleFlg = "${ACTION_DATA.schSaleFlg}";
+      schFlag = "${ACTION_DATA.schFlag}";
+      keyword = "${ACTION_DATA.keyword}";
+
+      $(dom).find("[data-name=pageSize]").val(pageSize);
+      $(dom).find("[data-name=schCatMain]").val(schCatMain);
+      $(dom).find("[data-name=schFlag]").val(schFlag);
+      $(dom).find("[data-name=keyword]").val(keyword);
+
+      qryCateGoryFir();
+    }
+
+    /* 데이터 정렬 */
+    $(dom)
+      .find("[data-name=ORDERBY]")
+      .bind("click", function () {
+        var attrClass = $(this).attr("class");
+        var orderByNm = $(this).val();
+        $(dom).find("[data-name=ORDERBY]").not(this).removeClass("adm-btn-up");
+        $(dom).find("[data-name=ORDERBY]").not(this).addClass("adm-btn-down");
+
+        if (attrClass.indexOf("down") > -1) {
+          $(this).removeClass("adm-btn-down");
+          $(this).addClass("adm-btn-up");
+          ORDERBY = orderByNm + "_ASC";
+        } else {
+          $(this).removeClass("adm-btn-up");
+          $(this).addClass("adm-btn-down");
+          ORDERBY = orderByNm + "_DESC";
+        }
+        qryBoardList(paging);
+      });
+
+    /* pageSize 변경 */
+    $(dom)
+      .find("[data-name=pageSize]")
+      .bind("change", function () {
+        pageSize = $(this).val();
+        isSearch = true;
+        paging = 1;
+        ext.paging.nowPageNo = 1;
+        qryBoardList(1);
+      });
+
+    /* 검색버튼 클릭 */
+    $(dom)
+      .find("#searchBt")
+      .bind("click", function () {
+        isSearch = true;
+        paging = 1;
+        ext.paging.nowPageNo = 1;
+        qryBoardList(1);
+      });
+
+    /* 신규상품등록 */
+    $(dom)
+      .find("#applyBt")
+      .on("click", function (evt) {
+        loadView("/product/PMSPMTPTR007_20V.view", dom, {});
+      });
+
+    /* 상품카테고리 */
+    $(dom)
+      .find("[data-name=schCatMain]")
+      .bind("change", function () {
+        qryCateGoryFir();
+      });
+
+    var qryCateGoryFir = function () {
+      var schCatMain = $(dom).find("[data-name=schCatMain]").val() || "";
+      var cateJson = {
+        cmmnCd: schCatMain,
+      };
+
+      /* loadAction(cateJson, dom, "/product/PMSPMTPTR001_103S.act", function(data) {	//공통코드 조회
+				var ctgrJson = data.CMMN_LIST || {};
+				delSelectAllOptions("schCatSub");
+				addSelectOptions("schCatSub",  "<ma3:message code='PMSPMT001007'>전체</ma3:message>" , "");
+				if ( ctgrJson.length > 0 ) {
+					for ( var i=0; i < ctgrJson.length; i++ ) {
+						addSelectOptions("schCatSub",  ctgrJson[i].CD_NM , ctgrJson[i].CTGRY_CD);	
+					}
+					if ( schCatSub != null && schCatSub != "" ) {
+						$(dom).find("[data-name=schCatSub]").val(schCatSub);
+					}
+				}
+				//상품 데이터 LIST 조회
+				qryBoardList(paging);
+			}); */
+
+      //상품 데이터 LIST 조회
+      qryBoardList(paging);
+    };
+
+    /* 상품 정보 DB조회 */
+    function qryBoardList(cPage) {
+      if (isSearch == true) {
+        json = {};
+        $(dom).find("[data-name]").inputToJson(json);
+        isSearch = false;
+      }
+      json.paging = cPage || 1;
+      json.ORDERBY = ORDERBY || "";
+      var infoURL = "";
+
+      loadAction(json, dom, "/product/PMSPMTPTR007_102S.act", function (data) {
+        codeListTr.empty();
+        var dataList = data.CODE_LIST;
+        if (dataList && dataList.length > 0) {
+          $.each(dataList, function (inx, value) {
+            // lister에 추가
+            codeListTr.add(value, function (row, item) {
+              //console.log( ">>>>>>>>>>>>>>>>>>>>>>>>>>" +item.PRDCT_NATIVE_NO);
+              $(row).jsonToInput(item, "");
+
+              $(row).bind("click", function () {
+                json.PRDCT_NATIVE_NO = item.PRDCT_NATIVE_NO;
+                json.PRDCT_CTGRY_MAIN = item.PRDCT_CTGRY_MAIN;
+                json.PRDCT_CTGRY_SUB = item.PRDCT_CTGRY_SUB;
+                loadView("/product/PMSPMTPTR007_20V.view", dom, json);
+              });
+            });
+          });
+        }
+
+        /* 목록, 취소 페이징 처리 */
+        ext.paging.nowPageNo = paging || 1;
+        /* 페이지 등록 */
+        ext.paging.create(
+          "#pagingDiv",
+          data.TOTAL_COUNT,
+          pageSize,
+          function (num) {
+            qryBoardList(num);
+            paging = num;
+          },
+          false
+        );
+        $(dom).find("#totalCnt").text(data.TOTAL_COUNT);
+      });
+    }
+
+    /* 엑셀다운로드 */
+    $(dom)
+      .find("#excelBtn")
+      .bind("click", function () {
+        $("#frm")
+          .attr({
+            target: "excelIframe",
+            action: "/product/PMSPMTPTR007_104S.act",
+          })
+          .submit();
+      });
+    setPage();
+  });
+  //]]>
+</script>
